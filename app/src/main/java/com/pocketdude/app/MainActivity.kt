@@ -7,6 +7,8 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
@@ -220,6 +222,9 @@ private fun PocketDudeApp(
     var isSpeaking by remember { mutableStateOf(false) }
     var soundOn by remember { mutableStateOf(true) }
     var showStories by remember { mutableStateOf(false) }
+    var showAiSetup by remember { mutableStateOf(false) }
+    var apiKey by remember { mutableStateOf("") }
+    var aiBusy by remember { mutableStateOf(false) }
     var lastTopic by remember { mutableStateOf("roofing") }
     onSpeakingChanged { isSpeaking = it }
 
@@ -238,11 +243,22 @@ private fun PocketDudeApp(
         val clean = words.trim()
         if (clean.isEmpty()) return
         messages.add(ChatLine(false, clean))
-        val reply = dudeReply(clean, lastTopic)
         if ("roof" in clean.lowercase() || "tile" in clean.lowercase() || "roofer" in clean.lowercase()) lastTopic = "roofing"
         saveChat()
-        addDudeReply(reply)
         input = ""
+        if (apiKey.isNotBlank()) {
+            aiBusy = true
+            val history = messages.takeLast(24).map { (if (it.fromDude) "assistant" else "user") to it.text }
+            Thread {
+                val answer = OpenAiClient.reply(apiKey, history)
+                Handler(Looper.getMainLooper()).post {
+                    aiBusy = false
+                    addDudeReply(answer)
+                }
+            }.start()
+        } else {
+            addDudeReply(dudeReply(clean, lastTopic) + "\n\n(I'm still on my basic chat mode, mate. Add an AI key in AI SETUP to give me a proper brain.)")
+        }
     }
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) onListen({ words -> listening = false; submit(words) }, { err -> listening = false; addDudeReply(err) })
@@ -262,6 +278,7 @@ private fun PocketDudeApp(
                     Text("Your daft little sidekick", color = Color.LightGray, fontSize = 12.sp)
                 }
                 TextButton(onClick = { facePicker.launch(arrayOf("image/*")) }) { Text("ADD FACE", color = Gold, fontSize = 10.sp) }
+                TextButton(onClick = { showAiSetup = true }) { Text("AI SETUP", color = Mint, fontSize = 10.sp) }
                 TextButton(onClick = {
                     messages.clear()
                     messages.add(ChatLine(true, "Fresh start, is it? Right then. I'm Dude. What've I missed?"))
@@ -317,7 +334,7 @@ private fun PocketDudeApp(
                 }
             }
             Text(
-                when { listening -> "LISTENING… GO ON, I'M ALL EARS"; isSpeaking -> "DUDE IS HAVING A WITTER"; else -> "TAP THE MIC OR TYPE BELOW" },
+                when { aiBusy -> "DUDE IS HAVING A THINK…"; listening -> "LISTENING… GO ON, I'M ALL EARS"; isSpeaking -> "DUDE IS HAVING A WITTER"; else -> "TAP THE MIC OR TYPE BELOW" },
                 color = Mint, fontSize = 10.sp, fontWeight = FontWeight.Bold, modifier = Modifier.align(Alignment.CenterHorizontally)
             )
             Spacer(Modifier.height(8.dp))
@@ -370,6 +387,23 @@ private fun PocketDudeApp(
                 OutlinedButton(onClick = { showStories = !showStories }, modifier = Modifier.weight(0.8f)) {
                     Text("📖 STORIES", fontSize = 11.sp)
                 }
+            }
+            if (showAiSetup) {
+                AlertDialog(
+                    onDismissRequest = { showAiSetup = false },
+                    title = { Text("Give Dude a brain") },
+                    text = {
+                        Column {
+                            Text("Paste your OpenAI API key here. It is kept only in this app session and is not saved when you close the app. API usage may cost money.")
+                            Spacer(Modifier.height(10.dp))
+                            OutlinedTextField(value = apiKey, onValueChange = { apiKey = it.trim() }, label = { Text("OpenAI API key") }, singleLine = true)
+                            Spacer(Modifier.height(6.dp))
+                            Text("Your chat history stays on this phone and recent messages are sent to OpenAI when you chat with AI enabled.", fontSize = 11.sp, color = Color.LightGray)
+                        }
+                    },
+                    confirmButton = { TextButton(onClick = { showAiSetup = false }) { Text("SAVE FOR THIS SESSION") } },
+                    dismissButton = { TextButton(onClick = { apiKey = ""; showAiSetup = false }) { Text("DISCONNECT") } }
+                )
             }
             if (showStories) {
                 Spacer(Modifier.height(6.dp))
