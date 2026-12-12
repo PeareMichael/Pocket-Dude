@@ -186,6 +186,20 @@ private fun PocketDudeApp(
 ) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("pocket_dude", Context.MODE_PRIVATE) }
+    var faceUri by remember { mutableStateOf(prefs.getString("face_uri", null)?.let(Uri::parse)) }
+    var faceBitmap by remember { mutableStateOf<android.graphics.Bitmap?>(null) }
+    val facePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            runCatching { context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+            faceUri = uri
+            prefs.edit().putString("face_uri", uri.toString()).apply()
+        }
+    }
+    LaunchedEffect(faceUri) {
+        faceBitmap = faceUri?.let { uri ->
+            runCatching { context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it) } }.getOrNull()
+        }
+    }
     val messages = remember {
         mutableStateListOf<ChatLine>().apply {
             val saved = prefs.getString("chat", null)
@@ -247,6 +261,7 @@ private fun PocketDudeApp(
                     Text("POCKET DUDE", color = Gold, fontSize = 17.sp, fontWeight = FontWeight.Black, letterSpacing = 2.5.sp)
                     Text("Your daft little sidekick", color = Color.LightGray, fontSize = 12.sp)
                 }
+                TextButton(onClick = { facePicker.launch(arrayOf("image/*")) }) { Text("ADD FACE", color = Gold, fontSize = 10.sp) }
                 TextButton(onClick = {
                     messages.clear()
                     messages.add(ChatLine(true, "Fresh start, is it? Right then. I'm Dude. What've I missed?"))
@@ -256,22 +271,49 @@ private fun PocketDudeApp(
             }
             Spacer(Modifier.height(8.dp))
             Box(Modifier.fillMaxWidth().weight(0.37f), contentAlignment = Alignment.Center) {
-                Canvas(Modifier.size(184.dp).scale(bob).rotate(tilt)) {
-                    val c = center
-                    drawCircle(Color(0xFF26384A), radius = size.minDimension * .49f)
-                    drawCircle(Color(0xFFFFD7A0), radius = size.minDimension * .39f)
-                    drawCircle(Color(0xFF202631), radius = size.minDimension * .39f, style = Stroke(width = 5f))
-                    // Eyes and eyebrows give the little face a permanently puzzled look.
-                    drawLine(Color(0xFF654638), Offset(c.x-48f,c.y-34f), Offset(c.x-18f,c.y-39f), 5f)
-                    drawLine(Color(0xFF654638), Offset(c.x+18f,c.y-39f), Offset(c.x+48f,c.y-34f), 5f)
-                    drawCircle(Color(0xFF202631), 8f, Offset(c.x-28f,c.y-12f))
-                    drawCircle(Color(0xFF202631), 8f, Offset(c.x+28f,c.y-12f))
-                    drawCircle(Color.White, 2.5f, Offset(c.x-30f,c.y-15f))
-                    drawCircle(Color.White, 2.5f, Offset(c.x+26f,c.y-15f))
-                    drawOval(Color(0xFF8A4538), Offset(c.x-17f,c.y+13f), Size(34f, 8f + 22f*mouth))
-                    drawOval(Color(0xFF3B1E20), Offset(c.x-12f,c.y+16f), Size(24f, 3f + 13f*mouth))
-                    drawCircle(Color(0xFFFFB8A7), 5f, Offset(c.x-43f,c.y+18f))
-                    drawCircle(Color(0xFFFFB8A7), 5f, Offset(c.x+43f,c.y+18f))
+                if (faceBitmap != null) {
+                    Box(Modifier.size(184.dp).scale(bob).rotate(tilt)) {
+                        Image(
+                            bitmap = faceBitmap!!.asImageBitmap(),
+                            contentDescription = "Pocket Dude original photograph",
+                            modifier = Modifier.fillMaxSize(),
+                            contentScale = ContentScale.Crop
+                        )
+                        Canvas(Modifier.fillMaxSize()) {
+                            val w = size.width
+                            val h = size.height
+                            val mouthHeight = if (isSpeaking) h * 0.075f else h * 0.018f
+                            drawOval(
+                                color = Color(0xFF7B302F),
+                                topLeft = Offset(w * 0.405f, h * 0.665f - mouthHeight / 2f),
+                                size = Size(w * 0.19f, mouthHeight)
+                            )
+                            if (isSpeaking) {
+                                drawOval(
+                                    color = Color(0xFF291416),
+                                    topLeft = Offset(w * 0.425f, h * 0.67f),
+                                    size = Size(w * 0.15f, h * 0.035f)
+                                )
+                            }
+                        }
+                    }
+                } else {
+                    Canvas(Modifier.size(184.dp).scale(bob).rotate(tilt)) {
+                        val c = center
+                        drawCircle(Color(0xFF26384A), radius = size.minDimension * .49f)
+                        drawCircle(Color(0xFFFFD7A0), radius = size.minDimension * .39f)
+                        drawCircle(Color(0xFF202631), radius = size.minDimension * .39f, style = Stroke(width = 5f))
+                        drawLine(Color(0xFF654638), Offset(c.x-48f,c.y-34f), Offset(c.x-18f,c.y-39f), 5f)
+                        drawLine(Color(0xFF654638), Offset(c.x+18f,c.y-39f), Offset(c.x+48f,c.y-34f), 5f)
+                        drawCircle(Color(0xFF202631), 8f, Offset(c.x-28f,c.y-12f))
+                        drawCircle(Color(0xFF202631), 8f, Offset(c.x+28f,c.y-12f))
+                        drawCircle(Color.White, 2.5f, Offset(c.x-30f,c.y-15f))
+                        drawCircle(Color.White, 2.5f, Offset(c.x+26f,c.y-15f))
+                        drawOval(Color(0xFF8A4538), Offset(c.x-17f,c.y+13f), Size(34f, 8f + 22f*mouth))
+                        drawOval(Color(0xFF3B1E20), Offset(c.x-12f,c.y+16f), Size(24f, 3f + 13f*mouth))
+                        drawCircle(Color(0xFFFFB8A7), 5f, Offset(c.x-43f,c.y+18f))
+                        drawCircle(Color(0xFFFFB8A7), 5f, Offset(c.x+43f,c.y+18f))
+                    }
                 }
             }
             Text(
