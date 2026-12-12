@@ -73,22 +73,51 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
     }
 
     override fun onInit(status: Int) {
-        if (status == TextToSpeech.SUCCESS) {
-            speechReady = true
-            tts?.language = Locale.UK
-            tts?.setPitch(1.18f)
-            tts?.setSpeechRate(0.86f)
-            tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-                override fun onStart(id: String?) { runOnUiThread { speakingCallback?.invoke(true) } }
-                override fun onDone(id: String?) { runOnUiThread { speakingCallback?.invoke(false) } }
-                @Deprecated("Deprecated in Java")
-                override fun onError(id: String?) { runOnUiThread { speakingCallback?.invoke(false) } }
-            })
+        if (status != TextToSpeech.SUCCESS) {
+            speechReady = false
+            return
         }
+        val engine = tts ?: return
+        val languageResult = engine.setLanguage(Locale.UK)
+        speechReady = languageResult != TextToSpeech.LANG_MISSING_DATA &&
+            languageResult != TextToSpeech.LANG_NOT_SUPPORTED
+
+        // Keep Dude recognisably British, slow and slightly low-pitched.
+        // Prefer an installed en-GB voice so the device does not silently switch accents.
+        runCatching {
+            val britishVoice = engine.voices
+                ?.filter { it.locale.language == "en" && it.locale.country == "GB" && !it.isNetworkConnectionRequired }
+                ?.sortedBy { it.name }
+                ?.firstOrNull()
+            if (britishVoice != null) engine.voice = britishVoice
+        }
+        engine.setPitch(0.92f)
+        engine.setSpeechRate(0.78f)
+        engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+            override fun onStart(id: String?) { runOnUiThread { speakingCallback?.invoke(true) } }
+            override fun onDone(id: String?) { runOnUiThread { speakingCallback?.invoke(false) } }
+            override fun onError(id: String?) { runOnUiThread { speakingCallback?.invoke(false) } }
+            override fun onStop(id: String?, interrupted: Boolean) { runOnUiThread { speakingCallback?.invoke(false) } }
+        })
     }
 
     private fun speak(text: String) {
-        if (speechReady) tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "pocket-dude-${System.currentTimeMillis()}")
+        val engine = tts ?: return
+        if (!speechReady) {
+            speakingCallback?.invoke(false)
+            return
+        }
+        val safeText = text.replace("…", "...").trim()
+        if (safeText.isEmpty()) return
+        val result = engine.speak(
+            safeText,
+            TextToSpeech.QUEUE_FLUSH,
+            Bundle().apply {
+                putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, 1.0f)
+            },
+            "pocket-dude-${System.currentTimeMillis()}"
+        )
+        if (result == TextToSpeech.ERROR) speakingCallback?.invoke(false)
     }
 
     private fun listen(onResult: (String) -> Unit, onError: (String) -> Unit) {
