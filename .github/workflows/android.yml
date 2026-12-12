@@ -1,7 +1,7 @@
 name: Build Pocket Dude APK
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, v0.3.0-rapid-build ]
   workflow_dispatch:
 
 jobs:
