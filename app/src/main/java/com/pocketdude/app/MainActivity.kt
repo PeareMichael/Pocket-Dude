@@ -190,8 +190,7 @@ private fun PocketDudeApp(
         mutableStateListOf<ChatLine>().apply {
             val saved = prefs.getString("chat", null)
             if (!saved.isNullOrBlank()) {
-                saved.split("
-").takeLast(80).forEach { row ->
+                saved.split("\n").takeLast(80).forEach { row ->
                     val split = row.split("|", limit = 2)
                     if (split.size == 2) {
                         val decoded = runCatching { String(android.util.Base64.decode(split[1], android.util.Base64.DEFAULT)) }.getOrNull()
@@ -211,8 +210,7 @@ private fun PocketDudeApp(
     onSpeakingChanged { isSpeaking = it }
 
     fun saveChat() {
-        val encoded = messages.takeLast(80).joinToString("
-") {
+        val encoded = messages.takeLast(80).joinToString("\n") {
             (if (it.fromDude) "D" else "U") + "|" + android.util.Base64.encodeToString(it.text.toByteArray(), android.util.Base64.NO_WRAP)
         }
         prefs.edit().putString("chat", encoded).apply()
