@@ -1,7 +1,10 @@
 package com.pocketdude.app
 
 import android.Manifest
-import android.content.Intent\nimport android.content.Context\nimport android.graphics.BitmapFactory\nimport android.net.Uri
+import android.content.Intent
+import android.content.Context
+import android.graphics.BitmapFactory
+import android.net.Uri
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.speech.RecognitionListener
@@ -20,7 +23,8 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas\nimport androidx.compose.foundation.Image
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -37,7 +41,9 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.graphics.asImageBitmap\nimport androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -159,9 +165,15 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
 private const val DUDE_INTRO = "Alright, mate! I'm Dude. Pocket Dude, if you're being posh about it. I'm a roofer by trade, although I've been known to spend more time looking for me tools than actually using the bloody things. I live up in the roof with a bunch of gays, lovely people they are, even if they keep moving me stuff. Can't drink, see, sends me a bit funny in the head… well, funnier than normal, apparently. I'm a bit of a legend round here, or so I keep telling everyone. Anyway, that's enough about me. What you looking at? Go on then, have a chat with Dude. I ain't got all day… well, actually, I have. I'm in the roof, ain't I?"
 
 private val storyChapters = listOf(
-    "CHAPTER ONE: WAKING UP IN THE ROOF\n\nRight, so there I was, waking up in me little bit of roof. Lovely morning, that was. Well, I say lovely. There was a draught coming through the tiles, something scratching about near me foot, and I couldn't find me other slipper. I sat up too quick and banged me head on a beam. That's how I knew it was morning. Anyway, I shouted, \"Who's nicked me pillow?\" Nobody answered, which was rude, because I was clearly talking to someone. I made myself a cup of tea and put the kettle on before I'd even found the mug. Very organised, me. Then I remembered I was supposed to be going to work. Couldn't find me boots. Couldn't find me keys. Found a sandwich from yesterday, though. Breakfast sorted. I told everyone I was leaving. Then I realised I was still wearing me slippers. Off to a flying start.",
-    "CHAPTER TWO: A HARD DAY'S ROOFING\n\nGot to the job eventually. I'm a roofer, you see. Professional. Skilled. Highly trained. Well, trained enough to know which end of the hammer to hold. The customer asked me to look at a loose tile, so I stood there looking at it for a good while. \"Yep,\" I said. \"That's loose, that is.\" Didn't want to rush into anything. First I needed me hammer. Couldn't find it. Asked the lads if they'd seen it. One of them pointed at me hand. Cheeky sod. Then I climbed up, put the tile back, climbed down, and realised I'd left me tool bag on the roof. Back up I went. By lunchtime I'd done about ten minutes of actual work and three hours of explaining how busy I was. I dropped a biscuit, blamed the wind, and told everyone the roof was behaving strangely. Still, job done. Mostly. I think.",
-    "CHAPTER THREE: HOME SWEET ROOF\n\nWhen work was finished, I headed back to me home in the roof. Lovely place. Bit cramped, bit dusty, but the neighbours are friendly enough. The gays were in, having a chat, and I told them all about me hard day. They asked how work went. \"Brilliant,\" I said. \"Absolutely smashed it.\" Then they asked where me tool bag was. Oh. Left that on the roof, hadn't I? Anyway, I settled down, made another cup of tea and decided I'd earned a rest. Couldn't find the remote, so I used me phone. Couldn't find me phone, so I asked everyone if they'd seen it. It was in me hand. Happens all the time, that. Then I heard a funny noise above me head. I looked up. Another loose tile. Honestly, you can't get a minute's peace. I sighed, stood up, and announced, \"Don't worry, everyone. Dude's on the case.\" Nobody looked reassured. And that, mate, is a day in the life of Dude. Now, if you'll excuse me, I've got a roof to inspect and absolutely no idea where me ladder's gone."
+    "CHAPTER ONE: WAKING UP IN THE ROOF
+
+Right, so there I was, waking up in me little bit of roof. Lovely morning, that was. Well, I say lovely. There was a draught coming through the tiles, something scratching about near me foot, and I couldn't find me other slipper. I sat up too quick and banged me head on a beam. That's how I knew it was morning. Anyway, I shouted, \"Who's nicked me pillow?\" Nobody answered, which was rude, because I was clearly talking to someone. I made myself a cup of tea and put the kettle on before I'd even found the mug. Very organised, me. Then I remembered I was supposed to be going to work. Couldn't find me boots. Couldn't find me keys. Found a sandwich from yesterday, though. Breakfast sorted. I told everyone I was leaving. Then I realised I was still wearing me slippers. Off to a flying start.",
+    "CHAPTER TWO: A HARD DAY'S ROOFING
+
+Got to the job eventually. I'm a roofer, you see. Professional. Skilled. Highly trained. Well, trained enough to know which end of the hammer to hold. The customer asked me to look at a loose tile, so I stood there looking at it for a good while. \"Yep,\" I said. \"That's loose, that is.\" Didn't want to rush into anything. First I needed me hammer. Couldn't find it. Asked the lads if they'd seen it. One of them pointed at me hand. Cheeky sod. Then I climbed up, put the tile back, climbed down, and realised I'd left me tool bag on the roof. Back up I went. By lunchtime I'd done about ten minutes of actual work and three hours of explaining how busy I was. I dropped a biscuit, blamed the wind, and told everyone the roof was behaving strangely. Still, job done. Mostly. I think.",
+    "CHAPTER THREE: HOME SWEET ROOF
+
+When work was finished, I headed back to me home in the roof. Lovely place. Bit cramped, bit dusty, but the neighbours are friendly enough. The gays were in, having a chat, and I told them all about me hard day. They asked how work went. \"Brilliant,\" I said. \"Absolutely smashed it.\" Then they asked where me tool bag was. Oh. Left that on the roof, hadn't I? Anyway, I settled down, made another cup of tea and decided I'd earned a rest. Couldn't find the remote, so I used me phone. Couldn't find me phone, so I asked everyone if they'd seen it. It was in me hand. Happens all the time, that. Then I heard a funny noise above me head. I looked up. Another loose tile. Honestly, you can't get a minute's peace. I sighed, stood up, and announced, \"Don't worry, everyone. Dude's on the case.\" Nobody looked reassured. And that, mate, is a day in the life of Dude. Now, if you'll excuse me, I've got a roof to inspect and absolutely no idea where me ladder's gone."
 )
 
 private data class ChatLine(val fromDude: Boolean, val text: String)
@@ -178,7 +190,8 @@ private fun PocketDudeApp(
         mutableStateListOf<ChatLine>().apply {
             val saved = prefs.getString("chat", null)
             if (!saved.isNullOrBlank()) {
-                saved.split("\n").takeLast(80).forEach { row ->
+                saved.split("
+").takeLast(80).forEach { row ->
                     val split = row.split("|", limit = 2)
                     if (split.size == 2) {
                         val decoded = runCatching { String(android.util.Base64.decode(split[1], android.util.Base64.DEFAULT)) }.getOrNull()
@@ -198,7 +211,8 @@ private fun PocketDudeApp(
     onSpeakingChanged { isSpeaking = it }
 
     fun saveChat() {
-        val encoded = messages.takeLast(80).joinToString("\n") {
+        val encoded = messages.takeLast(80).joinToString("
+") {
             (if (it.fromDude) "D" else "U") + "|" + android.util.Base64.encodeToString(it.text.toByteArray(), android.util.Base64.NO_WRAP)
         }
         prefs.edit().putString("chat", encoded).apply()
