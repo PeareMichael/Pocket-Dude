@@ -16,8 +16,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - name: Clean and compile Kotlin app
-        run: gradle clean :app:compileDebugKotlin :app:assembleDebug --stacktrace
+      - name: Diagnose and build app
+        run: |
+          gradle :app:tasks --all
+          gradle clean :app:assembleDebug --info
       - name: Verify APK contains Pocket Dude activity
         run: |
           APK="app/build/outputs/apk/debug/app-debug.apk"
