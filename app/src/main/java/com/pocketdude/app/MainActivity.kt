@@ -194,7 +194,8 @@ private fun dudeReply(message: String): String {
     return when {
         "hello" in s || "hi" in s || "alright" in s -> "Alright! Didn't expect a celebrity visit. What can I do ya for?"
         "how are you" in s -> "I'm tickety-boo, cheers! Bit wobbly round the edges, mind."
-        "name" in s -> "Pocket Dude, at your service. Pocket-sized genius. Mostly."
+        "who are you" in s || "introduce yourself" in s -> DUDE_INTRO
+        "name" in s -> "I am Dude, mate. Pocket Dude if you are being posh about it."
         "joke" in s -> "I tried to organise a hide and seek tournament, but good players are really hard to find."
         "thank" in s -> "No worries, mate. I live to be mildly helpful."
         "bye" in s -> "See ya later, alligator! Don't forget where you put me."
