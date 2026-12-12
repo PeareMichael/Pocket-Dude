@@ -1,7 +1,7 @@
 package com.pocketdude.app
 
 import android.Manifest
-import android.content.Intent
+import android.content.Intent\nimport android.content.Context\nimport android.graphics.BitmapFactory\nimport android.net.Uri
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.speech.RecognitionListener
@@ -20,7 +20,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Canvas\nimport androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -37,7 +37,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.graphics.asImageBitmap\nimport androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -144,7 +144,7 @@ private fun PocketDudeApp(
     onSpeakingChanged: ((Boolean) -> Unit) -> Unit
 ) {
     val context = LocalContext.current
-    val prefs = remember { context.getSharedPreferences("pocket_dude", MODE_PRIVATE) }
+    val prefs = remember { context.getSharedPreferences("pocket_dude", Context.MODE_PRIVATE) }
     val messages = remember {
         mutableStateListOf<ChatLine>().apply {
             val saved = prefs.getString("chat", null)
