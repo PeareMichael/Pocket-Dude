@@ -16,10 +16,16 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - name: Build debug APK
-        run: gradle :app:assembleDebug
-      - name: Upload APK
+      - name: Clean and compile Kotlin app
+        run: gradle clean :app:compileDebugKotlin :app:assembleDebug --stacktrace
+      - name: Verify APK contains Pocket Dude activity
+        run: |
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          unzip -p "$APK" classes.dex | strings | grep -q 'Lcom/pocketdude/app/MainActivity;'
+          ls -lh "$APK"
+      - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
-          name: Pocket-Dude-debug
+          name: Pocket-Dude-installable-apk
           path: app/build/outputs/apk/debug/app-debug.apk
