@@ -16,10 +16,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - name: Diagnose and build app
+      - name: Build app with dependency-download retries
         run: |
-          gradle :app:tasks --all
-          gradle clean :app:assembleDebug --info
+          for attempt in 1 2 3; do
+            echo "Android build attempt $attempt of 3"
+            if gradle clean :app:assembleDebug --no-daemon; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Build failed; waiting before retry in case Maven Central is rate-limiting downloads."
+              sleep 30
+            fi
+          done
+          exit 1
       - name: Verify APK contains Pocket Dude activity
         run: |
           APK="app/build/outputs/apk/debug/app-debug.apk"
