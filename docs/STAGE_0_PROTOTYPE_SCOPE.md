@@ -22,17 +22,11 @@ Test whether Godot 4.8 can provide a viable starting point for a genuine top-dow
 
 ## Current CI evidence
 
-- **Workflow:** Godot feasibility checks, run [#52622800136](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52622800136).
-- **Tested commit:** `bbcb744683cb2bb3a95d38f4fc03ceb9f418f906`.
-- **Result:** Passed — official Godot 4.8 stable binary downloaded; headless project import/validation completed; renderer-independent fixed-step simulation test completed successfully.
-- **Scope of result:** Confirms project parsing and the 30Hz-versus-60Hz fixed-step test in CI only. It does not establish visual correctness, Android export, physical-device compatibility, performance or production engine suitability.
-
-## Current CI evidence
-
-- **Workflow:** Godot feasibility checks, run [#52622800136](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52622800136).
-- **Tested commit:** `bbcb744683cb2bb3a95d38f4fc03ceb9f418f906`.
-- **Result:** Passed — Godot 4.8 headless import and renderer-independent fixed-step simulation test.
-- **Note:** The workflow has since been extended with a main-scene smoke test; that added step still requires a run against the latest workflow revision.
+- **Workflow:** Godot feasibility checks, run [#52623813618](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52623813618).
+- **Tested commit:** `9833e1d4f353b7f11e2f4042066dd822dce681c2`.
+- **Result:** Passed — Godot 4.8 project import, fixed-step simulation test, 3D main-scene smoke test, Android SDK/template setup, Android Compatibility APK export, Android Mobile APK export, signing and APK verification.
+- **Artifact:** `world-lab-stage0-android-apks` (artifact ID `18187649351`), containing `world-lab-compatibility.apk` and `world-lab-mobile.apk`. GitHub retains this artifact until 2027-01-05.
+- **Scope of result:** Both APKs were built and verified in CI. No physical Android device has been tested, so this does not prove renderer startup, touch usability, graphics-driver compatibility or performance on the Xperia L3 or any other device.
 
 ## Required follow-up evidence
 1. CI passes using the official Godot 4.8 stable binary.
