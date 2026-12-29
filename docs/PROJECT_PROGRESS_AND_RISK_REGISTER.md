@@ -396,3 +396,14 @@ The isolated WL-ADE proof validator now checks typed required fields and arrays,
 **Proof branch:** `wl-ade/proof-repository-write-readback-2026-12-29`, intentionally unmerged. Validator blob SHA `7934901a66ac7a58462fb2ca5caeb50456988c77`; test blob SHA `27bc6e9d372b020661f4327761620e19bb381747`.
 
 **Status remains partial:** ADE-G02 is still designed with only a bounded validator subset exercised. ADE-G04 canonical execution-state implementation, WLCC operation against shared state, approval enforcement, checkpoint recovery and the complete ADE-G06 end-to-end proof remain outstanding. WL-0.15 and WL-0 remain In progress; no readiness or production implementation gate is passed.
+
+
+## Owner-approved first-four-generation foundation plan — 2026-12-29
+
+The owner narrowed Generation One to one basic 3D house, a bed and sofa inside, and a basic garden outside only. Generation Two is reserved primarily for debugging and general improvements identified by the owner while testing Generation One. Generations Three and Four continue the same user-test → findings → prioritised fixes/improvements → regression-test cycle; their detailed scope is intentionally evidence-led rather than precommitted.
+
+The purpose is to establish a solid, dependable base in the first four generations and reduce later rework and overall development time. Keep the experience small and complete, preserve working features and compatible data, and expand only when user testing demonstrates a worthwhile need. This scope supersedes broader earlier descriptions of the first playable environment where they imply more than the house, bed, sofa and garden.
+
+**Repository records updated:** `docs/MASTER_ROADMAP_DRAFT.md` and `docs/FIRST_PLAYABLE_VERTICAL_SLICE.md`.
+
+**Status:** planning/scope change only. No new implementation, build, installation, physical-device test, or acceptance evidence is claimed. WL-0 readiness and all existing production implementation gates remain unchanged.
