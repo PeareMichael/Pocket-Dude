@@ -1,50 +1,47 @@
-# World Lab: AI Sim — Development Rules
+# WL Dev — World Lab Development Standard
 
-**Status:** Project operating standard proposed for adoption; owner approval of product-level changes remains required.  
-**Applies to:** All World Lab: AI Sim planning, implementation, testing and maintenance.  
-**Product baseline:** Genuine top-down 3D simulation from the beginning; mobile-first interaction; simulation logic independent of rendering.
+**Formal name:** World Lab Development Standard.  
+**Short name:** WL Dev.  
+**Status:** Accepted project development standard.  
+**Applies to:** All World Lab planning, architecture, implementation, testing, delivery and maintenance.
 
-## 1. Mission and focus
-Deliver a reliable, extensible, enterable 3D simulation world as early as practical, then expand capability through the approved roadmap. The active milestone is the primary source of work. Do not divert effort to later-stage features unless they are necessary to unblock or protect the active milestone.
+## Core principle: End-State-First, Progressive Development
 
-## 2. Core rules
-1. **Milestone-first:** Every task maps to an approved milestone, acceptance criterion, or explicitly authorised maintenance need.
-2. **Small verified increments:** Prefer the smallest useful change that can be built, tested and reviewed.
-3. **Test as you build:** Test each component when it becomes testable; integrate and regression-test continuously.
-4. **Evidence before completion:** A task is not complete merely because code was written. Record test/build/device evidence and known limitations.
-5. **Simulation integrity:** Authoritative simulation state and rules must not depend on renderer frame rate, camera, UI or input presentation.
-6. **3D from day one:** Build a genuine spatial 3D world, not a 2D simulation disguised with 3D artwork or a later conversion plan.
-7. **Mobile-first feasibility:** Validate engine, build/export path, performance, memory, thermals, battery and controls on representative target devices early.
-8. **Future-proof, not overbuilt:** Establish clean interfaces and versioned data where justified; do not implement speculative future systems before needed.
-9. **Security and data safety:** Validate imported/generated data, protect user data, avoid secret leakage, and preserve recoverability.
-10. **Transparent records:** Record material decisions, progress, blockers, tests, approvals and commits in repository records.
-11. **No false progress:** Never claim a change, test, build, deployment or save succeeded without observing its result.
-12. **No scope drift:** New features and material changes require owner approval and roadmap impact assessment.
+**Design for the destination; build for the current stage.** Define the complete intended capability and its dependencies up front, then implement the smallest sound, compatible increment that advances the current milestone without creating avoidable rebuilds.
 
-## 3. Technical quality principles
-- Modular boundaries with explicit ownership and interfaces.
-- Reproducible builds and documented toolchain versions where practical.
-- Versioned save formats and migration strategy before persistent formats become entrenched.
-- Observability through structured logs, diagnostics and useful error messages.
-- Performance budgets established from measured device baselines, not guesses.
-- Accessibility and usable touch controls included in interaction design.
-- Dependencies kept minimal, maintained and license-checked.
-- Avoid premature abstraction, unnecessary frameworks and large speculative subsystems.
+## Thirteen principles
 
-## 4. Definition of Done
-A task is Done only when:
-- Its scope and acceptance criteria are clear.
-- Implementation is complete and reviewed against project rules.
-- Relevant automated tests pass; manual/device checks are recorded when required.
-- Build/package checks pass where applicable.
-- Regressions and known limitations are documented.
-- Evidence, changed files and commit are recorded.
-- The project tracker is updated from verified facts.
+1. **Build foundations once:** small, sound, extensible foundations; avoid disposable prototypes unless the experiment is explicitly bounded.
+2. **Modular architecture:** clear responsibilities, stable interfaces and explicit data ownership.
+3. **Dependency-aware sequencing:** map dependencies and order work to avoid circular dependencies and rework.
+4. **Minimum compatible interconnected systems:** develop related systems together when required to make their interfaces and contracts work end-to-end.
+5. **Avoid premature complexity:** prepare for expansion without prebuilding advanced capabilities.
+6. **Preserve compatibility:** retain working functionality and data where practical; migrate deliberately.
+7. **Continuous testing:** test foundations, components, integration and regressions as work progresses.
+8. **Visible end goals and stages:** keep intended outcomes, current slices and acceptance criteria traceable.
+9. **Prove complete functionality early:** create end-to-end working slices rather than disconnected demos.
+10. **Mobile performance from day one:** measure representative devices, memory, CPU/GPU, battery and thermals.
+11. **Evidence-based architecture:** avoid speculative rewrites; test high-impact uncertainties.
+12. **Reusable foundations:** favour capabilities that support multiple future features.
+13. **Continuity and documentation:** record decisions, dependencies, progress, blockers, approvals and evidence.
 
-Milestone acceptance additionally requires all milestone acceptance criteria, integration and regression checks, documentation, risks and owner review where the roadmap requires it.
+## Application rules
 
-## 5. Protected boundaries
-Routine reversible engineering decisions may be made autonomously under the decision policy. Do not spend money, expose credentials, change external services, publish/deploy/release, perform destructive irreversible operations, or expand product scope without the required explicit approval.
+- Separate simulation truth from rendering, camera, UI and input.
+- Define end-state capability, current-stage minimum, foundations required now, deferred scope, interfaces, tests and evidence for each major feature.
+- Designing for future capability does not mean implementing it prematurely.
+- Use bounded experiments for material uncertainty; record test conditions/results and do not silently promote throwaway work.
+- Record material choices in the Technical Decision Log with alternatives, rationale, consequences and review triggers.
+- Maintain technical debt with severity, consequences, reason, owner/workstream, resolution stage and exit criteria.
+- Make routine reversible technical decisions autonomously within approved scope.
+- Obtain owner approval for product scope changes, material technology decisions, spending, credentials, destructive actions, publication, deployment, release and other protected actions.
+- Do not claim implementation, tests, builds, device validation or acceptance without evidence.
+- Keep preparation finite: resolve high-impact, hard-to-reverse decisions early; defer reversible detail until evidence is available.
 
-## 6. Session behaviour
-At session start, recover repository state and the active milestone. During work, keep the task queue current and continue through dependency-ready authorised tasks. At a natural pause, report verified accomplishments, remaining work, blockers and the exact next task. Do not imply background execution after the active session ends.
+## Definition of Done
+
+A task is Done only when scope and acceptance criteria are clear; implementation is reviewed; relevant automated tests pass; required manual/device checks are recorded; build/package checks pass where applicable; regressions and limitations are documented; evidence and commit are recorded; and the progress tracker reflects verified facts. Milestone acceptance additionally requires all milestone criteria and owner review where required.
+
+## WL-0 adoption
+
+WL Dev is the governing standard for WL-0 and all subsequent stages. WL-0.1 tracks completion of any remaining review/adoption actions; the existence of this document alone does not prove every WL-0 prerequisite is complete.
