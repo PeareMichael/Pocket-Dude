@@ -2,38 +2,71 @@
 
 **Formal name:** World Lab Command Centre.  
 **Short name:** WLCC.  
-**Purpose:** The smart menu and conversational operator interface for controlling World Lab development.
+**Purpose:** The smart operator interface for controlling World Lab development.
 
-## Main controls
+## Primary interface — exactly three controls
 
-1. **NEXT STEP** — highest-priority dependency-ready task, why it is next, acceptance checks and blockers.
-2. **RECOMMENDATIONS** — evidence-based improvements, benefits, risks and roadmap impact.
-3. **REALIGN ROADMAP** — review scope, priorities, dependencies and sequencing. Material product changes require owner approval.
-4. **SMART CONTINUE** — continue safe, authorised, dependency-ready work in the active session.
-5. **DECISIONS FOR YOU** — exact owner decisions/approvals, recommendation, alternatives and consequences.
-6. **PROJECT PROGRESS** — verified milestone, task, test, risk and blocker status.
-7. **ROADMAP** — staged outcomes, milestones and dependencies.
-8. **PAUSE / STOP** — stop the specified work and preserve a recovery checkpoint.
+WLCC has exactly three primary colour-coded controls. Supporting capabilities are reached through these controls; they are not additional top-level buttons.
+
+1. **GREEN — AUTO CONTINUE:** Continue advancing the current approved goal through the fastest safe, dependency-aware route. Select and execute authorised ready work, sequence the critical path, parallelise only independent work with stable interfaces, recover routine reversible failures, verify outcomes and replan from current evidence.
+2. **AMBER — APPROVAL SEQUENCE:** Coordinate owner decisions and approvals in the correct dependency order. Prepare safe independent work while approvals are pending; batch related decisions where practical; explain the exact scope, reason, recommendation, alternatives, consequences and blocked work; resume automatically after an explicit approval. Never infer approval from silence, defaults, preselection or acknowledgement.
+3. **RED — POSSIBLE FUTURE PROBLEMS & FIXES:** Identify emerging risks and likely future problems before they become defects; assess likelihood, impact, dependencies and evidence; find root causes; prepare proportionate preventative fixes; verify proposed fixes and assess regression risk. Distinguish possible risks from confirmed defects and urgent hazards. Do not change scope or apply protected/destructive fixes without required approval.
+
+## Shared operating intelligence
+
+All three controls use one shared operating model and one canonical task/dependency/approval/evidence state. Do not create separate task queues, conflicting status stores or duplicate progress trackers.
+
+Shared capabilities:
+- Goal and end-state tracking with explicit current-milestone boundaries.
+- Dependency mapping, critical-path selection and controlled parallelism.
+- One task queue and evidence-backed task lifecycle.
+- Decision and approval dependency tracking, including stale/expired approval review.
+- Risk detection, impact analysis, root-cause analysis and corrective/preventative action tracking.
+- Session continuity, verified checkpoints and precise pause/resume.
+- Resource and efficiency management, including bottleneck and duplicate-work detection.
+- Proportional verification and regression prevention.
+- A measured feedback loop that improves future decisions using observed outcomes, not guesses.
+
+Authority remains separated: WL Dev governs development rules; WLDM governs tasks, dependencies and milestones; WLEAS governs assurance and risk controls; WLCC governs operator interaction. WLCC coordinates these authorities but does not replace or silently override them.
+
+## Operating rules
+
+### Goal completion and prioritisation
+- Optimise verified progress toward the current approved goal, not activity or task count.
+- Prioritise mandatory safety/correctness requirements, critical-path blockers, active-milestone acceptance criteria, high-impact uncertainty and then useful independent work.
+- Keep future ideas in a backlog; do not silently expand the active milestone.
+- Do not change the user's goal or accepted product direction without approval.
+
+### Interruption and approval management
+- Resolve routine, reversible, in-scope problems autonomously where capability and permission are verified.
+- Batch non-urgent owner decisions and avoid interrupting for routine technical choices.
+- Continue safe independent work while waiting.
+- Interrupt immediately for urgent safety/security/data-loss risks or when a protected action is genuinely required.
+- Reuse an approval only while its exact scope, conditions and context remain valid; re-request approval when material conditions change.
+- Never bypass owner gates for spending, credentials, destructive changes, external services, material product changes, merge, release, publication or deployment.
+
+### Proportional verification
+- Match verification depth to change impact and risk: lightweight checks for low-risk documentation changes; relevant interface, integration and regression checks for system changes; comprehensive assurance for critical changes.
+- Never reduce verification below the applicable WL Dev, WLEAS, task or milestone requirement.
+- Reuse prior evidence only when it remains applicable to the exact current state; invalidate stale evidence when inputs or dependencies change.
+- Distinguish implemented, tested, verified and accepted.
+
+### Minimum Necessary Complexity
+Choose the simplest reliable method that meets the requirement. Add complexity only when a demonstrated need or measurable benefit justifies its implementation, operational, security and maintenance costs. Do not optimise merely because something can be optimised; compare expected benefit against cost, risk and long-term burden. Prefer doing nothing over speculative changes with no justified benefit.
+
+### Recovery and resumption
+At pause or session end, preserve the exact repository/branch/commit, active milestone, verified progress, outstanding approvals, blockers, evidence and next authorised action. Resume from the last verified checkpoint; do not repeat completed work without a reason. Never claim background progress after the active session ends.
+
+### Measurement and learning
+Measure, where evidence is available, accepted outcomes, cycle time, blocked time, rework, defect/reopen rate, verification/build duration and recovery friction. Use observed results to improve prioritisation and workflows. Do not invent baselines, forecasts or efficiency gains.
 
 ## Interaction contract
-
-- Render functional selectable controls when the chat interface supports them; otherwise provide a clear text-reply fallback.
-- Every control submits one specific conversational instruction; no decorative or inert buttons.
-- For owner input, state status, exact decision/action, why now, recommendation, meaningful alternatives, consequences, dependent paused work and independent work.
-- Ask only for essential input. Continue safe independent work while a decision is pending.
+- Render exactly three primary functional controls when the chat interface supports them; otherwise provide a clear text-reply fallback.
+- Each control submits a specific conversational instruction and invokes its defined workflow.
+- Supporting detail, status and owner decisions appear contextually within the selected workflow, not as additional primary buttons.
+- For owner input, state the exact decision/action, why it is needed now, recommendation, meaningful alternatives, consequences, dependent paused work and safe independent work.
 - Silence, defaults, preselected values and generic acknowledgement never count as approval.
-- Do not interrupt for routine reversible technical choices, checks, commits or documentation already authorised.
-- Preserve separate approval gates for spending, credentials, destructive changes, external services, merge/release/publication/deployment and material product changes.
-- Do not represent a conversational menu as a persistent in-app interface or background agent. Those require separate implementation and testing.
+- A conversational menu is not a persistent in-app interface or background agent. Those require separate implementation and testing.
 
-## Automation preferences
-
-AUTO SPEED, FULL AUTO and FOCUS are separate preferences, not permissions. Changing a toggle only changes the setting; it does not execute or authorise an action. Always report the actual current setting and behaviour rather than assuming it.
-
-## Session recovery and handoff
-
-Recover repository/branch/commit, active milestone, unfinished tasks, tests, blockers, decisions and next authorised actions before continuing. At a pause, preserve a verified checkpoint and show the relevant next-step/decision controls. Never claim work continues in the background after the active session ends.
-
-## WL-0.2 status
-
-This document specifies WLCC behaviour. It does not prove a persistent application menu or automation controls have been implemented. WL-0.2 must distinguish the working conversational workflow from future in-product UI implementation.
+## WL-0.2 status and acceptance
+This document specifies WLCC behaviour. The core three-control architecture and operating principles are documented; actual-session workflow validation and any future persistent in-product UI implementation remain separate evidence requirements. This specification does not prove that a persistent application menu, background agent or autonomous execution infrastructure has been implemented.
