@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "handoffs": [{
+    "id": "HANDOFF-WLADE-SAMPLE-001",
+    "from_stage": "planning",
+    "to_stage": "implementation",
+    "purpose": "Exercise the minimum lifecycle handoff contract.",
+    "inputs": ["REQ-WLADE-SAMPLE-001"],
+    "outputs": ["TASK-WLADE-SAMPLE-001"],
+    "entry_criteria": "Scope and acceptance criteria are recorded.",
+    "exit_criteria": "A bounded implementation task is ready for execution.",
+    "dependencies": [],
+    "risks": [],
+    "decisions_approvals": [],
+    "evidence": ["sample-fixture-only"],
+    "unresolved_items": [],
+    "next_action": "Run the proof validator.",
+    "recovery_point": "Git commit containing this fixture."
+  }],
+  "tasks": [{
+    "id": "TASK-WLADE-SAMPLE-001",
+    "milestone_id": "WL-0.15",
+    "title": "Validate sample lifecycle record",
+    "requirement_refs": ["REQ-WLADE-SAMPLE-001"],
+    "status": "Planned"
+  }],
+  "dependencies": []
+}
