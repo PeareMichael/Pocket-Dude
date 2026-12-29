@@ -179,3 +179,6 @@ Every update must record exact branch, commit, changed files, test/build/device 
 **Connected-tool evidence:** Repository file read/write and commit operations, repository/branch/issue/PR lookup, and GitHub Actions run/job/log/artifact/status inspection are exposed in the connected environment. This does not prove local shell access, new workflow dispatch, physical-device access, persistent background workers, production release credentials or deployment capability. Verify permissions and availability again when each operation is attempted.
 
 **Next authorised action:** implement ADE-G02 lifecycle contracts, then ADE-G03 tool/permission register, then ADE-G04 canonical execution state. Preserve WL Dev and the separate authorities of WLCC, WLDM and WLEAS. No tests, builds, device checks, release or deployment were run as part of this audit.
+
+
+**ADE-G02 progress:** The lifecycle handoff contract and shared work-item schema are now documented in [Lifecycle Handoff Contracts](DEVELOPMENT/LIFECYCLE_HANDOFF_CONTRACTS.md) and cross-linked from WLDM. Status is **Designed — operational validation pending**. The contract defines all 13 lifecycle stages, common handoff fields, status/approval rules, automation requirements and a validation plan. It is not yet an implemented or tested workflow.
