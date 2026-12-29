@@ -31,6 +31,9 @@ An open-ended, mobile-first AI simulation platform for creating, entering, obser
 
 Supporting procedures: [Autonomous workflow](docs/DEVELOPMENT/AUTONOMOUS_DEVELOPMENT_WORKFLOW.md), [Decision and approval policy](docs/DEVELOPMENT/DECISION_AND_APPROVAL_POLICY.md), [Milestone execution](docs/DEVELOPMENT/MILESTONE_EXECUTION_SYSTEM.md), [Testing and quality](docs/DEVELOPMENT/TESTING_AND_QUALITY_STANDARD.md), [Project recovery](docs/DEVELOPMENT/PROJECT_STATE_AND_RECOVERY.md), [Technical decision log](docs/DEVELOPMENT/TECHNICAL_DECISION_LOG.md), [Development efficiency](docs/DEVELOPMENT/DEVELOPMENT_EFFICIENCY_STANDARD.md).
 
+
+- **WL-ADE — Full End-to-End Autonomous Development System:** [System specification](docs/DEVELOPMENT/FULL_END_TO_END_AUTONOMOUS_DEVELOPMENT_SYSTEM.md) and [WL-0.15 capability audit](docs/DEVELOPMENT/WL_0_15_CAPABILITY_AUDIT.md).
+
 ## Current readiness
 
 WL-0 — Project Foundation & Development Readiness — is the active preparation milestone. Simulation implementation must not begin as normal production work until WL-0 exit criteria pass. Bounded feasibility experiments are allowed where they answer material technical questions.
