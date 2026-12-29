@@ -378,3 +378,10 @@ Stages 4–9 are progressive upgrades after the first playable generation, not p
 **Dependency order:** WL-0 readiness and its minimum operational development-system core remain prerequisites for normal production implementation. After WL-0 passes, First Steps uses the minimum compatible Stage 1 and Stage 3 increments and does not wait for Stage 2 agent completion. Stage 2 agent work may proceed in parallel only where stable interfaces and dependencies permit; integrate it after First Steps to deliver Living World. Stages 4–9 remain progressive upgrades, not prerequisites for the first two generations.
 
 **Status:** This is a planning and acceptance-scope update only. It does not claim any new implementation, build, installation, test, physical-device evidence or milestone acceptance. Existing WL-0, engine-selection, physical-device, development-system proof and validator evidence statuses remain unchanged. The proof-validator fresh-checkout/reproducibility gap remains open.
+
+
+## Exact committed WL-ADE validator rerun — 2026-12-29
+
+The proof validator, automated tests and sample fixture were independently fetched from `wl-ade/proof-repository-write-readback-2026-12-29`, reconstructed in an isolated temporary workspace, and their local Git blob SHA-1 values matched the exact committed file SHAs. Python 3.13.5 execution returned **5 tests passed, 0 failed**; the sample CLI check returned PASS. This verifies exact committed file contents, not a manually altered approximation.
+
+**Remaining limitation:** The execution was not performed from a fresh Git checkout and was not a repository-native runner or CI run. Keep the fresh-checkout/CI evidence gap open. ADE-G02 remains designed with only a bounded validator subset exercised; ADE-G04 canonical execution-state implementation and full ADE-G06 lifecycle orchestration/failure/recovery/approval proof remain outstanding. WL-0.15 and WL-0 remain In progress.
