@@ -30,3 +30,15 @@ This log records material technical and architectural decisions. Keep entries co
 - **Status:** Recorded planning target; delivery estimate not yet established.
 - **Decision:** Target the first enterable, navigable and testable top-down 3D simulation world at Stage 3, after the foundations in Stages 0–2.
 - **Constraint:** The earlier 10–14 week estimate is not committed for the 3D direction. Stage 0 must establish feasibility and a defensible estimate.
+
+
+### TDR-003 — Provisional Android hardware tiers and Xperia L3 legacy testing
+- **Status:** Provisional engineering recommendation recorded for Stage 0 validation; not a locked support specification.
+- **Date:** 2026-12-29
+- **Context:** The project needs practical hardware targets for a genuine top-down 3D simulation with autonomous agents while reducing future rework and retaining a path for older Android devices.
+- **Decision / recommendation:** Retain the Sony Xperia L3 as a low-end compatibility test device, not the primary development target. Use 6GB RAM as a provisional minimum-supported candidate, 8GB RAM as the primary development target, and 12GB+ as an enhanced scaling tier. Xperia L3-class hardware (3GB RAM and entry-level CPU/GPU) should receive a reduced experience only if the selected engine and graphics/API requirements permit it.
+- **Rationale:** Making an older entry-level phone the sole architectural target risks constraining the genuine 3D world and agent simulation. Keeping it in the test matrix still provides valuable evidence about low-end compatibility. Visual quality and simulation workload should be scalable independently where appropriate; lower graphics settings must not change simulation correctness or agent intelligence. Reducing agent populations changes experiment scale and must be explicit.
+- **Stage 0 validation:** Verify exact device OS/build, graphics API, engine compatibility and drivers. Test launch, loading, navigation, save/load, frame rate, memory, CPU/GPU load, thermal behaviour, battery and sustained stability. Compare representative 6GB and 8GB devices and use 12GB+ hardware as a scaling reference where available. Set quality presets and agent limits from measurements, not assumptions.
+- **Consequences / trade-offs:** Older-device support is best-effort until verified; do not promise full-scale simulation on Xperia L3-class hardware. Do not lock 6GB/8GB thresholds until feasibility and performance evidence is available. No engine selection is implied by this decision.
+- **Owner approval:** Direction accepted by the project owner in conversation; exact support thresholds remain provisional pending Stage 0 evidence.
+- **Related record:** docs/MASTER_ROADMAP_DRAFT.md, Section 13.
