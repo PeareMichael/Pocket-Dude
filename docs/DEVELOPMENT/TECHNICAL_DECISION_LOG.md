@@ -54,3 +54,16 @@ This log records material technical and architectural decisions. Keep entries co
 - **Evidence / limitations:** The isolated Godot 4.8 prototype on branch `stage0/godot-feasibility-prototype` passed headless project import, a fixed-step simulation test and a 3D main-scene smoke test in GitHub Actions (run [#52622917699](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52622917699), tested commit `252af62293bf53e9dfa878a3aff6aaa7f242b38b`). This is CI-only evidence; the Compatibility and Mobile debug APKs have now both exported, signed and passed APK verification in CI run [#52623813618](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52623813618), with artifact `world-lab-stage0-android-apks` (ID `18187649351`). Physical-device installation, visual inspection and performance measurements remain outstanding. The Xperia L3's exact runtime graphics API/driver remains unverified. This is a research-based shortlist, not a final engine selection.
 - **Owner approval:** Not requested yet; required before final production engine selection under the Decision and Approval Policy.
 - **Related milestone / files:** Stage 0 S0.3; `docs/STAGE_0_ENGINE_AND_ANDROID_FEASIBILITY.md`; `docs/MASTER_TECHNICAL_ARCHITECTURE.md`.
+
+
+### TDR-005 — World Lab development operating framework
+
+- **Status:** Accepted by project owner in conversation; repository documentation update in progress.
+- **Date:** 2026-12-29
+- **Context:** Establish a consistent and durable development approach before implementation.
+- **Decision:** Adopt the four coordinated systems: WL Dev (World Lab Development Standard), WLCC (World Lab Command Centre), WLEAS (World Lab Engineering Assurance System) and WLDM (World Lab Development Management). Establish WL-0 — Project Foundation & Development Readiness — as the formal readiness milestone before normal simulation implementation.
+- **Core rule:** End-State-First, Progressive Development: design for the intended end-state, build only the smallest sound compatible capability needed now, sequence dependencies correctly and avoid premature complexity/rebuilds.
+- **WL-0 scope:** Fourteen work packages WL-0.1 through WL-0.14 as specified in `docs/WORLD_LAB_DEVELOPMENT_FRAMEWORK.md`.
+- **Consequences:** Existing ten delivery stages and S0.x records remain intact and traceable; WL-0 expands Stage 0 preparation rather than renumbering product stages. Bounded feasibility experiments remain allowed.
+- **Owner approval:** Granted for the framework and WL-0 prerequisite.
+- **Related records:** `docs/WORLD_LAB_DEVELOPMENT_FRAMEWORK.md`, `docs/MASTER_ROADMAP_DRAFT.md`, `docs/PROJECT_PROGRESS_AND_RISK_REGISTER.md`.
