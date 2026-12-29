@@ -42,3 +42,15 @@ This log records material technical and architectural decisions. Keep entries co
 - **Consequences / trade-offs:** Older-device support is best-effort until verified; do not promise full-scale simulation on Xperia L3-class hardware. Do not lock 6GB/8GB thresholds until feasibility and performance evidence is available. No engine selection is implied by this decision.
 - **Owner approval:** Direction accepted by the project owner in conversation; exact support thresholds remain provisional pending Stage 0 evidence.
 - **Related record:** docs/MASTER_ROADMAP_DRAFT.md, Section 13.
+
+
+### TDR-004 — Initial 3D engine feasibility shortlist
+- **Status:** Proposed; no production engine selected.
+- **Date:** 2026-12-29
+- **Context:** World Lab needs genuine top-down 3D on Android while keeping simulation logic independent of rendering. Engine choice affects platform reach, build workflow, licensing and long-term architecture.
+- **Options considered:** Godot 4.8, Unity 6, Unreal Engine 5.9. See `docs/STAGE_0_ENGINE_AND_ANDROID_FEASIBILITY.md` for the evidence-based comparison and source links.
+- **Preliminary recommendation:** Use Godot 4.8 as the first bounded prototype candidate, test Compatibility renderer on the Android 8.1 Xperia L3, and test Mobile renderer on Android 9+ hardware. Compare Unity 6 URP if feasible. Keep Unreal as a lower-priority alternative unless measured requirements justify its heavier toolchain.
+- **Rationale:** Godot's MIT license reduces licensing lock-in; its documented Android export and separate Vulkan Mobile/OpenGL Compatibility renderers fit the initial feasibility questions. Unity remains a strong Android alternative. Unreal's documented recommended editor hardware is comparatively demanding for this mobile-first project.
+- **Evidence / limitations:** Official documentation reviewed; no prototype, build, device test or performance measurement has yet been run. The Xperia L3's exact runtime graphics API/driver remains unverified. This is a research-based shortlist, not a final engine selection.
+- **Owner approval:** Not requested yet; required before final production engine selection under the Decision and Approval Policy.
+- **Related milestone / files:** Stage 0 S0.3; `docs/STAGE_0_ENGINE_AND_ANDROID_FEASIBILITY.md`; `docs/MASTER_TECHNICAL_ARCHITECTURE.md`.
