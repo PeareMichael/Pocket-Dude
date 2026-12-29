@@ -48,3 +48,7 @@ Stop or request input only for: required owner decision; explicit approval bound
 
 ## 8. End-of-session checkpoint
 Record last verified commit, active milestone, completed tasks, outstanding tasks, tests and results, blockers, pending owner decisions, next task and any environment limitations. Clearly distinguish work completed in this session from work merely planned.
+
+
+## Smart Development Menu governance
+The Smart Development Menu policy governs owner-input prompts, approval requests, blocker escalations, milestone reviews and development control-menu behaviour. Follow docs/DEVELOPMENT/SMART_DEVELOPMENT_MENU.md. Show a clear menu whenever owner input is required; do not interrupt for routine autonomous technical work. Continue independent authorised work while a decision is pending. Conversational controls do not imply background execution or a persistent in-app menu.
