@@ -102,3 +102,12 @@ This checkpoint records audit findings and next actions, not WL-0.15 completion 
 - **Integration:** cross-linked from WLDM; progress recorded in the project tracker.
 - **Status:** ADE-G03 Designed; operational validation and refresh against the eventual build environment pending.
 - **Next action:** ADE-G04 — define the canonical execution state/task/dependency model and how requirement IDs, tasks, decisions, risks, tests, artifacts, approvals and checkpoints remain linked and synchronised.
+
+
+## 11. WL-0.15 ADE-G04 design checkpoint — 2026-12-29
+
+- **Completed design artifact:** `docs/DEVELOPMENT/CANONICAL_EXECUTION_STATE_AND_DEPENDENCY_MODEL.md`.
+- **Coverage:** canonical entity/record ownership; task, approval and evidence states; dependency graph; event history and reconciliation; autonomous prioritisation; checkpoint recovery; WLCC operational views; acceptance plan.
+- **Integration:** cross-linked from WLDM; progress recorded in the project tracker.
+- **Status:** ADE-G04 Designed; automated implementation and operational validation pending. Repository records remain the source of truth; no database or background execution is claimed.
+- **Next action:** turn the designed model into a bounded operational workflow using currently verified GitHub capabilities, then define and run the ADE-G06 end-to-end proof once the safe execution boundary and test path are established. Refresh the tool register as permissions are verified.
