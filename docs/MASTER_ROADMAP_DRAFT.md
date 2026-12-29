@@ -386,3 +386,32 @@ The [Smart Development Menu](DEVELOPMENT/SMART_DEVELOPMENT_MENU.md) is the requi
 The [Autonomous Development Workflow](DEVELOPMENT/AUTONOMOUS_DEVELOPMENT_WORKFLOW.md) governs task selection, continuous execution, blocker handling, controlled parallel work and session recovery. The [Decision and Approval Policy](DEVELOPMENT/DECISION_AND_APPROVAL_POLICY.md) preserves the distinction between autonomous technical decisions and owner-controlled product/protected decisions.
 
 These documents define conversational workflow requirements. They do not claim that an in-app menu, persistent toggles or background execution has already been implemented.
+
+
+## 13. Provisional Android hardware targets and compatibility strategy
+
+**Status: Provisional engineering recommendation, not a locked minimum specification.** These tiers guide Stage 0 feasibility tests and early performance profiling. Do not exclude older devices or finalise support commitments until representative-device testing and the selected engine's requirements have been checked.
+
+| Tier | Initial target | Expected experience |
+|---|---|---|
+| Legacy compatibility | Sony Xperia L3-class hardware (3GB RAM, entry-level CPU/GPU) | Reduced graphics quality, smaller worlds and lower agent populations; best-effort compatibility subject to engine/API feasibility |
+| Minimum supported candidate | Android device with 6GB RAM | Reduced-to-standard settings, subject to measured performance |
+| Primary development target | Modern Android device with 8GB RAM | Main feature and performance-development baseline |
+| Enhanced tier | Android device with 12GB+ RAM | Higher visual quality, larger worlds and/or more agents where profiling supports it |
+
+### Legacy-device strategy
+
+Keep the Sony Xperia L3 in the test matrix as a low-end compatibility device, not as the device that dictates the architecture or full simulation scale. Its limited memory and entry-level graphics/compute capability make it unsuitable as the sole primary development target for a genuine 3D simulation with autonomous agents. Actual compatibility depends on the selected engine, Android version/API support, graphics backend and device-specific driver capabilities; Stage 0 must verify these rather than assume them.
+
+Where feasible, provide scalable quality and workload controls, including lower terrain/object detail, reduced visual effects and draw distance, and configurable agent/population limits. Preserve the underlying simulation rules and agent decision logic when reducing visual quality. If the device cannot run the selected engine or required graphics API, document that as a compatibility limitation rather than silently weakening the product architecture.
+
+### Stage 0 validation requirements
+
+- Verify the Xperia L3's actual OS/build, graphics API and engine compatibility before making a support promise.
+- Test launch, world loading, basic navigation, save/load and a small representative 3D scene.
+- Measure frame rate, memory use, CPU/GPU load, thermal behaviour, battery impact and stability during sustained use.
+- Compare the same test scenario on representative 6GB and 8GB devices; use a 12GB+ device as a scaling reference where available.
+- Establish evidence-based quality presets and agent-population limits; do not invent fixed limits before profiling.
+- Keep the 6GB minimum and 8GB primary target provisional until these tests are complete.
+
+The architectural requirement is to scale rendering fidelity and simulation workload independently where technically appropriate. Lowering graphics settings must not fundamentally change the intelligence or correctness of the simulation; reducing agent counts may reduce the scale of the experiment, and must be made visible to the user.
