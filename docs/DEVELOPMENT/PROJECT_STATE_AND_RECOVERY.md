@@ -54,3 +54,20 @@ Link records to commit SHAs, test reports, build artifacts and device observatio
 
 ## 6. Backup and recovery
 Use version control and appropriate backups for valuable user data and release artifacts. Before migrations or destructive operations, verify backups and obtain required approval. Document recovery steps and test them where practical. Do not store secrets in the repository or progress records.
+
+
+## 7. Current priority checkpoint — 2026-12-29
+
+- **Repository:** `PeareMichael/Pocket-Dude` (temporary repository slug; product identity remains World Lab: AI Sim).
+- **Branch:** `main`.
+- **Priority:** P0 — WL-0.15, Full End-to-End Autonomous Development System.
+- **Purpose:** Establish a complete, intelligent and efficient development operation covering discovery, requirements, design, planning, implementation, testing, builds, release, operations, maintenance, retirement and feedback.
+- **Required behaviour:** dependency-aware autonomous planning and execution; continuous verification, diagnosis, recovery and replanning; shared project state and evidence; efficiency optimisation; explicit protected-action approvals.
+- **System boundaries:** WL Dev remains the engineering standard; WLCC the operator interface; WLDM the management/orchestration authority; WLEAS the assurance authority. No silent merger or replacement of these systems.
+- **Gate relationship:** WL-0.15 must be completed before WL-0.14 final readiness review can pass. Existing WL-0.13 and WL-0.14 identifiers remain unchanged. Normal simulation implementation remains prohibited until the complete WL-0 exit gate passes.
+- **Authoritative specification:** `docs/DEVELOPMENT/FULL_END_TO_END_AUTONOMOUS_DEVELOPMENT_SYSTEM.md`.
+- **Updated records:** Master Roadmap, Project Progress and Risk Register, WLDM, World Lab Development Framework and this recovery record.
+- **Status:** Priority and design specification recorded; implementation and end-to-end operational validation remain pending. WL-0 remains In progress; no readiness or acceptance claim is made.
+- **Next action:** Execute WL-0.15 lifecycle/capability audit against the actual repository and available tools; reconcile gaps and dependencies; define the smallest safe implementation increments and the bounded end-to-end proof; update the tracker with evidence.
+
+This checkpoint records a priority and a planned workstream, not completed autonomous capability. Resume by verifying the latest `main` commit and reading the linked authoritative records before acting.
