@@ -12,7 +12,15 @@ World Lab: AI Sim is an interactive, expandable simulation environment for creat
 
 The simulator is the product. The initial experience should be visual, accessible, mobile-first and engaging, while the underlying systems support increasingly sophisticated simulations, controlled experiments and, over time, responsible scientific research.
 
-Build a capable interactive simulator first. Keep world systems, agents, rules, data and experiments extensible, measurable and reusable. Scientific capabilities should grow from these foundations rather than requiring the platform to be rebuilt.
+Build a capable interactive simulator through small, complete, usable increments. Establish sound foundations once, keep systems modular and compatible, and expand capabilities only when a real product or engineering need justifies them. Scientific capabilities should grow from these foundations rather than requiring the platform to be rebuilt.
+
+**Overarching delivery principles — apply to every stage and subsystem:**
+- **Build Once, Expand Progressively:** establish the smallest sound foundation that supports the approved end-state; add advanced capability when it becomes necessary; avoid both throwaway foundations and speculative overbuilding.
+- **Incremental Usable Deliverables:** deliver working, testable outcomes at meaningful checkpoints throughout development. Do not make the user wait for an entire stage when a smaller coherent result can be built, verified and demonstrated safely.
+- **Minimum complete, not minimum quality:** each increment must be coherent, usable for its stated purpose, maintainable, tested and honest about limitations.
+- **Design for extension, not premature implementation:** define stable interfaces and migration paths where justified, but do not build unused frameworks, integrations or advanced automation in advance.
+- **Preserve end-state integrity:** early deliverables must be genuine compatible parts of the intended top-down 3D simulator, not disposable mock-ups or 2D substitutes.
+- **Continuous evidence:** every increment has acceptance checks, test results, known limitations and a recorded next step.
 
 This is not a commitment to implement every advanced scientific capability in the first release.
 
@@ -54,7 +62,7 @@ Use clear interfaces between world state, spatial simulation, agent systems, inp
 
 ## 3. Master project timeline
 
-The project is organised into ten dependency-oriented stages. Work may overlap only when interfaces and dependencies are stable. Stage gates must not be bypassed.
+The project retains ten dependency-oriented product stages, but delivery inside each stage is split into smaller usable increments. Work may overlap only when interfaces and dependencies are stable. A stage is a body of capability, not a requirement to withhold all deliverables until its final gate. Stage gates must not be bypassed for claims of stage acceptance, but verified intermediate deliverables may be released or demonstrated before the full stage is accepted.
 
 | Stage | Workstream | Main delivery outcome |
 |---|---|---|
@@ -87,7 +95,7 @@ The earlier rough 10–14 week suggestion was made against the previous 2D assum
 
 ## 4. Milestone and work-phase breakdown
 
-Each milestone is a deliverable checkpoint, not simply a time period. A milestone moves through: **Planned → In progress → Implemented → Tested → Verified → Accepted**. Use Blocked, Deferred or Superseded where appropriate. Do not mark a milestone accepted without evidence.
+Each milestone is a deliverable checkpoint, not simply a time period. Split large milestones into the smallest coherent increments that can be independently built, tested and demonstrated. A milestone moves through: **Planned → In progress → Implemented → Tested → Verified → Accepted**. Use Blocked, Deferred or Superseded where appropriate. Do not mark a milestone accepted without evidence. A verified increment may be delivered while its parent milestone or stage remains In progress.
 
 ### Stage 0 — Specification, architecture and project baseline
 
@@ -124,13 +132,28 @@ WL-0 is the expanded preparation milestone that completes the foundations before
 | WL-0.12 | Security/quality/continuity/governance | Security, licensing, recovery, quality and continuity procedures |
 | WL-0.13 | Define first playable milestone | Vertical-slice scope, dependencies and acceptance plan |
 | WL-0.14 | Final readiness review | All exit evidence reviewed; critical blockers dispositioned |
-| WL-0.15 | Full End-to-End Autonomous Development System (P0 prerequisite) | Unified lifecycle coverage, autonomy/approval model, orchestration design, capability inventory, implementation sequence and bounded end-to-end proof |
+| WL-0.15 | Minimum Complete End-to-End Development System (P0 prerequisite) | A usable, verified core operating loop with shared task/dependency state, the three WLCC controls, approval safeguards, recovery, evidence and one bounded end-to-end workflow; advanced capabilities are staged later |
 
-WL-0 work runs in parallel where dependencies allow. Bounded feasibility prototypes are permitted to answer material technical questions; they are not production simulation implementation. **WL-0.15 is a P0 critical-path prerequisite:** the full end-to-end development system must be designed, integrated with the existing framework and validated before WL-0.14 can pass. Keep the existing WL-0.13 and WL-0.14 identifiers unchanged; WL-0.15 is deliberately appended to preserve traceability, but it must be completed before the final readiness review. Normal simulation implementation begins only after the complete WL-0 exit gate is passed. WL-0 status and evidence are tracked in [Project Progress and Risk Register](PROJECT_PROGRESS_AND_RISK_REGISTER.md).
+WL-0 work runs in parallel where dependencies allow. Bounded feasibility prototypes are permitted to answer material technical questions; they are not production simulation implementation. **WL-0.15 is a P0 critical-path prerequisite, but its WL-0 scope is deliberately the minimum complete operational core—not every advanced capability in the long-term WL-ADE specification.** Its required first increment is a coherent loop that can recover project state, select dependency-ready authorised work, track shared tasks/dependencies/approvals/evidence, operate the three WLCC workflows against that shared state, pause at protected decisions, recover from interruption, verify results and complete one bounded end-to-end workflow. This core must be integrated and validated before WL-0.14 can pass. Advanced parallel execution, broad integrations, sophisticated predictive planning, analytics and other capabilities are added progressively in the stages where evidence shows they are needed. Keep the existing WL-0.13 and WL-0.14 identifiers unchanged; WL-0.15 remains appended for traceability. Normal simulation implementation begins only after the complete WL-0 exit gate is passed. WL-0 status and evidence are tracked in [Project Progress and Risk Register](PROJECT_PROGRESS_AND_RISK_REGISTER.md).
+
+#### WL-0.15 incremental delivery checkpoints
+
+- **WL-0.15A — Shared operating foundation:** canonical work-item/status/dependency/approval/evidence records, recovery checkpoint and explicit authority boundaries.
+- **WL-0.15B — Usable WLCC workflows:** Green Auto Continue, Amber Approval Sequence and Red Possible Future Problems & Fixes operating against the same verified state; conversational workflows must not be misrepresented as a persistent app UI.
+- **WL-0.15C — Verified development loop:** select an authorised ready task, execute a bounded change, test it, handle a failure safely, update evidence/state, recover from checkpoint and demonstrate a protected-action pause. This is the minimum complete WL-0.15 deliverable and must pass before WL-0.14.
+- **WL-0.15D — Progressive enhancements:** add tool integrations, broader lifecycle automation, parallel execution, advanced planning, metrics and predictive capabilities only when required by later work. These are not blanket prerequisites for WL-0 or Stage 1.
+
+Each checkpoint has its own acceptance evidence. If an essential capability is unavailable in the current connected environment, record the limitation and safe manual fallback; do not claim automation that has not been exercised.
 
 ### Stage 1 — Core simulation foundation
 
 **Purpose:** Build the smallest robust simulation core capable of representing and advancing a persistent world independently of its visual presentation.
+
+**Incremental usable deliverables**
+- **D1-A — Inspectable world kernel:** create a real 3D-capable world state with entities and spatial transforms; inspect it through tests or a simple diagnostic view.
+- **D1-B — Advancing simulation:** advance the world through a controlled clock/step model and verify spatial/state changes independently of rendering.
+- **D1-C — Persistent world:** save, reload, validate and recover a world without losing essential state.
+- **D1-D — Integrated Stage 1 foundation:** combine the above with diagnostics and measured baseline performance. Each D1 increment is tested before the next is layered on.
 
 **Work phases and milestones**
 - **S1.1 — World and entity model:** world identity, coordinate/spatial representation, entity identity, transforms and state.
@@ -146,6 +169,12 @@ WL-0 work runs in parallel where dependencies allow. Bounded feasibility prototy
 
 **Purpose:** Introduce entities that perceive conditions, make decisions and act independently within the world.
 
+**Incremental usable deliverables**
+- **D2-A — First autonomous agent:** one agent has identity, lifecycle, perception and a validated action loop in the real simulation.
+- **D2-B — Observable behaviour:** expose its internal state/decisions and event outcomes sufficiently to inspect and debug behaviour.
+- **D2-C — Small living population:** multiple agents interact with the environment and basic resources under controlled rules.
+- **D2-D — Integrated living-world foundation:** persistence, event records and repeatable scenarios work across multiple agents.
+
 **Work phases and milestones**
 - **S2.1 — Agent identity and lifecycle:** spawn, initialise, update, deactivate and remove agents.
 - **S2.2 — Perception:** define what an agent can sense and how observations are produced from authoritative world state.
@@ -160,6 +189,13 @@ WL-0 work runs in parallel where dependencies allow. Bounded feasibility prototy
 ### Stage 3 — Interactive simulator experience: first enterable world
 
 **Purpose:** Make the real simulation understandable and engaging for people to enter and explore.
+
+**Incremental usable deliverables**
+- **D3-A — Visible 3D world preview:** render the actual Stage 1 world state; this is a visual preview, not yet the first playable world.
+- **D3-B — Navigable world:** mobile-friendly camera and touch navigation, with entity inspection.
+- **D3-C — Interactive living world:** connect real Stage 2 agents, basic user interactions and simulation controls.
+- **D3-D — First enterable-world candidate:** save/load, pause/resume/step/speed and clear status/error feedback work together.
+- **D3-E — First enterable-world release checkpoint:** stabilised, regression-tested build meeting the complete first-world acceptance criteria. Only D3-E satisfies the Stage 3 first-enterable-world target.
 
 **Work phases and milestones**
 - **S3.1 — Mobile application shell:** launch flow, world loading, basic navigation and error/status surfaces.
@@ -251,7 +287,7 @@ WL-0 work runs in parallel where dependencies allow. Bounded feasibility prototy
 
 ## 5. Continuous testing and retesting schedule
 
-Testing is continuous. It does not wait until a stage is nearly finished.
+Testing is continuous. It does not wait until a stage is nearly finished. Every incremental deliverable has its own acceptance checks and evidence; the parent milestone/stage gate remains separate. A deliverable may be demonstrated as usable while later increments continue, provided its stated scope and limitations are explicit.
 
 For **every component or feature**:
 1. Define expected behaviour and acceptance checks before or alongside implementation.
