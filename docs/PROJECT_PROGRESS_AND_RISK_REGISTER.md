@@ -39,8 +39,11 @@ Statuses distinguish planned documentation from operational evidence.
 | WL-0.12 | Security/quality/continuity/governance | In progress | Complete threat/content validation, licensing/supply-chain, backup/recovery and continuity procedures |
 | WL-0.13 | First playable implementation milestone | Planned | Vertical-slice definition, dependencies, acceptance criteria and test/evidence plan |
 | WL-0.14 | Final readiness review | Not started | All WL-0 exit evidence reviewed; critical blockers resolved/dispositioned; explicit readiness decision |
+| WL-0.15 | Full End-to-End Autonomous Development System | Planned — P0 priority | Complete lifecycle audit/design, capability and tool inventory, unified operating loop, autonomy/approval boundaries, dependency-ordered implementation plan and bounded end-to-end proof; must finish before WL-0.14 can pass |
 
 WL-0 work may proceed in parallel where dependencies allow. The tracker must be updated from verified evidence, not optimistic assumptions.
+
+**Current P0 priority — WL-0.15:** Establish and validate the Full End-to-End Autonomous Development System before normal simulation implementation. This is a required WL-0 prerequisite, not a parallel optional enhancement. WL-0.14 remains the final review and cannot pass until WL-0.15 and all other required packages have evidence.
 
 ## 3. Stage 0 legacy task mapping
 
@@ -143,6 +146,12 @@ The procedure requires a baseline, full prerequisite/inherited-decision inventor
 4. Complete the required device, build, data, security, licensing and recovery evidence.
 5. Run WL-0.14 only after the work-package exit evidence is assembled; record unresolved non-blocking constraints and required owner decisions explicitly.
 6. Read back all updated records and record the resulting exact commit before claiming this checkpoint is persisted.
+
+**Priority decision update — 2026-12-29**
+
+The project owner has directed that a complete, highly autonomous and efficient end-to-end development system be established as a prerequisite to normal simulation implementation. WL-0.15 has therefore been added as a **P0 critical-path work package**. Its authoritative specification is [Full End-to-End Autonomous Development System](DEVELOPMENT/FULL_END_TO_END_AUTONOMOUS_DEVELOPMENT_SYSTEM.md). It covers discovery through retirement, a unified plan/execute/verify/recover loop, autonomy and protected approvals, engineering/tool integration, efficiency measures, continuity and an evidence-backed end-to-end proof. Existing WL-0.13 and WL-0.14 identifiers are preserved; WL-0.15 must be completed before WL-0.14 final review can pass.
+
+This update establishes the priority and specification only. The system is not yet implemented or operationally validated; WL-0 remains In progress and normal simulation implementation remains gated.
 
 **No tests, builds, physical-device checks, production implementation or WL-0 acceptance are claimed by this documentation checkpoint.**
 
