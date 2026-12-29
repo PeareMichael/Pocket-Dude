@@ -350,3 +350,14 @@ The Master Roadmap numbering has been clarified to separate five levels: product
 WL-0 table order now places WL-0.15 before WL-0.14 to make the prerequisite relationship visible: the minimum complete WL-0.15A–C development-system core must be verified before WL-0.14 final readiness review. Existing identifiers are retained for traceability; no renumbering of historical records is intended.
 
 This is a planning/reference-structure clarification only. It does not change implementation status or claim new test evidence.
+
+
+## Playable world generations — roadmap direction update
+
+The project owner has clarified that the roadmap must deliver a succession of playable world generations, with each generation improving the same continuing simulator. The Master Roadmap now defines the First Living World as the first playable generation, followed by progressively richer world creation, more capable autonomous life, experiment-ready capabilities, measured expansion and governed extensibility.
+
+Each generation must be a real enterable 3D simulator build, independently tested and demonstrable. It must preserve working capabilities and data from the previous generation, unless an intentional, documented and tested migration or replacement is approved. Smaller coherent improvements may be delivered between named generations; the project must not wait for an entire stage or advanced future capability before delivering useful playable progress.
+
+Stages 4–9 are progressive upgrades after the first playable generation, not prerequisites for it. Later-generation acceptance inherits the established playable-world baseline and adds regression, compatibility, persistence and device evidence. The generation names are capability descriptions, not fixed release dates or a commitment to implement all advanced features at once.
+
+**Status remains unchanged:** this is a roadmap clarification only. WL-0 remains In progress; the first playable generation has not been implemented or accepted. No new build, test or device evidence is claimed.
