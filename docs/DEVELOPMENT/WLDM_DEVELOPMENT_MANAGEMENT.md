@@ -35,7 +35,9 @@ Use Planned → Ready → In Progress → Implemented → Tested → Verified �
 
 ## 4. Prioritisation
 
-Rank work by:
+**P0 critical path:** WL-0.15 — Full End-to-End Autonomous Development System is now a mandatory prerequisite to the WL-0.14 final readiness review and to normal simulation implementation. WLDM must keep it visible at the top of the active queue, track its dependencies/evidence, and prevent the final readiness gate from passing until it is complete. This priority does not authorise skipping other WL-0 prerequisites or owner approvals.
+
+Rank other work by:
 1. Safety, security, data-loss and correctness risks.
 2. Critical dependencies that unblock multiple tasks.
 3. Active WL-0 or active-stage acceptance criteria.
@@ -74,6 +76,16 @@ At session start recover repository, branch, commit, active milestone, task queu
 
 Routine reversible technical choices may be made autonomously within approved scope and recorded. Material product changes, protected external actions, spending, credentials, destructive operations, publication, deployment, release and other owner-reserved decisions require explicit approval under the Decision and Approval Policy.
 
-## 9. WL-0.4 exit evidence
+## 9. End-to-end autonomous development coordination
+
+WLDM coordinates the full lifecycle specified in [Full End-to-End Autonomous Development System](FULL_END_TO_END_AUTONOMOUS_DEVELOPMENT_SYSTEM.md), from discovery and requirements through design, planning, implementation, verification, build, release, operations, maintenance, retirement and feedback. It must maintain explicit stage handoffs, inputs/outputs, entry/exit criteria, dependencies, evidence and responsible capabilities.
+
+The autonomous operating loop recovers verified state; understands the goal and scope; reconciles source-of-truth records; identifies dependencies, risks and owner decisions; selects the best authorised dependency-ready action; executes and verifies it; updates records/checkpoints; and replans. WLDM owns task/milestone orchestration and status; WLCC owns operator interaction; WL Dev owns engineering rules; WLEAS owns assurance. WLDM must not silently absorb or override these authorities.
+
+Routine reversible in-scope work should proceed autonomously where tools and permissions allow. Owner-reserved actions remain gated. When blocked, record the exact dependency and continue independent safe work. Measure efficiency using observed delivery, rework, blocked time, defect, verification and recovery data; do not invent targets or claim unavailable automation.
+
+WL-0.15 is P0 and must produce lifecycle coverage, a real capability/tool gap inventory, a dependency-ordered implementation plan, clear autonomy/approval/security/recovery controls and an evidence-backed bounded end-to-end workflow. A specification alone is not operational proof. The WL-0.14 final readiness review cannot pass until this package and all other required WL-0 evidence are complete.
+
+## 10. WL-0.4 exit evidence
 
 WL-0.4 requires a canonical WL-0 task inventory, dependency links, status lifecycle, traceability, prioritisation, owner-approval flags and a usable recovery checkpoint. The project progress/risk register is the current status ledger; this file defines its coordination rules.
