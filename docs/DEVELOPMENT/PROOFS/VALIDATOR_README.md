@@ -7,11 +7,12 @@
 ## Purpose
 
 The dependency-free Python validator checks a machine-readable proof record for:
-- required lifecycle handoff fields;
-- required task fields and duplicate task identifiers;
-- dependency record fields and unique dependency identifiers;
+- required, correctly typed lifecycle handoff fields and string-array contents;
+- required task fields, supported task statuses and duplicate task identifiers;
+- dependency record fields, supported relationship types and unique dependency identifiers;
 - missing predecessor/successor task endpoints;
-- cycles in blocking dependency edges.
+- cycles in blocking dependency edges;
+- strict integer schema version handling (including rejection of boolean values).
 
 It intentionally does not write to the repository, change task state, approve actions, restore checkpoints, execute builds, or interact with production simulation code.
 
@@ -24,7 +25,7 @@ python docs/DEVELOPMENT/PROOFS/tools/wl_ade_validate.py docs/DEVELOPMENT/PROOFS/
 python -m unittest discover -s docs/DEVELOPMENT/PROOFS/tests -p 'test_*.py'
 \`\`\`
 
-No third-party packages are required. The test suite covers a valid record, a missing handoff field, an orphan dependency endpoint, a duplicate task ID and a blocking dependency cycle.
+No third-party packages are required. The test suite covers valid/empty collections, missing handoff fields, malformed array types/items, invalid task status, orphan dependency endpoints, duplicate task/handoff IDs, invalid dependency relationships, blocking cycles and invalid schema-version types.
 
 ## Boundaries and limitations
 
