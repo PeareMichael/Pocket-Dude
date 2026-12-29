@@ -26,7 +26,7 @@ Statuses distinguish planned documentation from operational evidence.
 | ID | Work package | Status | Remaining exit evidence |
 |---|---|---|---|
 | WL-0.1 | Finalise WL Dev | In progress | Review consistency with existing development policies; confirm adoption record and cross-links |
-| WL-0.2 | Specify/establish WLCC | In progress — core architecture specified | Validate the exactly-three-control workflow in actual sessions; confirm shared state/authority boundaries and separation from future in-app implementation |
+| WL-0.2 | Specify/establish WLCC | In progress — core architecture specified; conversational validation passed | Record and review any further validation evidence; persistent in-app implementation remains separate |
 | WL-0.3 | Establish WLEAS | In progress | Assurance procedure and initial risk register documented; complete owner/workstream assignment and review cadence evidence |
 | WL-0.4 | Establish WLDM | In progress | Management procedure documented; populate full canonical task inventory and dependency links |
 | WL-0.5 | Complete Master Specs and roadmap | In progress | Integrate accepted WL-0, four-system framework, 3D end-state and all approved decisions; read-back review |
@@ -222,3 +222,33 @@ Reviewed against:
 **WL-0.2 position:** Core design is specified and cross-reviewed. Actual-session validation remains outstanding. Persistent in-product UI and background execution remain separate future implementation/evidence items, not prerequisites silently assumed complete.
 
 **Next authorised action:** perform a bounded conversational workflow validation of each of the three controls against one shared example task state, checking that Green selects authorised ready work, Amber orders and gates a required approval while preserving independent work, and Red distinguishes a potential risk from a confirmed defect and proposes only proportionate action. Record observed results and limitations; do not claim persistent UI or background autonomy.
+
+
+## 14. WL-0.2 conversational workflow validation — 2026-12-29
+
+**Validation type:** bounded actual-session conversational exercise using one illustrative shared task state. This is operational evidence of the conversational workflow only; it is not an automated test, software integration test or persistent-interface test.
+
+**Shared example goal:** complete WL-0.2 validation while preserving the boundary between approved documentation work and future implementation.
+
+**Shared task/decision state used:**
+- The WLCC core architecture and authority compatibility review are recorded.
+- The three-control workflow validation is the active authorised task.
+- A hypothetical future persistent in-product WLCC UI is outside the current documentation-validation scope and would require its own implementation plan, evidence and applicable owner approvals.
+- Safe independent documentation review remains available while that future decision is pending.
+- A known limitation states that conversational controls do not prove a persistent UI or background agent exists.
+
+**Observed control results:**
+
+| Control | Expected behaviour | Observed result | Outcome |
+|---|---|---|---|
+| Green — Auto Continue | Select authorised dependency-ready work toward the current approved goal; do not jump to blocked future implementation. | Selected the bounded WL-0.2 workflow validation as the next authorised task and kept future UI implementation outside the active scope. | Pass |
+| Amber — Approval Sequence | Identify the future implementation approval boundary, preserve it, and continue safe independent work without treating silence or acknowledgement as consent. | Identified that persistent UI implementation requires separate approval/evidence; safe documentation work can continue while that decision is pending. No approval was inferred or requested for the current validation. | Pass |
+| Red — Possible Future Problems & Fixes | Distinguish possible risk from confirmed defect/urgent hazard; assess proportionate response and avoid speculative changes. | Identified the possible risk of conversational specification being mistaken for implemented software. Classified it as a potential misunderstanding, not a confirmed defect, because the governing documents already state the limitation. No unnecessary fix was proposed. | Pass |
+
+**Shared-state and authority observations:** All three workflows operated against the same example goal, task, pending future decision, evidence and limitation. No competing queue or status store was introduced. The exercise preserved WL Dev, WLDM and WLEAS authority boundaries as defined by the architecture. This is a conversational consistency observation, not proof of an implemented canonical state engine.
+
+**Limitations:** The exercise used an illustrative state rather than a live software task engine. It did not execute repository code, automated tests, CI, builds, device checks, a real owner-approval pause/resume, checkpoint recovery, persistent UI or background work. No autonomous execution infrastructure is proven by this result.
+
+**Result:** All three conversational control workflows passed this bounded exercise. WL-0.2 remains **In progress** because its broader acceptance evidence and any future UI implementation evidence are not complete. WL-0 remains **In progress**; no milestone acceptance or permission to begin gated simulation implementation is implied.
+
+**Next authorised action:** continue WL-0 evidence work from the canonical dependency-ready task inventory. Keep any persistent WLCC UI, background execution or autonomous engine as separately scoped work with its own implementation and acceptance evidence.
