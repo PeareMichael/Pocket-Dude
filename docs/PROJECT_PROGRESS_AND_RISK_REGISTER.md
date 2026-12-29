@@ -104,6 +104,48 @@ Never convert Not Run to Passed without executing and recording the check. Retai
 9. Remove obsolete companion-app content from the stale branch without merging it into World Lab.
 10. Run WL-0.14 final readiness review only after all required evidence exists.
 
-## 8. Update discipline
+
+## 9. Saved readiness-audit checkpoint — 2026-12-29
+
+**Checkpoint purpose:** Preserve the current WL-0 readiness audit and establish a repeatable milestone-readiness checkpoint process.
+
+**Audit outcome:** **Not ready — WL-0 remains In progress.** This is an audit checkpoint, not a milestone acceptance or approval to begin normal simulation implementation.
+
+### Confirmed safeguards and scope
+- The original WL Dev standard remains its own governing development-rules document. This checkpoint does not replace, rewrite or merge its thirteen principles with WLCC, WLEAS or WLDM.
+- WLCC remains the operator/control workflow; its conversational specification must not be misrepresented as a completed persistent in-app menu or background automation.
+- WLEAS remains the cross-stage engineering assurance and risk process.
+- WLDM remains the coordination, task, dependency, milestone and checkpoint-management layer.
+- The ten delivery stages and legacy S0.1–S0.7 records remain intact and traceable.
+- The accepted genuine top-down 3D direction and Stage 3 first-enterable-world target remain in force.
+- Godot 4.8 remains a feasibility prototype candidate only. CI export/test evidence is not physical-device validation or production engine approval.
+
+### Readiness inventory at checkpoint
+- WL-0.1–WL-0.8: In progress; documentation exists, but the tracker still requires the stated review, integration, interface, ownership and traceability evidence.
+- WL-0.9: In progress; physical-device/comparative evidence and the explicit owner engine decision remain outstanding.
+- WL-0.10: In progress; real-device install, graphics/input validation and performance/thermal/battery evidence remain outstanding.
+- WL-0.11: In progress; reproducible local workflow and versioned data/migration/recovery verification remain outstanding.
+- WL-0.12: In progress; security/content, licensing/supply-chain and tested backup/recovery/continuity evidence remain outstanding.
+- WL-0.13: Planned; first playable vertical-slice milestone and its objective acceptance/test/evidence plan must be defined.
+- WL-0.14: Not started; final review must wait until prerequisite evidence is available.
+
+### Development-system improvement saved
+A formal **Milestone Readiness and Checkpoint Control** procedure has been added to:
+- `docs/DEVELOPMENT/WLDM_DEVELOPMENT_MANAGEMENT.md`
+- `docs/DEVELOPMENT/PROJECT_STATE_AND_RECOVERY.md`
+
+The procedure requires a baseline, full prerequisite/inherited-decision inventory, dependency and scope review, risk and evidence review, explicit readiness outcome, next authorised action and read-back verification. It distinguishes Ready, Ready with documented constraints, Not ready and In progress. Checkpoints are retained as history and re-audited after material changes. This is a WLDM/recovery-management capability; it does not alter the WL Dev engineering principles.
+
+### Next authorised actions
+1. Continue the WL-0.1–WL-0.12 evidence gaps listed in Section 2; do not mark documentation-only work complete where operational proof is required.
+2. Reconcile Master Product Specification, Master Roadmap, feature catalogue, architecture, system catalogue, dependency map and decision log.
+3. Complete WL-0.13 with a bounded first playable vertical-slice definition and measurable acceptance/evidence plan.
+4. Complete the required device, build, data, security, licensing and recovery evidence.
+5. Run WL-0.14 only after the work-package exit evidence is assembled; record unresolved non-blocking constraints and required owner decisions explicitly.
+6. Read back all updated records and record the resulting exact commit before claiming this checkpoint is persisted.
+
+**No tests, builds, physical-device checks, production implementation or WL-0 acceptance are claimed by this documentation checkpoint.**
+
+## 10. Update discipline
 
 Every update must record exact branch, commit, changed files, test/build/device evidence, risks, blockers, approvals and next actions. Distinguish Planned, Implemented, Tested, Verified and Accepted. Do not claim a milestone or repository update without read-back verification.
