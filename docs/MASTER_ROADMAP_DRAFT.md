@@ -575,3 +575,40 @@ Where feasible, provide scalable quality and workload controls, including lower 
 - Keep the 6GB minimum and 8GB primary target provisional until these tests are complete.
 
 The architectural requirement is to scale rendering fidelity and simulation workload independently where technically appropriate. Lowering graphics settings must not fundamentally change the intelligence or correctness of the simulation; reducing agent counts may reduce the scale of the experiment, and must be made visible to the user.
+
+
+## Owner-approved Generation One scope and first-four-generation foundation cycle — 2026-12-29
+
+This section is the current, more specific owner-approved scope for the playable generations. Where earlier descriptions of First Steps, a small world, terrain/entity catalogues, or a broad enterable environment imply more than the scope below, this section takes precedence for Generation One. Preserve the existing technical stage and WL-0 identifiers and gates; this is a product-scope refinement, not a claim that implementation has begun.
+
+### Generation One — one basic house and garden
+
+Generation One is deliberately tiny and must be a complete, genuinely usable first property rather than a general world. Its entire content scope is:
+- One basic 3D house.
+- A simple interior containing a bed and a sofa.
+- A basic garden outside the house.
+
+The garden is the only outside environment in this generation. Do not expand it into a neighbourhood, wider world, ecosystem or large environment. Do not add autonomous agents, complex behaviours, world-building tools, extensive furniture/content, advanced simulation systems or decorative scope merely to make the first build look larger. Include only the minimum controls, interaction, persistence, diagnostics and technical foundations required to make this small property work reliably and to test it. Keep the genuine top-down 3D direction and the separation between simulation state and presentation.
+
+### Generation Two — debug and improve the first property
+
+Generation Two is primarily a quality and refinement generation. The user will test Generation One and identify issues and desired general improvements. Use that real feedback to debug defects, fix usability problems, improve existing house/garden features and strengthen reliability. Do not assume a predetermined feature list or add unrelated new systems. Preserve the Generation One experience and data compatibility while correcting and improving it.
+
+### Generations Three and Four — consolidate the foundation through testing
+
+The first four generations form a deliberate foundation-building cycle. After each usable build, the user tests it; findings are recorded, prioritised and addressed in the next generation. Generations Three and Four continue this feedback-led process: improve, stabilise, simplify where needed, and expand only when testing shows that the existing foundation is dependable and a specific addition is worthwhile. Their detailed scope is intentionally determined by the evidence and user findings from the earlier generations, rather than invented in advance.
+
+### Required development loop for the first four generations
+
+- Deliver a small, complete, usable generation.
+- Let the user test the actual build.
+- Record observed defects, friction, requested improvements and evidence.
+- Prioritise fixes and general improvements before adding scope.
+- Implement the next bounded improvement set.
+- Run regression tests across both new and existing behaviour; fix failures before continuing.
+- Preserve compatible architecture, save data and working features.
+- Expand only when the current foundation is sufficiently stable and the user-tested need is clear.
+
+This approach is intended to establish a solid base early and reduce total development time by preventing defects and weak design decisions from compounding across later generations. It does not waive WL-0 readiness, technical validation, physical-device testing, acceptance evidence or existing approval boundaries.
+
+**Status and evidence boundary:** This is an approved roadmap/scope change only. It does not mean Generation One has been implemented, built, installed, tested or accepted. Existing WL-0 and production-readiness statuses remain unchanged.
