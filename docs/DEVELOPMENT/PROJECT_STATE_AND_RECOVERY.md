@@ -111,3 +111,15 @@ This checkpoint records audit findings and next actions, not WL-0.15 completion 
 - **Integration:** cross-linked from WLDM; progress recorded in the project tracker.
 - **Status:** ADE-G04 Designed; automated implementation and operational validation pending. Repository records remain the source of truth; no database or background execution is claimed.
 - **Next action:** turn the designed model into a bounded operational workflow using currently verified GitHub capabilities, then define and run the ADE-G06 end-to-end proof once the safe execution boundary and test path are established. Refresh the tool register as permissions are verified.
+
+
+## 12. WL-0.15 bounded repository operation proof — 2026-12-29
+
+- **Proof branch:** `wl-ade/proof-repository-write-readback-2026-12-29`.
+- **Baseline:** `da2ee5037eca131d4802f78e363a18f99446f1a5`.
+- **Proof record:** `docs/DEVELOPMENT/PROOFS/WL_ADE_REPOSITORY_WRITE_READBACK_PROOF.md` on the proof branch.
+- **Verified operation:** branch creation; documentation-only file creation; file read-back; commit/diff inspection; proof-result update and final read-back.
+- **Proof commit:** `ea1c4fab3e7bfeb07072f770549233ffd5aac0bf`; final proof-file blob SHA: `fd9342fd9209fb6a116eaf6d9242cf559ac5079e`.
+- **Result:** bounded GitHub repository write/read-back operation passed. Proof branch remains unmerged.
+- **Limitations:** no code execution, CI workflow dispatch, tests/builds, failure injection, checkpoint recovery, protected-action pause, device validation, persistent background agent, release or deployment was exercised.
+- **Next action:** continue building the controlled end-to-end proof around the verified operations; first establish a supported CI execution path or an owner-operated manual test path and define the failure/recovery/approval tests. Do not claim ADE-G06 complete.
