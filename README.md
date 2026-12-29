@@ -8,7 +8,7 @@ The project is at the planning stage. The delivery roadmap and milestone/testing
 
 ## Planning
 
-See the [Master Roadmap, Milestones and Delivery Timeline](docs/MASTER_ROADMAP_DRAFT.md) for the ten-stage plan, work phases, first enterable-world target and continuous testing schedule.
+See the [Master Roadmap, Milestones and Delivery Timeline](docs/MASTER_ROADMAP_DRAFT.md) for the ten-stage plan, work phases, first enterable-world target and continuous testing schedule. Stage 0 master records: [Product Specification](docs/MASTER_PRODUCT_SPECIFICATION.md), [Technical Architecture](docs/MASTER_TECHNICAL_ARCHITECTURE.md), [First Enterable World Acceptance Criteria](docs/FIRST_ENTERABLE_WORLD_ACCEPTANCE.md), and [Progress and Risk Register](docs/PROJECT_PROGRESS_AND_RISK_REGISTER.md).
 
 ## Development operating system
 
