@@ -13,23 +13,30 @@ World Lab: AI Sim is a mobile-first, interactive platform for creating, entering
 - Include 3D terrain, buildings, objects and spatially aware agents.
 - Keep authoritative simulation state and rules independent of rendering, camera, UI and input presentation.
 - Design the first experience mobile-first.
-- The first enterable, navigable and testable world is the Stage 3 target, after Stages 0–2.
+- **First Steps** is the earliest playable generation, delivered through the minimum compatible Stage 1 and Stage 3 increments after WL-0 readiness; it does not wait for Stage 2 autonomous agents.\n- **Living World** is the immediate second generation, integrating the Stage 2 autonomous-agent foundation into the accepted First Steps world.
 - Preserve local-first operation for the basic simulation; cloud services must not be mandatory for the initial local experience.
 - Keep future viewpoints, disciplines and extension capabilities possible through clean boundaries, without implementing speculative systems early.
 
 ## 3. Initial user outcomes
 
-The first enterable-world release should let a user:
-1. Launch the application and enter a functioning 3D world.
-2. Navigate a top-down view using practical mobile controls.
-3. See and inspect world objects and multiple autonomous agents.
-4. Observe agents perceiving and acting within the same authoritative world.
-5. Perform the basic interactions agreed in Stage 0.
-6. Pause, resume, step and adjust simulation speed.
-7. Save and reload the essential world state.
-8. Understand status, errors and any reduced-device limitations.
+**First Steps — earliest playable generation**
 
-This is the Stage 3 outcome, not a claim that it already exists.
+The first playable build should let a user:
+- Launch the application and enter a functioning genuine top-down 3D world.
+- Navigate the world using practical mobile touch controls.
+- See and inspect real terrain and a small set of world objects.
+- Perform at least one meaningful interaction that changes authoritative world state.
+- Pause, resume, step and adjust simulation speed.
+- Save and reload the essential supported world state.
+- Understand status, errors and any measured device limitations.
+
+Keep this first world deliberately small. Autonomous agents, world editing, complex ecosystems and research tools are not prerequisites for First Steps.
+
+**Living World — immediate second generation**
+
+Build on the same playable world and add a small population of autonomous agents that perceive nearby conditions, make basic decisions and act. Let the user inspect agents and observe their behaviour, including simple interactions with the environment. Preserve the First Steps controls, navigation and persistence.
+
+This is the intended delivery sequence, not a claim that either generation already exists.
 
 ## 4. Initial scope boundaries
 
