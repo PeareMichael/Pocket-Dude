@@ -131,10 +131,24 @@ WL-0 is the expanded preparation milestone that completes the foundations before
 | WL-0.11 | Development/build/test/data infrastructure | Reproducible build/test/export path and versioned data strategy |
 | WL-0.12 | Security/quality/continuity/governance | Security, licensing, recovery, quality and continuity procedures |
 | WL-0.13 | Define first playable milestone | Vertical-slice scope, dependencies and acceptance plan |
-| WL-0.14 | Final readiness review | All exit evidence reviewed; critical blockers dispositioned |
 | WL-0.15 | Minimum Complete End-to-End Development System (P0 prerequisite) | A usable, verified core operating loop with shared task/dependency state, the three WLCC controls, approval safeguards, recovery, evidence and one bounded end-to-end workflow; advanced capabilities are staged later |
+| WL-0.14 | Final readiness review (final WL-0 gate) | Review all WL-0 exit evidence after WL-0.15A–C and all other required work packages; disposition critical blockers before authorising normal Stage 1 implementation |
 
-WL-0 work runs in parallel where dependencies allow. Bounded feasibility prototypes are permitted to answer material technical questions; they are not production simulation implementation. **WL-0.15 is a P0 critical-path prerequisite, but its WL-0 scope is deliberately the minimum complete operational core—not every advanced capability in the long-term WL-ADE specification.** Its required first increment is a coherent loop that can recover project state, select dependency-ready authorised work, track shared tasks/dependencies/approvals/evidence, operate the three WLCC workflows against that shared state, pause at protected decisions, recover from interruption, verify results and complete one bounded end-to-end workflow. This core must be integrated and validated before WL-0.14 can pass. Advanced parallel execution, broad integrations, sophisticated predictive planning, analytics and other capabilities are added progressively in the stages where evidence shows they are needed. Keep the existing WL-0.13 and WL-0.14 identifiers unchanged; WL-0.15 remains appended for traceability. Normal simulation implementation begins only after the complete WL-0 exit gate is passed. WL-0 status and evidence are tracked in [Project Progress and Risk Register](PROJECT_PROGRESS_AND_RISK_REGISTER.md).
+WL-0 work runs in dependency order, with parallel work only where inputs and interfaces are stable. Numeric identifiers are permanent references, not instructions to execute tasks strictly by number: prerequisites govern the actual sequence. WL-0.15 is intentionally listed before WL-0.14 because it is a prerequisite to the final readiness review. Bounded feasibility prototypes are permitted to answer material technical questions; they are not production simulation implementation. **WL-0.15 is a P0 critical-path prerequisite, but its WL-0 scope is deliberately the minimum complete operational core—not every advanced capability in the long-term WL-ADE specification.** Its required first increment is a coherent loop that can recover project state, select dependency-ready authorised work, track shared tasks/dependencies/approvals/evidence, operate the three WLCC workflows against that shared state, pause at protected decisions, recover from interruption, verify results and complete one bounded end-to-end workflow. This core must be integrated and validated before WL-0.14 can pass. Advanced parallel execution, broad integrations, sophisticated predictive planning, analytics and other capabilities are added progressively in the stages where evidence shows they are needed. Keep the existing WL-0.13 and WL-0.14 identifiers unchanged; WL-0.15 remains appended for traceability. Normal simulation implementation begins only after the complete WL-0 exit gate is passed. WL-0 status and evidence are tracked in [Project Progress and Risk Register](PROJECT_PROGRESS_AND_RISK_REGISTER.md).
+
+
+
+#### Numbering and task-reference convention
+
+Use one consistent hierarchy throughout the roadmap and progress records:
+
+- **Stage** — major product delivery stage (for example, Stage 1).
+- **Work package** — a governed body of work within a stage (for example, WL-0.7 or S1.3).
+- **Deliverable checkpoint** — an independently testable outcome (for example, D1-B).
+- **Execution task** — an actionable implementation, test or documentation task linked in WLDM to its parent work package and deliverable; give it a stable task ID rather than inventing a separate roadmap numbering scheme for every small action.
+- **Evidence/acceptance record** — linked to the exact task and deliverable it proves.
+
+Execution order follows explicit dependencies and acceptance criteria, not identifier sorting alone. Work phases and deliverable checkpoints are related but not interchangeable: each checkpoint must list or inherit the work phases it needs, and each execution task must point back to its parent work package and intended deliverable. A later checkpoint cannot be accepted while a required predecessor remains unverified.
 
 #### WL-0.15 incremental delivery checkpoints
 
