@@ -1,88 +1,39 @@
-# World Lab: AI Sim — Smart Development Menu
+# WLCC — World Lab Command Centre
 
-**Purpose:** One consistent, actionable control menu governs development, owner input, approvals, blockers, milestone gates and session handoffs.
+**Formal name:** World Lab Command Centre.  
+**Short name:** WLCC.  
+**Purpose:** The smart menu and conversational operator interface for controlling World Lab development.
 
-## 1. Governing principle
-Whenever the owner's input is required, show a clear menu in the active conversation with actual selectable response buttons wherever the ChatGPT interface supports them. Each button must submit a specific, unambiguous response into the conversation. Do not merely describe buttons that cannot be pressed. If interactive buttons are unavailable, provide clearly numbered or named reply choices as a fallback.
+## Main controls
 
-This is a conversational workflow contract. It does not claim that a persistent in-app menu, background agent or unattended execution system already exists. Those would require separate implementation and testing.
+1. **NEXT STEP** — highest-priority dependency-ready task, why it is next, acceptance checks and blockers.
+2. **RECOMMENDATIONS** — evidence-based improvements, benefits, risks and roadmap impact.
+3. **REALIGN ROADMAP** — review scope, priorities, dependencies and sequencing. Material product changes require owner approval.
+4. **SMART CONTINUE** — continue safe, authorised, dependency-ready work in the active session.
+5. **DECISIONS FOR YOU** — exact owner decisions/approvals, recommendation, alternatives and consequences.
+6. **PROJECT PROGRESS** — verified milestone, task, test, risk and blocker status.
+7. **ROADMAP** — staged outcomes, milestones and dependencies.
+8. **PAUSE / STOP** — stop the specified work and preserve a recovery checkpoint.
 
-## 2. When the menu must appear
-Show the menu whenever:
-- Explicit owner approval is required for a protected action.
-- A product/owner decision is needed between materially different outcomes.
-- Required information, a file, repository detail or permission is missing.
-- A genuine blocker prevents all safe in-scope work.
-- A milestone acceptance or stage gate requires owner review.
-- The authorised task queue is exhausted and the next action needs owner direction.
-- The owner asks to see the menu, status or decisions.
+## Interaction contract
 
-Do not interrupt for routine technical decisions, tests, polls, commits, documentation updates or safe in-scope work already authorised.
+- Render functional selectable controls when the chat interface supports them; otherwise provide a clear text-reply fallback.
+- Every control submits one specific conversational instruction; no decorative or inert buttons.
+- For owner input, state status, exact decision/action, why now, recommendation, meaningful alternatives, consequences, dependent paused work and independent work.
+- Ask only for essential input. Continue safe independent work while a decision is pending.
+- Silence, defaults, preselected values and generic acknowledgement never count as approval.
+- Do not interrupt for routine reversible technical choices, checks, commits or documentation already authorised.
+- Preserve separate approval gates for spending, credentials, destructive changes, external services, merge/release/publication/deployment and material product changes.
+- Do not represent a conversational menu as a persistent in-app interface or background agent. Those require separate implementation and testing.
 
-## 3. Required menu contents
-Every input request must state:
-1. **Status:** ACTION REQUIRED, APPROVAL REQUIRED, OWNER DECISION, BLOCKED or MILESTONE REVIEW.
-2. **What needs doing:** the exact action or information needed.
-3. **Why now:** the dependency, risk or milestone consequence.
-4. **Recommendation:** the preferred choice and reason.
-5. **Alternatives:** meaningful alternatives and their consequences.
-6. **Next steps:** what will happen after each choice.
-7. **Paused work:** only the tasks genuinely dependent on the input.
-8. **Independent work:** safe authorised work that can continue meanwhile.
+## Automation preferences
 
-Never imply a choice has been made before the owner responds.
+AUTO SPEED, FULL AUTO and FOCUS are separate preferences, not permissions. Changing a toggle only changes the setting; it does not execute or authorise an action. Always report the actual current setting and behaviour rather than assuming it.
 
-## 4. Button and input requirements
-When input is required, render real selectable controls in the conversation where supported. Use specific labels and wire each control to submit its exact choice as a new conversational response. Do not use decorative, inert or misleading buttons.
+## Session recovery and handoff
 
-Use only the controls needed for that decision:
-- **Approval:** e.g. "Approve [exact action] within [stated scope]" and "Do not approve".
-- **Product decision:** one button per meaningful option, with the recommended option clearly identified; include "Defer decision" where useful.
-- **Missing input:** a clearly labelled text input or direct request for the exact missing item; do not substitute an approval button.
-- **Blocker:** "Use recommended resolution", "Choose alternative", or "Defer"; only offer an action if it is safe and within scope.
-- **Milestone review:** "Accept milestone" only when all acceptance evidence is presented and owner acceptance is the required gate; otherwise provide "Request changes" and "Review evidence".
-- **Pause/stop:** clearly scoped "Pause this work" or "Stop this task" control.
+Recover repository/branch/commit, active milestone, unfinished tasks, tests, blockers, decisions and next authorised actions before continuing. At a pause, preserve a verified checkpoint and show the relevant next-step/decision controls. Never claim work continues in the background after the active session ends.
 
-Buttons must:
-- Describe the action they perform, not say only "OK" or "Continue" for consequential decisions.
-- Submit only the selected decision; they must not silently perform a separate protected action.
-- Never be preselected or treated as approved by silence.
-- Preserve exact scope and exclusions in the approval request.
-- Be accompanied by concise plain-language context.
-- Offer a text-reply fallback if the interface cannot render functional controls.
+## WL-0.2 status
 
-For a decision with several options, use a compact set of buttons or a choice control, not a long questionnaire. Ask only for information essential to unblock work.
-
-## 5. General development control menu
-When the owner asks for the development menu or a session reaches a genuine handoff, show:
-- **SMART CONTINUE:** continue authorised, dependency-ready work in the active session.
-- **NEXT STEP:** show the highest-priority task and its acceptance checks.
-- **DECISIONS FOR YOU:** show outstanding owner decisions and approvals.
-- **PROJECT PROGRESS:** show verified milestone, task, test and blocker status.
-- **ROADMAP:** review stages, dependencies and deliverables.
-- **PAUSE / STOP:** stop active work and preserve a recovery checkpoint.
-
-These should be functional conversational controls when rendered as buttons. Each submits the corresponding instruction into the current conversation; it does not imply background execution.
-
-Automation preferences (AUTO SPEED, FULL AUTO and FOCUS) are separate settings. A toggle changes the preference only; it must not approve protected actions or execute work merely because it was toggled. Their current values and effects must be stated accurately, not assumed.
-
-## 6. Approval safety
-- A menu request is not approval.
-- Approval applies only to the action and boundaries stated.
-- Silence, defaults or a preselected choice never count as consent.
-- Never bundle unrelated protected actions into one approval.
-- Reconfirm if scope or material risk changes.
-- Preserve separate owner-only gates for spending, credentials, destructive changes, merge/release/publication/deployment and other protected actions where applicable.
-- Routine reversible engineering decisions remain autonomous under DECISION_AND_APPROVAL_POLICY.md.
-
-## 7. Blocker handling
-Explain the evidence and dependency, recommend a resolution, and identify independent work. Continue safe independent work without repeatedly prompting. If no safe work remains, show the actionable menu and state exactly what will unblock progress.
-
-## 8. Milestone review
-Present deliverables, acceptance criteria, verified implementation and commit references, test/build/device results (including failures and Not Run items), limitations and risks. Only then show the milestone acceptance control if owner acceptance is required. Never mark a milestone owner-accepted before explicit acceptance.
-
-## 9. Session continuity
-At session start, recover repository state and the active milestone. If no owner input is required, continue authorised work instead of showing an unnecessary approval prompt. At pauses or completion, preserve a verified checkpoint and show the relevant next-step or decision controls.
-
-## 10. Implementation boundary
-Functional conversational buttons are required whenever supported in ChatGPT responses. A persistent menu inside the World Lab application, persistent automation toggles, or true background execution are separate software features and must not be represented as already implemented.
+This document specifies WLCC behaviour. It does not prove a persistent application menu or automation controls have been implemented. WL-0.2 must distinguish the working conversational workflow from future in-product UI implementation.
