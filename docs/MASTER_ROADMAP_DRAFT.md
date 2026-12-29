@@ -211,6 +211,12 @@ Each checkpoint has its own acceptance evidence. If an essential capability is u
 
 ### Stage 4 — World creation and customisation
 
+**Incremental usable deliverables**
+- **D4-A — Editable world baseline:** create and save a world using a basic editor workflow.
+- **D4-B — Useful world-building tools:** terrain, environment, objects and structures can be placed and changed.
+- **D4-C — Configurable worlds:** rules, starting conditions, agent types and templates can be configured and validated.
+- **D4-D — Portable world packages:** import/export and migrations preserve supported world data.
+
 **Work phases and milestones**
 - **S4.1 — World editor foundation:** create/edit mode and safe separation from live simulation.
 - **S4.2 — Terrain and environment editing:** place or modify terrain and environmental features.
@@ -225,6 +231,12 @@ Each checkpoint has its own acceptance evidence. If an essential capability is u
 
 ### Stage 5 — Advanced artificial life and intelligence
 
+**Incremental usable deliverables**
+- **D5-A — Pluggable intelligence boundary:** a stable agent-intelligence interface with conformance tests.
+- **D5-B — Additional behaviour capability:** introduce one additional approach and compare it against the baseline.
+- **D5-C — Expanded life systems:** add memory, learning, social or population capabilities in justified, independently tested increments.
+- **D5-D — Controlled comparison:** compare supported approaches with documented resource use, limitations and reproducible scenarios.
+
 **Work phases and milestones**
 - **S5.1 — Pluggable agent intelligence interface.**
 - **S5.2 — Additional behaviour approaches:** introduce behaviour trees, utility-based and other approaches incrementally.
@@ -238,6 +250,12 @@ Each checkpoint has its own acceptance evidence. If an essential capability is u
 
 ### Stage 6 — Experimentation laboratory
 
+**Incremental usable deliverables**
+- **D6-A — Saved experiment definition:** define a question, configuration and variables.
+- **D6-B — Inspectable experiment run:** execute and retain one run with its inputs, version and seed/configuration metadata.
+- **D6-C — Repeatable trials:** run controlled repeats and compare outcomes.
+- **D6-D — Exportable experiment package:** preserve observations, provenance and results for external inspection.
+
 **Work phases and milestones**
 - **S6.1 — Experiment definitions:** research question, hypothesis and configuration record.
 - **S6.2 — Variables and controls:** independent, dependent and controlled variables.
@@ -249,6 +267,12 @@ Each checkpoint has its own acceptance evidence. If an essential capability is u
 **Testing and gate:** test experiment definition validation; verify configuration/seed/version capture; compare repeated runs and document nondeterminism; test interrupted runs and export completeness; ensure results trace to their source run. Acceptance requires experiments to be defined, run, saved, inspected and exported with essential metadata.
 
 ### Stage 7 — Scientific research capabilities
+
+**Incremental usable deliverables**
+- **D7-A — Trusted measurement baseline:** documented units, definitions and data provenance.
+- **D7-B — Validated analysis increment:** one analysis method tested against known fixtures.
+- **D7-C — Traceable research report:** methods, assumptions, uncertainty, results and limitations linked to source runs.
+- **D7-D — Interoperable research data:** export and reproducibility checks for supported datasets.
 
 **Work phases and milestones**
 - **S7.1 — Measurement and units:** documented measurement definitions and units.
@@ -262,6 +286,12 @@ Each checkpoint has its own acceptance evidence. If an essential capability is u
 
 ### Stage 8 — Advanced and scalable simulation platform
 
+**Incremental usable deliverables**
+- **D8-A — Measured bottleneck report:** profile real workloads and identify justified optimisation targets.
+- **D8-B — Verified optimisation:** improve one measured bottleneck and compare against baseline.
+- **D8-C — Scalable execution option:** add parallel, headless or server execution only where use cases and tests justify it.
+- **D8-D — Compatibility and recovery evidence:** validate supported configurations, graceful fallback and interruption recovery.
+
 **Work phases and milestones**
 - **S8.1 — Profile and prioritise bottlenecks.**
 - **S8.2 — Optimise measured hotspots and introduce fidelity levels where appropriate.**
@@ -274,6 +304,12 @@ Each checkpoint has its own acceptance evidence. If an essential capability is u
 **Testing and gate:** compare against recorded performance baselines; stress-test resource limits and recovery; verify headless execution without renderer; compare parallel results for correctness; test supported hardware configurations. Distributed execution is not a prerequisite unless profiling and use cases justify it.
 
 ### Stage 9 — Open research and extension ecosystem
+
+**Incremental usable deliverables**
+- **D9-A — Extension contract:** documented, versioned API and conformance tests.
+- **D9-B — Safe reference extension:** a sample external extension runs within defined permissions and resource limits.
+- **D9-C — Developer integration kit:** SDK, examples and compatibility guidance.
+- **D9-D — Governed ecosystem capability:** sharing/discovery, provenance, trust and deprecation controls where justified.
 
 **Work phases and milestones**
 - **S9.1 — Extension/plugin interface and SDK.**
