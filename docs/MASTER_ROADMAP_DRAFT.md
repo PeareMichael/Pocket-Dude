@@ -330,23 +330,17 @@ Status vocabulary: Proposed, Planned, In progress, Blocked, Implemented, Tested,
 - Treat generated configurations as proposals until validated and explicitly applied.
 - Keep future capabilities visible without making them blockers for the first enterable world.
 
-## 10. Recommended supporting project records
+## 10. Master supporting project records
 
-As Stage 0 establishes the repository structure, maintain consistent records for:
-- Master specification.
-- Master architecture.
-- Future-proofing and compatibility standard.
-- Scientific evolution standard.
-- Acceptance criteria and test strategy.
-- Data and experiment standard.
-- AI and agent standard.
-- Security and reliability.
-- Future capabilities register.
-- Decision log.
-- Risk register.
-- Progress tracker.
+The Stage 0 master records now established alongside this roadmap are:
+- [Master Product Specification](MASTER_PRODUCT_SPECIFICATION.md) — authoritative initial product intent, outcomes, scope and non-goals.
+- [Master Technical Architecture](MASTER_TECHNICAL_ARCHITECTURE.md) — logical subsystem boundaries and Stage 0 technology-selection criteria; no engine is preselected.
+- [First Enterable World Acceptance Criteria](FIRST_ENTERABLE_WORLD_ACCEPTANCE.md) — testable Stage 3 outcome and evidence requirements.
+- [Project Progress and Risk Register](PROJECT_PROGRESS_AND_RISK_REGISTER.md) — active Stage 0 tasks, repository baseline, risks, pending decisions and evidence ledger.
+- [Technical Decision Log](DEVELOPMENT/TECHNICAL_DECISION_LOG.md) — accepted decisions and material technical trade-offs.
+- [Development standards](DEVELOPMENT/) — execution, testing, approvals, recovery and efficiency rules.
 
-The master specification remains authoritative for product intent. Supporting documents elaborate it and must not silently redefine it.
+Additional specialist standards (data/experiment, agent/AI, scientific evolution, security/reliability and future capabilities) should be added when their relevant Stage 0 design work is ready. Avoid creating empty documents merely to increase document count. The Master Product Specification remains authoritative for product intent; supporting records elaborate it and must not silently redefine it.
 
 ## 11. Current status and next actions
 
@@ -366,8 +360,8 @@ The master specification remains authoritative for product intent. Supporting do
 - No 10–14 week estimate is carried forward as a 3D commitment.
 
 **Next actions:**
-1. Inspect and document the repository baseline and current branch.
-2. Recover any other World Lab decisions and existing project materials.
+1. Complete the repository and branch inventory; assess the divergent rapid-build branch without assuming it is current World Lab implementation.
+2. Reconcile remaining World Lab decisions and existing project materials.
 3. Complete Stage 0 product scope and first-world user journey.
 4. Evaluate 3D engine and mobile device feasibility with evidence.
 5. Finalise architecture, data formats, test plan, risks and realistic estimates.
