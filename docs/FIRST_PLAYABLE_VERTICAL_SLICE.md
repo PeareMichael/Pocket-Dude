@@ -1,40 +1,43 @@
-# World Lab: AI Sim — First Playable Implementation Milestone Definition
+# World Lab: AI Sim — First Steps Playable Implementation Slice
 
-**Status:** Proposed implementation-scope baseline for WL-0.13; Stage 3 remains the first enterable-world milestone.
+**Status:** Proposed implementation-scope baseline for WL-0.13. Production implementation begins only after the WL-0.14 readiness gate passes; bounded feasibility probes remain permitted during WL-0.
 
-## 1. Purpose
+## Purpose
 
-After WL-0 readiness, prove the architecture through a small end-to-end slice that exercises real simulation state and a real 3D presentation without pretending to deliver the full first world.
+Deliver the earliest genuine playable Android world as a small, complete vertical slice. It must use real authoritative simulation state and a genuine top-down 3D presentation, not a static scene or disposable demo. It should be small enough to build and physically test quickly, while establishing interfaces that the Living World generation can extend.
 
-## 2. Proposed vertical slice
+## First Steps vertical slice
 
-- Launch the application and create/load a small test world.
+- Launch the Android application and create or load a small world.
 - Maintain an authoritative 3D spatial world model independent of rendering.
-- Advance simulation using a defined fixed-step/tick mechanism.
-- Represent a small set of world entities and at least one simple autonomous agent.
-- Render a 3D scene from a top-down camera.
-- Allow basic camera pan/zoom and inspect a world entity.
+- Advance simulation using a defined clock/tick mechanism.
+- Represent a small amount of real terrain and a few world entities.
+- Render the authoritative world through a top-down 3D camera.
+- Allow touch-friendly camera pan/zoom and inspection of world entities.
+- Provide at least one meaningful user interaction that changes authoritative simulation state.
+- Provide essential pause/resume, single-step and speed controls.
+- Save and reload the supported minimum world state with validation and recovery behaviour.
 - Demonstrate that changing render cadence does not change simulation progression.
-- Save and reload the supported minimum world state if persistence foundation is included in the selected first slice.
-- Expose diagnostics sufficient to inspect ticks, entity state and errors.
+- Expose diagnostics sufficient to inspect simulation ticks, entity state and errors.
+- Install and exercise the build on the selected physical Android target as early as possible.
 
-This is a proposed engineering slice, not a replacement for Stage 3 acceptance. Final scope must align with the selected engine and WL-0 architecture.
+Autonomous agents are deliberately excluded from First Steps. The Living World generation adds the first autonomous-agent loop on the same world model and stable interfaces. The First Steps architecture must not block that extension.
 
-## 3. Explicit non-goals
+## Explicit non-goals
 
-No large agent population, advanced AI/learning, world editor, multiplayer, cloud dependency, advanced camera modes, scientific experiment suite or polished art pipeline. Do not treat a rendered scene alone as a successful slice.
+No autonomous-agent population, advanced AI/learning, world editor, multiplayer, cloud dependency, advanced camera modes, scientific experiment suite, large content catalogue or polished art pipeline. Do not treat a rendered scene alone as a successful slice.
 
-## 4. Acceptance evidence
+## Acceptance evidence
 
 - Reproducible build and test commands.
 - Domain tests for simulation progression and state.
 - Integration evidence across simulation and renderer adapter.
 - Frame-rate independence test.
-- Save/load round-trip and invalid-data test when persistence is in scope.
-- Android build/export evidence and physical-device check where hardware is available.
+- Save/load round-trip and invalid-data/recovery test.
+- Android build/export and physical-device installation/use evidence.
 - Short screen capture or screenshots plus logs/metrics.
 - Documented performance, compatibility limitations and unresolved risks.
 
-## 5. Gate
+## Gate
 
-WL-0.13 is complete when scope, dependencies, acceptance criteria, test plan and evidence template are approved and traceable. Building this slice begins only after WL-0.14 readiness gate passes, except bounded feasibility probes explicitly required during WL-0.
+WL-0.13 is complete when scope, dependencies, acceptance criteria, test plan and evidence template are approved and traceable. Building First Steps as normal production work begins only after WL-0.14 readiness gate passes. This slice is the earliest user-facing target after that gate; Living World follows by integrating the Stage 2 agent foundation.
