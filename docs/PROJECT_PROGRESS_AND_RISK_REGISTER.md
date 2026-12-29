@@ -26,7 +26,7 @@ Statuses distinguish planned documentation from operational evidence.
 | ID | Work package | Status | Remaining exit evidence |
 |---|---|---|---|
 | WL-0.1 | Finalise WL Dev | In progress | Review consistency with existing development policies; confirm adoption record and cross-links |
-| WL-0.2 | Specify/establish WLCC | In progress | Validate workflow in actual sessions; separate conversational controls from future in-app implementation |
+| WL-0.2 | Specify/establish WLCC | In progress — core architecture specified | Validate the exactly-three-control workflow in actual sessions; confirm shared state/authority boundaries and separation from future in-app implementation |
 | WL-0.3 | Establish WLEAS | In progress | Assurance procedure and initial risk register documented; complete owner/workstream assignment and review cadence evidence |
 | WL-0.4 | Establish WLDM | In progress | Management procedure documented; populate full canonical task inventory and dependency links |
 | WL-0.5 | Complete Master Specs and roadmap | In progress | Integrate accepted WL-0, four-system framework, 3D end-state and all approved decisions; read-back review |
@@ -191,3 +191,18 @@ Every update must record exact branch, commit, changed files, test/build/device 
 
 
 **ADE-G06 proof progress — bounded repository operation:** A dedicated branch `wl-ade/proof-repository-write-readback-2026-12-29` was created from main baseline `da2ee5037eca131d4802f78e363a18f99446f1a5`. A documentation-only proof fixture was created, fetched back from the branch and its commit/diff verified. Proof record: [WL-ADE Repository Write/Read-back Proof](https://github.com/PeareMichael/Pocket-Dude/blob/wl-ade/proof-repository-write-readback-2026-12-29/docs/DEVELOPMENT/PROOFS/WL_ADE_REPOSITORY_WRITE_READBACK_PROOF.md); final proof update commit: `ea1c4fab3e7bfeb07072f770549233ffd5aac0bf`. This validates only the connected GitHub branch and documentation write/read-back path. It does not validate code execution, CI dispatch, tests/builds, failure injection, checkpoint recovery, protected-action pausing, device access or background autonomy. Branch intentionally remains unmerged as evidence.
+
+
+## 12. WL-0.2 WLCC core architecture update — 2026-12-29
+
+**Design direction recorded:** WLCC has exactly three primary colour-coded controls: Green — Auto Continue; Amber — Approval Sequence; Red — Possible Future Problems & Fixes. Supporting capabilities remain contextual workflows, not additional primary buttons.
+
+**Architecture refinement:** All three controls share one operating intelligence layer and canonical task/dependency/approval/evidence state. The design includes dependency-aware goal completion, interruption minimisation, ordered/batched approvals without bypassing owner gates, predictive risk analysis, proportionate verification, Minimum Necessary Complexity, measured efficiency improvement and exact checkpoint recovery/resumption.
+
+**Authority boundaries preserved:** WLCC owns operator interaction; WLDM owns task/dependency/milestone orchestration; WL Dev owns engineering rules; WLEAS owns assurance and risk controls. The design does not create competing task stores or replace these authorities.
+
+**Saved design record:** [WLCC Core Architecture](DEVELOPMENT/WLCC_CORE_ARCHITECTURE.md). The [Smart Development Menu](DEVELOPMENT/SMART_DEVELOPMENT_MENU.md) is updated to specify exactly three primary controls and link the operating behaviour.
+
+**WL-0.2 status:** In progress — core architecture specified. Actual-session workflow validation remains outstanding. A persistent in-product UI, background agent, autonomous execution infrastructure or new task engine is not claimed or implied.
+
+**No implementation, automated tests, builds, device checks, background execution or WL-0 acceptance are claimed by this documentation update.**
