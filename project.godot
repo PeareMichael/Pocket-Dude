@@ -1,0 +1,19 @@
+; World Lab: AI Sim — disposable Stage 0 feasibility prototype.
+; This branch is an experiment only; it does not select Godot as the production engine.
+
+config_version=5
+
+[application]
+config/name="World Lab: AI Sim — Stage 0 Feasibility"
+run/main_scene="res://scenes/feasibility_world.tscn"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="mobile"
+textures/default_filters/use_nearest_mipmap_filter=false
+environment/defaults/default_clear_color=Color(0.055, 0.075, 0.095, 1)
