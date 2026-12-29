@@ -79,49 +79,73 @@ The project retains ten dependency-oriented product stages, but delivery inside 
 
 ### Playable world generations — progressive product delivery
 
-World Lab is developed as a succession of **playable world generations**, not as one large world that remains unavailable until every planned feature is finished. Each generation is a genuine, usable build of the simulator. It is tested, recorded and retained as the foundation for the next generation.
+World Lab is delivered as a succession of genuine playable generations. Each generation improves the same continuing simulator, is independently usable and tested, and becomes the foundation for the next. The first two generations are the immediate priority and must reach the user's physical Android device as soon as sound engineering and verified quality permit.
 
-A generation is a meaningful improvement to the actual playable experience, not just a new version number, visual mock-up or isolated technical demo. Every generation must:
-- Launch and let the user enter a real 3D simulation world.
-- Preserve the simulation's authoritative state and established architecture.
-- Meet its own functional, usability, persistence, performance and regression checks.
-- Improve or extend the previous playable generation in clearly described ways.
-- Keep working capabilities from earlier generations unless a documented, tested change intentionally replaces them.
-- Record what is new, what remains unchanged, known limitations and evidence.
-- Be demonstrable as a usable build without waiting for the next generation.
+A generation is a real playable build, not a mock-up, isolated demo or a promise that a large stage is complete. Each named generation may contain several small releases. Deliver coherent improvements as soon as they are ready; do not wait for every feature in a generation before delivering a useful increment.
 
-**Generation progression**
+**The first ten generations**
 
-- **First Living World** — the first complete playable baseline: enter and navigate a genuine top-down 3D world, see and inspect real world entities, observe a small population of autonomous agents, use basic interactions and simulation controls, and save/reload the world. This is the first-generation playable target and is governed by the First Enterable World Acceptance Criteria.
-- **Richer World** — build on the baseline with more useful terrain, structures, objects, environmental variety, world editing and configuration. The world remains playable while creation and customisation capabilities expand.
-- **More Capable Living World** — deepen agent perception, memory, decision-making, behaviours and social/environmental interactions. Improvements must be observable and testable in the live world.
-- **Experiment-Ready World** — add controlled scenarios, saved configurations, repeatable runs, inspectable events and measurements, so users can explore and compare how worlds behave.
-- **Expanded Simulation World** — improve scale, performance, compatibility and optional advanced execution based on measured needs, while preserving the ability to enter and explore the world.
-- **Extensible World** — support governed extensions, integrations and research capabilities without compromising existing worlds, data or user control.
+- **First Steps — the earliest playable 3D world.** Launch on a target Android device; enter and navigate a genuine top-down 3D environment; see real terrain and a small set of objects; inspect basic world information; perform a simple meaningful interaction; pause/resume and control simulation speed; save and reopen a simple world. Keep the world deliberately small. Autonomous agents, world-building tools and complex ecosystems are deliberately excluded from this first target.
+- **Living World — the first autonomous life.** Preserve First Steps and add a small population of autonomous agents in the same authoritative world. Agents move, perceive nearby surroundings, make basic decisions and act. Users can inspect agents and observe behaviour. Include simple agent/environment interactions and dependable persistence.
+- **World Builder — shape the world.** Add practical tools to place, move, edit and remove supported terrain features, objects and simple structures, then save and reopen customised worlds.
+- **Richer Environment — make worlds varied.** Add useful terrain types, environmental conditions, resources and object behaviours with visible simulation effects.
+- **Smarter Agents — deepen individual intelligence.** Improve perception, memory, goals, decision-making and adaptive behaviour; make internal state and behaviour inspectable.
+- **Social Living World — introduce relationships and groups.** Add agent communication, social relationships, cooperation, competition and group behaviour where supported by clear simulation rules.
+- **Dynamic Ecosystem — connect life and environment.** Add interacting needs, resources, lifecycle and population dynamics, and emergent environmental effects.
+- **Experiment World — make behaviour testable.** Add configurable scenarios, repeatable runs, saved settings, event histories and comparable measurements.
+- **Expanded World — improve scale and capability.** Increase world/population capacity and performance against measured bottlenecks; improve compatibility, stability, recovery and data migration.
+- **Open World Lab — enable safe extension and research.** Add documented extension interfaces, governed integrations, exportable research data and responsible sharing controls.
 
-These are capability generations, not rigid calendar releases. A generation may contain several small verified updates. Do not wait for every capability in a generation if a smaller coherent improvement is ready; equally, do not call a generation playable until its own acceptance checks pass.
+These are capability descriptions, not fixed calendar releases. The product remains one continuing simulator. Preserve previous working features and supported world data unless an intentional, documented and tested migration or replacement is required.
 
-**Generation release and progression rule**
+**Acceleration rule for the first two generations**
 
-The first playable generation is reached through the Stage 1–3 foundations and the Stage 3 enterable-world acceptance gate. Later stages progressively upgrade the playable product. Stage 4–9 capabilities must not be treated as prerequisites for the first playable generation. As each later capability becomes ready, integrate it into the continuing playable world, verify compatibility and regression behaviour, and record the resulting generation improvement. Avoid parallel disposable prototypes that cannot become part of the main simulator.
+The immediate goal is to get First Steps installed and working on a physical Android device as soon as practically possible, then follow with Living World without rebuilding the foundations. Prioritise a thin vertical slice:
+- Prove the selected engine can export, install and run a representative 3D scene on the target device.
+- Implement the smallest authoritative world state and simulation step needed by the playable slice.
+- Add top-down camera navigation and touch controls.
+- Add a small real terrain area and a few inspectable objects.
+- Add one meaningful interaction, essential simulation controls, save/reopen and clear failure feedback.
+- Test on the physical device early; fix issues that block reliable use before expanding scope.
+- Once First Steps is stable, add a minimal autonomous-agent loop, visible inspection and simple environment interaction to deliver Living World.
 
-The generation names describe the intended progression, not a promise that every advanced capability will be delivered in one release or on a fixed date. Detailed scope and acceptance checks are refined before each generation increment.
+Do not delay the first playable build for advanced AI, world editing, large populations, extensive content, research tools, sophisticated physics or the complete long-term automation vision. Do not compromise genuine 3D simulation, authoritative state, data integrity or essential quality checks. Any shortcut must be explicit, reversible where possible and tested.
 
-### First enterable world target
+**Development system is an enabling workstream, not a competing product gate**
 
-The **First Living World** is the first playable generation and is delivered through the Stage 3 milestone, dependent on the foundations from Stages 0–2. It is not necessary to finish later world generations or Stages 4–9 before the user can enter and explore it.
+The World Lab development system is included in this roadmap and is developed alongside the simulator foundations. Its minimum complete operational core is required to plan and execute work safely, preserve state, manage dependencies and approvals, run bounded tests, record evidence and recover from interruption. It comprises WL Dev, WLCC, WLDM, WLEAS and the minimum integrated development workflow.
 
-The minimum first-world experience is:
-- Launch the app and enter a functioning 3D world.
-- Navigate the world using mobile-friendly controls.
-- View and inspect world entities and agents.
-- Observe multiple autonomous agents acting in the world.
-- Perform the agreed basic interactions.
+Build and verify only the minimum core needed for reliable project execution before expanding automation. Continue improving the development system alongside playable generations. Advanced integrations, broad parallel execution, predictive planning and analytics are added when actual project needs justify them. The development system must not become an excuse to postpone First Steps or Living World.
+
+**How technical stages support playable delivery**
+
+The existing technical stages remain capability workstreams, but they must be sequenced around the earliest playable outcomes rather than treated as large blocks that all need to finish first:
+- Complete minimum WL-0 readiness, including the minimum development-system core, technical decisions, build/test path and required safety/evidence controls.
+- Start normal production implementation only after the existing WL-0 readiness gate is passed.
+- Build a thin vertical slice joining world state, simulation stepping, 3D presentation, touch navigation, basic interaction and persistence. Deliver First Steps as soon as its acceptance checks pass.
+- Develop the autonomous-agent foundation as a parallel workstream only where stable interfaces permit; integrate it after First Steps to deliver Living World.
+- Continue world creation, intelligence, ecosystems, experiments, research, scaling and extensibility as upgrades to the same playable simulator.
+- Parallelise only work with stable interfaces and verified dependencies.
+
+Stages describe engineering capability. Playable generations describe what the user can actually run and experience. Neither should be confused with the other, and advanced later-stage capabilities are not prerequisites for the first two generations.
+
+### First playable world target
+
+**First Steps** is the earliest playable generation. It is delivered through the minimum compatible Stage 1 and Stage 3 increments as soon as the WL-0 readiness gate and required technical dependencies permit. It does not depend on Stage 2 autonomous-agent completion. **Living World** follows immediately, integrating the Stage 2 agent foundation into the already playable world.
+
+The minimum First Steps experience is:
+- Launch the Android application and enter a functioning, genuine top-down 3D simulation world.
+- Navigate the world using mobile-friendly touch controls.
+- View and inspect real terrain and a small set of world entities.
+- Perform at least one meaningful interaction that changes authoritative simulation state.
 - Pause, resume, step and adjust simulation speed.
-- Save and reload a world without losing its essential state.
-- See clear status and error feedback.
+- Save and reload the supported world state without loss.
+- See clear loading, status and error feedback.
+- Pass the agreed physical-device installation, usability, stability and performance checks for the target device.
 
-The earlier rough 10–14 week suggestion was made against the previous 2D assumption. **It is not a committed estimate for the newly accepted 3D direction.** Stage 0 must produce a realistic estimate after engine/device feasibility checks and a vertical-slice plan. No calendar delivery date is approved yet.
+Autonomous agents are not a prerequisite for First Steps. They are the defining new capability of Living World, the second generation. First Steps must nevertheless use the same extensible simulation architecture that Living World will extend; do not create a disposable renderer-only prototype.
+
+The earlier rough 10–14 week suggestion was made against the previous 2D assumption. **It is not a committed estimate for the 3D direction.** Stage 0 must produce a realistic estimate after engine/device feasibility checks and a vertical-slice plan. No calendar delivery date is approved yet.
 
 ## 4. Milestone and work-phase breakdown
 
@@ -508,7 +532,7 @@ Additional specialist standards (data/experiment, agent/AI, scientific evolution
 2. Complete physical-device feasibility and present the production engine decision for owner approval.
 3. Finalise architecture, system interfaces, data formats, test plan, risks and realistic estimates.
 4. Pass the WL-0 readiness gate before normal simulation implementation.
-5. Proceed through the simulation foundations to the First Living World, then improve the same playable product through successive tested world generations.
+5. Deliver First Steps as the earliest playable build, then Living World with autonomous agents, and continue improving the same simulator through the remaining named generations.
 
 ---
 *This roadmap is a planning baseline. Repository commit/read-back verification establishes that this version is saved; it does not establish implementation progress or stage acceptance.*
