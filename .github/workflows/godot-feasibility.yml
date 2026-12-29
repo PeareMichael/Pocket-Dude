@@ -47,7 +47,7 @@ jobs:
 
       - name: Install Android SDK packages
         run: |
-          sdkmanager --licenses
+          yes | sdkmanager --licenses
           sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.1.0" "ndk;29.0.14206865" "cmake;3.22.1"
 
       - name: Install Godot 4.8 Android export templates
@@ -75,7 +75,7 @@ jobs:
 
       - name: Export Android Compatibility and Mobile debug APKs
         env:
-          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: \${{ runner.temp }}/worldlab-debug.keystore
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ runner.temp }}/worldlab-debug.keystore
           GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
           GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
         run: |
