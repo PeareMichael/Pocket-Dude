@@ -96,3 +96,10 @@ WL-0.4 requires a canonical WL-0 task inventory, dependency links, status lifecy
 WLDM applies the shared [Lifecycle Handoff Contracts](LIFECYCLE_HANDOFF_CONTRACTS.md) to work moving through discovery, requirements, feasibility, design, planning, implementation, verification, build, release, operations, maintenance, retirement and feedback. Each handoff must carry stable record IDs, provenance, scope, acceptance criteria, dependencies, responsible capability, risk/approval state, evidence, unresolved items, next authorised action and recovery point.
 
 The handoff contract is a coordination interface, not a transfer of specialist authority: WL Dev governs engineering rules, WLCC operator interaction, WLEAS assurance and WLDM lifecycle/task orchestration. The contract is designed; automated validation and end-to-end operational proof remain pending under ADE-G02.
+
+
+## 12. Tool and permission register (WL-ADE / ADE-G03)
+
+WLDM must consult and maintain the [Tool, Permission, Environment and Fallback Register](TOOL_PERMISSION_ENVIRONMENT_REGISTER.md) before assigning tool-dependent work. A listed connector is not proof that the required permission is granted. Verify the exact target, permission, result and read-back for each consequential operation. If a capability is unavailable, record the blocker and use the documented safe fallback; never escalate permissions or infer local/device/background/release capabilities.
+
+The initial register is an observation of the connected environment on 2026-12-29. It must be refreshed when connections, permissions, environments or tool availability change. Operational acceptance remains pending.
