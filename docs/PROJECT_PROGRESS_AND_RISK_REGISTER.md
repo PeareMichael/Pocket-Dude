@@ -185,3 +185,6 @@ Every update must record exact branch, commit, changed files, test/build/device 
 
 
 **ADE-G03 progress:** The [Tool, Permission, Environment and Fallback Register](DEVELOPMENT/TOOL_PERMISSION_ENVIRONMENT_REGISTER.md) is documented and linked from WLDM. It records observed GitHub repository/Actions inspection and file-write capabilities, distinguishes unavailable/unverified local shell, workflow dispatch, device, background-agent and release capabilities, and defines safe fallback and permission verification. Status: **Designed — operational validation pending**.
+
+
+**ADE-G04 progress:** [Canonical Execution State and Dependency Model](DEVELOPMENT/CANONICAL_EXECUTION_STATE_AND_DEPENDENCY_MODEL.md) is documented and cross-linked from WLDM. It defines stable work-item entities, task/approval/evidence states, dependency graph semantics, authority ownership, reconciliation, prioritisation, WLCC operational views and checkpoint recovery. Status: **Designed — automated implementation and operational validation pending**. It deliberately retains repository records as the current source of truth and does not introduce a premature database or background worker.
