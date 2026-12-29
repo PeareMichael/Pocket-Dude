@@ -10,7 +10,8 @@ An open-ended, mobile-first AI simulation platform for creating, entering, obser
 - Keep authoritative simulation logic independent from rendering, camera, UI and input.
 - Build mobile-first and local-first foundations; cloud services are not mandatory for the initial local simulation.
 - Use end-state-first, progressive development: design for the long-term capability, implement only the minimum compatible current-stage slice.
-- Deliver ten successive playable world generations, with First Steps as the earliest physical-device playable build and Living World with autonomous agents immediately after.\n- The minimum WL-0 readiness and development-system core are required, but advanced automation and later-stage simulation features must not delay the first two generations.
+- Deliver ten successive playable world generations, with First Steps as the earliest physical-device playable build and Living World with autonomous agents immediately after.
+- The minimum WL-0 readiness and development-system core are required, but advanced automation and later-stage simulation features must not delay the first two generations.
 
 ## Authoritative project records
 
@@ -19,7 +20,8 @@ An open-ended, mobile-first AI simulation platform for creating, entering, obser
 - [Master Technical Architecture](docs/MASTER_TECHNICAL_ARCHITECTURE.md)
 - [Project Progress and Risk Register](docs/PROJECT_PROGRESS_AND_RISK_REGISTER.md)
 - [World Lab Development Framework and WL-0](docs/WORLD_LAB_DEVELOPMENT_FRAMEWORK.md)
-- [First Playable World Acceptance Criteria](docs/FIRST_ENTERABLE_WORLD_ACCEPTANCE.md)\n- [First Steps Playable Implementation Slice](docs/FIRST_PLAYABLE_VERTICAL_SLICE.md)
+- [First Playable World Acceptance Criteria](docs/FIRST_ENTERABLE_WORLD_ACCEPTANCE.md)
+- [First Steps Playable Implementation Slice](docs/FIRST_PLAYABLE_VERTICAL_SLICE.md)
 - [3D Engine and Android Feasibility Review](docs/STAGE_0_ENGINE_AND_ANDROID_FEASIBILITY.md)
 
 ## Development operating systems
@@ -36,6 +38,6 @@ Supporting procedures: [Autonomous workflow](docs/DEVELOPMENT/AUTONOMOUS_DEVELOP
 
 ## Current readiness
 
-WL-0 — Project Foundation & Development Readiness — is the active preparation milestone. Simulation implementation must not begin as normal production work until WL-0 exit criteria pass. Bounded feasibility experiments are allowed where they answer material technical questions.
+WL-0 — Project Foundation & Development Readiness — is the active preparation milestone. Normal production simulation implementation must not begin until WL-0 exit criteria pass. A separate `stage0/godot-feasibility-prototype` branch contains a bounded genuine 3D feasibility prototype and a successful CI run that exported Android Compatibility and Mobile debug APKs. This is feasibility evidence only: Godot is not selected as the production engine, and physical-device installation, visual/touch validation and performance remain outstanding. The prototype branch is isolated from `main`.
 
 See the [Progress and Risk Register](docs/PROJECT_PROGRESS_AND_RISK_REGISTER.md) for verified evidence, remaining prerequisites, blockers and next actions. No milestone is accepted merely because its documentation exists.
