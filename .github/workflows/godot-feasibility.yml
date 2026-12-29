@@ -32,3 +32,6 @@ jobs:
 
       - name: Run renderer-independent simulation tests
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/test_world_state.gd
+
+      - name: Smoke-test the 3D main scene
+        run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 5
