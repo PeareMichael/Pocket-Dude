@@ -233,9 +233,9 @@ Each checkpoint has its own acceptance evidence. If an essential capability is u
 
 **Testing and gate:** test each model and state transition as soon as implemented; test spatial calculations and movement independently of rendering; test simulation pause/step/time behaviour; test save/load round trips, invalid data and recovery; run integration tests across world, spatial and persistence systems; capture device performance baseline. Stage 1 acceptance requires a world that can be created, advanced, saved, loaded and inspected with core logic running without the renderer.
 
-### Stage 2 — Living world and autonomous agents
+### Stage 2 — Living world and autonomous agents (Second-generation capability foundation)
 
-**Purpose:** Introduce entities that perceive conditions, make decisions and act independently within the world.
+**Purpose:** Build the autonomous-agent capability for the Living World, the second playable generation. This stage is not a prerequisite for First Steps. After Stage 1 world-state interfaces are stable, agent foundations may be developed alongside the First Steps presentation work where dependencies permit; integrate them into the accepted playable baseline afterwards.
 
 **Incremental usable deliverables**
 - **D2-A — First autonomous agent:** one agent has identity, lifecycle, perception and a validated action loop in the real simulation.
@@ -252,7 +252,7 @@ Each checkpoint has its own acceptance evidence. If an essential capability is u
 - **S2.6 — Multi-agent and resource interactions:** support multiple agents, basic resources and agent-to-agent/world interactions.
 - **S2.7 — Event records and configuration:** make actions/outcomes inspectable and expose basic agent parameters.
 
-**Testing and gate:** test agent lifecycle and each perception/action interface independently; use controlled scenarios to test decision rules; test multiple agents, boundaries, invalid actions and population updates; verify event records against actual state changes; test that agent behaviour does not depend on rendering; measure agent CPU/memory costs. Stage 2 acceptance requires multiple agents to coexist, perceive relevant state, act within permitted rules and produce inspectable outcomes.
+**Testing and gate:** test agent lifecycle and each perception/action interface independently; use controlled scenarios to test decision rules; test multiple agents, boundaries, invalid actions and population updates; verify event records against actual state changes; test that agent behaviour does not depend on rendering; measure agent CPU/memory costs. Stage 2 acceptance requires multiple agents to coexist, perceive relevant state, act within permitted rules and produce inspectable outcomes. This acceptance establishes the agent capability for Living World; it does not delay or gate First Steps.
 
 ### Stage 3 — Interactive simulator experience: first enterable world
 
@@ -261,18 +261,18 @@ Each checkpoint has its own acceptance evidence. If an essential capability is u
 **Incremental usable deliverables**
 - **D3-A — Visible 3D world preview:** render the actual Stage 1 world state; this is a visual preview, not yet the first playable world.
 - **D3-B — Navigable world:** mobile-friendly camera and touch navigation, with entity inspection.
-- **D3-C — Interactive living world:** connect real Stage 2 agents, basic user interactions and simulation controls.
-- **D3-D — First enterable-world candidate:** save/load, pause/resume/step/speed and clear status/error feedback work together.
-- **D3-E — First enterable-world release checkpoint:** stabilised, regression-tested build meeting the complete first-world acceptance criteria. Only D3-E satisfies the Stage 3 first-enterable-world target.
+- **D3-C — Interactive world:** connect basic user interactions and simulation controls to the real Stage 1 world; autonomous agents are not required for this checkpoint.
+- **D3-D — First Steps candidate:** save/load, pause/resume/step/speed and clear status/error feedback work together in the small playable world.
+- **D3-E — First Steps release checkpoint:** stabilised, regression-tested build meeting the First Steps acceptance criteria, including physical-device validation. Only D3-E satisfies the earliest playable-generation target. Living World follows by integrating the Stage 2 agent capability.
 
 **Work phases and milestones**
 - **S3.1 — Mobile application shell:** launch flow, world loading, basic navigation and error/status surfaces.
-- **S3.2 — Top-down 3D presentation:** render the authoritative world through the selected 3D engine; display terrain, objects, buildings and agents.
+- **S3.2 — Top-down 3D presentation:** render the authoritative world through the selected 3D engine; display terrain, objects and simple structures. Agent presentation is added for Living World.
 - **S3.3 — Camera and navigation:** implement top-down camera, zoom, rotation and touch-friendly movement/navigation.
 - **S3.4 — User presence and selection:** implement a controllable avatar or other user presence if confirmed by the Stage 0 interaction design; select and inspect entities.
-- **S3.5 — Basic interaction:** interact with agreed objects and agents through validated simulation actions.
+- **S3.5 — Basic interaction:** interact with agreed world objects through validated simulation actions. Agent interaction is added for Living World.
 - **S3.6 — Simulation controls:** pause, resume, single-step and speed controls with clear status.
-- **S3.7 — First enterable-world candidate:** combine the 3D presentation, simulation core and autonomous agents into a playable test build.
+- **S3.7 — First enterable-world candidate:** combine the 3D presentation, Stage 1 simulation core, navigation, object interaction, persistence and simulation controls into a playable test build.
 - **S3.8 — Stabilisation and acceptance:** fix defects, retest and record the first-world evidence pack.
 
 **Testing and gate:** test renderer-to-simulation state consistency; camera controls, touch input and selection; inspect entity/agent information; test interactions and simulation controls; verify the world remains correct at different rendering frame rates; test save/reload; conduct manual usability and performance checks on target devices; run full regression after fixes. **Stage 3 acceptance is the first point at which the user can enter and explore the 3D simulation world.** A prototype that merely renders a scene without the real simulation and agent systems does not satisfy this milestone.
