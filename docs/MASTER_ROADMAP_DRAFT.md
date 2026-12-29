@@ -1,0 +1,378 @@
+# World Lab: AI Sim — Master Roadmap, Milestones and Delivery Timeline
+
+**Repository:** `PeareMichael/Pocket-Dude`  
+**Branch:** `main`  
+**Document status:** Planning baseline recorded; implementation has not started or been verified by this document.  
+**Product direction:** Genuine top-down 3D simulation from the beginning.  
+**Timeline basis:** Dependency-ordered delivery sequence. Calendar dates and duration estimates remain provisional until Stage 0 evaluates the engine, target devices, team capacity and technical risks.
+
+## 1. Purpose and guiding principle
+
+World Lab: AI Sim is an interactive, expandable simulation environment for creating and exploring living digital worlds populated by autonomous intelligent agents.
+
+The simulator is the product. The initial experience should be visual, accessible, mobile-first and engaging, while the underlying systems support increasingly sophisticated simulations, controlled experiments and, over time, responsible scientific research.
+
+Build a capable interactive simulator first. Keep world systems, agents, rules, data and experiments extensible, measurable and reusable. Scientific capabilities should grow from these foundations rather than requiring the platform to be rebuilt.
+
+This is not a commitment to implement every advanced scientific capability in the first release.
+
+## 2. Accepted product and architecture decisions
+
+### 2.1 Initial visual direction — top-down 3D
+
+**Accepted direction:** Build a genuine 3D simulation viewed initially through a top-down camera. Do not build the simulation as a 2D world with 3D-looking artwork, and do not plan a later 2D-to-3D conversion.
+
+The initial 3D experience is expected to include:
+- 3D terrain and environment geometry.
+- 3D buildings, objects and world elements.
+- Spatial positions, movement, collision/interaction rules and agent perception appropriate to the chosen simulation model.
+- A mobile-friendly top-down camera, with practical zoom and rotation controls.
+- A user-controlled presence/avatar if confirmed by the interaction design.
+- Autonomous agents that act within the same authoritative simulation world.
+
+The specific engine, renderer, physics approach and device-performance strategy are **Stage 0 decisions**, not assumed here.
+
+### 2.2 Separation of simulation and presentation
+
+Keep authoritative simulation state and rules independent of rendering, UI, input and camera presentation. The simulation must be capable of running without the interactive renderer when needed. Rendering frame rate must not determine simulation correctness.
+
+### 2.3 Future viewpoint flexibility
+
+Use clear interfaces between world state, spatial simulation, agent systems, input and rendering. This should make future camera modes or alternative presentations possible without rebuilding the simulation core. Additional viewpoints are future capability, not a requirement for the first playable milestone.
+
+### 2.4 Other guiding principles
+
+- Simulator-first; not a conventional game-first project.
+- Mobile-first usability and measured device performance.
+- Modular evolution and documented interfaces.
+- Scientific integrity: distinguish simulation events, agent-reported beliefs, derived measurements and researcher interpretations.
+- Reproducibility where possible: record configurations, versions, inputs and random seeds; document nondeterminism honestly.
+- Portability and user control through documented, versioned data formats and export paths.
+- Incremental delivery: every stage produces testable evidence.
+- Security, privacy, resilience and recovery from the beginning.
+- Evidence-based completion; code written alone does not make a milestone complete.
+
+## 3. Master project timeline
+
+The project is organised into ten dependency-oriented stages. Work may overlap only when interfaces and dependencies are stable. Stage gates must not be bypassed.
+
+| Stage | Workstream | Main delivery outcome |
+|---|---|---|
+| 0 | Specification, architecture and baseline | Agreed scope, 3D technical direction, architecture, test strategy and repository baseline |
+| 1 | Core simulation foundation | A real 3D-capable world state that advances, saves, loads and can be tested without the renderer |
+| 2 | Living world and autonomous agents | Multiple agents perceive, decide and act in the world |
+| 3 | Interactive simulator experience | **First enterable, navigable and testable top-down 3D simulation world** |
+| 4 | World creation and customisation | Users create, edit, configure, save and import/export worlds |
+| 5 | Advanced artificial life and intelligence | Pluggable and comparable agent approaches; expanded behaviours and populations |
+| 6 | Experimentation laboratory | Defined, repeatable and inspectable experiment runs |
+| 7 | Scientific research capabilities | Responsible measurements, analysis, validation and traceable reports |
+| 8 | Advanced and scalable simulation platform | Measured performance improvements and optional advanced execution modes |
+| 9 | Open research and extension ecosystem | Documented, permissioned extension and research ecosystem |
+
+### First enterable world target
+
+The first user-enterable world is the **Stage 3 milestone**, dependent on the foundations from Stages 0–2. It is not necessary to finish Stages 4–9 before the user can enter and explore the first world.
+
+The minimum first-world experience is:
+- Launch the app and enter a functioning 3D world.
+- Navigate the world using mobile-friendly controls.
+- View and inspect world entities and agents.
+- Observe multiple autonomous agents acting in the world.
+- Perform the agreed basic interactions.
+- Pause, resume, step and adjust simulation speed.
+- Save and reload a world without losing its essential state.
+- See clear status and error feedback.
+
+The earlier rough 10–14 week suggestion was made against the previous 2D assumption. **It is not a committed estimate for the newly accepted 3D direction.** Stage 0 must produce a realistic estimate after engine/device feasibility checks and a vertical-slice plan. No calendar delivery date is approved yet.
+
+## 4. Milestone and work-phase breakdown
+
+Each milestone is a deliverable checkpoint, not simply a time period. A milestone moves through: **Planned → In progress → Implemented → Tested → Verified → Accepted**. Use Blocked, Deferred or Superseded where appropriate. Do not mark a milestone accepted without evidence.
+
+### Stage 0 — Specification, architecture and project baseline
+
+**Purpose:** Establish product scope, technical direction, interfaces, delivery plan and evidence rules before implementation.
+
+**Work phases and milestones**
+- **S0.1 — Repository and decision recovery:** inspect the repository, identify existing files and branches, recover project decisions, identify gaps and contradictions.
+- **S0.2 — Product scope and first-world definition:** document initial user journey, mobile-first constraints, initial release scope, non-goals and the Stage 3 enterable-world acceptance target.
+- **S0.3 — 3D feasibility and technology evaluation:** compare suitable 3D engine/rendering options against mobile support, performance, licensing, export/build workflow, development environment and long-term portability. Select only after evidence.
+- **S0.4 — Architecture baseline:** document simulation core, spatial/world model, agent runtime, persistence, rendering, camera, input, UI and diagnostics boundaries and interfaces.
+- **S0.5 — Data and future-proofing baseline:** define versioned world/entity/agent formats, migrations, save/load, portability and extension boundaries.
+- **S0.6 — Test and delivery strategy:** define component, integration, acceptance, regression, performance, compatibility, security and manual device test methods.
+- **S0.7 — Risk and roadmap baseline:** record dependencies, technical risks, assumptions, milestone acceptance criteria, decision log and progress tracker.
+
+**Testing and gate:** review requirements for consistency; validate the chosen engine with a small technical feasibility prototype or documented evidence; test build/export on the intended device class where possible; review architecture boundaries and testability. Stage 0 is accepted only when decisions, risks, interfaces, scope and test criteria are recorded and read-back verified.
+
+### Stage 1 — Core simulation foundation
+
+**Purpose:** Build the smallest robust simulation core capable of representing and advancing a persistent world independently of its visual presentation.
+
+**Work phases and milestones**
+- **S1.1 — World and entity model:** world identity, coordinate/spatial representation, entity identity, transforms and state.
+- **S1.2 — Simulation lifecycle:** clock, tick/update/event model, start/stop/step and deterministic ordering where supported.
+- **S1.3 — Spatial rules:** initial movement, boundaries, collision or overlap policy and interaction resolution appropriate to the chosen engine.
+- **S1.4 — Environment and object model:** basic 3D terrain/environment and object data, kept separate from visual assets where practical.
+- **S1.5 — Persistence:** versioned save/load, snapshots, validation and recovery.
+- **S1.6 — Diagnostics and baseline performance:** logging, error handling, profiling and initial CPU/memory/storage/battery measurements.
+
+**Testing and gate:** test each model and state transition as soon as implemented; test spatial calculations and movement independently of rendering; test simulation pause/step/time behaviour; test save/load round trips, invalid data and recovery; run integration tests across world, spatial and persistence systems; capture device performance baseline. Stage 1 acceptance requires a world that can be created, advanced, saved, loaded and inspected with core logic running without the renderer.
+
+### Stage 2 — Living world and autonomous agents
+
+**Purpose:** Introduce entities that perceive conditions, make decisions and act independently within the world.
+
+**Work phases and milestones**
+- **S2.1 — Agent identity and lifecycle:** spawn, initialise, update, deactivate and remove agents.
+- **S2.2 — Perception:** define what an agent can sense and how observations are produced from authoritative world state.
+- **S2.3 — Action and interaction:** define permitted actions, validation, action resolution and outcomes.
+- **S2.4 — Behaviour baseline:** implement initial needs/internal state and a modest rule-based or utility-based decision baseline.
+- **S2.5 — Memory baseline:** record relevant agent experience/state with defined persistence boundaries.
+- **S2.6 — Multi-agent and resource interactions:** support multiple agents, basic resources and agent-to-agent/world interactions.
+- **S2.7 — Event records and configuration:** make actions/outcomes inspectable and expose basic agent parameters.
+
+**Testing and gate:** test agent lifecycle and each perception/action interface independently; use controlled scenarios to test decision rules; test multiple agents, boundaries, invalid actions and population updates; verify event records against actual state changes; test that agent behaviour does not depend on rendering; measure agent CPU/memory costs. Stage 2 acceptance requires multiple agents to coexist, perceive relevant state, act within permitted rules and produce inspectable outcomes.
+
+### Stage 3 — Interactive simulator experience: first enterable world
+
+**Purpose:** Make the real simulation understandable and engaging for people to enter and explore.
+
+**Work phases and milestones**
+- **S3.1 — Mobile application shell:** launch flow, world loading, basic navigation and error/status surfaces.
+- **S3.2 — Top-down 3D presentation:** render the authoritative world through the selected 3D engine; display terrain, objects, buildings and agents.
+- **S3.3 — Camera and navigation:** implement top-down camera, zoom, rotation and touch-friendly movement/navigation.
+- **S3.4 — User presence and selection:** implement a controllable avatar or other user presence if confirmed by the Stage 0 interaction design; select and inspect entities.
+- **S3.5 — Basic interaction:** interact with agreed objects and agents through validated simulation actions.
+- **S3.6 — Simulation controls:** pause, resume, single-step and speed controls with clear status.
+- **S3.7 — First enterable-world candidate:** combine the 3D presentation, simulation core and autonomous agents into a playable test build.
+- **S3.8 — Stabilisation and acceptance:** fix defects, retest and record the first-world evidence pack.
+
+**Testing and gate:** test renderer-to-simulation state consistency; camera controls, touch input and selection; inspect entity/agent information; test interactions and simulation controls; verify the world remains correct at different rendering frame rates; test save/reload; conduct manual usability and performance checks on target devices; run full regression after fixes. **Stage 3 acceptance is the first point at which the user can enter and explore the 3D simulation world.** A prototype that merely renders a scene without the real simulation and agent systems does not satisfy this milestone.
+
+### Stage 4 — World creation and customisation
+
+**Work phases and milestones**
+- **S4.1 — World editor foundation:** create/edit mode and safe separation from live simulation.
+- **S4.2 — Terrain and environment editing:** place or modify terrain and environmental features.
+- **S4.3 — Object and structure placement:** add, move, configure and remove world objects/buildings.
+- **S4.4 — Rules and starting conditions:** configure world rules, initial resources and starting state.
+- **S4.5 — Agent configuration:** create and configure agent types and starting populations.
+- **S4.6 — Templates and presets:** reusable, versioned world templates.
+- **S4.7 — Validation and assisted generation:** validate worlds; natural-language generation may propose configurations with preview and user confirmation before applying.
+- **S4.8 — Import/export and migration:** portable world packages and documented format migrations.
+
+**Testing and gate:** test each editor operation and undo/validation behaviour; test invalid configurations; round-trip export/import; test migration from prior supported versions; verify generated suggestions are not applied without confirmation. Acceptance requires users to create and modify worlds without source edits and preserve them through documented formats.
+
+### Stage 5 — Advanced artificial life and intelligence
+
+**Work phases and milestones**
+- **S5.1 — Pluggable agent intelligence interface.**
+- **S5.2 — Additional behaviour approaches:** introduce behaviour trees, utility-based and other approaches incrementally.
+- **S5.3 — Expanded memory and learning capabilities.**
+- **S5.4 — Population variation, reproduction and inheritance models where appropriate.**
+- **S5.5 — Communication, social interaction, cooperation and competition.**
+- **S5.6 — Optional model/provider adapters and comparison tools.**
+- **S5.7 — Safety, resource limits and model-specific limitations.**
+
+**Testing and gate:** test each agent implementation against shared interface conformance tests; compare at least two distinct approaches under controlled equivalent conditions; measure resource usage; test provider failure, latency, costs and nondeterminism where external models are used; verify safety boundaries. Acceptance requires measured, documented behaviour rather than unsupported claims of learning or evolution.
+
+### Stage 6 — Experimentation laboratory
+
+**Work phases and milestones**
+- **S6.1 — Experiment definitions:** research question, hypothesis and configuration record.
+- **S6.2 — Variables and controls:** independent, dependent and controlled variables.
+- **S6.3 — Trial execution:** repeat trials, batch runs, seed/configuration capture.
+- **S6.4 — Observation and measurement capture:** event and time-series records.
+- **S6.5 — Checkpoints, branching and replay:** implement only where supported by the simulation model.
+- **S6.6 — Comparison and export:** compare worlds/configurations and export experiment packages with provenance.
+
+**Testing and gate:** test experiment definition validation; verify configuration/seed/version capture; compare repeated runs and document nondeterminism; test interrupted runs and export completeness; ensure results trace to their source run. Acceptance requires experiments to be defined, run, saved, inspected and exported with essential metadata.
+
+### Stage 7 — Scientific research capabilities
+
+**Work phases and milestones**
+- **S7.1 — Measurement and units:** documented measurement definitions and units.
+- **S7.2 — Data quality and provenance:** quality checks and source traceability.
+- **S7.3 — Analysis:** descriptive statistics and appropriate visual analysis.
+- **S7.4 — Uncertainty and validation:** uncertainty reporting, calibration and reference-data validation where available.
+- **S7.5 — Research reporting:** methods, assumptions, results and limitations.
+- **S7.6 — Dataset interoperability and reproducibility assessment.**
+
+**Testing and gate:** test calculations against known fixtures; validate units and data lineage; review statistical methods for the research question; test report traceability; verify uncertainty and limitations are communicated. Acceptance must not imply simulated findings prove real-world facts.
+
+### Stage 8 — Advanced and scalable simulation platform
+
+**Work phases and milestones**
+- **S8.1 — Profile and prioritise bottlenecks.**
+- **S8.2 — Optimise measured hotspots and introduce fidelity levels where appropriate.**
+- **S8.3 — Multi-scale and parallel execution where safe and useful.**
+- **S8.4 — Optional GPU acceleration only when justified by measurements.**
+- **S8.5 — Headless/server and long-running simulation modes.**
+- **S8.6 — Resource scheduling, observability, interruption recovery and graceful hardware fallback.**
+- **S8.7 — Compatibility and scale verification.**
+
+**Testing and gate:** compare against recorded performance baselines; stress-test resource limits and recovery; verify headless execution without renderer; compare parallel results for correctness; test supported hardware configurations. Distributed execution is not a prerequisite unless profiling and use cases justify it.
+
+### Stage 9 — Open research and extension ecosystem
+
+**Work phases and milestones**
+- **S9.1 — Extension/plugin interface and SDK.**
+- **S9.2 — Versioned public APIs and conformance suite.**
+- **S9.3 — Sandboxed execution, permissions and resource limits.**
+- **S9.4 — Scientific module, model and data integration interfaces.**
+- **S9.5 — Sharing, discovery, provenance and trust information.**
+- **S9.6 — Compatibility, governance and deprecation process.**
+
+**Testing and gate:** build a reference external extension; run API conformance tests; test permission boundaries, isolation and resource limits; inspect provenance and compatibility; verify import/export. Acceptance requires a third-party developer to build and test an extension within enforced security boundaries.
+
+## 5. Continuous testing and retesting schedule
+
+Testing is continuous. It does not wait until a stage is nearly finished.
+
+For **every component or feature**:
+1. Define expected behaviour and acceptance checks before or alongside implementation.
+2. Build the smallest component.
+3. Run component/unit tests immediately.
+4. Record the result and any defect.
+5. Fix defects and rerun the failed tests.
+6. Run relevant regression tests to ensure the fix did not break earlier behaviour.
+7. Integrate with dependent components only when component checks are stable.
+8. Run integration tests across the connected systems.
+9. Run manual/device checks when touch, rendering, usability or hardware behaviour cannot be adequately automated.
+10. Run stage acceptance tests and record evidence before requesting stage acceptance.
+
+### Required test layers
+
+| Test layer | When it runs | What it proves |
+|---|---|---|
+| Design/acceptance review | Before implementation and when requirements change | Requirements are testable and the expected result is clear |
+| Component/unit test | Immediately after each component is built or changed | Individual logic and boundaries behave correctly |
+| Integration test | As soon as connected components are available; repeated after integration changes | Interfaces and data flows work together |
+| Simulation correctness test | Every relevant simulation/world/agent change | Simulation outcomes do not depend on rendering frame rate and follow defined rules |
+| Persistence/data test | Whenever formats, saves, loads or migrations change | Data integrity, compatibility and recovery |
+| UI/device/manual test | At each usable UI increment and on candidate builds | Touch controls, camera, readability, usability and device behaviour |
+| Performance test | Establish baseline in Stage 1; repeat after major features and optimisations | CPU, memory, storage, battery and frame/simulation performance remain within measured budgets |
+| Security/privacy test | At design review and whenever permissions, extensions, integrations or data handling change | User data and simulation integrity are protected |
+| Regression test | After every defect fix and before milestone/stage acceptance | Previously working behaviour remains intact |
+| Acceptance test | At each milestone and stage gate | The deliverable meets its stated acceptance criteria |
+
+### Defect workflow
+
+Record each defect with: identifier, affected milestone, reproduction steps, expected result, actual result, severity, evidence, fix reference and retest result. A defect is not closed merely because code changed: the reproduction must be retested and relevant regression checks must pass.
+
+### Evidence required
+
+For each milestone retain, as applicable:
+- Commit or change reference.
+- Test command/procedure and environment/device.
+- Pass/fail result.
+- Screenshots, short recordings, logs or test output where useful.
+- Known defects and limitations.
+- Performance measurements and comparison baseline.
+- Acceptance decision and reviewer.
+
+## 6. Cross-cutting requirements
+
+These apply throughout all stages:
+- **Data and compatibility:** version world, entity, agent, model and experiment formats; define migrations/deprecation; preserve user data; provide export paths.
+- **Scientific integrity:** distinguish observations, derived metrics and interpretations; record assumptions, parameters, provenance and limitations; validate before real-world applicability claims.
+- **Reliability:** test save/load, recovery and corrupted-data handling; use snapshots/backups appropriate to data value; prevent silent data loss.
+- **Security and privacy:** least privilege, extension isolation, credential protection, user export/deletion controls and clear sharing boundaries.
+- **Performance:** measurable CPU, memory, storage, battery and network budgets for supported device classes; profile before optimising; graceful fallback; no mandatory cloud for the initial local experience.
+- **Accessibility and usability:** approachable controls, progressive disclosure, readable information and accessible interaction.
+- **Governance:** architecture decision records, risks, dependencies, acceptance evidence and clear separation of proposed, approved, implemented, tested, verified and accepted states.
+
+## 7. Future capability areas
+
+Candidate expansion areas, not initial-release commitments:
+- Biology and organism modelling.
+- Ecology and environmental systems.
+- Psychology and cognition.
+- Sociology and group behaviour.
+- Economics and resource systems.
+- Physics and physical modelling.
+- Chemistry and reaction systems.
+- Mathematics and complex systems.
+- Computer science and distributed systems.
+- Artificial intelligence and learning research.
+- Digital-twin-style representations using real-world data.
+- AI-assisted research planning and analysis.
+
+Each discipline requires its own assumptions, units, validation methods, domain standards and limitations. A generic world mechanic is not automatically a validated scientific model.
+
+## 8. Stage gates and definition of done
+
+A stage is not complete merely because code has been written. Every stage must satisfy:
+1. Deliverables are implemented or explicitly deferred.
+2. Functional acceptance criteria are demonstrated.
+3. Relevant automated tests pass.
+4. Manual checks are recorded where automation is insufficient.
+5. Performance and compatibility implications are assessed.
+6. Security and data-integrity implications are assessed.
+7. Documentation is updated.
+8. Known limitations and remaining risks are recorded.
+9. Evidence is linked from the progress tracker.
+10. Status changes only after evidence is reviewed.
+
+Status vocabulary: Proposed, Planned, In progress, Blocked, Implemented, Tested, Verified, Accepted, Deferred, Superseded. Do not use “complete” as a substitute for tested, verified or accepted.
+
+## 9. Initial project guardrails
+
+- The first product experience is an interactive top-down **3D** simulator, not a conventional game or full research suite.
+- Build a small but real simulation core before adding broad complexity.
+- Do not require cloud services for basic local simulation.
+- Do not tie simulation correctness to rendering frame rate.
+- Do not make one AI model or provider mandatory.
+- Do not claim scientific validity without domain-specific validation.
+- Do not introduce distributed computing before profiling demonstrates a need.
+- Do not implement every scientific discipline in the initial release.
+- Preserve world and experiment data through documented migrations.
+- Treat generated configurations as proposals until validated and explicitly applied.
+- Keep future capabilities visible without making them blockers for the first enterable world.
+
+## 10. Recommended supporting project records
+
+As Stage 0 establishes the repository structure, maintain consistent records for:
+- Master specification.
+- Master architecture.
+- Future-proofing and compatibility standard.
+- Scientific evolution standard.
+- Acceptance criteria and test strategy.
+- Data and experiment standard.
+- AI and agent standard.
+- Security and reliability.
+- Future capabilities register.
+- Decision log.
+- Risk register.
+- Progress tracker.
+
+The master specification remains authoritative for product intent. Supporting documents elaborate it and must not silently redefine it.
+
+## 11. Current status and next actions
+
+**Recorded in this roadmap:**
+- Project identity: World Lab: AI Sim.
+- Repository home: Pocket-Dude.
+- Accepted direction: genuine top-down 3D from the beginning.
+- First enterable-world target: Stage 3, after the Stage 0–2 foundations.
+- Continuous component, integration, acceptance, regression and device testing throughout delivery.
+- Full ten-stage work-phase and milestone sequence.
+
+**Not claimed by this roadmap:**
+- No software implementation or playable world is claimed.
+- No milestone or stage is claimed implemented, tested, verified or accepted.
+- No engine has yet been selected by this document.
+- No calendar delivery date is committed.
+- No 10–14 week estimate is carried forward as a 3D commitment.
+
+**Next actions:**
+1. Inspect and document the repository baseline and current branch.
+2. Recover any other World Lab decisions and existing project materials.
+3. Complete Stage 0 product scope and first-world user journey.
+4. Evaluate 3D engine and mobile device feasibility with evidence.
+5. Finalise architecture, data formats, test plan, risks and realistic estimates.
+6. Establish Stage 0 acceptance evidence before implementation.
+7. Proceed through Stage 1, Stage 2 and Stage 3 to the first enterable 3D world, testing each component as it is built.
+
+---
+*This roadmap is a planning baseline. Repository commit/read-back verification establishes that this version is saved; it does not establish implementation progress or stage acceptance.*
