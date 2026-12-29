@@ -96,7 +96,7 @@ Each milestone is a deliverable checkpoint, not simply a time period. A mileston
 **Work phases and milestones**
 - **S0.1 — Repository and decision recovery:** inspect the repository, identify existing files and branches, recover project decisions, identify gaps and contradictions.
 - **S0.2 — Product scope and first-world definition:** document initial user journey, mobile-first constraints, initial release scope, non-goals and the Stage 3 enterable-world acceptance target.
-- **S0.3 — 3D feasibility and technology evaluation:** compare suitable 3D engine/rendering options against mobile support, performance, licensing, export/build workflow, development environment and long-term portability. Select only after evidence.
+- **S0.3 — 3D feasibility and technology evaluation:** compare suitable 3D engine/rendering options against mobile support, performance, licensing, export/build workflow, development environment and long-term portability. The [Stage 0 Engine and Android Feasibility Review](STAGE_0_ENGINE_AND_ANDROID_FEASIBILITY.md) records the initial Godot/Unity/Unreal comparison and bounded prototype plan. No engine is selected; final selection requires prototype/device evidence and owner approval where material.
 - **S0.4 — Architecture baseline:** document simulation core, spatial/world model, agent runtime, persistence, rendering, camera, input, UI and diagnostics boundaries and interfaces.
 - **S0.5 — Data and future-proofing baseline:** define versioned world/entity/agent formats, migrations, save/load, portability and extension boundaries.
 - **S0.6 — Test and delivery strategy:** define component, integration, acceptance, regression, performance, compatibility, security and manual device test methods.
@@ -337,6 +337,7 @@ The Stage 0 master records now established alongside this roadmap are:
 - [Master Technical Architecture](MASTER_TECHNICAL_ARCHITECTURE.md) — logical subsystem boundaries and Stage 0 technology-selection criteria; no engine is preselected.
 - [First Enterable World Acceptance Criteria](FIRST_ENTERABLE_WORLD_ACCEPTANCE.md) — testable Stage 3 outcome and evidence requirements.
 - [Project Progress and Risk Register](PROJECT_PROGRESS_AND_RISK_REGISTER.md) — active Stage 0 tasks, repository baseline, risks, pending decisions and evidence ledger.
+- [3D Engine and Android Feasibility Review](STAGE_0_ENGINE_AND_ANDROID_FEASIBILITY.md) — candidate comparison, Xperia L3 renderer implications and bounded prototype plan.
 - [Technical Decision Log](DEVELOPMENT/TECHNICAL_DECISION_LOG.md) — accepted decisions and material technical trade-offs.
 - [Development standards](DEVELOPMENT/) — execution, testing, approvals, recovery and efficiency rules.
 
