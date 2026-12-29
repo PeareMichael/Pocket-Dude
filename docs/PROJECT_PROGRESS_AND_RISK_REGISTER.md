@@ -252,3 +252,28 @@ Reviewed against:
 **Result:** All three conversational control workflows passed this bounded exercise. WL-0.2 remains **In progress** because its broader acceptance evidence and any future UI implementation evidence are not complete. WL-0 remains **In progress**; no milestone acceptance or permission to begin gated simulation implementation is implied.
 
 **Next authorised action:** continue WL-0 evidence work from the canonical dependency-ready task inventory. Keep any persistent WLCC UI, background execution or autonomous engine as separately scoped work with its own implementation and acceptance evidence.
+
+
+## 15. WL-0.15 bounded proof extension — 2026-12-29
+
+**Proof branch:** `wl-ade/proof-repository-write-readback-2026-12-29` (intentionally unmerged).  
+**Checkpoint:** `22bbed5c0a80d80e27e261e7ea5c991c8666030f`.  
+**Latest proof extension:** `878d9132712f2096862d5b769dbf9d4c52c87933`.
+
+**Additional evidence recorded:**
+- The exact checkpoint commit was retrieved and the proof requirement and invalid dependency fixtures were read back from that historical commit.
+- The orphaned dependency endpoint was manually detected and the invalid fixture retained as historical evidence.
+- A corrected predecessor/successor relationship was recorded separately.
+- A hypothetical public-release action was represented as Pending and not executed; safe independent documentation work remained the only permitted action.
+- The new recovery/approval fixture was read back and its commit diff confirmed that only that fixture file changed.
+
+**Evidence classification:** repository operations and checkpoint retrieval executed; invalid-dependency detection/correction manually reviewed; protected-action pause represented as a simulated Pending approval. No automated validator, live task-state engine, live approval integration or automated checkpoint restore was exercised.
+
+**ADE-G02:** Lifecycle handoff design remains **Designed**; full operational validation is still pending.  
+**ADE-G03:** Tool/permission register is **Partially evidenced**. GitHub read/write/read-back is verified, but the full acceptance criteria remain open because no CI run or owner-operated CI fallback was executed and no project-specific local runner was established.  
+**ADE-G04:** Canonical execution-state model remains **Designed**; automated implementation and operational validation are pending.  
+**ADE-G06:** Bounded proof is **Partially evidenced**. Repository write/read-back, manual failure detection, correction record, checkpoint retrieval and simulated approval-pending record are evidenced. Automated validation and full lifecycle proof remain incomplete.
+
+**Limitations:** no code tests, automated schema/graph validation, CI, builds, device checks, release, deployment or merge were performed. The proof branch remains separate from `main`.
+
+**Next authorised action:** establish a minimal reproducible validation runner and automated checks for required handoff fields and dependency endpoints, in a separate bounded implementation increment. Keep production simulation source, existing workflows, secrets, release/deployment and protected actions outside that increment unless separately authorised. WL-0.15 and WL-0 remain In progress; no readiness or acceptance claim is made.
