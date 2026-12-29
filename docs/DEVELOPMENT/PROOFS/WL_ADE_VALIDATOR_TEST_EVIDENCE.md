@@ -71,3 +71,23 @@ The three executable proof inputs were reconstructed in a fresh isolated tempora
 **Observed result:** 5 unit tests passed, 0 failed; sample CLI validator returned `PASS: WL-ADE handoff schema and dependency graph are valid`.
 
 **Evidence classification:** This verifies execution of byte-for-byte copies matching the exact committed Git blobs in an isolated workspace. It is stronger than re-testing a manually altered approximation, but it is still **not** a fresh Git checkout or a repository-native runner/CI execution. Keep that distinction explicit. The proof branch remains unmerged; no production orchestration, task-state synchronisation, live approval enforcement or automatic checkpoint restoration is established.
+
+
+## 5. Expanded schema and dependency validation — 2026-12-29
+
+**Implementation:** Strengthened the proof-only validator to enforce non-empty string fields, typed string arrays, supported task lifecycle statuses, supported dependency relationship types, unique handoff/task/dependency identifiers, valid dependency endpoints, blocking-cycle detection and strict integer schema-version validation.
+
+**Updated committed file blob SHAs:**
+- Validator: `7934901a66ac7a58462fb2ca5caeb50456988c77`.
+- Tests: `27bc6e9d372b020661f4327761620e19bb381747`.
+- Sample fixture remains: `eba84f21c4efac85c77aab77036a11f6ab257365`.
+
+**Exact-content verification:** The local validator and test files were reconstructed in an isolated temporary workspace and their calculated Git blob SHA-1 values matched the exact committed SHAs above. The fixture also remains byte-for-byte matched to its committed blob.
+
+**Environment and commands:** Python 3.13.5; isolated temporary workspace; no repository checkout or CI runner.
+- `python -m unittest discover -s docs/DEVELOPMENT/PROOFS/tests -p 'test_*.py' -v`
+- `python docs/DEVELOPMENT/PROOFS/tools/wl_ade_validate.py docs/DEVELOPMENT/PROOFS/fixtures/WL_ADE_VALIDATION_SAMPLE.json`
+
+**Result:** 12 tests passed, 0 failed. CLI sample returned `PASS: WL-ADE handoff schema and dependency graph are valid`.
+
+**Limits:** This is still proof-only validation of a supplied record. It does not select or execute tasks, synchronise GitHub state, enforce live approvals, restore checkpoints, dispatch CI, build the simulator or provide background autonomy. Fresh Git checkout/repository-native execution and the complete WL-0.15 operating loop remain outstanding. The branch remains unmerged.
