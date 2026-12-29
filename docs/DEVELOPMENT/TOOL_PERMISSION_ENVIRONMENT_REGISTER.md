@@ -2,7 +2,7 @@
 
 **Work package:** WL-0.15 / ADE-G03  
 **Priority:** P0  
-**Status:** Initial connected-environment inventory; repository-wide operational validation pending  
+**Status:** Partially evidenced — GitHub repository documentation read/write/read-back and isolated proof-branch inspection verified; full operational validation pending  
 **Observed:** 2026-12-29
 
 ## 1. Purpose and safety
@@ -88,3 +88,23 @@ Do not bypass approval, broaden permissions, use undocumented credentials or cla
 - Tool permissions and results are recorded in the end-to-end proof evidence.
 
 This register records current observed capabilities only. It does not grant permissions or authorise protected actions.
+
+
+## 7. Session-specific capability evidence — 2026-12-29
+
+**Repository and permission observation:**
+- Repository: `PeareMichael/Pocket-Dude`.
+- Default branch: `main`.
+- Connected repository metadata reported read, push, maintain and admin permissions for the active connection at inspection time. Permissions must still be rechecked for each consequential operation.
+- A documentation-only update to `main` was committed and independently read back. The resulting main commit was `521cfcde9debc6f2ac62b1060258e3785e262269`; the tracker blob SHA was `1848656e50b133b098fb60026a753418edaa7513`.
+- The isolated proof branch `wl-ade/proof-repository-write-readback-2026-12-29` was inspected at checkpoint `22bbed5c0a80d80e27e261e7ea5c991c8666030f`. A documentation-only recovery/approval fixture was committed as `878d9132712f2096862d5b769dbf9d4c52c87933`, fetched back and verified. Its commit changed only `docs/DEVELOPMENT/PROOFS/fixtures/WL_ADE_RECOVERY_AND_APPROVAL.md`.
+
+**Unavailable or unverified capabilities reaffirmed:**
+- No repository checkout or project-specific local shell/SDK/engine environment was established by these operations.
+- The inspected `main` tree has no `.github/workflows` directory; no workflow dispatch capability or push-triggered run for the proof commits was established.
+- No physical device/emulator, persistent background worker, multi-agent runtime, release credentials or deployment capability was established.
+- No permission escalation or protected action was attempted.
+
+**Fallback handling:** unavailable CI dispatch and local project execution remain explicitly recorded with owner-operated/manual alternatives. Those alternatives were not executed in this session; therefore the CI/manual-path acceptance item is still outstanding.
+
+**ADE-G03 assessment:** Partially evidenced, not Operationally Verified. The connected GitHub read/write/read-back path is demonstrated, but the full acceptance criteria—including CI observation or execution of the documented owner-operated fallback—are not met. This record is session-specific and must be refreshed when the environment changes.
