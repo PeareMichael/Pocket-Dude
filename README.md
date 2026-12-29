@@ -10,7 +10,7 @@ An open-ended, mobile-first AI simulation platform for creating, entering, obser
 - Keep authoritative simulation logic independent from rendering, camera, UI and input.
 - Build mobile-first and local-first foundations; cloud services are not mandatory for the initial local simulation.
 - Use end-state-first, progressive development: design for the long-term capability, implement only the minimum compatible current-stage slice.
-- The first enterable, navigable, testable world is the Stage 3 target, after the Stage 0–2 foundations.
+- Deliver ten successive playable world generations, with First Steps as the earliest physical-device playable build and Living World with autonomous agents immediately after.\n- The minimum WL-0 readiness and development-system core are required, but advanced automation and later-stage simulation features must not delay the first two generations.
 
 ## Authoritative project records
 
@@ -19,7 +19,7 @@ An open-ended, mobile-first AI simulation platform for creating, entering, obser
 - [Master Technical Architecture](docs/MASTER_TECHNICAL_ARCHITECTURE.md)
 - [Project Progress and Risk Register](docs/PROJECT_PROGRESS_AND_RISK_REGISTER.md)
 - [World Lab Development Framework and WL-0](docs/WORLD_LAB_DEVELOPMENT_FRAMEWORK.md)
-- [First Enterable World Acceptance Criteria](docs/FIRST_ENTERABLE_WORLD_ACCEPTANCE.md)
+- [First Playable World Acceptance Criteria](docs/FIRST_ENTERABLE_WORLD_ACCEPTANCE.md)\n- [First Steps Playable Implementation Slice](docs/FIRST_PLAYABLE_VERTICAL_SLICE.md)
 - [3D Engine and Android Feasibility Review](docs/STAGE_0_ENGINE_AND_ANDROID_FEASIBILITY.md)
 
 ## Development operating systems
