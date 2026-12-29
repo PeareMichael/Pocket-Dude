@@ -1,0 +1,7 @@
+/.godot/
+/.export/
+/build/
+/dist/
+*.apk
+*.aab
+*.log
