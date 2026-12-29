@@ -74,7 +74,7 @@ No build, test run, device test or playable-world acceptance is recorded by this
 
 | Date | Commit | Test/build ID | Environment/device | Result | Evidence | Limitations |
 |---|---|---|---|---|---|---|
-| 2026-12-29 | `bbcb744683cb2bb3a95d38f4fc03ceb9f418f906` | Godot 4.8 headless import + simulation fixed-step test; CI run [#52622800136](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52622800136) | GitHub Actions ubuntu-latest | Pass | Official Godot 4.8 stable binary; project import succeeded; simulation test passed | Headless only; no Android export, visual inspection or device measurements |
+| 2026-12-29 | `bbcb744683cb2bb3a95d38f4fc03ceb9f418f906` | Godot 4.8 headless import + simulation fixed-step test; CI run [#52622800136](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52622800136) | GitHub Actions ubuntu-latest | Pass | Official Godot 4.8 stable binary; project import, fixed-step simulation test and 3D main-scene smoke test passed; run [#52622917699](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52622917699) | Headless only; no Android export, visual inspection on device or performance measurements |
 
 Never convert Not Run to Passed without executing and recording the check.
 
