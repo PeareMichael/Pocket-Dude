@@ -182,3 +182,6 @@ Every update must record exact branch, commit, changed files, test/build/device 
 
 
 **ADE-G02 progress:** The lifecycle handoff contract and shared work-item schema are now documented in [Lifecycle Handoff Contracts](DEVELOPMENT/LIFECYCLE_HANDOFF_CONTRACTS.md) and cross-linked from WLDM. Status is **Designed — operational validation pending**. The contract defines all 13 lifecycle stages, common handoff fields, status/approval rules, automation requirements and a validation plan. It is not yet an implemented or tested workflow.
+
+
+**ADE-G03 progress:** The [Tool, Permission, Environment and Fallback Register](DEVELOPMENT/TOOL_PERMISSION_ENVIRONMENT_REGISTER.md) is documented and linked from WLDM. It records observed GitHub repository/Actions inspection and file-write capabilities, distinguishes unavailable/unverified local shell, workflow dispatch, device, background-agent and release capabilities, and defines safe fallback and permission verification. Status: **Designed — operational validation pending**.
