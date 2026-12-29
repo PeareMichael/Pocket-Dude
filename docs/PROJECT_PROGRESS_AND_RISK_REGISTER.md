@@ -341,3 +341,12 @@ The proof branch remains unmerged. Protected actions remain unauthorised.
 5. Begin Stage 1 and deliver D1-A onward as independently tested increments; continue the same incremental delivery pattern throughout later stages.
 
 This entry records a roadmap and planning change only. It does not claim new implementation, test, device or milestone acceptance evidence.
+
+
+## 18. Roadmap numbering and dependency-order clarification — 2026-12-29
+
+The Master Roadmap numbering has been clarified to separate five levels: product Stage, work package/work phase, deliverable checkpoint, WLDM execution task and evidence/acceptance record. Execution tasks must link to their parent work package and intended deliverable; evidence must link to the exact task/checkpoint it proves. Identifiers are stable references, not an instruction to execute in numeric order. Actual sequencing follows the dependency graph and acceptance criteria.
+
+WL-0 table order now places WL-0.15 before WL-0.14 to make the prerequisite relationship visible: the minimum complete WL-0.15A–C development-system core must be verified before WL-0.14 final readiness review. Existing identifiers are retained for traceability; no renumbering of historical records is intended.
+
+This is a planning/reference-structure clarification only. It does not change implementation status or claim new test evidence.
