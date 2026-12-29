@@ -1,6 +1,6 @@
 # World Lab: AI Sim — First Enterable World Acceptance Criteria
 
-**Target:** Stage 3 — Interactive simulator experience.  
+**Target:** First Living World — the first playable generation, delivered through the Stage 3 interactive simulator milestone.  
 **Status:** Acceptance baseline to refine during Stage 0; not evidence of implementation.
 
 ## 1. Entry conditions
@@ -40,6 +40,20 @@ Retain the tested commit, build identifier, build configuration, device model/OS
 
 Engineering verification may recommend acceptance when all criteria and evidence are satisfied. Final milestone acceptance follows the owner review and approval process defined in the roadmap and Decision and Approval Policy. Public release, distribution or deployment remains a separate protected action.
 
-## 6. Refinement rule
+## 6. First-generation baseline and future-generation compatibility
+
+This acceptance record defines the minimum baseline for the First Living World. Later playable generations must build on this baseline rather than replace it with disconnected demos.
+
+For every later generation, retain a generation change record covering:
+- The user-visible improvements and newly available capabilities.
+- The previous-generation behaviours and data formats that must remain compatible.
+- Any intentional behaviour or format changes, with migration and recovery checks.
+- Tests proving the world remains enterable, navigable, interactive and persistent.
+- Regression results for established simulation, agent, camera, input and save/load behaviour.
+- Device/performance results and known limitations.
+
+A later generation is not accepted merely because its new feature works in isolation. The integrated playable world must still pass its inherited baseline checks, with any justified changes explicitly documented and tested.
+
+## 7. Refinement rule
 
 Stage 0 may clarify measurable details and first-world interactions. It must not remove the genuine 3D, real simulation, autonomous-agent or persistence requirements without explicit owner approval.
