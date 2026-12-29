@@ -22,9 +22,9 @@
 
 | ID | Task | Status | Exit evidence |
 |---|---|---|---|
-| S0.1 | Inspect repository, branches, current files and recover decisions | In progress | Inventory, branch/commit record, decision reconciliation |
+| S0.1 | Inspect repository, branches, current files and recover decisions | Complete (initial baseline) | Main tree, branch comparison and existing decision records inspected; divergent Pocket Dude app branch identified and excluded |
 | S0.2 | Establish product scope and first-world user outcomes | In progress | Master Product Specification and owner review |
-| S0.3 | Evaluate 3D engine and Android/device feasibility | Not started | Comparison, bounded prototype/build evidence, TDR |
+| S0.3 | Evaluate 3D engine and Android/device feasibility | In progress (research) | Candidate comparison and proposed TDR-004 recorded; bounded prototype and device measurements remain outstanding |
 | S0.4 | Establish logical architecture and interfaces | In progress | Master Technical Architecture and reviewed boundaries |
 | S0.5 | Define data/versioning/compatibility strategy | Planned | Data standard and migration/import tests |
 | S0.6 | Define acceptance and test strategy | In progress | First-world criteria, test plan and evidence templates |
@@ -45,9 +45,9 @@ Refresh these facts at each recovery checkpoint; do not treat this initial snaps
 
 | ID | Risk | Initial rating | Mitigation / next action | Status |
 |---|---|---|---|---|
-| R-01 | Selected engine may not support target devices or graphics APIs. | High | Compare engines and test representative devices, including Xperia L3 feasibility. | Open |
+| R-01 | Selected engine may not support target devices or graphics APIs. | High | Compare Godot/Unity/Unreal; prototype Godot Compatibility on L3 and Mobile on Android 9+; verify runtime graphics API. | Open |
 | R-02 | Genuine 3D plus autonomous agents may exceed low-end device budgets. | High | Profile representative scenarios; separate visual quality from simulation workload. | Open |
-| R-03 | Divergent rapid-build branch may be mistaken for current product implementation. | High | Keep main authoritative; inspect and assess branch separately before any reuse. | Open |
+| R-03 | Divergent Pocket Dude companion-app branch may be mistaken for World Lab implementation. | High | Branch inspected: it is a Kotlin chat/voice companion app, not a 3D simulator. Keep separate; no merge or reuse. | Mitigated / monitor |
 | R-04 | Engine-specific types could contaminate simulation logic. | Medium | Enforce architecture boundaries and headless/domain tests. | Open |
 | R-05 | Save format may become difficult to migrate. | Medium | Version schemas, test round trips and migrations before data becomes entrenched. | Open |
 | R-06 | Calendar estimates may be misleading before engine/device feasibility. | High | Do not commit dates; estimate after Stage 0 prototype and dependency review. | Open |
@@ -58,7 +58,7 @@ Ratings are qualitative triage, not measured risk probabilities. Reassess likeli
 
 ## 5. Pending technical decisions
 
-- Engine and renderer.
+- Final production engine and renderer (shortlist/recommendation only in proposed TDR-004).
 - Android minimum OS/API and graphics backend.
 - Physics/spatial-query approach.
 - Simulation tick/time model and threading.
