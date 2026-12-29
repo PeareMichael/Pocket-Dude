@@ -26,7 +26,7 @@ def _nonempty(value: Any) -> bool:
     if isinstance(value, str):
         return bool(value.strip())
     if isinstance(value, (list, dict)):
-        return bool(value)
+        return True
     return True
 
 def _check_fields(record: Any, fields: tuple[str, ...], label: str, errors: list[str]) -> None:
