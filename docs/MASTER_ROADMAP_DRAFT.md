@@ -124,8 +124,9 @@ WL-0 is the expanded preparation milestone that completes the foundations before
 | WL-0.12 | Security/quality/continuity/governance | Security, licensing, recovery, quality and continuity procedures |
 | WL-0.13 | Define first playable milestone | Vertical-slice scope, dependencies and acceptance plan |
 | WL-0.14 | Final readiness review | All exit evidence reviewed; critical blockers dispositioned |
+| WL-0.15 | Full End-to-End Autonomous Development System (P0 prerequisite) | Unified lifecycle coverage, autonomy/approval model, orchestration design, capability inventory, implementation sequence and bounded end-to-end proof |
 
-WL-0 work runs in parallel where dependencies allow. Bounded feasibility prototypes are permitted to answer material technical questions; they are not production simulation implementation. Normal simulation implementation begins only after the WL-0 exit gate is passed. WL-0 status and evidence are tracked in [Project Progress and Risk Register](PROJECT_PROGRESS_AND_RISK_REGISTER.md).
+WL-0 work runs in parallel where dependencies allow. Bounded feasibility prototypes are permitted to answer material technical questions; they are not production simulation implementation. **WL-0.15 is a P0 critical-path prerequisite:** the full end-to-end development system must be designed, integrated with the existing framework and validated before WL-0.14 can pass. Keep the existing WL-0.13 and WL-0.14 identifiers unchanged; WL-0.15 is deliberately appended to preserve traceability, but it must be completed before the final readiness review. Normal simulation implementation begins only after the complete WL-0 exit gate is passed. WL-0 status and evidence are tracked in [Project Progress and Risk Register](PROJECT_PROGRESS_AND_RISK_REGISTER.md).
 
 ### Stage 1 — Core simulation foundation
 
@@ -356,6 +357,7 @@ Status vocabulary: Proposed, Planned, In progress, Blocked, Implemented, Tested,
 ## 10. Master supporting project records
 
 - [World Lab Development Framework and WL-0](WORLD_LAB_DEVELOPMENT_FRAMEWORK.md) — WL Dev, WLCC, WLEAS, WLDM, traceability and WL-0 exit gate.
+- [Full End-to-End Autonomous Development System](DEVELOPMENT/FULL_END_TO_END_AUTONOMOUS_DEVELOPMENT_SYSTEM.md) — complete lifecycle coverage, autonomous operating loop, authority boundaries, maturity levels and end-to-end proof requirements.
 
 The Stage 0 master records now established alongside this roadmap are:
 - [Master Product Specification](MASTER_PRODUCT_SPECIFICATION.md) — authoritative initial product intent, outcomes, scope and non-goals.
@@ -386,7 +388,7 @@ Additional specialist standards (data/experiment, agent/AI, scientific evolution
 - No 10–14 week estimate is carried forward as a 3D commitment.
 
 **Next actions:**
-1. Complete WL-0 preparation and record evidence against all fourteen work packages.
+1. Complete WL-0 preparation and record evidence against all fifteen work packages, with WL-0.15 treated as a P0 prerequisite before the final readiness review.
 2. Complete physical-device feasibility and present the production engine decision for owner approval.
 3. Finalise architecture, system interfaces, data formats, test plan, risks and realistic estimates.
 4. Pass the WL-0 readiness gate before normal simulation implementation.
