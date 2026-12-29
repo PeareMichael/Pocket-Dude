@@ -155,9 +155,10 @@ WL-0 is ready only when:
 11. Build, test, development and data infrastructure are prepared and the relevant path is proven.
 12. Security, quality, licensing, continuity, backup/recovery and governance procedures are established.
 13. The first playable implementation milestone and acceptance criteria are defined.
-14. Final readiness review is passed, critical risks resolved or explicitly dispositioned, and authoritative records committed and read-back verified.
+14. The Full End-to-End Autonomous Development System is specified, integrated with WL Dev/WLCC/WLEAS/WLDM without merging their authorities, and supported by a dependency-ordered implementation plan plus an evidence-backed bounded end-to-end workflow. This is WL-0.15 and has P0 priority; it must be complete before the final review.
+15. Final readiness review (WL-0.14) is passed, critical risks resolved or explicitly dispositioned, and authoritative records committed and read-back verified.
 
-Only after WL-0 passes should normal simulation implementation proceed under WL Dev. This gate does not prohibit bounded feasibility experiments needed to complete WL-0.
+WL-0.15 is deliberately appended to preserve the existing WL-0.13 and WL-0.14 identifiers, but it is a prerequisite to WL-0.14. Only after all WL-0 packages, including WL-0.15, pass the WL-0.14 final review should normal simulation implementation proceed under WL Dev. This gate does not prohibit bounded feasibility experiments needed to complete WL-0.
 
 ## 6. Initial system catalogue
 
