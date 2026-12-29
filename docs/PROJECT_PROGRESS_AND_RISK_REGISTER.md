@@ -3,7 +3,8 @@
 **Repository:** `PeareMichael/Pocket-Dude`  
 **Active branch:** `main`  
 **Status:** Initial Stage 0 tracking baseline.  
-**Last verified baseline before this record:** `1dea8e463a4f9f95c0dd1a13cca6f7a3f4785889`  
+**Initial planning baseline inspected:** `1dea8e463a4f9f95c0dd1a13cca6f7a3f4785889`  
+**Master-record update commit:** `44435be8fec4821adc8bb3b0df795ee4f73686ca` (read-back verified)  
 **Important:** Status below is a repository inspection snapshot, not a claim of implementation or test completion.
 
 ## 1. Current project position
@@ -15,7 +16,7 @@
 - Engine: Not selected.
 - Build/export workflow: Not verified for the accepted 3D direction.
 - Device feasibility: Not tested in this baseline.
-- Source inventory: main branch tree inspected; it contains planning documents only at the verified baseline. A separate `v0.3.0-rapid-build` branch contains an older Android/Kotlin app prototype, but it diverges substantially and is not assumed to be World Lab implementation. Do not merge or reuse it without a deliberate compatibility and scope review.
+- Source inventory: main branch tree inspected; it contains planning documents only at the verified baseline. A separate `v0.3.0-rapid-build` branch contains a Kotlin/Android **Pocket Dude companion app** prototype (animated character, chat, speech input and spoken replies), not a World Lab simulation. It diverges substantially and is not World Lab implementation. Do not merge or reuse it as a product foundation.
 
 ## 2. Stage 0 task tracker
 
@@ -35,10 +36,10 @@ At the initial inspection:
 - `main` pointed to `1dea8e463a4f9f95c0dd1a13cca6f7a3f4785889`.
 - `main` contained README, Master Roadmap and the project development governance/decision/testing documents.
 - `main` did not contain application source or an engine project at that commit.
-- `v0.3.0-rapid-build` pointed to `0506832ede1620e6e9839bcfff4e87022f42c676`, with a Kotlin/Android app prototype and workflow. It is 15 commits ahead and 31 behind the main baseline in the GitHub comparison; it is divergent, not a clean continuation of current main.
+- `v0.3.0-rapid-build` pointed to `0506832ede1620e6e9839bcfff4e87022f42c676`, with a Kotlin/Android Pocket Dude companion app prototype (animated character, chat, speech and TTS) and Android build workflow. It is 15 commits ahead and 31 behind the main baseline in the GitHub comparison; it is a separate, divergent app project, not a clean continuation of World Lab.
 - No merge, branch replacement or source-code adoption is authorised by this tracker.
 
-Refresh these facts at each recovery checkpoint; do not treat this initial snapshot as permanent.
+Refresh these facts at each recovery checkpoint; do not treat this initial snapshot as permanent. The four Stage 0 master records, roadmap links and README links were committed sequentially and read back from `main`; the final verified branch head at that checkpoint was `44435be8fec4821adc8bb3b0df795ee4f73686ca`.
 
 ## 4. Risk register
 
