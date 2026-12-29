@@ -158,3 +158,24 @@ This update establishes the priority and specification only. The system is not y
 ## 10. Update discipline
 
 Every update must record exact branch, commit, changed files, test/build/device evidence, risks, blockers, approvals and next actions. Distinguish Planned, Implemented, Tested, Verified and Accepted. Do not claim a milestone or repository update without read-back verification.
+
+
+## 11. WL-0.15 initial capability audit — 2026-12-29
+
+**Audit record:** [WL-0.15 Full End-to-End Autonomous Development System Capability Audit](DEVELOPMENT/WL_0_15_CAPABILITY_AUDIT.md).
+
+**Outcome:** WL-0.15 remains **In progress — not ready**. The target specification and supporting policies exist, but the inspected repository does not yet evidence a fully integrated operational lifecycle system.
+
+**Highest-priority gaps identified:**
+1. Define lifecycle stage handoff contracts and shared record schemas (ADE-G02, P0).
+2. Inventory actual tools, permissions, execution environments and manual fallbacks (ADE-G03, P0).
+3. Establish canonical task/dependency execution state and synchronisation (ADE-G04, P0).
+4. Operationalise and execute the bounded end-to-end proof, including failure handling, checkpoint recovery and protected-action pause (ADE-G06, P0).
+5. Add a capability maturity/evidence ledger (ADE-G07, P1).
+6. Complete release, operations/support, maintenance and retirement procedures (ADE-G05, P1).
+7. Establish measured efficiency baselines and feedback loop (ADE-G08, P1).
+8. Add authoritative repository front-door links (ADE-G01, P1).
+
+**Connected-tool evidence:** Repository file read/write and commit operations, repository/branch/issue/PR lookup, and GitHub Actions run/job/log/artifact/status inspection are exposed in the connected environment. This does not prove local shell access, new workflow dispatch, physical-device access, persistent background workers, production release credentials or deployment capability. Verify permissions and availability again when each operation is attempted.
+
+**Next authorised action:** implement ADE-G02 lifecycle contracts, then ADE-G03 tool/permission register, then ADE-G04 canonical execution state. Preserve WL Dev and the separate authorities of WLCC, WLDM and WLEAS. No tests, builds, device checks, release or deployment were run as part of this audit.
