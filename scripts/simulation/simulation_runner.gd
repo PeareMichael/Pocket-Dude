@@ -3,7 +3,7 @@ class_name SimulationRunner
 
 const WorldStateScript = preload("res://scripts/simulation/world_state.gd")
 
-@export var fixed_step_seconds: float = 0.1
+var fixed_step_seconds: float = 0.1
 
 var world: WorldState
 var accumulator_seconds: float = 0.0
