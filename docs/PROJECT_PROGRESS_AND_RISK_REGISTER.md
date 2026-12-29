@@ -385,3 +385,14 @@ Stages 4–9 are progressive upgrades after the first playable generation, not p
 The proof validator, automated tests and sample fixture were independently fetched from `wl-ade/proof-repository-write-readback-2026-12-29`, reconstructed in an isolated temporary workspace, and their local Git blob SHA-1 values matched the exact committed file SHAs. Python 3.13.5 execution returned **5 tests passed, 0 failed**; the sample CLI check returned PASS. This verifies exact committed file contents, not a manually altered approximation.
 
 **Remaining limitation:** The execution was not performed from a fresh Git checkout and was not a repository-native runner or CI run. Keep the fresh-checkout/CI evidence gap open. ADE-G02 remains designed with only a bounded validator subset exercised; ADE-G04 canonical execution-state implementation and full ADE-G06 lifecycle orchestration/failure/recovery/approval proof remain outstanding. WL-0.15 and WL-0 remain In progress.
+
+
+## Expanded WL-ADE validator proof increment — 2026-12-29
+
+The isolated WL-ADE proof validator now checks typed required fields and arrays, supported task statuses, supported dependency relationship types, unique handoff/task/dependency IDs, dependency endpoints, blocking cycles and strict schema-version typing. Its tests were expanded from five to twelve.
+
+**Exact committed-file test evidence:** Updated validator and test files were reconstructed in an isolated temporary workspace; local Git blob SHA-1 values matched the exact committed proof-branch blobs. Python 3.13.5 execution returned **12 passed, 0 failed**; the sample CLI validation returned PASS. This is exact committed-content execution, but not a fresh Git checkout or repository-native CI run.
+
+**Proof branch:** `wl-ade/proof-repository-write-readback-2026-12-29`, intentionally unmerged. Validator blob SHA `7934901a66ac7a58462fb2ca5caeb50456988c77`; test blob SHA `27bc6e9d372b020661f4327761620e19bb381747`.
+
+**Status remains partial:** ADE-G02 is still designed with only a bounded validator subset exercised. ADE-G04 canonical execution-state implementation, WLCC operation against shared state, approval enforcement, checkpoint recovery and the complete ADE-G06 end-to-end proof remain outstanding. WL-0.15 and WL-0 remain In progress; no readiness or production implementation gate is passed.
