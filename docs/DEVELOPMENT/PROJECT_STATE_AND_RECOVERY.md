@@ -84,3 +84,12 @@ This checkpoint records a priority and a planned workstream, not completed auton
 - **Limits:** No project code changes, tests, builds, device checks, workflow dispatch, release or deployment were performed in this audit. Connected GitHub read/write and Actions inspection capabilities were observed; local shell, persistent background execution, device access and release/deployment capability were not established.
 
 This checkpoint records audit findings and next actions, not WL-0.15 completion or WL-0 readiness.
+
+
+## 9. WL-0.15 ADE-G02 design checkpoint — 2026-12-29
+
+- **Completed design artifact:** `docs/DEVELOPMENT/LIFECYCLE_HANDOFF_CONTRACTS.md`.
+- **Coverage:** all 13 lifecycle stages; common work-item schema; common handoff envelope; entry/exit criteria; approval and status transitions; automation requirements; operational validation plan.
+- **Integration:** cross-linked from `docs/DEVELOPMENT/WLDM_DEVELOPMENT_MANAGEMENT.md`; progress recorded in `docs/PROJECT_PROGRESS_AND_RISK_REGISTER.md`.
+- **Status:** ADE-G02 Designed; operational validation pending. This is not an implemented or tested autonomous workflow.
+- **Next action:** ADE-G03 — inventory actual tools, permissions, execution environments, unavailable capabilities and manual fallbacks. Verify each operation and permission at use time; do not assume local shell, device access, workflow dispatch, background workers or release credentials.
