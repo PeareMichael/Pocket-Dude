@@ -23,7 +23,14 @@
 
 ## Result
 
-Pending execution/read-back.
+**Passed for the bounded repository operation:**
+- Dedicated branch created from the recorded main baseline.
+- Documentation fixture created on that branch.
+- Exact file fetched back from the same branch; returned blob SHA: `e673923e833315fc50173eb7d47cfae680b4e5bb`.
+- Commit fetched and verified: `f6ff0a4c2cb3d4567fc150981747d6875b15f0c5` (`Add bounded WL-ADE repository proof fixture`); changed-file list contains only this proof fixture.
+- No merge was performed.
+
+The proof file was then updated to record this result; the final read-back of that update is recorded in the WL-0.15 progress/recovery checkpoint.
 
 ## Limits
 
