@@ -103,3 +103,10 @@ The handoff contract is a coordination interface, not a transfer of specialist a
 WLDM must consult and maintain the [Tool, Permission, Environment and Fallback Register](TOOL_PERMISSION_ENVIRONMENT_REGISTER.md) before assigning tool-dependent work. A listed connector is not proof that the required permission is granted. Verify the exact target, permission, result and read-back for each consequential operation. If a capability is unavailable, record the blocker and use the documented safe fallback; never escalate permissions or infer local/device/background/release capabilities.
 
 The initial register is an observation of the connected environment on 2026-12-29. It must be refreshed when connections, permissions, environments or tool availability change. Operational acceptance remains pending.
+
+
+## 13. Canonical execution state and dependency model (WL-ADE / ADE-G04)
+
+WLDM's canonical task, dependency, approval, evidence and checkpoint model is defined in [Canonical Execution State and Dependency Model](CANONICAL_EXECUTION_STATE_AND_DEPENDENCY_MODEL.md). WLDM owns execution orchestration and status; source-of-truth ownership for product scope, engineering rules, assurance, architecture and release approval remains with the authorities identified in that model.
+
+The design requires stable IDs, explicit dependency edge types, evidence-backed state transitions, append-only decision history where practical, stale-evidence/approval invalidation and safe parallelism. The initial repository ledger remains authoritative; no new database, task engine or background scheduler is implied. Automation and end-to-end validation remain pending.
