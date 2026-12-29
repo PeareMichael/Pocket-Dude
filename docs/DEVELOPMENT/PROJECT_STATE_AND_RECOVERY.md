@@ -71,3 +71,16 @@ Use version control and appropriate backups for valuable user data and release a
 - **Next action:** Execute WL-0.15 lifecycle/capability audit against the actual repository and available tools; reconcile gaps and dependencies; define the smallest safe implementation increments and the bounded end-to-end proof; update the tracker with evidence.
 
 This checkpoint records a priority and a planned workstream, not completed autonomous capability. Resume by verifying the latest `main` commit and reading the linked authoritative records before acting.
+
+
+## 8. WL-0.15 capability-audit checkpoint — 2026-12-29
+
+- **Audit:** Initial repository/documentation and connected-tool capability audit completed and saved at `docs/DEVELOPMENT/WL_0_15_CAPABILITY_AUDIT.md`.
+- **Audit outcome:** WL-0.15 In progress — not ready. Design and policy are substantial, but integrated operational lifecycle behaviour is not yet evidenced.
+- **P0 gaps:** ADE-G02 lifecycle handoff contracts/shared record schemas; ADE-G03 verified tool/permission/environment/fallback register; ADE-G04 canonical task/dependency execution state; ADE-G06 executable bounded end-to-end proof with failure handling, recovery and approval pause.
+- **P1 gaps:** ADE-G01 repository discoverability; ADE-G05 release/operations/support/maintenance/retirement procedures; ADE-G07 capability maturity/evidence ledger; ADE-G08 efficiency baselines and feedback loop.
+- **Updated records:** capability audit, progress/risk register and README entry point.
+- **Next authorised action:** define ADE-G02 lifecycle handoff contracts and common record schemas, preserving WL Dev/WLCC/WLDM/WLEAS authority boundaries. Then inventory actual tools/permissions/fallbacks (ADE-G03), followed by canonical execution state (ADE-G04).
+- **Limits:** No project code changes, tests, builds, device checks, workflow dispatch, release or deployment were performed in this audit. Connected GitHub read/write and Actions inspection capabilities were observed; local shell, persistent background execution, device access and release/deployment capability were not established.
+
+This checkpoint records audit findings and next actions, not WL-0.15 completion or WL-0 readiness.
