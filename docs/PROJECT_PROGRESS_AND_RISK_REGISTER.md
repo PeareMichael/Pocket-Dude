@@ -206,3 +206,19 @@ Every update must record exact branch, commit, changed files, test/build/device 
 **WL-0.2 status:** In progress — core architecture specified. Actual-session workflow validation remains outstanding. A persistent in-product UI, background agent, autonomous execution infrastructure or new task engine is not claimed or implied.
 
 **No implementation, automated tests, builds, device checks, background execution or WL-0 acceptance are claimed by this documentation update.**
+
+
+## 13. WL-0.2 WLCC authority compatibility review — 2026-12-29
+
+**Review result:** Documentation cross-review completed; no authority conflict requiring milestone restructuring was identified.
+
+Reviewed against:
+- `docs/DEVELOPMENT/DECISION_AND_APPROVAL_POLICY.md` — explicit owner approval, bounded approval scope, renewal on material change and safe independent work are preserved.
+- `docs/DEVELOPMENT/CANONICAL_EXECUTION_STATE_AND_DEPENDENCY_MODEL.md` — WLDM remains owner of canonical task/dependency/approval/evidence state; WLCC presents operator views and does not create a competing store.
+- `docs/DEVELOPMENT/WLEAS_ENGINEERING_ASSURANCE.md` — risk assessment, proportionate controls, evidence and review triggers remain with WLEAS.
+- `docs/DEVELOPMENT/PROJECT_STATE_AND_RECOVERY.md` — exact-state checkpoint and recovery expectations are consistent.
+- `docs/DEVELOPMENT/WLDM_DEVELOPMENT_MANAGEMENT.md` and `docs/DEVELOPMENT/MILESTONE_EXECUTION_SYSTEM.md` — active milestone scope, task traceability, stage gates and authority separation remain intact.
+
+**WL-0.2 position:** Core design is specified and cross-reviewed. Actual-session validation remains outstanding. Persistent in-product UI and background execution remain separate future implementation/evidence items, not prerequisites silently assumed complete.
+
+**Next authorised action:** perform a bounded conversational workflow validation of each of the three controls against one shared example task state, checking that Green selects authorised ready work, Amber orders and gates a required approval while preserving independent work, and Red distinguishes a potential risk from a confirmed defect and proposes only proportionate action. Record observed results and limitations; do not claim persistent UI or background autonomy.
