@@ -39,11 +39,11 @@ Statuses distinguish planned documentation from operational evidence.
 | WL-0.12 | Security/quality/continuity/governance | In progress | Complete threat/content validation, licensing/supply-chain, backup/recovery and continuity procedures |
 | WL-0.13 | First playable implementation milestone | Planned | Vertical-slice definition, dependencies, acceptance criteria and test/evidence plan |
 | WL-0.14 | Final readiness review | Not started | All WL-0 exit evidence reviewed; critical blockers resolved/dispositioned; explicit readiness decision |
-| WL-0.15 | Full End-to-End Autonomous Development System | Planned — P0 priority | Complete lifecycle audit/design, capability and tool inventory, unified operating loop, autonomy/approval boundaries, dependency-ordered implementation plan and bounded end-to-end proof; must finish before WL-0.14 can pass |
+| WL-0.15 | Minimum Complete End-to-End Development System | In progress — P0 priority; minimum core defined in revised roadmap | Shared task/dependency/approval/evidence state; three WLCC workflows; safe pause/resume and recovery; one bounded verified development loop. Advanced integrations, broad lifecycle automation and optimisation are progressive enhancements, not WL-0 blockers unless a concrete dependency proves otherwise |
 
 WL-0 work may proceed in parallel where dependencies allow. The tracker must be updated from verified evidence, not optimistic assumptions.
 
-**Current P0 priority — WL-0.15:** Establish and validate the Full End-to-End Autonomous Development System before normal simulation implementation. This is a required WL-0 prerequisite, not a parallel optional enhancement. WL-0.14 remains the final review and cannot pass until WL-0.15 and all other required packages have evidence.
+**Current P0 priority — WL-0.15:** Establish and validate the minimum complete development-system core before normal simulation implementation. The required WL-0 scope is the shared operating foundation, three WLCC workflows, protected approvals, recovery, evidence and one bounded end-to-end workflow. Advanced capabilities are added progressively when later stages need them. WL-0.14 remains the final review and cannot pass until this core and all other required packages have evidence.
 
 ## 3. Stage 0 legacy task mapping
 
@@ -313,3 +313,30 @@ Reviewed against:
 4. Reassess ADE-G02/G03/G04/G06 against their complete acceptance criteria; do not promote statuses based on documentation or temporary-copy tests alone.
 
 The proof branch remains unmerged. Protected actions remain unauthorised.
+
+
+## 17. Incremental delivery roadmap revision — 2026-12-29
+
+**Roadmap update:** The Master Roadmap now formally applies two project-wide delivery principles:
+- **Build Once, Expand Progressively:** establish sound, extensible foundations once; add advanced capabilities only when justified by real needs.
+- **Incremental Usable Deliverables:** split stages into independently testable, demonstrable increments so useful outcomes can be delivered before the parent stage is fully accepted.
+
+**Milestone restructuring recorded:**
+- WL-0.15 is narrowed to the minimum complete operational development-system core (shared state, three WLCC workflows, approval safeguards, recovery, evidence and a bounded end-to-end workflow). Advanced integrations, broad automation, parallel execution, predictive planning and analytics are progressive enhancements rather than blanket WL-0 prerequisites.
+- Stage 1 now has incremental checkpoints for an inspectable world kernel, advancing simulation, persistent world and integrated foundation.
+- Stage 2 now has incremental checkpoints for a first autonomous agent, observable behaviour, a small living population and integrated living-world foundation.
+- Stage 3 now has incremental checkpoints for a visible 3D preview, navigable world, interactive living world, enterable-world candidate and fully accepted first enterable-world release checkpoint.
+- Existing ten stage identities, WL-0.13/WL-0.14 identifiers, genuine top-down 3D direction and Stage 3 first-enterable-world acceptance boundary are preserved.
+
+**Important distinction:** Intermediate deliverables can be implemented, tested, verified and demonstrated independently. They do not automatically mean the parent milestone or stage is accepted. Stage gates, security/quality checks, owner approvals and evidence requirements remain in force.
+
+**Current project position is unchanged by this planning update:** WL-0 remains In progress; WL-0.14 has not passed; normal Stage 1–9 implementation/acceptance is not claimed; no first enterable world is claimed. Existing Stage 0 Godot CI feasibility evidence remains CI-only; physical-device installation, visual/touch validation and measured device performance remain outstanding. WL-0.15 operational integration and full bounded end-to-end proof remain outstanding.
+
+**Next actions under the revised roadmap:**
+1. Continue WL-0 evidence work, prioritising the minimum complete WL-0.15 core rather than advanced future enhancements.
+2. Reconcile and verify the current WL-0.15 proof validator evidence and execute the exact committed files from a fresh checkout where a runner is available; do not rely on unverified test claims.
+3. Complete remaining WL-0.1–WL-0.13 evidence and owner decisions.
+4. Pass WL-0.14 only after the complete readiness evidence is reviewed.
+5. Begin Stage 1 and deliver D1-A onward as independently tested increments; continue the same incremental delivery pattern throughout later stages.
+
+This entry records a roadmap and planning change only. It does not claim new implementation, test, device or milestone acceptance evidence.
