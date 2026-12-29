@@ -277,3 +277,39 @@ Reviewed against:
 **Limitations:** no code tests, automated schema/graph validation, CI, builds, device checks, release, deployment or merge were performed. The proof branch remains separate from `main`.
 
 **Next authorised action:** establish a minimal reproducible validation runner and automated checks for required handoff fields and dependency endpoints, in a separate bounded implementation increment. Keep production simulation source, existing workflows, secrets, release/deployment and protected actions outside that increment unless separately authorised. WL-0.15 and WL-0 remain In progress; no readiness or acceptance claim is made.
+
+## 16. WL-0.15 proof validator increment — 2026-12-29
+
+**Scope:** bounded proof-only implementation on the existing isolated branch. No production simulation source, dependency manifests, CI workflows, secrets, release or deployment configuration was changed.
+
+**Proof branch:** \`wl-ade/proof-repository-write-readback-2026-12-29\`.  
+**Validator implementation/read-back baseline:** \`0539aba5437acabc6def7f8a9a93711b6044407a\`.  
+**Evidence record:** [WL-ADE Validator Test Evidence](DEVELOPMENT/PROOFS/WL_ADE_VALIDATOR_TEST_EVIDENCE.md).  
+**Evidence record commit:** \`e05226bf6888a7f83d3cc6d8fc42304746a85ec1\`.
+
+**Implemented proof tooling:**
+- Dependency-free Python validator for the minimum machine-readable handoff/task/dependency record.
+- Required-field checks for handoffs, tasks and dependency edges.
+- Duplicate handoff/task/dependency ID checks.
+- Unknown predecessor/successor endpoint checks.
+- Cycle detection for blocking dependency edges.
+- Valid sample JSON fixture, five automated test cases and usage/boundary documentation.
+
+**Observed test result:** five validator test cases passed in an isolated temporary Python workspace; the sample-record CLI check returned PASS. The tests covered valid input, missing handoff field, orphan dependency endpoint, duplicate task ID and blocking dependency cycle. An initial run exposed an empty-list handling defect; it was corrected before the passing run. The test import path was made self-contained.
+
+**Important execution limitation:** the test run used a temporary workspace rather than a fresh checkout of the GitHub branch. The committed files were independently fetched back and their blob SHAs recorded in the evidence document, but direct execution of those exact committed files from a repository checkout remains outstanding. Do not describe this as a fully reproducible repository runner or CI execution.
+
+**Current assessment:**
+- **ADE-G02:** lifecycle handoff contract remains Designed; the proof validator now checks a bounded subset of its required fields. Full operational validation across lifecycle handoffs remains pending.
+- **ADE-G03:** remains Partially evidenced; the connected GitHub read/write/read-back path is verified, but a project-specific checkout/runner and CI/manual fallback execution are not established.
+- **ADE-G04:** remains Designed; canonical execution state and automated synchronisation are not implemented.
+- **ADE-G06:** remains Partially evidenced; the proof now includes an implemented validator and bounded temporary-workspace test result, but exact-checkout execution, automated failure/recovery/approval orchestration and the full lifecycle scenario remain outstanding.
+- **WL-0.15 and WL-0:** remain In progress. No readiness, acceptance or permission to begin normal simulation implementation is implied.
+
+**Next authorised actions:**
+1. Run the documented validator and unittest commands from a fresh checkout of the proof branch using the exact committed files; capture Python version, commands and raw results.
+2. Extend schema/graph tests to cover the full required handoff contract and invalid/corrected dependency fixtures without changing production records.
+3. Continue ADE-G04 canonical task/dependency representation and ADE-G06 bounded end-to-end proof only within the existing proof boundary.
+4. Reassess ADE-G02/G03/G04/G06 against their complete acceptance criteria; do not promote statuses based on documentation or temporary-copy tests alone.
+
+The proof branch remains unmerged. Protected actions remain unauthorised.
