@@ -20,6 +20,13 @@ Test whether Godot 4.8 can provide a viable starting point for a genuine top-dow
 - Final art, terrain system, physics/collision, agent intelligence, persistence, UI or world editor.
 - Merging this branch into `main`.
 
+## Current CI evidence
+
+- **Workflow:** Godot feasibility checks, run [#52622800136](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52622800136).
+- **Tested commit:** `bbcb744683cb2bb3a95d38f4fc03ceb9f418f906`.
+- **Result:** Passed — official Godot 4.8 stable binary downloaded; headless project import/validation completed; renderer-independent fixed-step simulation test completed successfully.
+- **Scope of result:** Confirms project parsing and the 30Hz-versus-60Hz fixed-step test in CI only. It does not establish visual correctness, Android export, physical-device compatibility, performance or production engine suitability.
+
 ## Required follow-up evidence
 1. CI passes using the official Godot 4.8 stable binary.
 2. Inspect scene visually on desktop and verify camera/input behaviour.
