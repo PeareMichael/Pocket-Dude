@@ -77,9 +77,39 @@ The project retains ten dependency-oriented product stages, but delivery inside 
 | 8 | Advanced and scalable simulation platform | Measured performance improvements and optional advanced execution modes |
 | 9 | Open research and extension ecosystem | Documented, permissioned extension and research ecosystem |
 
+### Playable world generations — progressive product delivery
+
+World Lab is developed as a succession of **playable world generations**, not as one large world that remains unavailable until every planned feature is finished. Each generation is a genuine, usable build of the simulator. It is tested, recorded and retained as the foundation for the next generation.
+
+A generation is a meaningful improvement to the actual playable experience, not just a new version number, visual mock-up or isolated technical demo. Every generation must:
+- Launch and let the user enter a real 3D simulation world.
+- Preserve the simulation's authoritative state and established architecture.
+- Meet its own functional, usability, persistence, performance and regression checks.
+- Improve or extend the previous playable generation in clearly described ways.
+- Keep working capabilities from earlier generations unless a documented, tested change intentionally replaces them.
+- Record what is new, what remains unchanged, known limitations and evidence.
+- Be demonstrable as a usable build without waiting for the next generation.
+
+**Generation progression**
+
+- **First Living World** — the first complete playable baseline: enter and navigate a genuine top-down 3D world, see and inspect real world entities, observe a small population of autonomous agents, use basic interactions and simulation controls, and save/reload the world. This is the first-generation playable target and is governed by the First Enterable World Acceptance Criteria.
+- **Richer World** — build on the baseline with more useful terrain, structures, objects, environmental variety, world editing and configuration. The world remains playable while creation and customisation capabilities expand.
+- **More Capable Living World** — deepen agent perception, memory, decision-making, behaviours and social/environmental interactions. Improvements must be observable and testable in the live world.
+- **Experiment-Ready World** — add controlled scenarios, saved configurations, repeatable runs, inspectable events and measurements, so users can explore and compare how worlds behave.
+- **Expanded Simulation World** — improve scale, performance, compatibility and optional advanced execution based on measured needs, while preserving the ability to enter and explore the world.
+- **Extensible World** — support governed extensions, integrations and research capabilities without compromising existing worlds, data or user control.
+
+These are capability generations, not rigid calendar releases. A generation may contain several small verified updates. Do not wait for every capability in a generation if a smaller coherent improvement is ready; equally, do not call a generation playable until its own acceptance checks pass.
+
+**Generation release and progression rule**
+
+The first playable generation is reached through the Stage 1–3 foundations and the Stage 3 enterable-world acceptance gate. Later stages progressively upgrade the playable product. Stage 4–9 capabilities must not be treated as prerequisites for the first playable generation. As each later capability becomes ready, integrate it into the continuing playable world, verify compatibility and regression behaviour, and record the resulting generation improvement. Avoid parallel disposable prototypes that cannot become part of the main simulator.
+
+The generation names describe the intended progression, not a promise that every advanced capability will be delivered in one release or on a fixed date. Detailed scope and acceptance checks are refined before each generation increment.
+
 ### First enterable world target
 
-The first user-enterable world is the **Stage 3 milestone**, dependent on the foundations from Stages 0–2. It is not necessary to finish Stages 4–9 before the user can enter and explore the first world.
+The **First Living World** is the first playable generation and is delivered through the Stage 3 milestone, dependent on the foundations from Stages 0–2. It is not necessary to finish later world generations or Stages 4–9 before the user can enter and explore it.
 
 The minimum first-world experience is:
 - Launch the app and enter a functioning 3D world.
@@ -478,7 +508,7 @@ Additional specialist standards (data/experiment, agent/AI, scientific evolution
 2. Complete physical-device feasibility and present the production engine decision for owner approval.
 3. Finalise architecture, system interfaces, data formats, test plan, risks and realistic estimates.
 4. Pass the WL-0 readiness gate before normal simulation implementation.
-5. Proceed through Stages 1, 2 and 3 to the first enterable 3D world, testing each component as it is built.
+5. Proceed through the simulation foundations to the First Living World, then improve the same playable product through successive tested world generations.
 
 ---
 *This roadmap is a planning baseline. Repository commit/read-back verification establishes that this version is saved; it does not establish implementation progress or stage acceptance.*
