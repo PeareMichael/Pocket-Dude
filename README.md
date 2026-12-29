@@ -1,25 +1,38 @@
 # World Lab: AI Sim
 
-An interactive, expandable simulation environment for creating and exploring living digital worlds populated by autonomous intelligent agents.
+An open-ended, mobile-first AI simulation platform for creating, entering, observing and experimenting with living digital worlds populated by autonomous agents.
 
-## Project status
+**Project identity:** World Lab: AI Sim. The current GitHub repository slug is temporary and will be renamed; it is not a product name.
 
-The project is at the planning stage. The delivery roadmap and milestone/testing schedule are recorded in the repository. The accepted initial visual direction is a genuine top-down 3D simulation, designed for mobile-first interaction. No software implementation or stage completion is implied.
+## Accepted product direction
 
-## Planning
+- Build a genuine top-down 3D simulation from the beginning, not a 2D simulation intended for later conversion.
+- Keep authoritative simulation logic independent from rendering, camera, UI and input.
+- Build mobile-first and local-first foundations; cloud services are not mandatory for the initial local simulation.
+- Use end-state-first, progressive development: design for the long-term capability, implement only the minimum compatible current-stage slice.
+- The first enterable, navigable, testable world is the Stage 3 target, after the Stage 0–2 foundations.
 
-See the [Master Roadmap, Milestones and Delivery Timeline](docs/MASTER_ROADMAP_DRAFT.md) for the ten-stage plan, work phases, first enterable-world target and continuous testing schedule. Stage 0 master records: [Product Specification](docs/MASTER_PRODUCT_SPECIFICATION.md), [Technical Architecture](docs/MASTER_TECHNICAL_ARCHITECTURE.md), [First Enterable World Acceptance Criteria](docs/FIRST_ENTERABLE_WORLD_ACCEPTANCE.md), and [Progress and Risk Register](docs/PROJECT_PROGRESS_AND_RISK_REGISTER.md). The [Stage 0 Engine and Android Feasibility Review](docs/STAGE_0_ENGINE_AND_ANDROID_FEASIBILITY.md) records the candidate comparison and prototype plan; no engine is selected yet.
+## Authoritative project records
 
-## Development operating system
+- [Master Product Specification](docs/MASTER_PRODUCT_SPECIFICATION.md)
+- [Master Roadmap and Delivery Timeline](docs/MASTER_ROADMAP_DRAFT.md)
+- [Master Technical Architecture](docs/MASTER_TECHNICAL_ARCHITECTURE.md)
+- [Project Progress and Risk Register](docs/PROJECT_PROGRESS_AND_RISK_REGISTER.md)
+- [World Lab Development Framework and WL-0](docs/WORLD_LAB_DEVELOPMENT_FRAMEWORK.md)
+- [First Enterable World Acceptance Criteria](docs/FIRST_ENTERABLE_WORLD_ACCEPTANCE.md)
+- [3D Engine and Android Feasibility Review](docs/STAGE_0_ENGINE_AND_ANDROID_FEASIBILITY.md)
 
-Project-specific development rules, autonomous workflow, decision/approval boundaries, milestone execution, testing and quality, recovery, technical decisions and efficiency standards are documented in [docs/DEVELOPMENT](docs/DEVELOPMENT/).
+## Development operating systems
 
-- [Development rules](docs/DEVELOPMENT/WORLD_LAB_DEVELOPMENT_RULES.md)
-- [Autonomous development workflow](docs/DEVELOPMENT/AUTONOMOUS_DEVELOPMENT_WORKFLOW.md)
-- [Decision and approval policy](docs/DEVELOPMENT/DECISION_AND_APPROVAL_POLICY.md)
-- [Milestone execution system](docs/DEVELOPMENT/MILESTONE_EXECUTION_SYSTEM.md)
-- [Testing and quality standard](docs/DEVELOPMENT/TESTING_AND_QUALITY_STANDARD.md)
-- [Project state and recovery](docs/DEVELOPMENT/PROJECT_STATE_AND_RECOVERY.md)
-- [Technical decision log](docs/DEVELOPMENT/TECHNICAL_DECISION_LOG.md)
-- [Development efficiency standard](docs/DEVELOPMENT/DEVELOPMENT_EFFICIENCY_STANDARD.md)
-- [Smart Development Menu](docs/DEVELOPMENT/SMART_DEVELOPMENT_MENU.md) — owner-input prompts, approvals, blockers and milestone review.
+- **WL Dev — World Lab Development Standard:** [Development rules](docs/DEVELOPMENT/WORLD_LAB_DEVELOPMENT_RULES.md)
+- **WLCC — World Lab Command Centre:** [Smart development menu](docs/DEVELOPMENT/SMART_DEVELOPMENT_MENU.md)
+- **WLEAS — World Lab Engineering Assurance System:** risk and engineering assurance framework in the [development framework](docs/WORLD_LAB_DEVELOPMENT_FRAMEWORK.md)
+- **WLDM — World Lab Development Management:** task, dependency, milestone and continuity coordination in the [development framework](docs/WORLD_LAB_DEVELOPMENT_FRAMEWORK.md)
+
+Supporting procedures: [Autonomous workflow](docs/DEVELOPMENT/AUTONOMOUS_DEVELOPMENT_WORKFLOW.md), [Decision and approval policy](docs/DEVELOPMENT/DECISION_AND_APPROVAL_POLICY.md), [Milestone execution](docs/DEVELOPMENT/MILESTONE_EXECUTION_SYSTEM.md), [Testing and quality](docs/DEVELOPMENT/TESTING_AND_QUALITY_STANDARD.md), [Project recovery](docs/DEVELOPMENT/PROJECT_STATE_AND_RECOVERY.md), [Technical decision log](docs/DEVELOPMENT/TECHNICAL_DECISION_LOG.md), [Development efficiency](docs/DEVELOPMENT/DEVELOPMENT_EFFICIENCY_STANDARD.md).
+
+## Current readiness
+
+WL-0 — Project Foundation & Development Readiness — is the active preparation milestone. Simulation implementation must not begin as normal production work until WL-0 exit criteria pass. Bounded feasibility experiments are allowed where they answer material technical questions.
+
+See the [Progress and Risk Register](docs/PROJECT_PROGRESS_AND_RISK_REGISTER.md) for verified evidence, remaining prerequisites, blockers and next actions. No milestone is accepted merely because its documentation exists.
