@@ -50,3 +50,24 @@ An initial test attempt exposed a validator defect: empty arrays were incorrectl
 - **Not implemented/proven:** automatic GitHub task-state synchronisation, lifecycle orchestration, live approval enforcement, automated checkpoint restoration, CI dispatch, Godot/Android build execution, physical-device validation or background autonomy.
 
 This is a **partial ADE-G02/ADE-G06 proof increment**, not full WL-0.15 completion or WL-0 readiness. The branch remains unmerged. Protected actions remain unauthorised.
+
+
+## 4. Exact committed-blob execution rerun — 2026-12-29
+
+The three executable proof inputs were reconstructed in a fresh isolated temporary workspace from the exact file contents independently fetched from the named GitHub proof branch. Git blob SHA-1 values were calculated locally and matched the recorded committed blob SHAs exactly:
+
+| File | Expected blob SHA | Local exact-byte match |
+|---|---|---|
+| `tools/wl_ade_validate.py` | `adcc5a5df0130ddbaf497e4cf78e6dbb3f46a52c` | Pass |
+| `tests/test_wl_ade_validate.py` | `deefcacbf4590076680bdcfee0246156b7c0e769` | Pass |
+| `fixtures/WL_ADE_VALIDATION_SAMPLE.json` | `eba84f21c4efac85c77aab77036a11f6ab257365` | Pass |
+
+**Environment:** Python 3.13.5; isolated temporary workspace; no repository checkout, Godot SDK or Android SDK was used.
+
+**Executed commands:**
+- `python -m unittest discover -s docs/DEVELOPMENT/PROOFS/tests -p 'test_*.py' -v`
+- `python docs/DEVELOPMENT/PROOFS/tools/wl_ade_validate.py docs/DEVELOPMENT/PROOFS/fixtures/WL_ADE_VALIDATION_SAMPLE.json`
+
+**Observed result:** 5 unit tests passed, 0 failed; sample CLI validator returned `PASS: WL-ADE handoff schema and dependency graph are valid`.
+
+**Evidence classification:** This verifies execution of byte-for-byte copies matching the exact committed Git blobs in an isolated workspace. It is stronger than re-testing a manually altered approximation, but it is still **not** a fresh Git checkout or a repository-native runner/CI execution. Keep that distinction explicit. The proof branch remains unmerged; no production orchestration, task-state synchronisation, live approval enforcement or automatic checkpoint restoration is established.
