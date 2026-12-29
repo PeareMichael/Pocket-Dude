@@ -13,7 +13,7 @@
 - Delivery roadmap: ten stages; first enterable, navigable and testable world remains Stage 3 after Stages 0–2.
 - Main branch contains World Lab planning and governance documents; it does not contain the full app implementation.
 - A separate `stage0/godot-feasibility-prototype` branch exists and is a World Lab feasibility prototype, not a production engine selection.
-- A separate `v0.3.0-rapid-build` branch contains the obsolete Kotlin/Android Pocket Dude companion app. It is not World Lab and must not be merged or reused. Removal of its obsolete branch content is an outstanding cleanup action.
+- The stale `v0.3.0-rapid-build` branch head has been force-reset to the World Lab `main` commit `a41543c539eeb8e0f641a58554f894be8ab10c40`; its obsolete Kotlin/Android companion-app files are no longer present at that branch head. Historical commits remain in Git history. The branch name itself is stale and should be removed/renamed when branch-administration access is available.
 - Godot 4.8 feasibility CI evidence includes headless project import, fixed-step simulation test, 3D main-scene smoke test, Android Compatibility and Mobile debug APK export, signing and APK verification (CI run [#52623813618](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52623813618); tested commit `9833e1d4f353b7f11e2f4042066dd822dce681c2`; artifact `world-lab-stage0-android-apks`, ID `18187649351`). These are CI results only.
 - Physical Android installation, visual inspection, touch/camera validation, graphics-driver compatibility and device performance remain unverified. The exact Xperia L3 runtime graphics API/driver remains unverified.
 - Godot is a leading prototype candidate, not an accepted production engine. Final selection remains an owner decision after evidence review.
@@ -27,12 +27,12 @@ Statuses distinguish planned documentation from operational evidence.
 |---|---|---|---|
 | WL-0.1 | Finalise WL Dev | In progress | Review consistency with existing development policies; confirm adoption record and cross-links |
 | WL-0.2 | Specify/establish WLCC | In progress | Validate workflow in actual sessions; separate conversational controls from future in-app implementation |
-| WL-0.3 | Establish WLEAS | In progress | Initial structured risk register, review triggers, ownership/workstream mapping and assurance checklist |
-| WL-0.4 | Establish WLDM | In progress | Canonical task/dependency model, status lifecycle, traceability and continuity checkpoint |
+| WL-0.3 | Establish WLEAS | In progress | Assurance procedure and initial risk register documented; complete owner/workstream assignment and review cadence evidence |
+| WL-0.4 | Establish WLDM | In progress | Management procedure documented; populate full canonical task inventory and dependency links |
 | WL-0.5 | Complete Master Specs and roadmap | In progress | Integrate accepted WL-0, four-system framework, 3D end-state and all approved decisions; read-back review |
-| WL-0.6 | Define simulation systems/modules | In progress | Responsibility/data ownership, interfaces, inputs/outputs and test boundaries for each major system |
-| WL-0.7 | Map architecture/dependencies/interfaces | In progress | Dependency graph, interface contracts, data ownership and critical path |
-| WL-0.8 | Define end-state feature requirements | Planned | Feature catalogue, staged capability map, traceability and acceptance criteria |
+| WL-0.6 | Define simulation systems/modules | In progress | Initial catalogue documented; confirm interfaces, ownership and test boundaries |
+| WL-0.7 | Map architecture/dependencies/interfaces | In progress | Initial dependency map documented; complete interface register and validate graph |
+| WL-0.8 | Define end-state feature requirements | In progress | Initial feature catalogue and staged traceability documented; reconcile all roadmap features and open product questions |
 | WL-0.9 | Evaluate/select technology | In progress | Physical-device evidence, comparative prototype evidence and explicit owner engine decision |
 | WL-0.10 | Mobile feasibility/performance | In progress | Real-device install, render/input tests, performance/thermal/battery measurements and device matrix |
 | WL-0.11 | Build/test/data infrastructure | In progress | Reproducible documented setup; local build/test/export; versioned save schema and migration/recovery tests |
