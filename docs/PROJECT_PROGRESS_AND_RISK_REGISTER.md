@@ -24,7 +24,7 @@
 |---|---|---|---|
 | S0.1 | Inspect repository, branches, current files and recover decisions | Complete (initial baseline) | Main tree, branch comparison and existing decision records inspected; divergent Pocket Dude app branch identified and excluded |
 | S0.2 | Establish product scope and first-world user outcomes | In progress | Master Product Specification and owner review |
-| S0.3 | Evaluate 3D engine and Android/device feasibility | In progress (prototype) | Candidate review and proposed TDR-004 recorded; isolated Godot 4.8 prototype headless CI passes; Android/device measurements remain outstanding |
+| S0.3 | Evaluate 3D engine and Android/device feasibility | In progress (device validation) | Godot 4.8 prototype passes headless CI and exports signed Compatibility + Mobile debug APKs; physical-device tests and measurements remain outstanding |
 | S0.4 | Establish logical architecture and interfaces | In progress | Master Technical Architecture plus prototype test showing fixed-step simulation independent of 30Hz/60Hz render scheduling |
 | S0.5 | Define data/versioning/compatibility strategy | Planned | Data standard and migration/import tests |
 | S0.6 | Define acceptance and test strategy | In progress | First-world criteria, test plan and evidence templates |
@@ -74,15 +74,15 @@ No build, test run, device test or playable-world acceptance is recorded by this
 
 | Date | Commit | Test/build ID | Environment/device | Result | Evidence | Limitations |
 |---|---|---|---|---|---|---|
-| 2026-12-29 | `bbcb744683cb2bb3a95d38f4fc03ceb9f418f906` | Godot 4.8 headless import + simulation fixed-step test; CI run [#52622800136](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52622800136) | GitHub Actions ubuntu-latest | Pass | Official Godot 4.8 stable binary; project import, fixed-step simulation test and 3D main-scene smoke test passed; run [#52622917699](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52622917699) | Headless only; no Android export, visual inspection on device or performance measurements |
+| 2026-12-29 | `bbcb744683cb2bb3a95d38f4fc03ceb9f418f906` | Godot 4.8 headless import + simulation fixed-step test; CI run [#52622800136](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52622800136) | GitHub Actions ubuntu-latest | Pass | Official Godot 4.8 stable binary; project import, fixed-step simulation test and 3D main-scene smoke test passed; run [#52622917699](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52622917699) | CI build only; no physical device installation, visual inspection or performance measurements |
 
 Never convert Not Run to Passed without executing and recording the check.
 
 ## 7. Next actions
 
-1. Visually inspect the isolated Godot prototype and fix any scene/input defects.
-2. Export and install on a representative Android 9+ device using the Mobile renderer.
-3. Verify the Xperia L3's exact OS/build and graphics API, then attempt Compatibility renderer export/install if supported.
+1. Install the Compatibility APK on the Xperia L3 only after checking its exact OS/build and graphics API; record launch/rendering result.
+2. Install the Mobile APK on a representative Android 9+ device; record launch/rendering result.
+3. Visually inspect camera pan/zoom and agent movement on both renderer/device paths.
 4. Measure FPS/frame time, memory, CPU/GPU, thermals, battery and sustained stability on representative devices.
 5. Compare Unity 6 URP on an equivalent bounded scenario if feasible.
 6. Finalise data/compatibility and test strategy, then produce realistic Stage 0/Stage 1 estimates.
