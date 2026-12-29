@@ -89,3 +89,10 @@ WL-0.15 is P0 and must produce lifecycle coverage, a real capability/tool gap in
 ## 10. WL-0.4 exit evidence
 
 WL-0.4 requires a canonical WL-0 task inventory, dependency links, status lifecycle, traceability, prioritisation, owner-approval flags and a usable recovery checkpoint. The project progress/risk register is the current status ledger; this file defines its coordination rules.
+
+
+## 11. Lifecycle handoff contracts (WL-ADE / ADE-G02)
+
+WLDM applies the shared [Lifecycle Handoff Contracts](LIFECYCLE_HANDOFF_CONTRACTS.md) to work moving through discovery, requirements, feasibility, design, planning, implementation, verification, build, release, operations, maintenance, retirement and feedback. Each handoff must carry stable record IDs, provenance, scope, acceptance criteria, dependencies, responsible capability, risk/approval state, evidence, unresolved items, next authorised action and recovery point.
+
+The handoff contract is a coordination interface, not a transfer of specialist authority: WL Dev governs engineering rules, WLCC operator interaction, WLEAS assurance and WLDM lifecycle/task orchestration. The contract is designed; automated validation and end-to-end operational proof remain pending under ADE-G02.
