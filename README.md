@@ -22,3 +22,4 @@ Project-specific development rules, autonomous workflow, decision/approval bound
 - [Project state and recovery](docs/DEVELOPMENT/PROJECT_STATE_AND_RECOVERY.md)
 - [Technical decision log](docs/DEVELOPMENT/TECHNICAL_DECISION_LOG.md)
 - [Development efficiency standard](docs/DEVELOPMENT/DEVELOPMENT_EFFICIENCY_STANDARD.md)
+- [Smart Development Menu](docs/DEVELOPMENT/SMART_DEVELOPMENT_MENU.md) — owner-input prompts, approvals, blockers and milestone review.
