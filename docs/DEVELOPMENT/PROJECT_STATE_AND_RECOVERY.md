@@ -93,3 +93,12 @@ This checkpoint records audit findings and next actions, not WL-0.15 completion 
 - **Integration:** cross-linked from `docs/DEVELOPMENT/WLDM_DEVELOPMENT_MANAGEMENT.md`; progress recorded in `docs/PROJECT_PROGRESS_AND_RISK_REGISTER.md`.
 - **Status:** ADE-G02 Designed; operational validation pending. This is not an implemented or tested autonomous workflow.
 - **Next action:** ADE-G03 — inventory actual tools, permissions, execution environments, unavailable capabilities and manual fallbacks. Verify each operation and permission at use time; do not assume local shell, device access, workflow dispatch, background workers or release credentials.
+
+
+## 10. WL-0.15 ADE-G03 design checkpoint — 2026-12-29
+
+- **Completed design artifact:** `docs/DEVELOPMENT/TOOL_PERMISSION_ENVIRONMENT_REGISTER.md`.
+- **Coverage:** observed repository and GitHub Actions capabilities; permission boundaries; local shell/build, workflow dispatch, device, background, multi-agent, external board, secrets and release capabilities not established; verification requirements and safe fallback ladder.
+- **Integration:** cross-linked from WLDM; progress recorded in the project tracker.
+- **Status:** ADE-G03 Designed; operational validation and refresh against the eventual build environment pending.
+- **Next action:** ADE-G04 — define the canonical execution state/task/dependency model and how requirement IDs, tasks, decisions, risks, tests, artifacts, approvals and checkpoints remain linked and synchronised.
