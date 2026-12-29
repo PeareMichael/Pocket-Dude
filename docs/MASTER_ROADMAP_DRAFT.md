@@ -1,6 +1,6 @@
 # World Lab: AI Sim — Master Roadmap, Milestones and Delivery Timeline
 
-**Repository:** `PeareMichael/Pocket-Dude`  
+**Repository:** `World Lab: AI Sim` (repository slug temporarily `Pocket-Dude`)  
 **Branch:** `main`  
 **Document status:** Planning baseline recorded; implementation has not started or been verified by this document.  
 **Product direction:** Genuine top-down 3D simulation from the beginning.  
@@ -103,6 +103,29 @@ Each milestone is a deliverable checkpoint, not simply a time period. A mileston
 - **S0.7 — Risk and roadmap baseline:** record dependencies, technical risks, assumptions, milestone acceptance criteria, decision log and progress tracker.
 
 **Testing and gate:** review requirements for consistency; validate the chosen engine with a small technical feasibility prototype or documented evidence; test build/export on the intended device class where possible; review architecture boundaries and testability. Stage 0 is accepted only when decisions, risks, interfaces, scope and test criteria are recorded and read-back verified.
+
+### WL-0 — Project Foundation & Development Readiness (pre-implementation readiness milestone)
+
+WL-0 is the expanded preparation milestone that completes the foundations before normal simulation implementation. It does not replace or renumber the ten delivery stages above, and it preserves the existing S0.1–S0.7 records as traceable sub-work. Its full authority, four-system model, deliverables and exit gate are defined in [World Lab Development Framework and WL-0](WORLD_LAB_DEVELOPMENT_FRAMEWORK.md).
+
+| ID | Work package | Required outcome |
+|---|---|---|
+| WL-0.1 | Finalise WL Dev | Adopt the World Lab Development Standard |
+| WL-0.2 | Specify/establish WLCC | Usable command-centre menu, workflows and approval boundaries |
+| WL-0.3 | Establish WLEAS | Initial risk register, assurance process and review triggers |
+| WL-0.4 | Establish WLDM | Task/dependency/status model, traceability and continuity |
+| WL-0.5 | Complete Master Specs and roadmap | Consistent authoritative product and delivery records |
+| WL-0.6 | Define simulation systems/modules | Responsibilities, ownership, inputs/outputs and test boundaries |
+| WL-0.7 | Map architecture/dependencies/interfaces | Contracts, data ownership and dependency graph |
+| WL-0.8 | Define end-state feature requirements | Staged capability catalogue and acceptance traceability |
+| WL-0.9 | Evaluate/select technology | Bounded comparative evidence and explicit owner decision |
+| WL-0.10 | Mobile feasibility/performance | Physical-device evidence and measured budgets/limitations |
+| WL-0.11 | Development/build/test/data infrastructure | Reproducible build/test/export path and versioned data strategy |
+| WL-0.12 | Security/quality/continuity/governance | Security, licensing, recovery, quality and continuity procedures |
+| WL-0.13 | Define first playable milestone | Vertical-slice scope, dependencies and acceptance plan |
+| WL-0.14 | Final readiness review | All exit evidence reviewed; critical blockers dispositioned |
+
+WL-0 work runs in parallel where dependencies allow. Bounded feasibility prototypes are permitted to answer material technical questions; they are not production simulation implementation. Normal simulation implementation begins only after the WL-0 exit gate is passed. WL-0 status and evidence are tracked in [Project Progress and Risk Register](PROJECT_PROGRESS_AND_RISK_REGISTER.md).
 
 ### Stage 1 — Core simulation foundation
 
@@ -332,6 +355,8 @@ Status vocabulary: Proposed, Planned, In progress, Blocked, Implemented, Tested,
 
 ## 10. Master supporting project records
 
+- [World Lab Development Framework and WL-0](WORLD_LAB_DEVELOPMENT_FRAMEWORK.md) — WL Dev, WLCC, WLEAS, WLDM, traceability and WL-0 exit gate.
+
 The Stage 0 master records now established alongside this roadmap are:
 - [Master Product Specification](MASTER_PRODUCT_SPECIFICATION.md) — authoritative initial product intent, outcomes, scope and non-goals.
 - [Master Technical Architecture](MASTER_TECHNICAL_ARCHITECTURE.md) — logical subsystem boundaries and Stage 0 technology-selection criteria; no engine is preselected.
@@ -347,7 +372,7 @@ Additional specialist standards (data/experiment, agent/AI, scientific evolution
 
 **Recorded in this roadmap:**
 - Project identity: World Lab: AI Sim.
-- Repository home: Pocket-Dude.
+- Repository slug is temporary and will be renamed; it is not a product identity.
 - Accepted direction: genuine top-down 3D from the beginning.
 - First enterable-world target: Stage 3, after the Stage 0–2 foundations.
 - Continuous component, integration, acceptance, regression and device testing throughout delivery.
@@ -361,13 +386,11 @@ Additional specialist standards (data/experiment, agent/AI, scientific evolution
 - No 10–14 week estimate is carried forward as a 3D commitment.
 
 **Next actions:**
-1. Complete the repository and branch inventory; assess the divergent rapid-build branch without assuming it is current World Lab implementation.
-2. Reconcile remaining World Lab decisions and existing project materials.
-3. Complete Stage 0 product scope and first-world user journey.
-4. Evaluate 3D engine and mobile device feasibility with evidence.
-5. Finalise architecture, data formats, test plan, risks and realistic estimates.
-6. Establish Stage 0 acceptance evidence before implementation.
-7. Proceed through Stage 1, Stage 2 and Stage 3 to the first enterable 3D world, testing each component as it is built.
+1. Complete WL-0 preparation and record evidence against all fourteen work packages.
+2. Complete physical-device feasibility and present the production engine decision for owner approval.
+3. Finalise architecture, system interfaces, data formats, test plan, risks and realistic estimates.
+4. Pass the WL-0 readiness gate before normal simulation implementation.
+5. Proceed through Stages 1, 2 and 3 to the first enterable 3D world, testing each component as it is built.
 
 ---
 *This roadmap is a planning baseline. Repository commit/read-back verification establishes that this version is saved; it does not establish implementation progress or stage acceptance.*
