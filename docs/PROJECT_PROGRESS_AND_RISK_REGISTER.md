@@ -1,0 +1,92 @@
+# World Lab: AI Sim — Project Progress and Risk Register
+
+**Repository:** `PeareMichael/Pocket-Dude`  
+**Active branch:** `main`  
+**Status:** Initial Stage 0 tracking baseline.  
+**Last verified baseline before this record:** `1dea8e463a4f9f95c0dd1a13cca6f7a3f4785889`  
+**Important:** Status below is a repository inspection snapshot, not a claim of implementation or test completion.
+
+## 1. Current project position
+
+- Active stage: **Stage 0 — Specification, architecture and project baseline**.
+- Stage 0 status: **In progress (planning/documentation baseline)**.
+- Stages 1–9: Planned; no stage acceptance claimed.
+- First enterable 3D world: Stage 3 target.
+- Engine: Not selected.
+- Build/export workflow: Not verified for the accepted 3D direction.
+- Device feasibility: Not tested in this baseline.
+- Source inventory: main branch tree inspected; it contains planning documents only at the verified baseline. A separate `v0.3.0-rapid-build` branch contains an older Android/Kotlin app prototype, but it diverges substantially and is not assumed to be World Lab implementation. Do not merge or reuse it without a deliberate compatibility and scope review.
+
+## 2. Stage 0 task tracker
+
+| ID | Task | Status | Exit evidence |
+|---|---|---|---|
+| S0.1 | Inspect repository, branches, current files and recover decisions | In progress | Inventory, branch/commit record, decision reconciliation |
+| S0.2 | Establish product scope and first-world user outcomes | In progress | Master Product Specification and owner review |
+| S0.3 | Evaluate 3D engine and Android/device feasibility | Not started | Comparison, bounded prototype/build evidence, TDR |
+| S0.4 | Establish logical architecture and interfaces | In progress | Master Technical Architecture and reviewed boundaries |
+| S0.5 | Define data/versioning/compatibility strategy | Planned | Data standard and migration/import tests |
+| S0.6 | Define acceptance and test strategy | In progress | First-world criteria, test plan and evidence templates |
+| S0.7 | Record risks, dependencies, estimates and Stage 0 acceptance | In progress | Updated risk register, realistic timeline and acceptance review |
+
+## 3. Repository baseline facts
+
+At the initial inspection:
+- `main` pointed to `1dea8e463a4f9f95c0dd1a13cca6f7a3f4785889`.
+- `main` contained README, Master Roadmap and the project development governance/decision/testing documents.
+- `main` did not contain application source or an engine project at that commit.
+- `v0.3.0-rapid-build` pointed to `0506832ede1620e6e9839bcfff4e87022f42c676`, with a Kotlin/Android app prototype and workflow. It is 15 commits ahead and 31 behind the main baseline in the GitHub comparison; it is divergent, not a clean continuation of current main.
+- No merge, branch replacement or source-code adoption is authorised by this tracker.
+
+Refresh these facts at each recovery checkpoint; do not treat this initial snapshot as permanent.
+
+## 4. Risk register
+
+| ID | Risk | Initial rating | Mitigation / next action | Status |
+|---|---|---|---|---|
+| R-01 | Selected engine may not support target devices or graphics APIs. | High | Compare engines and test representative devices, including Xperia L3 feasibility. | Open |
+| R-02 | Genuine 3D plus autonomous agents may exceed low-end device budgets. | High | Profile representative scenarios; separate visual quality from simulation workload. | Open |
+| R-03 | Divergent rapid-build branch may be mistaken for current product implementation. | High | Keep main authoritative; inspect and assess branch separately before any reuse. | Open |
+| R-04 | Engine-specific types could contaminate simulation logic. | Medium | Enforce architecture boundaries and headless/domain tests. | Open |
+| R-05 | Save format may become difficult to migrate. | Medium | Version schemas, test round trips and migrations before data becomes entrenched. | Open |
+| R-06 | Calendar estimates may be misleading before engine/device feasibility. | High | Do not commit dates; estimate after Stage 0 prototype and dependency review. | Open |
+| R-07 | Imported/generated content may be malformed or unsafe. | Medium | Validate schemas, resource limits and references; do not execute imported content by default. | Open |
+| R-08 | Scope expands into advanced research/platform features before first world. | Medium | Enforce stage priorities and future-capability register; require approval for material scope changes. | Open |
+
+Ratings are qualitative triage, not measured risk probabilities. Reassess likelihood, impact and mitigation evidence during Stage 0.
+
+## 5. Pending technical decisions
+
+- Engine and renderer.
+- Android minimum OS/API and graphics backend.
+- Physics/spatial-query approach.
+- Simulation tick/time model and threading.
+- Data encoding, packaging and migration.
+- First-world interaction details and avatar/presence.
+- Evidence-based device tiers, quality presets and population budgets.
+
+Routine reversible implementation decisions may be made autonomously. Material platform, licensing, cost, ownership or product-scope decisions follow the approval policy.
+
+## 6. Test and build evidence ledger
+
+No build, test run, device test or playable-world acceptance is recorded by this initial tracker. Add one entry per actual run:
+
+| Date | Commit | Test/build ID | Environment/device | Result | Evidence | Limitations |
+|---|---|---|---|---|---|---|
+| — | — | No verified run recorded | — | Not run | — | Baseline documentation only |
+
+Never convert Not Run to Passed without executing and recording the check.
+
+## 7. Next actions
+
+1. Finish Stage 0 repository and decision inventory, including assessment (not automatic adoption) of the divergent rapid-build branch.
+2. Finalise first-world product journey and non-goals.
+3. Compare viable 3D engines against the accepted hardware strategy.
+4. Build a bounded technical feasibility prototype only after candidate selection; measure and document.
+5. Finalise data/compatibility and test strategy.
+6. Produce realistic Stage 0/Stage 1 estimates and dependency plan.
+7. Run Stage 0 acceptance review before beginning Stage 1 implementation.
+
+## 8. Update discipline
+
+Update this file whenever branch/commit, active task, test/build evidence, risk, blocker, decision or acceptance status changes. Record exact commit references and distinguish planned, implemented, tested, verified and accepted states.
