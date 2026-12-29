@@ -376,3 +376,13 @@ The master specification remains authoritative for product intent. Supporting do
 
 ---
 *This roadmap is a planning baseline. Repository commit/read-back verification establishes that this version is saved; it does not establish implementation progress or stage acceptance.*
+
+## 12. Development governance and owner-input menu
+
+All planning, execution, testing, milestone reviews and owner-input requests are governed by the project development standards in `docs/DEVELOPMENT/`.
+
+The [Smart Development Menu](DEVELOPMENT/SMART_DEVELOPMENT_MENU.md) is the required interaction policy whenever owner input is needed. It must present functional selectable conversational controls wherever supported, with precise action labels and a text-reply fallback. Approval is never inferred from silence or a generic acknowledgement. Routine authorised technical work should continue without unnecessary interruptions.
+
+The [Autonomous Development Workflow](DEVELOPMENT/AUTONOMOUS_DEVELOPMENT_WORKFLOW.md) governs task selection, continuous execution, blocker handling, controlled parallel work and session recovery. The [Decision and Approval Policy](DEVELOPMENT/DECISION_AND_APPROVAL_POLICY.md) preserves the distinction between autonomous technical decisions and owner-controlled product/protected decisions.
+
+These documents define conversational workflow requirements. They do not claim that an in-app menu, persistent toggles or background execution has already been implemented.
