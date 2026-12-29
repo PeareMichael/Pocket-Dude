@@ -24,8 +24,8 @@
 |---|---|---|---|
 | S0.1 | Inspect repository, branches, current files and recover decisions | Complete (initial baseline) | Main tree, branch comparison and existing decision records inspected; divergent Pocket Dude app branch identified and excluded |
 | S0.2 | Establish product scope and first-world user outcomes | In progress | Master Product Specification and owner review |
-| S0.3 | Evaluate 3D engine and Android/device feasibility | In progress (research) | Candidate comparison and proposed TDR-004 recorded; bounded prototype and device measurements remain outstanding |
-| S0.4 | Establish logical architecture and interfaces | In progress | Master Technical Architecture and reviewed boundaries |
+| S0.3 | Evaluate 3D engine and Android/device feasibility | In progress (prototype) | Candidate review and proposed TDR-004 recorded; isolated Godot 4.8 prototype headless CI passes; Android/device measurements remain outstanding |
+| S0.4 | Establish logical architecture and interfaces | In progress | Master Technical Architecture plus prototype test showing fixed-step simulation independent of 30Hz/60Hz render scheduling |
 | S0.5 | Define data/versioning/compatibility strategy | Planned | Data standard and migration/import tests |
 | S0.6 | Define acceptance and test strategy | In progress | First-world criteria, test plan and evidence templates |
 | S0.7 | Record risks, dependencies, estimates and Stage 0 acceptance | In progress | Updated risk register, realistic timeline and acceptance review |
@@ -74,19 +74,19 @@ No build, test run, device test or playable-world acceptance is recorded by this
 
 | Date | Commit | Test/build ID | Environment/device | Result | Evidence | Limitations |
 |---|---|---|---|---|---|---|
-| — | — | No verified run recorded | — | Not run | — | Baseline documentation only |
+| 2026-12-29 | `bbcb744683cb2bb3a95d38f4fc03ceb9f418f906` | Godot 4.8 headless import + simulation fixed-step test; CI run [#52622800136](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52622800136) | GitHub Actions ubuntu-latest | Pass | Official Godot 4.8 stable binary; project import succeeded; simulation test passed | Headless only; no Android export, visual inspection or device measurements |
 
 Never convert Not Run to Passed without executing and recording the check.
 
 ## 7. Next actions
 
-1. Finish Stage 0 repository and decision inventory, including assessment (not automatic adoption) of the divergent rapid-build branch.
-2. Finalise first-world product journey and non-goals.
-3. Compare viable 3D engines against the accepted hardware strategy.
-4. Build a bounded technical feasibility prototype only after candidate selection; measure and document.
-5. Finalise data/compatibility and test strategy.
-6. Produce realistic Stage 0/Stage 1 estimates and dependency plan.
-7. Run Stage 0 acceptance review before beginning Stage 1 implementation.
+1. Visually inspect the isolated Godot prototype and fix any scene/input defects.
+2. Export and install on a representative Android 9+ device using the Mobile renderer.
+3. Verify the Xperia L3's exact OS/build and graphics API, then attempt Compatibility renderer export/install if supported.
+4. Measure FPS/frame time, memory, CPU/GPU, thermals, battery and sustained stability on representative devices.
+5. Compare Unity 6 URP on an equivalent bounded scenario if feasible.
+6. Finalise data/compatibility and test strategy, then produce realistic Stage 0/Stage 1 estimates.
+7. Present the engine evidence and recommendation for owner decision; complete Stage 0 acceptance before Stage 1 implementation.
 
 ## 8. Update discipline
 
