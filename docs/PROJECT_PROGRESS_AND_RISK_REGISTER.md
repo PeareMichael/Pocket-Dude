@@ -326,6 +326,7 @@ The proof branch remains unmerged. Protected actions remain unauthorised.
 - Stage 1 now has incremental checkpoints for an inspectable world kernel, advancing simulation, persistent world and integrated foundation.
 - Stage 2 now has incremental checkpoints for a first autonomous agent, observable behaviour, a small living population and integrated living-world foundation.
 - Stage 3 now has incremental checkpoints for a visible 3D preview, navigable world, interactive living world, enterable-world candidate and fully accepted first enterable-world release checkpoint.
+- Stages 4–9 now also have explicit incremental checkpoints covering world editing/portability, pluggable intelligence, experiment runs, validated research outputs, measured scalability improvements and a governed extension ecosystem.
 - Existing ten stage identities, WL-0.13/WL-0.14 identifiers, genuine top-down 3D direction and Stage 3 first-enterable-world acceptance boundary are preserved.
 
 **Important distinction:** Intermediate deliverables can be implemented, tested, verified and demonstrated independently. They do not automatically mean the parent milestone or stage is accepted. Stage gates, security/quality checks, owner approvals and evidence requirements remain in force.
