@@ -361,3 +361,20 @@ Each generation must be a real enterable 3D simulator build, independently teste
 Stages 4–9 are progressive upgrades after the first playable generation, not prerequisites for it. Later-generation acceptance inherits the established playable-world baseline and adds regression, compatibility, persistence and device evidence. The generation names are capability descriptions, not fixed release dates or a commitment to implement all advanced features at once.
 
 **Status remains unchanged:** this is a roadmap clarification only. WL-0 remains In progress; the first playable generation has not been implemented or accepted. No new build, test or device evidence is claimed.
+
+
+## Playable-generation roadmap reordering — 2026-12-29
+
+**Owner direction recorded:** Organise user-facing delivery around ten successive playable generations of the same continuing simulator. The first two are the immediate delivery priority, with the earliest genuine playable build reaching a physical Android device as soon as technically practical.
+
+**Generation progression:** First Steps (small genuine top-down 3D playable world); Living World (small autonomous-agent population); World Builder; Richer Environment; Smarter Agents; Social Living World; Dynamic Ecosystem; Experiment World; Expanded World; Open World Lab.
+
+**First Steps scope:** Real top-down 3D world; physical Android install and use; touch navigation; real terrain and a few inspectable entities; one meaningful interaction that changes authoritative state; essential simulation controls; save/reopen; clear status/error feedback; measured device stability/performance. Autonomous agents are explicitly not a prerequisite.
+
+**Living World scope:** Preserve the First Steps experience and add a small autonomous-agent population with basic perception, decision-making, actions, inspectable behaviour and simple environment interaction. Persist agent/world state and pass integrated regression/performance checks.
+
+**Development-system alignment:** The minimum complete WL Dev/WLCC/WLDM/WLEAS operating core remains included as an enabling workstream. It must provide safe task/dependency/approval state, recovery, evidence and a bounded verified workflow. Advanced automation is progressive and must not delay First Steps or Living World.
+
+**Dependency order:** WL-0 readiness and its minimum operational development-system core remain prerequisites for normal production implementation. After WL-0 passes, First Steps uses the minimum compatible Stage 1 and Stage 3 increments and does not wait for Stage 2 agent completion. Stage 2 agent work may proceed in parallel only where stable interfaces and dependencies permit; integrate it after First Steps to deliver Living World. Stages 4–9 remain progressive upgrades, not prerequisites for the first two generations.
+
+**Status:** This is a planning and acceptance-scope update only. It does not claim any new implementation, build, installation, test, physical-device evidence or milestone acceptance. Existing WL-0, engine-selection, physical-device, development-system proof and validator evidence statuses remain unchanged. The proof-validator fresh-checkout/reproducibility gap remains open.
