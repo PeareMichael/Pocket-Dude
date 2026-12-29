@@ -49,14 +49,31 @@ Only parallelise tasks after ownership and interfaces are clear. Avoid concurren
 
 Maintain links between end goals, systems, interfaces, work packages, roadmap stages, tasks, acceptance criteria, tests and evidence. A blocked task must state the exact dependency and identify safe independent work.
 
-## 6. Session continuity
+## 6. Milestone readiness and checkpoint control
+
+WLDM maintains a durable readiness checkpoint before a milestone is labelled Ready. The checkpoint must:
+- Establish the exact repository/branch/commit baseline and scope.
+- Inventory every deliverable, inherited rule, accepted decision, approval and unfinished action relevant to the milestone.
+- Verify entry criteria, dependencies, interfaces, sequencing and responsible workstreams.
+- Confirm scope, non-goals, roadmap/specification traceability and acceptance criteria.
+- Review risks, assumptions, debt, security/privacy, data compatibility and recovery.
+- Identify required tools, environments, test/build paths and evidence, including device-specific checks where applicable.
+- Record blockers, non-blocking constraints, pending owner decisions and protected actions.
+- State the readiness outcome, rationale and next authorised action.
+- Read back the saved checkpoint and linked source-of-truth records.
+
+A readiness checkpoint is a control and recovery mechanism, not a substitute for implementation, testing, verification or owner acceptance. Use **Ready**, **Ready with documented constraints**, **Not ready** or **In progress** as the readiness outcome. Never hide an unresolved required prerequisite inside a generic note or treat silence as approval.
+
+Re-run the audit when scope, dependencies, architecture, material decisions or baseline evidence changes. Preserve prior checkpoints as history; supersede them explicitly rather than silently overwriting the decision trail.
+
+## 7. Session continuity
 
 At session start recover repository, branch, commit, active milestone, task queue, test/build results, risks, blockers, owner decisions and next authorised actions. At a pause record completed work with evidence, unfinished tasks, exact blockers, latest verified commit and next action. Never claim background progress after the active session ends.
 
-## 7. Change and approval control
+## 8. Change and approval control
 
 Routine reversible technical choices may be made autonomously within approved scope and recorded. Material product changes, protected external actions, spending, credentials, destructive operations, publication, deployment, release and other owner-reserved decisions require explicit approval under the Decision and Approval Policy.
 
-## 8. WL-0.4 exit evidence
+## 9. WL-0.4 exit evidence
 
 WL-0.4 requires a canonical WL-0 task inventory, dependency links, status lifecycle, traceability, prioritisation, owner-approval flags and a usable recovery checkpoint. The project progress/risk register is the current status ledger; this file defines its coordination rules.
