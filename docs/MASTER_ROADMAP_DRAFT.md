@@ -272,10 +272,10 @@ Each checkpoint has its own acceptance evidence. If an essential capability is u
 - **S3.4 — User presence and selection:** implement a controllable avatar or other user presence if confirmed by the Stage 0 interaction design; select and inspect entities.
 - **S3.5 — Basic interaction:** interact with agreed world objects through validated simulation actions. Agent interaction is added for Living World.
 - **S3.6 — Simulation controls:** pause, resume, single-step and speed controls with clear status.
-- **S3.7 — First enterable-world candidate:** combine the 3D presentation, Stage 1 simulation core, navigation, object interaction, persistence and simulation controls into a playable test build.
-- **S3.8 — Stabilisation and acceptance:** fix defects, retest and record the first-world evidence pack.
+- **S3.7 — First Steps candidate:** combine the 3D presentation, Stage 1 simulation core, navigation, object interaction, persistence and simulation controls into a playable test build.
+- **S3.8 — Stabilisation and acceptance:** fix defects, retest and record the First Steps evidence pack.
 
-**Testing and gate:** test renderer-to-simulation state consistency; camera controls, touch input and selection; inspect entity/agent information; test interactions and simulation controls; verify the world remains correct at different rendering frame rates; test save/reload; conduct manual usability and performance checks on target devices; run full regression after fixes. **Stage 3 acceptance is the first point at which the user can enter and explore the 3D simulation world.** A prototype that merely renders a scene without the real simulation and agent systems does not satisfy this milestone.
+**Testing and gate:** test renderer-to-simulation state consistency; camera controls, touch input and selection; inspect world-entity information; agent inspection is added for Living World; test interactions and simulation controls; verify the world remains correct at different rendering frame rates; test save/reload; conduct manual usability and performance checks on target devices; run full regression after fixes. **Stage 3 acceptance is the first point at which the user can enter and explore the 3D simulation world.** A prototype that merely renders a scene without the real simulation and authoritative world state does not satisfy this milestone. Autonomous-agent systems are required for Living World, not First Steps.
 
 ### Stage 4 — World creation and customisation
 
