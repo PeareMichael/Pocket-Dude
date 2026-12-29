@@ -52,3 +52,6 @@ Record last verified commit, active milestone, completed tasks, outstanding task
 
 ## Smart Development Menu governance
 The Smart Development Menu policy governs owner-input prompts, approval requests, blocker escalations, milestone reviews and development control-menu behaviour. Follow docs/DEVELOPMENT/SMART_DEVELOPMENT_MENU.md. Show a clear menu whenever owner input is required; do not interrupt for routine autonomous technical work. Continue independent authorised work while a decision is pending. Conversational controls do not imply background execution or a persistent in-app menu.
+
+## Functional owner-input menu requirement
+Whenever owner input is required, follow SMART_DEVELOPMENT_MENU.md and render actual selectable conversational controls wherever supported. Each control must submit its precise choice; never show inert/decorative controls or treat silence as approval. If controls are unavailable, give concise named reply choices. Use a text input/direct request for missing information. Keep routine authorised work moving and do not interrupt for decisions covered by the autonomous technical decision policy. These conversational controls do not imply background execution or an in-app menu.
