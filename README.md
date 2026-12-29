@@ -9,3 +9,16 @@ The project is at the planning stage. The delivery roadmap and milestone/testing
 ## Planning
 
 See the [Master Roadmap, Milestones and Delivery Timeline](docs/MASTER_ROADMAP_DRAFT.md) for the ten-stage plan, work phases, first enterable-world target and continuous testing schedule.
+
+## Development operating system
+
+Project-specific development rules, autonomous workflow, decision/approval boundaries, milestone execution, testing and quality, recovery, technical decisions and efficiency standards are documented in [docs/DEVELOPMENT](docs/DEVELOPMENT/).
+
+- [Development rules](docs/DEVELOPMENT/WORLD_LAB_DEVELOPMENT_RULES.md)
+- [Autonomous development workflow](docs/DEVELOPMENT/AUTONOMOUS_DEVELOPMENT_WORKFLOW.md)
+- [Decision and approval policy](docs/DEVELOPMENT/DECISION_AND_APPROVAL_POLICY.md)
+- [Milestone execution system](docs/DEVELOPMENT/MILESTONE_EXECUTION_SYSTEM.md)
+- [Testing and quality standard](docs/DEVELOPMENT/TESTING_AND_QUALITY_STANDARD.md)
+- [Project state and recovery](docs/DEVELOPMENT/PROJECT_STATE_AND_RECOVERY.md)
+- [Technical decision log](docs/DEVELOPMENT/TECHNICAL_DECISION_LOG.md)
+- [Development efficiency standard](docs/DEVELOPMENT/DEVELOPMENT_EFFICIENCY_STANDARD.md)
