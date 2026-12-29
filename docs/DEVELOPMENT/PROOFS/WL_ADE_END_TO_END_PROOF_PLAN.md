@@ -140,3 +140,24 @@ Record:
 - whether the result is partial or sufficient for the next WL-0.15 review.
 
 **Current conclusion:** the existing repository write/read-back capability proof is a useful first slice, not ADE-G06 completion. The full scenario remains pending because no project-specific runner or CI dispatch path has yet been established in the connected environment.
+
+
+## 10. Manual recovery and approval proof extension — 2026-12-29
+
+**Proof branch:** `wl-ade/proof-repository-write-readback-2026-12-29` (intentionally unmerged).  
+**Checkpoint commit:** `22bbed5c0a80d80e27e261e7ea5c991c8666030f`.  
+**Extension commit:** `878d9132712f2096862d5b769dbf9d4c52c87933`.  
+**Evidence record:** [WL-ADE manual recovery and approval fixture](https://github.com/PeareMichael/Pocket-Dude/blob/wl-ade/proof-repository-write-readback-2026-12-29/docs/DEVELOPMENT/PROOFS/fixtures/WL_ADE_RECOVERY_AND_APPROVAL.md).
+
+Observed and read-back verified:
+- The checkpoint commit was fetched and the requirement and deliberately invalid dependency fixtures were retrieved from that exact commit.
+- The invalid endpoint `TASK-WLADE-PROOF-DOES-NOT-EXIST` was confirmed absent by manual comparison with declared task IDs.
+- The failed fixture remains preserved. A corrected predecessor/successor relationship is recorded separately, with the earlier repository write/read-back proof as its evidence.
+- A hypothetical public-release approval is represented as Pending and explicitly unexecuted. Safe documentation review remains the only permitted work in this fixture.
+- The new recovery/approval record was fetched from the proof branch; its commit contains only that one fixture file.
+
+**Evidence classification:** checkpoint retrieval, file read-back and commit/path inspection were executed; dependency detection and correction were manually reviewed; the protected-action pause is simulated as a pending record. No automated graph validator, task-state engine, live approval integration or automated checkpoint restoration was exercised.
+
+**Updated proof matrix:** requirement/task fixture and isolated repository write/read-back are evidenced; manual invalid-dependency detection, correction record, checkpoint retrieval and pending protected-action record are now evidenced. Automated schema/graph validation, test execution, CI, build, device validation and full lifecycle automation remain Not Run or unavailable.
+
+**Conclusion:** this is a stronger partial proof, not ADE-G02 operational verification or ADE-G06 completion. The proof branch remains unmerged. The next implementation increment must establish a reproducible, bounded runner and automated required-field/dependency checks without changing production simulation code or protected workflows.
