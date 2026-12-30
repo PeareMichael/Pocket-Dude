@@ -1,0 +1,30 @@
+name: WLDS-G1 menu contract and recovery checks
+
+on:
+  push:
+    branches:
+      - wlds-g1-minimal-operational-menu
+  pull_request:
+    branches:
+      - generation-two/interaction-installer-sprint
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wlds-g1-menu-contract-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  menu-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate three controls, shared state and bounded recovery
+        run: python -m unittest discover -s tests -p 'test_wlds_g1_menu_contract.py' -v
