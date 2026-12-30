@@ -173,3 +173,14 @@ This is a bounded verification result, not full WLDS-G1 acceptance.
 - Test fixture correction removes dependence on the seed task's latest status and event history.
 - Limitations: deterministic insertion-order selection only; no priority optimisation, critical-path or parallel scheduler, graph-wide cycle detection, concurrency lock or remote state service.
 - Next: confirm CI on the final checkpointed head and read back the state, menu, tests and checkpoint. Do not merge or publish.
+
+
+## 17. Dependency graph integrity — 2026-12-30
+
+- Added `validate_dependency_graph(state)` to the existing shared execution-state engine.
+- Validates all task dependency references before any readiness or selection result is returned.
+- Rejects malformed, blank, non-string, unknown, duplicate and self-references, plus graph cycles.
+- Uses depth-first traversal to detect cycles throughout the graph, including currently non-selectable tasks.
+- `dependency_readiness()` now calls graph validation; `select_next_task()` inherits it. Green, Amber and Red continue to use the same canonical `worldlab/execution_state.json`.
+- CI push run [#52756951180](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756951180) and PR run [#52756962646](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756962646) both passed on implementation commit `22f6a3a4cd3465b96a3f1c7960f350bcce5dc66b`; 15 tests passed in each run.
+- No merge, release, publication or deployment was performed.
