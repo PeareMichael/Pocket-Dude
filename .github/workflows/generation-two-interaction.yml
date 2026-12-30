@@ -154,20 +154,72 @@ jobs:
           keytool -genkeypair -v -keystore "$RUNNER_TEMP/worldlab-debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --export-debug "Android" builds/world-lab-generation-two-debug.apk
           test -s builds/world-lab-generation-two-debug.apk
+      - name: Sign WLS with the existing World Lab release identity before bundling
+        env:
+          WORLDLAB_KEYSTORE_B64: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_BASE64 }}
+          WORLDLAB_KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
+          WORLDLAB_KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
+          WORLDLAB_KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
+        run: |
+          set -euo pipefail
+          test -n "$WORLDLAB_KEYSTORE_B64" && test -n "$WORLDLAB_KEYSTORE_PASSWORD"
+          test "$WORLDLAB_KEY_ALIAS" = "worldlabrelease"
+          test "$WORLDLAB_KEYSTORE_FILENAME" = "worldlab-release.keystore"
+          KEYSTORE="$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
+          WORLDLAB_KEYSTORE_B64="$WORLDLAB_KEYSTORE_B64" python3 - <<'PY'
+          import base64, os, re, sys
+          value = re.sub(r"\\s+", "", os.environ["WORLDLAB_KEYSTORE_B64"])
+          if len(value) >= 2 and value[0] == value[-1] and value[0] in (chr(34), chr(39)):
+              value = value[1:-1]
+          if value.startswith("data:") and "," in value:
+              value = value.split(",", 1)[1]
+          value += "=" * ((-len(value)) % 4)
+          try:
+              decoded = base64.b64decode(value, altchars=b"-_", validate=True)
+          except Exception:
+              print("Existing World Lab keystore secret is invalid Base64; refusing to replace it.")
+              sys.exit(1)
+          if not decoded: sys.exit("Existing World Lab keystore decoded empty.")
+          with open(os.environ["KEYSTORE_PATH"], "wb") as output: output.write(decoded)
+          PY
+        env:
+          KEYSTORE_PATH: ${{ runner.temp }}/worldlab-release.keystore
+          WORLDLAB_KEYSTORE_B64: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_BASE64 }}
+      - name: Sign and verify the WLS APK
+        env:
+          WORLDLAB_KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
+          WORLDLAB_KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          KEYSTORE="$RUNNER_TEMP/worldlab-release.keystore"
+          KEYSTORE_INFO="$(keytool -list -keystore "$KEYSTORE" -storepass "$WORLDLAB_KEYSTORE_PASSWORD" -alias "$WORLDLAB_KEY_ALIAS" 2>&1)" || { printf '%s\\n' "$KEYSTORE_INFO"; exit 1; }
+          KEYSTORE_TYPE="$(sed -n 's/^Keystore type: //p' <<<"$KEYSTORE_INFO" | head -n 1)"
+          test "$KEYSTORE_TYPE" = "JKS" || test "$KEYSTORE_TYPE" = "PKCS12"
+          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
+          APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          "$AAPT" dump badging builds/world-lab-generation-two-debug.apk > "$RUNNER_TEMP/wls-badging.txt"
+          grep -F "name='org.worldlab.aisim'" "$RUNNER_TEMP/wls-badging.txt"
+          grep -F "versionCode='3' versionName='0.2.1'" "$RUNNER_TEMP/wls-badging.txt"
+          "$APKSIGNER" sign --ks "$KEYSTORE" --ks-type "$KEYSTORE_TYPE" --ks-pass env:WORLDLAB_KEYSTORE_PASSWORD \
+            --ks-key-alias "$WORLDLAB_KEY_ALIAS" --key-pass env:WORLDLAB_KEYSTORE_PASSWORD \
+            --out builds/world-lab-generation-two.apk builds/world-lab-generation-two-debug.apk
+          "$APKSIGNER" verify --verbose --print-certs builds/world-lab-generation-two.apk > "$RUNNER_TEMP/wls-signature.txt"
+          ACTUAL_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/wls-signature.txt" | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
+          test "$ACTUAL_CERT" = "fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
+          rm -f "$KEYSTORE"
       - name: Set up Gradle for native installer
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
-      - name: Bundle and checksum the exact Generation Two game APK
+      - name: Bundle and checksum the World Lab-signed WLS APK
         run: |
           set -euo pipefail
           mkdir -p installer/app/src/main/assets
-          cp builds/world-lab-generation-two-debug.apk installer/app/src/main/assets/world-lab-generation-two.apk
+          cp builds/world-lab-generation-two.apk installer/app/src/main/assets/world-lab-generation-two.apk
           sha256sum installer/app/src/main/assets/world-lab-generation-two.apk | awk '{print $1}' > installer/app/src/main/assets/world-lab-generation-two.apk.sha256
           test -s installer/app/src/main/assets/world-lab-generation-two.apk
           test -s installer/app/src/main/assets/world-lab-generation-two.apk.sha256
-          test "$(wc -c < installer/app/src/main/assets/world-lab-generation-two.apk)" -eq "$(wc -c < builds/world-lab-generation-two-debug.apk)"
-          cmp builds/world-lab-generation-two-debug.apk installer/app/src/main/assets/world-lab-generation-two.apk
+          cmp builds/world-lab-generation-two.apk installer/app/src/main/assets/world-lab-generation-two.apk
       - name: Test installer and build single bundled installer APK
         run: |
           set -euo pipefail
@@ -187,7 +239,7 @@ jobs:
       - name: Upload standalone Generation Two game APK
         uses: actions/upload-artifact@v4
         with:
-          name: world-lab-generation-two-debug-apk
-          path: builds/world-lab-generation-two-debug.apk
+          name: world-lab-generation-two-game-apk
+          path: builds/world-lab-generation-two.apk
           if-no-files-found: error
           retention-days: 7
