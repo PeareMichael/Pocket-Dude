@@ -181,10 +181,17 @@ public final class WorldLabUpdateService {
     private static java.security.PublicKey getInstalledWorldLabPublicKey(Context context) throws Exception {
         PackageManager manager = context.getPackageManager();
         int flags = Build.VERSION.SDK_INT >= 28 ? PackageManager.GET_SIGNING_CERTIFICATES : PackageManager.GET_SIGNATURES;
-        PackageInfo installed = manager.getPackageInfo(context.getPackageName(), flags);
+        PackageInfo installed;
+        try {
+            // Prefer the installed simulation's release certificate, which also authenticates
+            // the original installer bootstrap on devices where the installer APK was sideloaded.
+            installed = manager.getPackageInfo(WorldLabUpdateConfig.GAME_PACKAGE, flags);
+        } catch (PackageManager.NameNotFoundException noGameInstalled) {
+            installed = manager.getPackageInfo(context.getPackageName(), flags);
+        }
         byte[][] signers = signerBytes(installed);
         WorldLabSignerVerifier.verify(signers, WorldLabUpdateConfig.APK_SIGNER_SHA256);
-        if (signers.length != 1) throw new SecurityException("Installed World Lab Installer must have exactly one signing certificate.");
+        if (signers.length != 1) throw new SecurityException("Installed World Lab app must have exactly one signing certificate.");
         java.security.cert.Certificate certificate = java.security.cert.CertificateFactory.getInstance("X.509")
                 .generateCertificate(new java.io.ByteArrayInputStream(signers[0]));
         return certificate.getPublicKey();
