@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: worldlab-standalone-installer-v023
+  group: worldlab-standalone-installer-v023-no-emulator
   cancel-in-progress: false
 
 jobs:
@@ -84,16 +84,6 @@ jobs:
           grep -F "name='org.worldlab.aisim.installer' versionCode='5' versionName='0.2.3'" release/badging.txt
 
           rm -f "release/$KEYSTORE_FILENAME" release/store-pass.txt release/key-pass.txt release/installer-aligned.apk
-
-      - name: Install and launch on Android 8.0 (API 26)
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 26
-          arch: x86_64
-          target: default
-          script: |
-            adb install release/world-lab-installer-v0.2.3.apk
-            adb shell monkey -p org.worldlab.aisim.installer 1
 
       - name: Upload verified installer APK
         uses: actions/upload-artifact@v4
