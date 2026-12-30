@@ -8,6 +8,7 @@ func _ready() -> void:
 	add_to_group("world_lab_world")
 	_build_environment()
 	_build_ground()
+	_build_chair()
 	_build_table()
 	_build_can()
 	_build_player()
@@ -58,6 +59,42 @@ func _build_ground() -> void:
 	floor_material.roughness = 1.0
 	floor_mesh.material_override = floor_material
 	add_child(floor_mesh)
+
+func _build_chair() -> void:
+	var chair := StaticBody3D.new()
+	chair.name = "Chair"
+	chair.set_script(preload("res://scripts/chair_interactable.gd"))
+	chair.position = Vector3(0.0, 0.0, 1.5)
+	add_child(chair)
+
+	var wood := StandardMaterial3D.new()
+	wood.albedo_color = Color(0.34, 0.22, 0.13)
+	wood.roughness = 0.82
+	var seat_material := StandardMaterial3D.new()
+	seat_material.albedo_color = Color(0.16, 0.24, 0.20)
+	seat_material.roughness = 0.9
+
+	_add_chair_part(chair, Vector3(0.0, 0.52, 0.0), Vector3(0.78, 0.14, 0.72), seat_material)
+	_add_chair_part(chair, Vector3(0.0, 1.02, -0.29), Vector3(0.78, 0.92, 0.12), wood)
+	for x in [-0.29, 0.29]:
+		for z in [-0.25, 0.25]:
+			_add_chair_part(chair, Vector3(x, 0.25, z), Vector3(0.10, 0.50, 0.10), wood)
+
+func _add_chair_part(parent: StaticBody3D, at: Vector3, dimensions: Vector3, material: StandardMaterial3D) -> void:
+	var mesh_instance := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = dimensions
+	mesh_instance.mesh = mesh
+	mesh_instance.position = at
+	mesh_instance.material_override = material
+	parent.add_child(mesh_instance)
+
+	var collision := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = dimensions
+	collision.shape = shape
+	collision.position = at
+	parent.add_child(collision)
 
 func _build_table() -> void:
 	var table := StaticBody3D.new()
