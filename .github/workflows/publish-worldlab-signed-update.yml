@@ -47,43 +47,38 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
       - name: Install Android build tools
-        run: |
-          sdkmanager "build-tools;35.0.0"
-          echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
+        run: sdkmanager "build-tools;35.0.0"
+      - name: Add Android build-tools to PATH
+        run: echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
       - name: Sign and verify APK, then create signed update manifest
         env:
-          KEYSTORE_B64: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_B64 }}
+          KEYSTORE_B64: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEY_PASSWORD }}
-          UPDATE_PRIVATE_KEY_B64: ${{ secrets.WORLDLAB_UPDATE_PRIVATE_KEY_B64 }}
+          KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
+          KEY_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
+          UPDATE_PRIVATE_KEY_B64: ${{ secrets.WORLDLAB_UPDATE_SIGNING_PRIVATE_KEY_PKCS8_BASE64 }}
           RELEASE_TAG: ${{ inputs.release_tag }}
           VERSION_CODE: ${{ inputs.version_code }}
           VERSION_NAME: ${{ inputs.version_name }}
         run: |
           set -euo pipefail
-          missing=()
-          [[ -n "$KEYSTORE_B64" ]] || missing+=("WORLDLAB_ANDROID_KEYSTORE_B64")
-          [[ -n "$KEYSTORE_PASSWORD" ]] || missing+=("WORLDLAB_ANDROID_KEYSTORE_PASSWORD")
-          [[ -n "$KEY_ALIAS" ]] || missing+=("WORLDLAB_ANDROID_KEY_ALIAS")
-          [[ -n "$KEY_PASSWORD" ]] || missing+=("WORLDLAB_ANDROID_KEY_PASSWORD")
-          [[ -n "$UPDATE_PRIVATE_KEY_B64" ]] || missing+=("WORLDLAB_UPDATE_PRIVATE_KEY_B64")
-          if (( ${#missing[@]} )); then
-            printf "Missing required repository Actions secrets: %s\\n" "${missing[@]}"
-            exit 1
-          fi
+          test -n "$KEYSTORE_B64" && test -n "$KEYSTORE_PASSWORD" && test -n "$KEY_ALIAS" && test -n "$KEYSTORE_FILENAME"
+          test "$KEYSTORE_FILENAME" = "worldlab-release.keystore"
+          test -n "$KEY_PASSWORD" && test -n "$UPDATE_PRIVATE_KEY_B64"
           mkdir -p release
           APK="$(find incoming -type f -name '*.apk' -print -quit)"
           test -n "$APK"
-          printf '%s' "$KEYSTORE_B64" | base64 -d > release/worldlab-release.p12
-          printf '%s' "$UPDATE_PRIVATE_KEY_B64" | base64 -d > release/update-private.pem
-          chmod 600 release/worldlab-release.p12 release/update-private.pem
+          printf '%s' "$KEYSTORE_B64" | base64 -d > release/worldlab-release.keystore
+          printf '%s' "$UPDATE_PRIVATE_KEY_B64" | base64 -d > release/update-private.der
+          openssl pkey -inform DER -in release/update-private.der -out release/update-private.pem
+          chmod 600 release/worldlab-release.keystore release/update-private.pem
           cp "$APK" release/unsigned.apk
-          apksigner sign --ks release/worldlab-release.p12 --ks-type PKCS12 \
+          apksigner sign --ks release/worldlab-release.keystore --ks-type JKS \
             --ks-pass env:KEYSTORE_PASSWORD --ks-key-alias "$KEY_ALIAS" \
-            --key-pass env:KEY_PASSWORD --out release/world-lab-generation-two.apk release/unsigned.apk
+            --key-pass env:KEYSTORE_PASSWORD --out release/world-lab-generation-two.apk release/unsigned.apk
           apksigner verify --verbose --print-certs release/world-lab-generation-two.apk > release/apk-signature.txt
-          EXPECTED_CERT="0327c16ddfe94a05f8d907cb51522edb02b112efb5480c11eeefeb0817e4d3bc"
+          EXPECTED_CERT="fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
           ACTUAL_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' release/apk-signature.txt | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
           test "$ACTUAL_CERT" = "$EXPECTED_CERT"
           openssl pkey -in release/update-private.pem -pubout -outform DER | base64 -w0 > release/publisher-public.b64
@@ -93,7 +88,7 @@ jobs:
           bash scripts/create_world_lab_update_manifest.sh \
             release/world-lab-generation-two.apk "$RELEASE_TAG" "$VERSION_CODE" "$VERSION_NAME" \
             release/update-private.pem release/world-lab-update.json
-          rm -f release/unsigned.apk release/worldlab-release.p12 release/update-private.pem
+          rm -f release/unsigned.apk release/worldlab-release.keystore release/update-private.der release/update-private.pem
       - name: Publish signed release assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
