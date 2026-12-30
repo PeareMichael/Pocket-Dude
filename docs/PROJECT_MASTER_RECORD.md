@@ -169,3 +169,35 @@ Still not established by this acceptance checkpoint:
 ---
 
 **Checkpoint conclusion:** WLU-001 is successfully published, installed on the owner's phone, component/version verified by WLI, and functionally checked for movement and sitting by the owner. This is a verified WLS/WLI update milestone, not completion of Generation One or the wider World Lab project.
+
+
+
+## 10. Documentation reconciliation checkpoint — 2026-12-30
+
+The following authoritative records have been reconciled with the latest owner-approved product and development decisions. Their older conflicting statements are historical/superseded, not current requirements:
+
+- `README.md` — current product direction and entry points.
+- `docs/MASTER_PRODUCT_SPECIFICATION.md` — one-chair first-person Generation One, no visible player body, Android touch movement, Godot 4.8 initial engine.
+- `docs/MASTER_ROADMAP_DRAFT.md` — controlling one-chair scope, feedback-led Generation Two, and essential incremental prerequisite policy.
+- `docs/FIRST_PLAYABLE_VERTICAL_SLICE.md` — current Generation One implementation scope and acceptance evidence.
+- `docs/FIRST_ENTERABLE_WORLD_ACCEPTANCE.md` — current functional criteria and explicit owner-confirmed evidence boundary.
+- `docs/WORLD_LAB_DEVELOPMENT_FRAMEWORK.md` — WL-0 continues progressively; no blanket all-packages prerequisite to Generation One.
+- `docs/MASTER_TECHNICAL_ARCHITECTURE.md` — Godot 4.8 adapter boundary and current presentation contract.
+- `docs/STAGE_0_ENGINE_AND_ANDROID_FEASIBILITY.md` — earlier engine comparison marked historical; Godot 4.8 owner decision recorded.
+- `docs/DEVELOPMENT/TECHNICAL_DECISION_LOG.md` — TDR-006 through TDR-009 record the accepted engine, Generation One scope, narrowed prerequisites and Android input direction.
+- `docs/PROJECT_PROGRESS_AND_RISK_REGISTER.md` and `docs/DEVELOPMENT/PROJECT_STATE_AND_RECOVERY.md` — historical gate statements explicitly superseded and current recovery state recorded.
+
+Key reconciliation commits on `main`:
+- Master Product Specification: `883397d711214ba22fe4b35eea37e1d3f47416d8`
+- First Playable Vertical Slice: `f8cc096f318bf86e580ea85630f6ad00d5e739b8`
+- First Enterable World Acceptance: `279da981ba3c04738e663856f93162b82d89273d`
+- Master Roadmap: `05ffde79fde0ad53b114ee99a214755a023a97eb`
+- Development Framework: `ef777f841b6307261be6a0db92298652b6cc4311`
+- Technical Decision Log: `0be58be0243e776b5c7bb66be025b5fe753299b6`
+- Progress and Risk Register: `8aa1553538b0cd8e609a0da593e7cdee7fd4b742`
+- Project State and Recovery: `91ea5817f568255ef6b49ff793b70bc3341e22be`
+- Master Technical Architecture: `0f4cab0b572a3adfc957987c9030415b36007a48`
+- Stage 0 Feasibility Review: `bd2d8b51ab37e41490c3a12797fe5c42778534a1`
+- README: `1b4842cd7f540405ea051ac1958f4318b8a3efcd`
+
+This is a documentation/decision reconciliation checkpoint only. It does not claim that the remaining Generation One criteria, WL-0, WL-0.15, renderer/device validation or formal generation acceptance are complete.
