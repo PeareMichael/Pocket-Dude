@@ -218,3 +218,19 @@ If a view cannot be derived reliably, show it as unknown/incomplete rather than 
 - A protected action remains blocked until explicit approval.
 
 No automated task engine, database, background scheduler or autonomous agent is claimed by this design document.
+
+
+## 13. Minimal structured WLDS-G1 execution state implementation — 2026-12-30
+
+A first dependency-free implementation now exists:
+
+- Canonical shared record: `worldlab/execution_state.json`.
+- Validation, transition and atomic persistence functions: `worldlab/wlds_execution_state.py`.
+- Tests: `tests/test_wlds_execution_state.py`.
+- CI entry point: `.github/workflows/wlds-g1-menu-contract.yml`, now running all `test_wlds_*.py` tests.
+
+All three WLCC controls explicitly preflight the same JSON file through the same state module. The implementation validates unique task IDs and lifecycle states, applies an explicit transition allowlist, requires reasons, requires evidence for Tested/Verified, and requires an explicit approval ID for Accepted. Transitions append events. File persistence uses a temporary file and atomic replace.
+
+The bounded tests cover valid lifecycle progression, blocked-and-resumed work, rejected transitions and missing evidence, explicit acceptance approval, and corrupted-file detection followed by known-good snapshot recovery. The initial CI execution on commit `5085d0579ca9c809b14c57644c581d5b25ab19b6` exposed stale static-contract expectations; those expectations were corrected. The subsequent CI run on commit `c0474cdd38b6bc801863d2ea0d1e06c87d7dfe76` passed the then-current test set. The latest run on commit `95a2286bf6ea37c1371d6d26769b07486fbd29e4` has completed the validation step successfully; final workflow status is being confirmed.
+
+**Limitations:** this is a small local Python/JSON state library and checked-in seed record, not a concurrent multi-writer service, database, remote state API, autonomous scheduler or live ChatGPT callback integration. Git commits remain the durable shared history. Full operational acceptance remains pending.
