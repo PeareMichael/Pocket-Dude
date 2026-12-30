@@ -27,6 +27,13 @@ A mobile-first 3D world simulation project, developed through small, complete, u
 - [Approved Production Engine and Portability Decision](docs/DELIVERY/PRODUCTION_ENGINE_AND_ENGINE_PORTABILITY_DECISION.md)
 - [Installer and Update Foundation](docs/DELIVERY/WORLD_LAB_INSTALLER_UPDATE_FOUNDATION.md)
 
+## WLDS-G1 minimal operational menu
+
+- [Minimal operational WLCC command menu](docs/DEVELOPMENT/WLDS_G1_MINIMAL_OPERATIONAL_MENU.md)
+- [WLDS-G1 operational checkpoint](docs/DEVELOPMENT/WLDS_G1_OPERATIONAL_CHECKPOINT.md)
+
+The three session-driven controls are Auto Continue, Approval Sequence, and Possible Future Problems & Fixes. This is the initial operational menu, not a persistent in-app screen or unattended agent.
+
 ## End-to-end development operation
 
 - [Full End-to-End Autonomous Development System (WL-ADE)](docs/DEVELOPMENT/FULL_END_TO_END_AUTONOMOUS_DEVELOPMENT_SYSTEM.md)
