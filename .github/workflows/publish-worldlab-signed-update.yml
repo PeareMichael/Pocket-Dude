@@ -44,6 +44,8 @@ jobs:
         uses: android-actions/setup-android@v4
       - name: Install Android build tools
         run: sdkmanager "build-tools;35.0.0"
+      - name: Add Android build-tools to PATH
+        run: echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
       - name: Sign and verify APK, then create signed update manifest
         env:
           KEYSTORE_B64: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_BASE64 }}
@@ -58,6 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$KEYSTORE_B64" && test -n "$KEYSTORE_PASSWORD" && test -n "$KEY_ALIAS" && test -n "$KEYSTORE_FILENAME"
+          test "$KEYSTORE_FILENAME" = "worldlab-release.keystore"
           test -n "$KEY_PASSWORD" && test -n "$UPDATE_PRIVATE_KEY_B64"
           mkdir -p release
           APK="$(find incoming -type f -name '*.apk' -print -quit)"
