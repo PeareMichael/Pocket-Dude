@@ -32,10 +32,6 @@ jobs:
   sign-and-publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out World Lab source
-        uses: actions/checkout@v4
-        with:
-          ref: generation-two/interaction-installer-sprint
       - name: Verify source build and artifact
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -50,6 +46,10 @@ jobs:
           ARTIFACT_COUNT="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name == "world-lab-generation-two-debug-apk" and .expired == false)] | length')"
           test "$ARTIFACT_COUNT" -eq 1
           echo "SOURCE_SHA=$SOURCE_SHA" >> "$GITHUB_ENV"
+      - name: Check out exact tested World Lab source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
       - name: Download tested Generation Two APK
         uses: actions/download-artifact@v4
         with:
