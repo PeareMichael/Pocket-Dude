@@ -1,32 +1,37 @@
 # WorldLab signing setup — handoff record
 
-Status: signing workflow inspected; fresh keystore and GitHub secret values are not yet generated/configured.
+Status: fresh WorldLab JKS keystore generated and locally validated; GitHub Actions secrets still require user entry and workflow verification.
 
 ## Approved direction
-- Generate a new WorldLab Android signing keystore and password.
-- Keep the WorldLab signing identity separate from Syntax. Do not read, copy, modify, or reuse Syntax signing credentials.
-- Do not publish or release anything without explicit user approval.
+- Use a new WorldLab Android signing identity, separate from Syntax.
+- Syntax signing credentials remain untouched.
+- No release publication without explicit user approval.
 
 ## Verified workflow contract
 Inspected `.github/workflows/worldlab-signed-android.yml` on branch `worldlab/release-signing-clean`.
 
-The workflow requires exactly these four GitHub Actions repository secrets:
+The workflow requires exactly four GitHub Actions repository secrets:
 1. `WORLDLAB_ANDROID_KEYSTORE_BASE64` — Base64-encoded JKS keystore.
-2. `WORLDLAB_ANDROID_KEYSTORE_FILENAME` — filename only; no directory path.
+2. `WORLDLAB_ANDROID_KEYSTORE_FILENAME` — filename only.
 3. `WORLDLAB_ANDROID_KEYSTORE_PASSWORD` — JKS store password.
 4. `WORLDLAB_ANDROID_KEY_ALIAS` — alias inside the JKS keystore.
 
-The workflow explicitly validates the keystore as JKS using `keytool -list -storetype JKS`. Do not substitute PKCS12 or unrelated Ed25519 secrets for this Android signing workflow.
+Verified values for the non-secret settings:
+- Filename: `worldlab-release.keystore`
+- Alias: `worldlabrelease`
 
-## Current status and limitations
-- The workflow file is present on `worldlab/release-signing-clean`; it was not present in the default `main` branch when inspected.
-- GitHub Actions secret values cannot be read or written through the connected GitHub interface available here. The user must add/update the four values in repository Settings → Secrets and variables → Actions.
-- No new keystore or password has been generated yet.
-- No password or private key material may be committed to this public repository. Record only the secret names, workflow contract, and setup status here.
-- Do not claim signing is configured until all four secrets are added and a manual workflow run verifies the signed APKs.
+## Generated keystore
+- A new RSA-2048 JKS keystore was generated for WorldLab on 2026-12-30.
+- Alias: `worldlabrelease`.
+- Filename: `worldlab-release.keystore`.
+- Store/key password was generated and supplied separately to the user; it is intentionally not stored in this public repository.
+- Local `keytool -list` validation succeeded for the generated JKS, password, and alias.
 
-## Next steps
-1. Generate a fresh JKS keystore with a matching password and alias, using values compatible with the workflow.
-2. Give the user the four exact secret names and values to enter in GitHub Actions Secrets.
-3. Run the workflow manually only after the secrets are configured; inspect the result and verify both APK signatures.
-4. Keep Syntax signing credentials untouched and do not publish the generated APKs without approval.
+## Remaining actions
+1. User must add/update the Base64 keystore and password in GitHub Actions Secrets.
+2. Confirm the existing filename and alias secrets match the values above; change them if they do not.
+3. Run `WorldLab signed Android release build` manually and verify both APKs and signatures.
+4. Keep the keystore and password out of source files, commits, logs, and screenshots.
+
+## Access limitation
+Connected GitHub access cannot write repository Actions secret values. Do not claim secrets are configured until the user has added them and a workflow run verifies signing.
