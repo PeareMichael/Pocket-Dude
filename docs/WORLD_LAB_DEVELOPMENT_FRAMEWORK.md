@@ -118,7 +118,7 @@ Use bounded practical experiments to answer material uncertainties before lockin
 
 ## 5. WL-0 — Project Foundation & Development Readiness
 
-Purpose: establish the complete product, engineering and delivery foundations before normal simulation implementation begins. Work packages may run in parallel where dependencies permit.
+Purpose: progressively establish product, engineering and delivery foundations. Complete the essential capabilities needed for each playable increment; remaining WL-0 work continues alongside implementation where dependencies permit.
 
 | ID | Work package | Required deliverable / exit evidence |
 |---|---|---|
