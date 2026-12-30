@@ -119,13 +119,16 @@ public final class WorldLabUpdateService {
         PackageInstaller.SessionParams params = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
         params.setAppPackageName(packageName);
         int sessionId = installer.createSession(params);
-        try (PackageInstaller.Session session = installer.openSession(sessionId);
-             InputStream input = new FileInputStream(apk);
-             java.io.OutputStream output = session.openWrite("world-lab-update.apk", 0L, apk.length())) {
-            byte[] buffer = new byte[64 * 1024];
-            int count;
-            while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
-            session.fsync(output);
+        try (PackageInstaller.Session session = installer.openSession(sessionId)) {
+            // PackageInstaller requires the APK write stream to be closed before commit().
+            // Keep the session open, but finish and close both file streams first.
+            try (InputStream input = new FileInputStream(apk);
+                 java.io.OutputStream output = session.openWrite("world-lab-update.apk", 0L, apk.length())) {
+                byte[] buffer = new byte[64 * 1024];
+                int count;
+                while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
+                session.fsync(output);
+            }
             Intent callback = new Intent(context, InstallStatusReceiver.class);
             callback.putExtra("package_name", packageName);
             callback.putExtra("expected_version_code", item.getLong("versionCode"));
