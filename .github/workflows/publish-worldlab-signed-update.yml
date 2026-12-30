@@ -19,6 +19,10 @@ on:
         description: Optional version name (defaults to APK metadata)
         required: false
         type: string
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-worldlab-signed-update.yml
   workflow_run:
     workflows: ["Generation Two interaction checks and bundled Android installer"]
     types: [completed]
@@ -33,7 +37,7 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     env:
-      SOURCE_RUN_ID: ${{ github.event.workflow_run.id || inputs.source_run_id }}
+      SOURCE_RUN_ID: ${{ github.event.workflow_run.id || inputs.source_run_id || '52687781973' }}
       RELEASE_TAG_INPUT: ${{ inputs.release_tag }}
       VERSION_CODE_INPUT: ${{ inputs.version_code }}
       VERSION_NAME_INPUT: ${{ inputs.version_name }}
