@@ -73,7 +73,8 @@ WLS_SHA="$(sha256sum "$WLS_APK" | awk '{print $1}')"
 WLI_SHA="$(sha256sum "$WLI_APK" | awk '{print $1}')"
 
 verify_signer() {
-  local apk="$1" label="$2" report="$TEMP_DIR/$label.signature"
+  local apk="$1" label="$2"
+  local report="$TEMP_DIR/$label.signature"
   apksigner verify --verbose --print-certs "$apk" > "$report"
   local cert
   cert="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' "$report" | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
