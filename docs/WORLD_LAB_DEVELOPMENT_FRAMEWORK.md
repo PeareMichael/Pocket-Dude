@@ -135,6 +135,7 @@ Purpose: establish the complete product, engineering and delivery foundations be
 | WL-0.11 | Development/build/test/data infrastructure | Reproducible setup, build/export/test path, versioned data, migration and recovery |
 | WL-0.12 | Security, quality, continuity and governance | Security/privacy, licensing/dependency, quality, backup/recovery, ADR and session protocols |
 | WL-0.13 | Define first playable implementation milestone | Vertical-slice scope, dependencies, acceptance criteria, test plan and evidence template |
+| WL-0.15 | Minimum Complete End-to-End Development System | Shared task/dependency/approval/evidence state; three WLCC workflows; safe pause/resume and recovery; one bounded verified development loop |
 | WL-0.14 | Final readiness review | Read-back verified documents, proven tooling path, risk disposition and readiness decision |
 
 Bounded feasibility prototypes are permitted to answer material technical questions. They do not bypass owner approval or automatically count as production simulation implementation.
