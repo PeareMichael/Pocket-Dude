@@ -7,7 +7,7 @@ on:
       source_run_id:
         description: Successful combined installer and movement candidate run ID (preselected)
         required: true
-        default: "52820180799"
+        default: "52820804062"
         type: string
       release_tag:
         description: Release tag (defaults to v0.2.3)
