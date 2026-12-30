@@ -38,8 +38,8 @@ Statuses distinguish planned documentation from operational evidence.
 | WL-0.11 | Build/test/data infrastructure | In progress | Reproducible documented setup; local build/test/export; versioned save schema and migration/recovery tests |
 | WL-0.12 | Security/quality/continuity/governance | In progress | Complete threat/content validation, licensing/supply-chain, backup/recovery and continuity procedures |
 | WL-0.13 | First playable implementation milestone | Planned — scope prepared | Generation One scope and acceptance criteria updated; implementation begins only after WL-0 readiness passes; installer is developed alongside the app |
-| WL-0.14 | Final readiness review | Not started | All WL-0 exit evidence reviewed; critical blockers resolved/dispositioned; explicit readiness decision |
 | WL-0.15 | Minimum Complete End-to-End Development System | In progress — P0 priority; minimum core defined in revised roadmap | Shared task/dependency/approval/evidence state; three WLCC workflows; safe pause/resume and recovery; one bounded verified development loop. Advanced integrations, broad lifecycle automation and optimisation are progressive enhancements, not WL-0 blockers unless a concrete dependency proves otherwise |
+| WL-0.14 | Final readiness review | Not started | All WL-0 exit evidence reviewed; critical blockers resolved/dispositioned; explicit readiness decision |
 
 WL-0 work may proceed in parallel where dependencies allow. The tracker must be updated from verified evidence, not optimistic assumptions.
 
