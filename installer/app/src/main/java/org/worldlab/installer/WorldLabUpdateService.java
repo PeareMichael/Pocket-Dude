@@ -88,7 +88,10 @@ public final class WorldLabUpdateService {
             return "Resuming the previously verified combined update from its saved installation position.";
         }
         File staging = new File(context.getFilesDir(), "wlu001-staging");
-        if (!staging.exists() && !staging.mkdirs()) throw new java.io.IOException("Could not create secure update staging directory.");
+        // No durable queue exists at this point, so leftovers can only be incomplete
+        // downloads from an earlier interrupted preparation attempt.
+        if (staging.exists()) deleteTree(staging);
+        if (!staging.mkdirs()) throw new java.io.IOException("Could not create secure update staging directory.");
         JSONArray queue = new JSONArray();
         // WLI first, then WLS. The upgraded installer can safely retry WLS if its later install fails.
         for (String packageName : new String[]{WorldLabUpdateConfig.INSTALLER_PACKAGE, WorldLabUpdateConfig.GAME_PACKAGE}) {
