@@ -120,7 +120,7 @@ jobs:
         run: |
           set -euo pipefail
           zipalign -f 4 builds/world-lab-generation-two-unsigned.apk builds/world-lab-generation-two-aligned.apk
-          apksigner sign --ks "$RUNNER_TEMP/worldlab-release.keystore" --ks-type "$WORLDLAB_KEYSTORE_TYPE" --ks-pass env:WORLDLAB_KEYSTORE_PASSWORD --key-alias "$WORLDLAB_KEY_ALIAS" --key-pass env:WORLDLAB_KEYSTORE_PASSWORD --out builds/world-lab-generation-two.apk builds/world-lab-generation-two-aligned.apk
+          apksigner sign --ks "$RUNNER_TEMP/worldlab-release.keystore" --ks-type "$WORLDLAB_KEYSTORE_TYPE" --ks-pass env:WORLDLAB_KEYSTORE_PASSWORD --ks-key-alias "$WORLDLAB_KEY_ALIAS" --key-pass env:WORLDLAB_KEYSTORE_PASSWORD --out builds/world-lab-generation-two.apk builds/world-lab-generation-two-aligned.apk
           apksigner verify --verbose --print-certs builds/world-lab-generation-two.apk > builds/wls-signature.txt
           CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' builds/wls-signature.txt | head -1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
           test "$CERT" = "fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
@@ -145,7 +145,7 @@ jobs:
         run: |
           set -euo pipefail
           zipalign -f 4 builds/world-lab-generation-two-installer-unsigned.apk builds/world-lab-generation-two-installer-aligned.apk
-          apksigner sign --ks "$RUNNER_TEMP/worldlab-release.keystore" --ks-type "$WORLDLAB_KEYSTORE_TYPE" --ks-pass env:WORLDLAB_KEYSTORE_PASSWORD --key-alias "$WORLDLAB_KEY_ALIAS" --key-pass env:WORLDLAB_KEYSTORE_PASSWORD --out builds/world-lab-generation-two-installer.apk builds/world-lab-generation-two-installer-aligned.apk
+          apksigner sign --ks "$RUNNER_TEMP/worldlab-release.keystore" --ks-type "$WORLDLAB_KEYSTORE_TYPE" --ks-pass env:WORLDLAB_KEYSTORE_PASSWORD --ks-key-alias "$WORLDLAB_KEY_ALIAS" --key-pass env:WORLDLAB_KEYSTORE_PASSWORD --out builds/world-lab-generation-two-installer.apk builds/world-lab-generation-two-installer-aligned.apk
           apksigner verify --verbose --print-certs builds/world-lab-generation-two-installer.apk > builds/wli-signature.txt
           CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' builds/wli-signature.txt | head -1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
           test "$CERT" = "fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
@@ -181,6 +181,7 @@ jobs:
           cp builds/world-lab-generation-two.apk.sha256 builds/world-lab-installer-bundle/
           cp builds/world-lab-update.json builds/world-lab-installer-bundle/
           cp builds/wls-signature.txt builds/wli-signature.txt builds/wls-badging.txt builds/wli-badging.txt builds/world-lab-installer-bundle/
+          cp docs/MASTER_RECORDS/WORLD_LAB_INSTALLER_MOVEMENT_BASELINE_CANDIDATE_2026-12-30.md builds/world-lab-installer-bundle/MASTER_RECORD.md
           cp builds/world-lab-installer-bundle/world-lab-generation-two-installer.apk builds/world-lab-installer.apk
           (cd builds && zip -qr world-lab-installer-bundle.zip world-lab-installer-bundle)
           sha256sum builds/world-lab-installer-bundle.zip > builds/world-lab-installer-bundle.zip.sha256
