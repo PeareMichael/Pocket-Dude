@@ -86,6 +86,51 @@ public final class WorldLabUpdateManifestTest {
         assertRejected(extra.toString(), pair.getPublic(), "unsupported field");
     }
 
+    @Test public void verifiesBothPackageIdsAndExactVersionsAgainstApkMetadata() throws Exception {
+        WorldLabUpdateManifest.Artifact expected = new WorldLabUpdateManifest.Artifact(
+                WorldLabUpdateConfig.GAME_PACKAGE, 3L, "0.2.1", WLS_URL, DIGEST, PIN);
+        WorldLabArtifactVerifier.verifyMetadata(WorldLabUpdateConfig.GAME_PACKAGE, 3L, "0.2.1", expected);
+        try {
+            WorldLabArtifactVerifier.verifyMetadata(WorldLabUpdateConfig.INSTALLER_PACKAGE, 3L, "0.2.1", expected);
+            fail("Mismatched package ID must be rejected.");
+        } catch (java.security.GeneralSecurityException expectedFailure) {
+            assertTrue(expectedFailure.getMessage().contains("package ID"));
+        }
+        try {
+            WorldLabArtifactVerifier.verifyMetadata(WorldLabUpdateConfig.GAME_PACKAGE, 4L, "0.2.1", expected);
+            fail("Mismatched version code must be rejected.");
+        } catch (java.security.GeneralSecurityException expectedFailure) {
+            assertTrue(expectedFailure.getMessage().contains("version"));
+        }
+        try {
+            WorldLabArtifactVerifier.verifyMetadata(WorldLabUpdateConfig.GAME_PACKAGE, 3L, "0.2.2", expected);
+            fail("Mismatched version name must be rejected.");
+        } catch (java.security.GeneralSecurityException expectedFailure) {
+            assertTrue(expectedFailure.getMessage().contains("version"));
+        }
+    }
+
+    @Test public void verifiesSignerCertificateAgainstEachArtifactPin() throws Exception {
+        byte[] certificate = "world-lab-certificate-fixture".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        String fingerprint = fingerprint(certificate);
+        WorldLabUpdateManifest.Artifact expected = new WorldLabUpdateManifest.Artifact(
+                WorldLabUpdateConfig.GAME_PACKAGE, 3L, "0.2.1", WLS_URL, DIGEST, fingerprint);
+        WorldLabArtifactVerifier.verifySigner(new byte[][]{certificate}, expected);
+        try {
+            WorldLabArtifactVerifier.verifySigner(new byte[][]{"other".getBytes(java.nio.charset.StandardCharsets.UTF_8)}, expected);
+            fail("Mismatched signer must be rejected.");
+        } catch (java.security.GeneralSecurityException expectedFailure) {
+            assertTrue(expectedFailure.getMessage().contains("does not match"));
+        }
+    }
+
+    private static String fingerprint(byte[] certificate) throws Exception {
+        byte[] digest = java.security.MessageDigest.getInstance("SHA-256").digest(certificate);
+        StringBuilder value = new StringBuilder();
+        for (byte b : digest) value.append(String.format(java.util.Locale.US, "%02x", b & 255));
+        return value.toString();
+    }
+
     private static void assertRejected(String json, java.security.PublicKey key, String message) throws Exception {
         try {
             WorldLabUpdateManifest.parseAndVerify(json, key);
