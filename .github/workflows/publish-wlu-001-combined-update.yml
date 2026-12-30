@@ -106,7 +106,11 @@ jobs:
           "$BT/aapt" dump badging "$WLS_SOURCE" > release/wls-source.txt
           grep -F "name='org.worldlab.aisim'" release/wls-source.txt
           grep -F "versionCode='3' versionName='0.2.1'" release/wls-source.txt
-          "$BT/zipalign" -f 4 "$WLS_SOURCE" release/world-lab-generation-two-aligned.apk
+          # The validated CI APK carries an ephemeral debug signature. Remove only its
+          # signing metadata before applying the permanent World Lab release identity.
+          cp "$WLS_SOURCE" release/wls-unsigned.apk
+          zip -q -d release/wls-unsigned.apk 'META-INF/*.RSA' 'META-INF/*.DSA' 'META-INF/*.EC' 'META-INF/*.SF' 'META-INF/MANIFEST.MF' || true
+          "$BT/zipalign" -f 4 release/wls-unsigned.apk release/world-lab-generation-two-aligned.apk
           "$BT/apksigner" sign --ks "$RUNNER_TEMP/$KEYSTORE_FILENAME" --ks-type JKS \\
             --ks-pass env:KEYSTORE_PASSWORD --ks-key-alias "$KEY_ALIAS" --key-pass env:KEYSTORE_PASSWORD \\
             --out release/world-lab-generation-two.apk release/world-lab-generation-two-aligned.apk
@@ -137,7 +141,11 @@ jobs:
           cmp release/world-lab-generation-two.apk release/wli-bundled-wls.apk
           unzip -p "$WLI_UNSIGNED" assets/world-lab-generation-two.apk.sha256 | tr -d '\\r\\n' > release/wli-bundled-wls.sha256
           test "$(cat release/wli-bundled-wls.sha256)" = "$(sha256sum release/world-lab-generation-two.apk | awk '{print $1}')"
-          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -f 4 "$WLI_UNSIGNED" release/world-lab-generation-two-installer-aligned.apk
+          # Gradle's debug variant is debug-signed; strip that temporary signature
+          # before signing the final installer with the original World Lab identity.
+          cp "$WLI_UNSIGNED" release/wli-unsigned.apk
+          zip -q -d release/wli-unsigned.apk 'META-INF/*.RSA' 'META-INF/*.DSA' 'META-INF/*.EC' 'META-INF/*.SF' 'META-INF/MANIFEST.MF' || true
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -f 4 release/wli-unsigned.apk release/world-lab-generation-two-installer-aligned.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$RUNNER_TEMP/$KEYSTORE_FILENAME" --ks-type JKS \\
             --ks-pass env:KEYSTORE_PASSWORD --ks-key-alias "$KEY_ALIAS" --key-pass env:KEYSTORE_PASSWORD \\
             --out release/world-lab-generation-two-installer.apk release/world-lab-generation-two-installer-aligned.apk
