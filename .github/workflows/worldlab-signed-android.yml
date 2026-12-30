@@ -77,7 +77,7 @@ jobs:
           keytool -list -v -keystore "$KEYSTORE_PATH" -storetype JKS -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" > "$RUNNER_TEMP/worldlab-keystore-check.txt"
           grep -q "PrivateKeyEntry" "$RUNNER_TEMP/worldlab-keystore-check.txt"
           EXPECTED_CERT_SHA256="6365439970415AC4E704D0EF133B8A0451115DC8318FF0C0F2C595C3E18F54B5"
-          ACTUAL_CERT_SHA256="$(awk -F\x27: \x27 '/SHA256:/{print $2; exit}' "$RUNNER_TEMP/worldlab-keystore-check.txt" | tr -d ':')"
+          ACTUAL_CERT_SHA256="$(awk -F': ' '/SHA256:/{print $2; exit}' "$RUNNER_TEMP/worldlab-keystore-check.txt" | tr -d ':')"
           if [[ "$ACTUAL_CERT_SHA256" != "$EXPECTED_CERT_SHA256" ]]; then
             echo "::error::WorldLab Android signing certificate fingerprint does not match the pinned identity."
             exit 1
