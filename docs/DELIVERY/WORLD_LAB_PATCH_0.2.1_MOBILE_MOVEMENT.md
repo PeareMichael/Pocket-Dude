@@ -127,8 +127,8 @@ Fix mobile touch movement being intercepted by the full-screen settings overlay,
 ## Completion report
 
 - Verified outcome: the movement-input fix is committed and both CI workflows pass.
-- Exact source branch/commit: `generation-two/interaction-installer-sprint` / `b9584d5eb6b7bab0a84a41307ed31a577153e397`.
-- Exact artifact: bundled installer artifact ID `18212870467`; contains a debug-signed game APK.
+- Exact source branch/commit for the latest successful build: `generation-two/interaction-installer-sprint` / `26c77fde9a0c78aeb622bec45c12cfb0f49519fd` (includes the movement fix and version `0.2.1`, code `3`).
+- Latest bundled installer artifact: `world-lab-generation-two-installer-apk`, artifact ID `18212702178`; contains a temporary debug-signed game APK and is not approved for in-place update.
 - Known limitations: the `0.2.1` version bump is committed and its debug APK/installer artifacts have been rebuilt; installed baseline is not verified; production signer compatibility is not verified; no physical-device test has been performed.
 - Next actions: safely verify that all five already-existing Syntax signing secrets are provisioned and match the pinned APK certificate and RSA publisher public key; produce a signed v0.2.0 baseline and signed v0.2.1 candidate without exposing secrets; verify package/version/certificate/hash; obtain separate explicit approval before public release publication; then install the signed baseline and perform the owner-confirmed in-place update and data-preservation tests. Do not use the debug artifacts for an in-place update.
 - Final state: **implemented and CI-tested; not signed for production, not published, not installed as an update, and not accepted on device.**
