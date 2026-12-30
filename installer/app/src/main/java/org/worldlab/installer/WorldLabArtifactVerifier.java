@@ -18,6 +18,16 @@ public final class WorldLabArtifactVerifier {
             throw new GeneralSecurityException("Downloaded APK version does not match signed manifest.");
     }
 
+    public static void verifyVersionProgression(long installedVersionCode, String installedVersionName,
+            WorldLabUpdateManifest.Artifact expected) throws GeneralSecurityException {
+        if (expected == null) throw new GeneralSecurityException("Signed World Lab artifact metadata is missing.");
+        if (expected.versionCode < installedVersionCode)
+            throw new GeneralSecurityException("Release manifest would downgrade " + expected.packageName + ".");
+        if (expected.versionCode == installedVersionCode && installedVersionCode > 0L
+                && !expected.versionName.equals(installedVersionName))
+            throw new GeneralSecurityException("Installed version name conflicts with the signed release at the same version code.");
+    }
+
     public static void verifyChecksum(String actualSha256, WorldLabUpdateManifest.Artifact expected)
             throws GeneralSecurityException {
         if (expected == null || actualSha256 == null || !expected.sha256.matches("[0-9a-f]{64}")
