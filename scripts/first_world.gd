@@ -118,6 +118,8 @@ func _build_settings_menu() -> void:
 	layer.layer = 10
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	# Do not let the full-screen settings canvas intercept gameplay touch input.
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(root)
 
 	var gear := Button.new()
