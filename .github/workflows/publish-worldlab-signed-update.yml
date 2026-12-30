@@ -92,7 +92,7 @@ jobs:
               value = value[1:-1].strip()
           if value.startswith("data:") and "," in value:
               value = value.split(",", 1)[1]
-          value = re.sub(r"\\s+", "", value)
+          value = re.sub(r"\s+", "", value)
           current = value
           for _ in range(3):
               try:
