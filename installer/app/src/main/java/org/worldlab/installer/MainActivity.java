@@ -24,6 +24,15 @@ public final class MainActivity extends Activity {
         buildDashboard();
     }
 
+    @Override protected void onResume() {
+        super.onResume();
+        if (status != null) {
+            String saved = getSharedPreferences("worldlab_installer", MODE_PRIVATE)
+                    .getString("status", null);
+            if (saved != null) status.setText(saved);
+        }
+    }
+
     private void buildDashboard() {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
