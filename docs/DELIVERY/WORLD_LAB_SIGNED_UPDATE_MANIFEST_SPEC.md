@@ -1,7 +1,7 @@
 # World Lab: AI Sim — Signed Android Update Manifest Contract
 
 **Status:** Engine-independent design baseline for review and implementation. This is not a production release configuration.
-**Source pattern:** Adapted from the verified Syntax signed-manifest protocol. Per the owner's explicit decision, the existing Syntax update-manifest publisher key is reused as World Lab's pinned manifest-signing key; Syntax package IDs and release URLs remain excluded. No private key values are stored in this specification.
+**Signing decision:** World Lab uses its own saved Ed25519 update-manifest signing identity. Syntax signing identities are not used. No private key values are stored in this specification.
 
 ## Purpose
 
@@ -21,7 +21,7 @@ The initial format is UTF-8 JSON with exactly these fields:
 - `versionName`: display version matching a conservative allow-list such as `[A-Za-z0-9][A-Za-z0-9._+-]{0,63}`.
 - `apkUrl`: HTTPS URL for the APK release asset.
 - `sha256`: 64-character hexadecimal SHA-256 digest of the exact APK bytes.
-- `signature`: Base64-encoded RSA/SHA-256 signature over the canonical payload below.
+- `signature`: Base64-encoded Ed25519 signature over the canonical payload below.
 
 Unknown fields, missing fields, wrong JSON types, duplicate keys, invalid encodings and out-of-range values must be rejected. The client must not silently coerce strings to numbers or accept fractional version codes.
 
