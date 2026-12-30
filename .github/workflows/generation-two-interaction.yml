@@ -67,7 +67,6 @@ jobs:
           EOF
       - name: Export and sign original v0.2.0 baseline with WorldLab release identity
         id: worldlab_signing
-        continue-on-error: true
         env:
           WORLDLAB_KEYSTORE_B64: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_BASE64 }}
           WORLDLAB_KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
@@ -136,7 +135,6 @@ jobs:
           test "$ACTUAL_CERT" = "fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging builds/world-lab-generation-two-baseline.apk > "$RUNNER_TEMP/worldlab-baseline/badging.txt"
           grep -F "name='org.worldlab.aisim' versionCode='2' versionName='0.2.0-generation-two'" "$RUNNER_TEMP/worldlab-baseline/badging.txt"
-          rm -f "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
       - name: Upload signed v0.2.0 baseline APK
         if: steps.worldlab_signing.outcome == 'success'
         uses: actions/upload-artifact@v4
@@ -155,47 +153,29 @@ jobs:
           test -s builds/world-lab-generation-two-unsigned.apk
       - name: Sign WLS with the existing World Lab release identity before bundling
         env:
-          WORLDLAB_KEYSTORE_B64: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_BASE64 }}
           WORLDLAB_KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
           WORLDLAB_KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
-          WORLDLAB_KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
-          KEYSTORE_PATH: ${{ runner.temp }}/worldlab-release.keystore
         run: |
           set -euo pipefail
-          test -n "$WORLDLAB_KEYSTORE_B64" && test -n "$WORLDLAB_KEYSTORE_PASSWORD"
-          test "$WORLDLAB_KEY_ALIAS" = "worldlabrelease"
-          test "$WORLDLAB_KEYSTORE_FILENAME" = "worldlab-release.keystore"
-          KEYSTORE="$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
-          WORLDLAB_KEYSTORE_B64="$WORLDLAB_KEYSTORE_B64" python3 - <<'PY'
-          import base64, os, re, sys
-          value = os.environ["WORLDLAB_KEYSTORE_B64"].strip()
-          if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
-              value = value[1:-1].strip()
-          if value.startswith("data:") and "," in value:
-              value = value.split(",", 1)[1]
-          value = re.sub(r"\\s+", "", value)
-          candidates = [value]
-          current = value
-          for _ in range(3):
-              try:
-                  current = base64.b64decode(current + "=" * ((-len(current)) % 4), altchars=b"-_", validate=True)
-              except Exception:
-                  break
-              if current.startswith(b"\xfe\xed\xfe\xed"):
-                  with open(os.environ["KEYSTORE_PATH"], "wb") as output:
-                      output.write(current)
-                  break
-              try:
-                  current = current.decode("ascii").strip()
-              except UnicodeDecodeError:
-                  break
-          else:
-              sys.exit("Existing World Lab keystore secret did not decode to a JKS file; refusing to replace or generate signing material.")
-          if not os.path.exists(os.environ["KEYSTORE_PATH"]):
-              sys.exit("Existing World Lab keystore secret did not decode to a JKS file; refusing to replace or generate signing material.")
-          if os.path.getsize(os.environ["KEYSTORE_PATH"]) < 32:
-              sys.exit("Existing World Lab keystore file is unexpectedly small; refusing to sign.")
-          PY
+          # Reuse the exact JKS file already opened and certificate-pinned in the
+          # preceding baseline validation step. Do not decode or replace the key.
+          KEYSTORE="$RUNNER_TEMP/worldlab-release.keystore"
+          test -s "$KEYSTORE"
+          KEYSTORE_TYPE="JKS"
+          keytool -list -storetype "$KEYSTORE_TYPE" -keystore "$KEYSTORE" \
+            -storepass "$WORLDLAB_KEYSTORE_PASSWORD" -alias "$WORLDLAB_KEY_ALIAS" >/dev/null
+          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
+          APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          "$AAPT" dump badging builds/world-lab-generation-two-unsigned.apk > "$RUNNER_TEMP/wls-badging.txt"
+          grep -F "name='org.worldlab.aisim'" "$RUNNER_TEMP/wls-badging.txt"
+          grep -F "versionCode='3' versionName='0.2.1'" "$RUNNER_TEMP/wls-badging.txt"
+          "$APKSIGNER" sign --ks "$KEYSTORE" --ks-type "$KEYSTORE_TYPE" --ks-pass env:WORLDLAB_KEYSTORE_PASSWORD \
+            --ks-key-alias "$WORLDLAB_KEY_ALIAS" --key-pass env:WORLDLAB_KEYSTORE_PASSWORD \
+            --out builds/world-lab-generation-two.apk builds/world-lab-generation-two-unsigned.apk
+          "$APKSIGNER" verify --verbose --print-certs builds/world-lab-generation-two.apk > "$RUNNER_TEMP/wls-signature.txt"
+          ACTUAL_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/wls-signature.txt" | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
+          test "$ACTUAL_CERT" = "fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
+          rm -f "$KEYSTORE"
       - name: Sign and verify the WLS APK
         env:
           WORLDLAB_KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
