@@ -49,6 +49,21 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ env.SOURCE_SHA }}
+      - name: Preflight World Lab APK signing secret binding
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
+          KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
+        run: |
+          set -euo pipefail
+          PASSWORD_LENGTH="${#KEYSTORE_PASSWORD}"
+          if [ "$PASSWORD_LENGTH" -ne 64 ]; then
+            echo "World Lab APK signing secret binding is invalid: expected the saved 64-character password, received $PASSWORD_LENGTH characters."
+            echo "Restore the existing WORLDLAB_ANDROID_KEYSTORE_PASSWORD Actions secret from the original owner-held credential record; do not substitute another key or generate a replacement."
+            exit 1
+          fi
+          test "$KEY_ALIAS" = "worldlabrelease"
+          test "$KEYSTORE_FILENAME" = "worldlab-release.keystore"
       - name: Download tested WLS APK
         uses: actions/download-artifact@v4
         with:
