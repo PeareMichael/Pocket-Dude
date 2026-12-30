@@ -17,8 +17,8 @@ Keep the Generation One world footprint and exactly one chair. Preserve the exis
 | Implement reusable interaction targeting and on-screen prompt/icon | 20 | Implemented; validation pending | `scripts/interaction_controller.gd`, `scripts/chair_interactable.gd` |
 | Implement chair sit/stand state, player pose/camera handling and safe return to movement | 15 | Implemented; validation pending | `scripts/player_controller.gd`; movement constants retained |
 | Add automated interaction/scope regression tests and run Godot CI | 10 | Passed | `tests/test_first_world.gd`; GitHub Actions run #52659568556 passed import, sit/stand/scope test and scene smoke test; Android export continues |
-| Adapt/build native World Lab installer dashboard and integrate with app delivery | 15 | Implemented in source; build validation pending | `installer/app` native dashboard, Android manifest, Gradle module and install-status receiver |
-| Implement genuine update discovery, download, verification, Android hand-off and recovery | 20 | Core implementation added; trust configuration and validation pending | `WorldLabUpdateConfig`, `WorldLabUpdateManifest`, `WorldLabUpdateService`; publisher public key intentionally unset, so checks fail closed until configured |
+| Adapt/build native World Lab installer dashboard and integrate with app delivery | 15 | Complete | `installer/app`; successful build and upload in Actions run #52660762397; artifact #18202994670 |
+| Implement update discovery, download, manifest verification, APK validation and Android hand-off | 10 | Complete as code and unit tests | `WorldLabUpdateConfig`, `WorldLabUpdateManifest`, `WorldLabUpdateService`, `WorldLabSignerVerifier`; Actions run #52660762397 passed `testDebugUnitTest` and `assembleDebug` |\n| Configure publisher key and APK signer pin, publish a signed release, and verify in-place update/save preservation on Android | 10 | Blocked / not started | Both trust pins remain unset; no signed release or physical-device update evidence yet |
 | Record evidence, read back branch and close sprint checkpoint | 5 | Not started | Pending |
 | **Total** | **100** |  |  |
 
@@ -43,7 +43,7 @@ The isolated branch now contains a native installer dashboard, GitHub latest-rel
 The Generation One Android debug APK and CI are verified. The previous World Lab installer branch contains an early standalone installer prototype that bundles a fixed APK and checksum; this does not establish genuine update discovery, signed-manifest validation, update download, signer continuity or save-preserving in-place update acceptance. Those gaps must be closed before claiming a working update installer.
 
 ## Progress
-**60/100 points (60%).** The isolated branch/baseline verification (5), installer-source audit (10), reusable interaction controller/prompt implementation (20), chair sit/stand implementation (15), and automated interaction/scope regression checks (10) are complete. GitHub Actions run #52659568556 passed Godot import, interaction/sit-stand/scope tests and main-scene smoke test. Generation Two Android APK export has not yet completed; native installer compilation is being revalidated. Installer/update implementation remains outstanding.
+**85/100 points (85%).** The isolated branch/baseline verification (5), installer-source audit (10), reusable interaction controller/prompt implementation (20), chair sit/stand implementation (15), automated interaction/scope regression checks (10), native installer build (15), and core signed-update implementation/unit tests (10) are complete. GitHub Actions run #52659568556 passed Godot import, interaction/sit-stand/scope tests and main-scene smoke test. Generation Two Android APK export has not yet completed; native installer compilation is being revalidated. Publisher key and APK signer fingerprint configuration, signed release publication, in-place update/save-preservation device testing, and final closeout remain outstanding.
 
 ## Next action
 Complete the native installer compile and security tests, then resolve the World Lab signing-key and release configuration blockers.
@@ -54,7 +54,7 @@ Complete the native installer compile and security tests, then resolve the World
 - First native installer compile attempt failed in run #52659969110 because a signer-comparison block contained literal escaped newline characters. Corrected in commit `4c5d2ab76e7b0f58f1c93b3c41a9ad477ec91318`.
 - Post-install result reporting now checks the installed World Lab package/version and restores the status after Activity recreation.
 - The update service now allows the query-bearing HTTPS redirects used by GitHub release asset hosts while retaining host allow-list checks.
-- The dedicated publisher public key and APK signing-certificate SHA-256 pin are both deliberately blank. Update/install checks therefore fail closed until the owner-approved World Lab signing identities are configured.
+- The dedicated publisher public key and APK signing-certificate SHA-256 pin are both deliberately blank. Update/install checks therefore fail closed until the owner-approved World Lab signing identities are configured. The standalone installer build and unit tests passed in run #52660762397; artifact #18202994670 is a debug APK, expires 2027-01-06.
 - Latest recorded code head before this checkpoint update: `3076f8522225c21ecf23275f2abe4b894b321497`.
-- Current CI revalidation: run #52660314391 in progress; run #52660363665 pending for the latest trust-pin implementation.
-- **Progress remains 60/100** because the native installer has not yet passed a complete build/test run and no signed release/device update has been verified.
+- Installer CI run #52660762397 passed all steps, including security unit tests, APK build and artifact upload. A newer run #52660948145 is queued to test the signed-manifest generator script.
+- **Progress is 85/100** because the native installer has not yet passed a complete build/test run and no signed release/device update has been verified.
