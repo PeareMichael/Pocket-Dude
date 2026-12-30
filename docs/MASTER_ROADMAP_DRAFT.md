@@ -131,7 +131,7 @@ Stages describe engineering capability. Playable generations describe what the u
 
 ### First playable world target
 
-**First Steps** is the earliest playable generation. It is delivered through the minimum compatible Stage 1 and Stage 3 increments as soon as the WL-0 readiness gate and required technical dependencies permit. It does not depend on Stage 2 autonomous-agent completion. **Living World** follows immediately, integrating the Stage 2 agent foundation into the already playable world.
+**Generation One** is the earliest playable generation. It is the one-chair, first-person experience defined in the current owner-approved scope and proceeds as soon as the essential dependencies for each increment are ready; it does not wait for blanket completion of WL-0 or Stage 2 agents. **Generation Two** follows with owner-feedback-led debugging and general improvements.
 
 The minimum First Steps experience is:
 - Launch the Android application and enter a functioning, genuine top-down 3D simulation world.
@@ -168,7 +168,7 @@ Each milestone is a deliverable checkpoint, not simply a time period. Split larg
 
 ### WL-0 — Project Foundation & Development Readiness (pre-implementation readiness milestone)
 
-WL-0 is the expanded preparation milestone that completes the foundations before normal simulation implementation. It does not replace or renumber the ten delivery stages above, and it preserves the existing S0.1–S0.7 records as traceable sub-work. Its full authority, four-system model, deliverables and exit gate are defined in [World Lab Development Framework and WL-0](WORLD_LAB_DEVELOPMENT_FRAMEWORK.md).
+WL-0 is the expanded project-foundation workstream. It does not replace or renumber the ten delivery stages above, and preserves S0.1–S0.7 records as traceable sub-work. Under the owner decision dated 2026-12-30, resolve essential foundations incrementally; completion of every WL-0 package is not a blanket prerequisite for Generation One. See [World Lab Development Framework and WL-0](WORLD_LAB_DEVELOPMENT_FRAMEWORK.md).
 
 | ID | Work package | Required outcome |
 |---|---|---|
@@ -528,10 +528,10 @@ Additional specialist standards (data/experiment, agent/AI, scientific evolution
 - No 10–14 week estimate is carried forward as a 3D commitment.
 
 **Next actions:**
-1. Complete WL-0 preparation and record evidence against all fifteen work packages, with WL-0.15 treated as a P0 prerequisite before the final readiness review.
+1. Continue WL-0 preparation progressively; prioritise the essential foundations needed for the next approved playable increment. WL-0.15 remains an enabling workstream, not a blanket Generation One gate.
 2. Complete physical-device feasibility and present the production engine decision for owner approval.
 3. Finalise architecture, system interfaces, data formats, test plan, risks and realistic estimates.
-4. Pass the WL-0 readiness gate before normal simulation implementation.
+4. Begin bounded Generation One implementation when its essential scope, architecture, build/install, data-safety and verification dependencies are ready; do not wait for the full WL-0.14 review.
 5. Deliver First Steps as the earliest playable build, then Living World with autonomous agents, and continue improving the same simulator through the remaining named generations.
 
 ---
