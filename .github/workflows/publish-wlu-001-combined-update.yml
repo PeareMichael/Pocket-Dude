@@ -94,7 +94,7 @@ jobs:
             exit 1
           fi
           UNPADDED_B64="${NORMALIZED_B64%%=*}"
-          case $(("${#UNPADDED_B64}" % 4)) in
+          case $((${#UNPADDED_B64} % 4)) in
             0) NORMALIZED_B64="$UNPADDED_B64" ;;
             2) NORMALIZED_B64="${UNPADDED_B64}==" ;;
             3) NORMALIZED_B64="${UNPADDED_B64}=" ;;
