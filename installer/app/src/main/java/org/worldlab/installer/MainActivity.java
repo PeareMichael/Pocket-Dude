@@ -59,7 +59,7 @@ public final class MainActivity extends Activity {
         root.addView(title);
 
         TextView description = new TextView(this);
-        description.setText("Install the Generation One World Lab build on this Android device. Android will ask you to confirm the installation.");
+        description.setText("Install WorldLab Generation Two on this Android device. The game is bundled inside this single installer APK. Android will ask you to confirm the installation.");
         description.setTextColor(0xFFB8C3CC);
         description.setTextSize(16);
         description.setPadding(0, 0, 0, dp(24));
@@ -117,7 +117,7 @@ public final class MainActivity extends Activity {
     }
 
     private void verifyAndSubmit() {
-        File apk = new File(getCacheDir(), "world-lab-generation-one.apk");
+        File apk = new File(getCacheDir(), "world-lab-generation-two.apk");
         try {
             copyAsset("world-lab.apk", apk);
             String expected = readAssetText("world-lab.apk.sha256").trim().split("\\s+")[0];
@@ -153,7 +153,7 @@ public final class MainActivity extends Activity {
                     PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE);
                 session.commit(pending.getIntentSender());
             }
-            saveStatus("APK verified. Android's installation confirmation should appear.");
+            saveStatus("Generation Two game verified. Android's installation confirmation should appear.");
             runOnUiThread(() -> status.setText("APK verified. Waiting for Android's installation confirmation…"));
         } catch (Exception error) {
             String message = error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage();
@@ -202,7 +202,7 @@ public final class MainActivity extends Activity {
 
     private void showSavedStatus() {
         if (status != null) status.setText(getSharedPreferences("worldlab_installer", MODE_PRIVATE)
-            .getString("status", "Ready. The embedded World Lab APK is checked before installation."));
+            .getString("status", "Ready. The embedded Generation Two game is checked before installation."));
     }
 
     private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
