@@ -105,3 +105,13 @@ The installer security/unit-test workflow passed on commit
 The Generation Two Android export/signing workflow failed at the keystore
 restore gate (run `52769407275`); its Godot project export completed, but
 signed APK production was not validated.
+
+## Actions password-binding diagnosis — 2026-12-30
+
+The owner-held original APK signing credential record has a 64-character JKS store/key password and was independently validated against the matching JKS and pinned APK certificate. The Generation Two Actions runner currently receives only 32 characters from the direct expression `secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD`. The decoded JKS is valid, but Java rejects it with the keystore password/integrity error.
+
+The build workflow now has an early, non-secret diagnostic gate requiring the expected 64-character value; the manual publish workflow has the same gate. It prints only the observed character count and fails before signing when the Actions value is inconsistent. This is a guard, not a credential repair.
+
+The job does not declare a GitHub Actions `environment:`, so an environment-scoped secret is not being selected by this workflow. The workflow expression itself names the documented secret correctly. The remaining correction is to restore the existing `WORLDLAB_ANDROID_KEYSTORE_PASSWORD` Actions secret from the original owner-held record in the repository's Actions secret configuration. Do not change the keystore, alias, certificate pin, installed app identity, or generate a replacement key.
+
+The available GitHub connection cannot read or write Actions secret values. Therefore repository code changes cannot restore that external secret value. Keep WLU-001 signing and publication blocked until a subsequent run reports the expected length and successfully opens the keystore and verifies the pinned certificate.
