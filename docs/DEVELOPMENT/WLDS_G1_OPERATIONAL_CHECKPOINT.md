@@ -65,3 +65,9 @@ Exercise the red risk-review workflow against the current active branch and reco
 
 ## Next authorised action
 Run a focused menu workflow consistency check: verify the three displayed controls still map one-to-one to the documented Green/Amber/Red workflows and that all three refer to the same checkpoint/state source. Then update the PR evidence/checkpoint. Do not merge PR #4 or PR #3.
+
+
+### Additional consistency defect corrected — 2026-12-30
+- The menu branch README still contained a stale sentence claiming the installer was not implemented, despite the dated evidence correction in the progress register. This was a confirmed documentation defect.
+- Corrected README status boundary to cite successful native installer validation run `52752952214` and bundled installer CI run `52752952300`, while retaining the physical-device/update/data-retention limitations.
+- Correction committed as `010f47cf619f5cc07ad4f04ee5ab469dc1390e49` and independently read back. The three WLCC controls continue to map to Green/Amber/Red documented workflows and the same shared checkpoint/state source; no fourth menu control or separate task queue was introduced.
