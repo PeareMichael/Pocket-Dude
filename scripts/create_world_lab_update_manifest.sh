@@ -42,7 +42,7 @@ SIGNATURE="$TEMP_DIR/signature.bin"
 printf '%s\n' "$SCHEMA_VERSION" "$KEY_ID" "$CHANNEL" "$PACKAGE_NAME" \
   "$VERSION_CODE" "$VERSION_NAME" "$APK_URL" "$SHA256" > "$PAYLOAD"
 truncate -s -1 "$PAYLOAD"
-openssl dgst -sha256 -sign "$PRIVATE_KEY_PEM" -out "$SIGNATURE" "$PAYLOAD"
+openssl pkeyutl -sign -rawin -inkey "$PRIVATE_KEY_PEM" -out "$SIGNATURE" -in "$PAYLOAD"
 SIGNATURE_B64="$(base64 -w0 "$SIGNATURE")"
 
 mkdir -p "$(dirname "$OUTPUT_JSON")"
