@@ -27,4 +27,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate three controls, shared state and bounded recovery
-        run: python -m unittest discover -s tests -p 'test_wlds_g1_menu_contract.py' -v
+        run: python -m unittest discover -s tests -p 'test_wlds_*.py' -v
