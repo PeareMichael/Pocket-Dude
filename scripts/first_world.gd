@@ -101,11 +101,17 @@ func _build_player() -> void:
 	player.set_script(PlayerController)
 	add_child(player)
 
+func _movement_instructions(is_mobile: bool) -> String:
+	if is_mobile:
+		return "Move: drag on the left side of the screen    Look: drag on the right side"
+	return "Move: WASD    Look: mouse"
+
 func _build_hint() -> void:
 	var layer := CanvasLayer.new()
 	layer.name = "Instructions"
 	var label := Label.new()
-	label.text = "WORLD LAB  •  FIRST STEPS\nMove: WASD / left side of screen    Look: mouse / right side of screen"
+	label.name = "MovementInstructions"
+	label.text = "WORLD LAB  •  FIRST STEPS\n" + _movement_instructions(OS.has_feature("mobile"))
 	label.position = Vector2(18.0, 18.0)
 	label.add_theme_font_size_override("font_size", 16)
 	label.add_theme_color_override("font_color", Color(0.94, 0.96, 0.93))
@@ -118,7 +124,7 @@ func _build_settings_menu() -> void:
 	layer.layer = 10
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	# Do not let the full-screen settings canvas intercept gameplay touch input.
+	# Full-screen overlay must not consume movement/look touch events.
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(root)
 
