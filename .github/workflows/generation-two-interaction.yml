@@ -96,7 +96,7 @@ jobs:
           # Validate secret transport without printing secret contents.
           WORLDLAB_KEYSTORE_B64="$WORLDLAB_KEYSTORE_B64" python3 - <<'PY'
           import base64, os, re, sys
-          value = re.sub(r"\\s+", "", os.environ["WORLDLAB_KEYSTORE_B64"].strip())
+          value = re.sub(r"\s+", "", os.environ["WORLDLAB_KEYSTORE_B64"].strip())
           if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
               value = value[1:-1]
           if value.startswith("data:") and "," in value:
@@ -109,7 +109,7 @@ jobs:
                                              altchars=b"-_", validate=True)
               except Exception:
                   break
-              if decoded.startswith(b"\\xfe\\xed\\xfe\\xed"):
+              if decoded.startswith(b"\xfe\xed\xfe\xed"):
                   with open(os.environ["KEYSTORE_PATH"], "wb") as output:
                       output.write(decoded)
                   restored = True
