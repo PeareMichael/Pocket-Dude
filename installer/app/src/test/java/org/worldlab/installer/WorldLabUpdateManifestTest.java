@@ -76,6 +76,13 @@ public final class WorldLabUpdateManifestTest {
         assertRejected(root.toString(), pair.getPublic(), "official World Lab");
     }
 
+    @Test public void rejectsReleaseAssetNameAssignedToWrongPackage() throws Exception {
+        KeyPair pair = keyPair();
+        JSONObject root = new JSONObject(signedManifest(pair));
+        root.getJSONArray("artifacts").getJSONObject(0).put("apkUrl", WLI_URL);
+        assertRejected(root.toString(), pair.getPublic(), "does not match package identity");
+    }
+
     @Test public void rejectsUnsupportedSchemaAndExtraFields() throws Exception {
         KeyPair pair = keyPair();
         JSONObject wrongSchema = new JSONObject(signedManifest(pair));
