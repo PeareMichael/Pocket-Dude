@@ -19,6 +19,14 @@ on:
         description: Optional version name (defaults to APK metadata)
         required: false
         type: string
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-worldlab-signed-update.yml
+  workflow_run:
+    workflows: ["Generation Two interaction checks and bundled Android installer"]
+    types: [completed]
+    branches: [generation-two/interaction-installer-sprint]
 
 permissions:
   actions: read
@@ -26,9 +34,10 @@ permissions:
 
 jobs:
   sign-and-publish:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     env:
-      SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+      SOURCE_RUN_ID: ${{ github.event.workflow_run.id || inputs.source_run_id || '52687781973' }}
       RELEASE_TAG_INPUT: ${{ inputs.release_tag }}
       VERSION_CODE_INPUT: ${{ inputs.version_code }}
       VERSION_NAME_INPUT: ${{ inputs.version_name }}
@@ -41,6 +50,10 @@ jobs:
           RUN_JSON="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID")"
           test "$(jq -r .conclusion <<<"$RUN_JSON")" = "success"
           test "$(jq -r .head_branch <<<"$RUN_JSON")" = "generation-two/interaction-installer-sprint"
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_run" ]]; then
+            LATEST_RUN_ID="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/generation-two-interaction.yml/runs?branch=generation-two/interaction-installer-sprint&per_page=1" --jq '.workflow_runs[0].id')"
+            test "$SOURCE_RUN_ID" = "$LATEST_RUN_ID"
+          fi
           SOURCE_SHA="$(jq -r .head_sha <<<"$RUN_JSON")"
           test -n "$SOURCE_SHA" && test "$SOURCE_SHA" != "null"
           ARTIFACT_COUNT="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name == "world-lab-generation-two-debug-apk" and .expired == false)] | length')"
@@ -99,8 +112,9 @@ jobs:
           echo "RELEASE_TAG=$RELEASE_TAG" >> "$GITHUB_ENV"
           printf '%s' "$KEYSTORE_B64" | base64 -d > release/worldlab-release.keystore
           chmod 600 release/worldlab-release.keystore
-          KEYSTORE_TYPE="JKS"
-          keytool -list -keystore release/worldlab-release.keystore -storetype "$KEYSTORE_TYPE" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
+          KEYSTORE_INFO="$(keytool -list -keystore release/worldlab-release.keystore -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" 2>&1)" || { echo "Existing World Lab keystore could not be opened; refusing to replace it."; printf '%s\\n' "$KEYSTORE_INFO"; exit 1; }
+          KEYSTORE_TYPE="$(sed -n 's/^Keystore type: //p' <<<"$KEYSTORE_INFO" | head -n 1)"
+          test "$KEYSTORE_TYPE" = "JKS" || test "$KEYSTORE_TYPE" = "PKCS12"
           export KEYSTORE_TYPE
           cp "$APK" release/unsigned.apk
           "$APKSIGNER" sign --ks release/worldlab-release.keystore --ks-type "$KEYSTORE_TYPE" \
