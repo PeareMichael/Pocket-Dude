@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="world_lab_game_package">org.worldlab.aisim</string>
+    <string name="world_lab_update_game_package"></string>
+    <string name="world_lab_release_api_url">https://api.github.com/repos/PeareMichael/Pocket-Dude/releases/latest</string>
+    <string name="world_lab_manifest_asset_name">world-lab-update.json</string>
+    <string name="world_lab_manifest_public_key">MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAtQiDrcS4/jYnMAZNhUIK6e1jEVlVAQzcOWkOUP3/M/EkgrDl77Xgb5l+QKgI5EOcheCWJiK6j+opciziS32JmgRMkfQW0riLEV+74hIYNqjyu9qMnJvN6syNflux7EQ+q/F7Tm83EnPS2mHS7VTSNtfb1KubYt1qcSI0+wKjWcnKMdA1LG5AVhAht366wOJAIe/WeqkVQb6asUYmetIPiRXismUB6b2dfHV/398zal6vM/pgaYQL+0W6qQFjf+G7S7IH4JjWdDs6nxVeAmRjaakQ9GQp6ufMn7au4bi86WPAf8FHWZMv6b3kJsg6J9Fz6oQ0kSsMD5+lFEamA36mZkpj2rbJ8dno2/ek8tK3NMQfMRpbnpqB66zXes6NybLnx52hUGklETclSpW+Z1RXn4GA2MbCuyjR5JLIH7NOP4nDxn1W4xZKHPGoCZL4U/9BdDRNjNgGZYKEYbfcJefNsH43Y22VyVEdhuSHBePdLg1rY6ylIkl50cNF99KqjbD9AgMBAAE=</string>
+    <string name="world_lab_manifest_key_id">syntax-update-rsa-v1</string>
+    <string name="world_lab_update_channel">stable</string>
+    <string name="world_lab_release_path_prefix">/PeareMichael/Pocket-Dude/releases/download/</string>
+    <string name="world_lab_apk_signer_sha256">03:27:C1:6D:DF:E9:4A:05:F8:D9:07:CB:51:52:2E:DB:02:B1:12:EF:B5:48:0C:11:EE:EF:EB:08:17:E4:D3:BC</string>
+</resources>
