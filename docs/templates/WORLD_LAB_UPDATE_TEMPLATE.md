@@ -33,11 +33,11 @@
 - Supported Android/device matrix: [matrix]
 - Release channel: [internal / beta / stable]
 - Version-code policy: [monotonic rule]
-- World Lab APK signer identity reference: [public certificate fingerprint/key ID; no secret]
-- World Lab manifest publisher key ID: [key ID]
+- World Lab APK signer identity reference: [owner-authorised Syntax APK-signing certificate fingerprint; no secret]
+- World Lab manifest publisher key ID: [owner-authorised Syntax manifest-publisher key ID]
 - Manifest schema version: [version]
 
-Do not use Syntax's application ID, release URL, manifest key or signing identity. Do not use temporary feasibility package IDs as production identity.
+Do not use Syntax's application ID or release URL. The owner has explicitly authorised reusing the existing Syntax Android APK signing identity and the separate Syntax manifest-publisher key for World Lab. Reuse each only in its matching trust role; never use the APK signing key to sign manifests or the publisher key to sign APKs. Do not expose or commit secret material. Do not use temporary feasibility package IDs as production identity.
 
 ## Compatibility and data impact
 
