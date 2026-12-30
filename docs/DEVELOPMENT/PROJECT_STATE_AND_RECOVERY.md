@@ -123,3 +123,25 @@ This checkpoint records audit findings and next actions, not WL-0.15 completion 
 - **Result:** bounded GitHub repository write/read-back operation passed. Proof branch remains unmerged.
 - **Limitations:** no code execution, CI workflow dispatch, tests/builds, failure injection, checkpoint recovery, protected-action pause, device validation, persistent background agent, release or deployment was exercised.
 - **Next action:** continue building the controlled end-to-end proof around the verified operations; first establish a supported CI execution path or an owner-operated manual test path and define the failure/recovery/approval tests. Do not claim ADE-G06 complete.
+
+
+## 13. Current authoritative recovery checkpoint — 2026-12-30
+
+This section supersedes conflicting earlier product-scope, engine-selection and blanket-readiness statements in older recovery notes.
+
+- **Project:** World Lab: AI Sim; repository slug `Pocket-Dude` remains temporary.
+- **Current Generation One scope:** one chair only; genuine 3D; first-person; no visible player body; Android touch movement; sit on the chair.
+- **Generation Two:** owner-feedback-led debugging and general improvements; preserve working Generation One behaviour.
+- **Engine:** Godot 4.8 accepted as the initial engine direction. Keep simulation/world/save/AI logic engine-independent behind adapters. Renderer/device compatibility and performance remain to be measured.
+- **Prerequisites:** do not require every WL-0 package, the full WL-0.15 capability set or WL-0.14 final review as a blanket gate before useful Generation One work. Complete essential foundations for each increment: scope, stable interfaces, build/install, signing/update integrity, data safety, relevant tests, recovery and evidence.
+- **WLU-001:** release `v0.2.3`; WLS 0.2.2/code 4 and WLI 0.2.3/code 5. The owner confirmed combined update detection, installation, WLI component/version verification, and that movement and sitting work perfectly on the phone. Exact CI/release evidence and hashes are in `docs/PROJECT_MASTER_RECORD.md`.
+- **Status boundary:** WLU-001 functional verification is not equivalent to full Generation One acceptance or WL-0 completion. WL-0 remains tracked; its former global readiness-gate relationship is narrowed by the owner decision.
+- **Authoritative documents:** `docs/MASTER_PRODUCT_SPECIFICATION.md`, `docs/MASTER_ROADMAP_DRAFT.md`, `docs/FIRST_PLAYABLE_VERTICAL_SLICE.md`, `docs/FIRST_ENTERABLE_WORLD_ACCEPTANCE.md`, `docs/PROJECT_MASTER_RECORD.md`, `docs/PROJECT_PROGRESS_AND_RISK_REGISTER.md`, `docs/DEVELOPMENT/TECHNICAL_DECISION_LOG.md`.
+
+### Resume procedure
+1. Read the Project Master Record and current progress register.
+2. Inspect the current main commit and active branch.
+3. Preserve the accepted WLU-001 release baseline and signing identity.
+4. Continue the next essential Generation One acceptance/fix task; do not revive house/garden/top-down scope.
+5. Keep independent WL-0/WL-0.15 improvements moving in parallel where useful.
+6. Do not perform protected release, publication, signing, deployment, destructive or credential actions without explicit owner approval.
