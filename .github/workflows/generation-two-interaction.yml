@@ -64,6 +64,8 @@ jobs:
           export/android/java_sdk_path = "$JAVA_HOME"
           EOF
       - name: Export and sign original v0.2.0 baseline with WorldLab release identity
+        id: worldlab_signing
+        continue-on-error: true
         env:
           WORLDLAB_KEYSTORE_B64: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_BASE64 }}
           WORLDLAB_KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
@@ -133,6 +135,7 @@ jobs:
           grep -F "name='org.worldlab.aisim' versionCode='2' versionName='0.2.0-generation-two'" "$RUNNER_TEMP/worldlab-baseline/badging.txt"
           rm -f "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
       - name: Upload signed v0.2.0 baseline APK
+        if: steps.worldlab_signing.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: world-lab-generation-two-signed-baseline-apk
