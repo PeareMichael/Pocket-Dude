@@ -51,16 +51,17 @@ At session start, recover repository state and the active milestone. During work
 
 ## 7. Generation and patch release system
 
-World Lab uses explicit generation numbers and incremental patch versions. A generation is a major product baseline; patches are small, focused improvements made within that baseline.
+World Lab uses explicit generation labels and a three-part version number. A generation is a major product baseline; small, focused improvements are released as patches within that generation.
 
 ### 7.1 Version format
 
-Use the human-readable format **Gen N vX.Y**:
-- **Gen 1 v0.1:** first usable baseline for that generation.
-- **Gen 1 v0.2, v0.3, etc.:** subsequent accepted patch releases within Generation 1.
-- **Gen 2 v1.0:** the first stable, consolidated baseline of Generation 2 after its generation review.
+Use **Gen N vMAJOR.MINOR.PATCH** (three numeric components):
+- **Gen 1 v0.0.1:** first accepted release in Generation 1.
+- **Gen 1 v0.0.2, v0.0.3, etc.:** subsequent patch releases within the same minor line.
+- Increment the middle component for a planned minor feature/update line (for example, Gen 1 v0.1.0) when appropriate.
+- **Gen 2 v1.0.0:** the first stable, consolidated baseline of Generation 2 after its mandatory generation review.
 
-The examples establish the versioning convention; actual release numbers must reflect the repository's verified release history. Do not label an unbuilt or untested change as a release.
+The generation label (Gen N) identifies the product generation; the three-part version identifies the release level. The examples establish the convention, not a claim that those releases already exist. Actual release numbers must reflect verified repository history. Never label an unbuilt or untested change as a release.
 
 ### 7.2 Patch rules
 
@@ -75,7 +76,7 @@ The examples establish the versioning convention; actual release numbers must re
 
 ### 7.3 Mandatory generation review
 
-Before promoting work to a new major generation's v1.0 baseline, perform and record a formal review of the previous generation. This review is a default required development step, not an optional tidy-up.
+Before promoting work to a new major generation's **v1.0.0** baseline, perform and record a formal review of the previous generation. This review is a default required development step, not an optional tidy-up.
 
 The review must:
 - Inventory the previous generation's baseline, accepted patches, outstanding changes and known defects.
@@ -92,17 +93,16 @@ A generation review must not silently discard useful behaviour or make unapprove
 
 ### 7.4 Promotion and release gate
 
-A new generation may be called **v1.0 stable** only after the generation review is documented, required checks pass, release artifacts are verified, and known limitations are recorded. If any required check fails or remains unverified, keep the candidate clearly marked as pre-release/in progress.
+A new generation may be called **v1.0.0 stable** only after the generation review is documented, required checks pass, release artifacts are verified, and known limitations are recorded. If any required check fails or remains unverified, keep the candidate clearly marked as pre-release/in progress.
 
 ### 7.5 Release record
 
 For every patch and major baseline, record at minimum:
-- Generation and version.
-- Release type (patch or major baseline).
+- Generation and three-part version number.
+- Release type (patch, minor update or major baseline).
 - Summary of changes and relevant issues.
 - Source branch and exact commit SHA.
 - Build workflow/run and result.
 - Artifact name and verified download location.
 - Test and installation/update evidence.
 - Known issues, compatibility notes and rollback target.
-
