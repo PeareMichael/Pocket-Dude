@@ -72,8 +72,8 @@ jobs:
           /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --export-release "Android Mobile" builds/world-lab-mobile-release.apk
           test -s builds/world-lab-compatibility-release.apk
           test -s builds/world-lab-mobile-release.apk
-          jarsigner -verify -strict builds/world-lab-compatibility-release.apk >/dev/null
-          jarsigner -verify -strict builds/world-lab-mobile-release.apk >/dev/null
+          "$ANDROID_HOME/build-tools/36.1.0/apksigner" verify --verbose builds/world-lab-compatibility-release.apk
+          "$ANDROID_HOME/build-tools/36.1.0/apksigner" verify --verbose builds/world-lab-mobile-release.apk
       - name: Upload signed APKs for review (no publication)
         uses: actions/upload-artifact@v4
         with:
