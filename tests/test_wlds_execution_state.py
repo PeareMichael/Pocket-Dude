@@ -62,7 +62,7 @@ class ExecutionStateTests(unittest.TestCase):
             path = Path(directory) / "state.json"
             save_state(path, self.state)
             known_good = path.read_bytes()
-            path.write_text('{"schema_version":999}', encoding="utf-8")
+            path.write_text('{"schema_version":999,"project_id":"bad","tasks":[],"events":[]}', encoding="utf-8")
             with self.assertRaises(StateError):
                 load_state(path)
             path.write_bytes(known_good)
