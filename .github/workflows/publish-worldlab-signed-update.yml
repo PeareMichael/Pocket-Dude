@@ -108,12 +108,16 @@ jobs:
           echo "RELEASE_TAG=$RELEASE_TAG" >> "$GITHUB_ENV"
           printf '%s' "$KEYSTORE_B64" | base64 -d > release/worldlab-release.keystore
           chmod 600 release/worldlab-release.keystore
-          KEYSTORE_INFO="$(keytool -list -keystore release/worldlab-release.keystore -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" 2>&1)" || { echo "Existing World Lab keystore could not be opened; refusing to replace it."; printf '%s\\n' "$KEYSTORE_INFO"; exit 1; }
-          KEYSTORE_TYPE="$(sed -n 's/^Keystore type: //p' <<<"$KEYSTORE_INFO" | head -n 1)"
-          test "$KEYSTORE_TYPE" = "JKS" || test "$KEYSTORE_TYPE" = "PKCS12"
-          export KEYSTORE_TYPE
+          KEYSTORE_TYPE="BKS"
+          BC_VERSION="1.80"
+          BC_JAR="$RUNNER_TEMP/bcprov-jdk18on-$BC_VERSION.jar"
+          curl --fail --location --retry 3 "https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/$BC_VERSION/bcprov-jdk18on-$BC_VERSION.jar" --output "$BC_JAR"
+          test -s "$BC_JAR"
+          keytool -list -providerclass org.bouncycastle.jce.provider.BouncyCastleProvider -providerpath "$BC_JAR" -keystore release/worldlab-release.keystore -storetype "$KEYSTORE_TYPE" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
+          export KEYSTORE_TYPE BC_JAR
           cp "$APK" release/unsigned.apk
           "$APKSIGNER" sign --ks release/worldlab-release.keystore --ks-type "$KEYSTORE_TYPE" \
+            --ks-provider-class org.bouncycastle.jce.provider.BouncyCastleProvider --ks-provider-arg "$BC_JAR" \
             --ks-pass env:KEYSTORE_PASSWORD --ks-key-alias "$KEY_ALIAS" \
             --key-pass env:KEY_PASSWORD --out release/world-lab-generation-two.apk release/unsigned.apk
           "$APKSIGNER" verify --verbose --print-certs release/world-lab-generation-two.apk > release/apk-signature.txt
@@ -121,8 +125,8 @@ jobs:
           ACTUAL_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' release/apk-signature.txt | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
           test "$ACTUAL_CERT" = "$EXPECTED_CERT"
           mkdir -p release/signer-classes
-          javac -d release/signer-classes scripts/WorldLabManifestSigner.java
-          export SIGNER_CLASSES="release/signer-classes"
+          javac -cp "$BC_JAR" -d release/signer-classes scripts/WorldLabManifestSigner.java
+          export SIGNER_CLASSES="release/signer-classes:$BC_JAR"
           bash scripts/create_world_lab_update_manifest.sh \
             release/world-lab-generation-two.apk "$RELEASE_TAG" "$VERSION_CODE" "$VERSION_NAME" \
             release/worldlab-release.keystore release/world-lab-update.json
