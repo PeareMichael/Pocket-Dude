@@ -38,6 +38,10 @@
 - Do not claim implementation, tests, builds, device validation or acceptance without evidence.
 - Keep preparation finite: resolve high-impact, hard-to-reverse decisions early; defer reversible detail until evidence is available.
 
+## Core paired-update protocol
+
+The coordinated WLS + WLI update protocol is part of both the working World Lab product and WL Dev/WLDM delivery pipeline. Every update must account for both package identities in one signed, compatibility-checked pair. If only one component changes, the other is included as a verified no-op companion at its exact installed version; do not invent a version bump or reinstall an unchanged component. Validate both sides, package IDs, version progression, checksums and the existing pinned signing identity before either install begins. Reject downgrades and ambiguous same-version metadata. Preserve a recoverable staged queue and verify installed versions before reporting success. Each development increment must use this protocol and its regression checks; unsigned CI candidates are not installable release updates.
+
 ## Definition of Done
 
 A task is Done only when scope and acceptance criteria are clear; implementation is reviewed; relevant automated tests pass; required manual/device checks are recorded; build/package checks pass where applicable; regressions and limitations are documented; evidence and commit are recorded; and the progress tracker reflects verified facts. Milestone acceptance additionally requires all milestone criteria and owner review where required.
