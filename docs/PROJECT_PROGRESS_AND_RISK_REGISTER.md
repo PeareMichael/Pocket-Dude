@@ -513,3 +513,14 @@ The tests cover valid/invalid transitions, blocked-task resumption, exact action
 **Boundary:** the helper is a pure validator only. It does not persist canonical state, authenticate an approver, check approval expiry or branch/version limits, or execute actions. This is not live approval enforcement or an operational task engine.
 
 **Updated ADE-G06 assessment:** proof now includes a bounded status-transition and approval-binding validation helper with eight passing tests. Canonical task state, persisted event history, actual dependency-driven transitions, automatic checkpoint restore and live approval integration remain outstanding. WL-0.15 remains In progress — not ready.
+
+
+## WLDS-G1 / installer evidence reconciliation — 2026-12-30
+
+This entry supersedes earlier status statements where they conflict with the later evidence below; historical entries are retained for traceability.
+
+- **Shared installer:** the earlier statement that no installer implementation exists is historical and no longer describes the current branch state. The native installer validation workflow run [#52752952214](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52752952214) completed successfully and uploaded `world-lab-installer-debug-apk` (artifact ID `18242426291`). The Generation Two interaction/installer workflow run [#52752952300](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52752952300) completed successfully and uploaded `world-lab-generation-two-installer-apk` (artifact ID `18242576054`) and `world-lab-generation-two-debug-apk` (artifact ID `18241802086`). These are CI build/test artifacts, not a production release or proof of physical-device installation/update/data retention.
+- **Shared development menu:** WLDS-G1 now has a committed, session-driven three-control WLCC menu on branch `wlds-g1-minimal-operational-menu`; see `docs/DEVELOPMENT/WLDS_G1_MINIMAL_OPERATIONAL_MENU.md` and `docs/DEVELOPMENT/WLDS_G1_OPERATIONAL_CHECKPOINT.md`. It is not a persistent in-app UI or unattended agent. The menu PR remains open and unmerged.
+- **Operational maturity:** this menu is a minimal operator workflow, not completion of WL-0.15 or WLDS-G1 full acceptance. Canonical state persistence, automated dependency scheduling, live approval enforcement and automated checkpoint restoration remain unproven. The three workflows are being exercised incrementally against repository-backed records.
+- **Installer security:** World Lab must use only its existing World Lab signing identity and secrets. Syntax signing material must never be used or modified.
+- **Next action:** continue the bounded WLDS operational proof, including risk review and checkpoint recovery. Keep physical-device validation, protected approvals and release boundaries explicit.
