@@ -142,8 +142,8 @@ jobs:
           "$AAPT" dump badging "$WLI_SOURCE" > release/wli-unsigned-metadata.txt
           grep -F "name='org.worldlab.aisim' versionCode='6' versionName='0.2.4'" release/wls-unsigned-metadata.txt
           grep -F "name='org.worldlab.aisim.installer' versionCode='6' versionName='0.2.4'" release/wli-unsigned-metadata.txt
-          "$APKSIGNER" sign --ks release/worldlab-release.keystore --ks-type "$KEYSTORE_TYPE" \\
-            --ks-pass "pass:$KEYSTORE_PASSWORD" --ks-key-alias "$KEY_ALIAS" --key-pass "pass:$KEYSTORE_PASSWORD" \\
+          "$APKSIGNER" sign --ks release/worldlab-release.keystore --ks-type "$KEYSTORE_TYPE" \
+            --ks-pass "pass:$KEYSTORE_PASSWORD" --ks-key-alias "$KEY_ALIAS" --key-pass "pass:$KEYSTORE_PASSWORD" \
             --out release/world-lab-generation-two.apk "$WLS_SOURCE"
           "$APKSIGNER" verify --verbose --print-certs release/world-lab-generation-two.apk > release/wls-signature.txt
           EXPECTED_CERT="fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
@@ -177,14 +177,14 @@ jobs:
         run: |
           set -euo pipefail
           APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
-          "$APKSIGNER" sign --ks release/worldlab-release.keystore --ks-type "$KEYSTORE_TYPE" \\
-            --ks-pass "pass:$KEYSTORE_PASSWORD" --ks-key-alias "$KEY_ALIAS" --key-pass "pass:$KEYSTORE_PASSWORD" \\
+          "$APKSIGNER" sign --ks release/worldlab-release.keystore --ks-type "$KEYSTORE_TYPE" \
+            --ks-pass "pass:$KEYSTORE_PASSWORD" --ks-key-alias "$KEY_ALIAS" --key-pass "pass:$KEYSTORE_PASSWORD" \
             --out release/world-lab-generation-two-installer.apk release/world-lab-generation-two-installer-unsigned.apk
           javac -d release scripts/WorldLabManifestSigner.java
           export SIGNER_CLASSES=release
           export KEYSTORE_TYPE
-          bash scripts/create_world_lab_update_manifest.sh \\
-            release/world-lab-generation-two.apk release/world-lab-generation-two-installer.apk \\
+          bash scripts/create_world_lab_update_manifest.sh \
+            release/world-lab-generation-two.apk release/world-lab-generation-two-installer.apk \
             "$RELEASE_TAG" release/worldlab-release.keystore release/world-lab-update.json
           rm -f release/worldlab-release.keystore release/worldlab-signing-password.txt
           sha256sum release/world-lab-generation-two.apk release/world-lab-generation-two-installer.apk release/world-lab-update.json > release/SHA256SUMS
@@ -194,10 +194,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          gh release create "$RELEASE_TAG" \\
-            release/world-lab-generation-two.apk \\
-            release/world-lab-generation-two-installer.apk \\
-            release/world-lab-update.json release/SHA256SUMS \\
-            --title "World Lab $RELEASE_TAG" \\
-            --target "$SOURCE_SHA" \\
+          gh release create "$RELEASE_TAG" \
+            release/world-lab-generation-two.apk \
+            release/world-lab-generation-two-installer.apk \
+            release/world-lab-update.json release/SHA256SUMS \
+            --title "World Lab $RELEASE_TAG" \
+            --target "$SOURCE_SHA" \
             --notes "Universal object-agnostic GRAB and carry, with tabletop can placement. WLS 0.2.4 and WLI 0.2.4. The WLI companion was rebuilt with the exact signed WLS payload and verified before publication. Install through the World Lab Installer; existing app data and signing identity are preserved."
