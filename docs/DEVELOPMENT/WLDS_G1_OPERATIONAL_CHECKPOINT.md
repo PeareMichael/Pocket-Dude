@@ -71,3 +71,14 @@ Run a focused menu workflow consistency check: verify the three displayed contro
 - The menu branch README still contained a stale sentence claiming the installer was not implemented, despite the dated evidence correction in the progress register. This was a confirmed documentation defect.
 - Corrected README status boundary to cite successful native installer validation run `52752952214` and bundled installer CI run `52752952300`, while retaining the physical-device/update/data-retention limitations.
 - Correction committed as `010f47cf619f5cc07ad4f04ee5ab469dc1390e49` and independently read back. The three WLCC controls continue to map to Green/Amber/Red documented workflows and the same shared checkpoint/state source; no fourth menu control or separate task queue was introduced.
+
+
+## Automated menu contract and bounded recovery validation — 2026-12-30
+
+- **Implementation:** `tests/test_wlds_g1_menu_contract.py` and `.github/workflows/wlds-g1-menu-contract.yml`.
+- **Shared-state contract:** all three documented controls now explicitly perform the same canonical checkpoint/project-state preflight. The validator checks exactly three control sections, one shared state section, required state fields, and explicit approval/protected-action boundaries.
+- **Failure/recovery test:** corrupts an isolated temporary copy of the menu contract, confirms validation rejects it, restores the saved known-good snapshot, and confirms validation passes. It also verifies the repository source file was not modified by the simulated failure.
+- **CI run:** [#52755588576](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52755588576), run #1, job `menu-contract`, completed **successfully** on commit `7e5ae622deac46e0fefbc8a9c3ba0982d12751ba`.
+- **Test output:** 2 tests ran; both passed. The failure-injection and recovery test passed, and the three-control/shared-state contract test passed.
+- **Scope limitation:** this proves static menu-contract validation and isolated snapshot recovery only. It does not test actual ChatGPT button event routing, persistent live task-state restoration, background execution or autonomous approval enforcement.
+- **Protected actions:** no PR merge, release, publication or deployment was performed.
