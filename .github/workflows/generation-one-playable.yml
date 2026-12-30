@@ -24,7 +24,7 @@ jobs:
           chmod +x /tmp/godot/Godot_v4.8-stable_linux.x86_64
       - name: Import project
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --editor --path . --quit
-      - name: Test first-person world and single-chair scope
+      - name: Test universal grab, object carrying and tabletop placement
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/test_first_world.gd
       - name: Smoke-test main scene
         run: /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 5
