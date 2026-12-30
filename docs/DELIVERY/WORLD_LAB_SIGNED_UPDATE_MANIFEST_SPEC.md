@@ -1,7 +1,7 @@
 # World Lab: AI Sim — Signed Android Update Manifest Contract
 
 **Status:** Engine-independent design baseline for review and implementation. This is not a production release configuration.
-**Source pattern:** Adapted from the verified Syntax signed-manifest protocol; all Syntax-specific package IDs, release URLs, keys and secrets are excluded.
+**Source pattern:** Adapted from the verified Syntax signed-manifest protocol. Per the owner's explicit decision, the existing Syntax update-manifest publisher key is reused as World Lab's pinned manifest-signing key; Syntax package IDs and release URLs remain excluded. No private key values are stored in this specification.
 
 ## Purpose
 
@@ -67,10 +67,10 @@ Any validation failure must fail closed, retain the current installed applicatio
 
 - Build from an exact recorded source commit and approved release workflow.
 - Run unit tests and package/build verification before signing.
-- Use the dedicated World Lab Android signing identity; verify the resulting certificate fingerprint.
+- Use the owner-approved existing Syntax Android APK signing identity; verify its exact expected certificate fingerprint before signing. Do not generate or silently substitute another key.
 - Compute the APK SHA-256 from the final signed APK bytes.
 - Generate the manifest only after the APK is final.
-- Sign the canonical payload with the dedicated World Lab manifest publisher key.
+- Sign the canonical payload with the owner-approved existing Syntax update-manifest publisher key; identify the pinned public key through a stable World Lab configuration key ID.
 - Verify the generated signature against the public key pinned by the client.
 - Verify the manifest fields, APK package/version/signer and digest as one release acceptance job.
 - Upload APK and manifest as a matched pair. A manifest must never point to an asset that is absent or mutable.
