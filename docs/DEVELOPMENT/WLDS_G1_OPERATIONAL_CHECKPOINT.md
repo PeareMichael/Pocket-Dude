@@ -108,3 +108,15 @@ Run a focused menu workflow consistency check: verify the three displayed contro
 - **Current task:** `WLDS-OPS-DEPENDENCY-001` is recorded in the shared state as Planned and depends on `WLDS-OPS-STATE-001`; its readiness is derived, not manually duplicated.
 - **Limitations:** selection is insertion-ordered; no priority scoring, cycle graph traversal, critical-path computation, parallel scheduler or cross-process lock is claimed. The state module is still a repository-backed local Python/JSON capability.
 - **Protected actions:** no merge, release, publication or deployment performed.
+
+
+## Dependency graph integrity and cycle detection — 2026-12-30
+
+- **Implementation:** added `validate_dependency_graph(state)` to `worldlab/wlds_execution_state.py`. It validates every task's dependency list before readiness is calculated and returns the canonical task-to-predecessor mapping.
+- **Graph checks:** rejects malformed/non-string/blank references, unknown task IDs, duplicate dependencies, self-dependencies and cycles. Three-colour depth-first traversal detects cycles across the complete graph, including tasks that are currently Accepted or Deferred and therefore not selectable.
+- **Readiness integration:** `dependency_readiness()` now validates the complete graph first; `select_next_task()` inherits the same protection. No separate graph store was added.
+- **Tests:** valid multi-level chain; circular chain with cycle-path error; invalid references (unknown, duplicate, self, blank, null and non-list); cycle detection when tasks are not selectable; previous readiness, lifecycle, recovery and menu contract tests.
+- **CI:** push [run #52756951180](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756951180) and PR [run #52756962646](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756962646), both **success** on commit `22f6a3a4cd3465b96a3f1c7960f350bcce5dc66b`. Each ran **15 tests**: 13 execution-state tests and 2 menu-contract tests.
+- **WLCC:** Green, Amber and Red continue to preflight the same `worldlab/execution_state.json` through the same state engine. The menu specification now explicitly records full-graph validation and cycle rejection.
+- **Limitations:** cycle detection is recursive depth-first traversal; no scheduling optimisation, parallel execution, persistent graph cache or multi-writer coordination is claimed.
+- **Protected actions:** no merge, release, publication or deployment performed.
