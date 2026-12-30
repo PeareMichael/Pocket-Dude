@@ -73,6 +73,7 @@ jobs:
           WORLDLAB_KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
           WORLDLAB_KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
           WORLDLAB_KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
+          KEYSTORE_PATH: ${{ runner.temp }}/worldlab-release.keystore
         run: |
           set -euo pipefail
           test -n "$WORLDLAB_KEYSTORE_B64"
@@ -182,9 +183,6 @@ jobs:
           if not decoded: sys.exit("Existing World Lab keystore decoded empty.")
           with open(os.environ["KEYSTORE_PATH"], "wb") as output: output.write(decoded)
           PY
-        env:
-          KEYSTORE_PATH: ${{ runner.temp }}/worldlab-release.keystore
-          WORLDLAB_KEYSTORE_B64: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_BASE64 }}
       - name: Sign and verify the WLS APK
         env:
           WORLDLAB_KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
