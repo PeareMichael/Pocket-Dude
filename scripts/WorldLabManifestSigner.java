@@ -15,7 +15,7 @@ public final class WorldLabManifestSigner {
     char[] storePass = requiredEnv("KEYSTORE_PASSWORD").toCharArray();
     char[] keyPass = requiredEnv("KEY_PASSWORD").toCharArray();
     String alias = requiredEnv("KEY_ALIAS");
-    KeyStore store = KeyStore.getInstance("JKS");
+    KeyStore store = KeyStore.getInstance(requiredEnv("KEYSTORE_TYPE"));
     try (InputStream in = new FileInputStream(args[0])) { store.load(in, storePass); }
     Key key = store.getKey(alias, keyPass);
     Certificate certificate = store.getCertificate(alias);
