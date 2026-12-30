@@ -117,6 +117,25 @@ public final class WorldLabUpdateManifestTest {
         }
     }
 
+    @Test public void rejectsDowngradesAndSameCodeVersionNameConflicts() throws Exception {
+        WorldLabUpdateManifest.Artifact expected = new WorldLabUpdateManifest.Artifact(
+                WorldLabUpdateConfig.GAME_PACKAGE, 3L, "0.2.1", WLS_URL, DIGEST, PIN);
+        WorldLabArtifactVerifier.verifyVersionProgression(2L, "0.2.0", expected);
+        WorldLabArtifactVerifier.verifyVersionProgression(3L, "0.2.1", expected);
+        try {
+            WorldLabArtifactVerifier.verifyVersionProgression(4L, "0.2.2", expected);
+            fail("A lower version code must be rejected.");
+        } catch (java.security.GeneralSecurityException expectedFailure) {
+            assertTrue(expectedFailure.getMessage().contains("downgrade"));
+        }
+        try {
+            WorldLabArtifactVerifier.verifyVersionProgression(3L, "0.2.0", expected);
+            fail("Same version code with a different version name must be rejected.");
+        } catch (java.security.GeneralSecurityException expectedFailure) {
+            assertTrue(expectedFailure.getMessage().contains("version name"));
+        }
+    }
+
     @Test public void verifiesSha256ForEachSignedApk() throws Exception {
         WorldLabUpdateManifest.Artifact expected = new WorldLabUpdateManifest.Artifact(
                 WorldLabUpdateConfig.GAME_PACKAGE, 3L, "0.2.1", WLS_URL, DIGEST, PIN);
