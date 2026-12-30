@@ -95,7 +95,7 @@ public final class WorldLabUpdateChecker {
         }
     }
 
-    private static void validateConfig(Config config) throws GeneralSecurityException {
+    static void validateConfig(Config config) throws GeneralSecurityException {
         if (config == null) throw new GeneralSecurityException("World Lab update configuration is missing.");
         require(config.releaseApiUrl, "Release API URL");
         require(config.manifestAssetName, "Manifest asset name");
@@ -122,7 +122,7 @@ public final class WorldLabUpdateChecker {
         }
     }
 
-    private static void validateManifestAssetUrl(String input, String allowedPathPrefix, String expectedAssetName)
+    static void validateManifestAssetUrl(String input, String allowedPathPrefix, String expectedAssetName)
             throws GeneralSecurityException {
         try {
             URI uri = new URI(input);
