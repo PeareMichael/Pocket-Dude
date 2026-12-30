@@ -76,7 +76,7 @@ The update architecture uses a signed manifest and validates package identity, c
 
 - **WLS** is the World Lab simulation application.
 - **WLI** is the World Lab installer/update application.
-- **WLDS** is the World Lab Development System. It remains separate and independently versioned; it is not part of WLU-001.
+- **WLDS** is the World Lab Development System. It remains separate and independently versioned; it is not part of WLU-001. Its current standalone release/version number was not established by the WLU-001 release records inspected for this checkpoint, so no WLDS version is inferred or assigned here.
 - **WLU-001** is the initial combined WLS + WLI update. It must not be interpreted as an update to WLDS.
 - Future WLS/WLI updates must preserve the original signing identity, validate their manifest and artifacts, retain user data where the update contract requires it, and include post-install verification.
 
@@ -153,7 +153,7 @@ Still not established by this acceptance checkpoint:
 2. Preserve the owner-reported WLU-001 device acceptance evidence in this record and add a more detailed test log only if further device checks are performed.
 3. Independently download the four v0.2.3 release assets and verify SHA-256 values against `SHA256SUMS`; inspect the signed manifest fields and signature without exposing secrets.
 4. Run and record restart/regression and app-data preservation checks; do not claim those passed based only on the release notes.
-5. Preserve WLS 0.2.2 / code 4, WLI 0.2.3 / code 5 and release v0.2.3 as the currently verified combined baseline until a later owner-approved baseline supersedes it.
+5. Preserve WLS 0.2.2 / code 4, WLI 0.2.3 / code 5 and release v0.2.3 as the currently verified combined baseline until a later owner-approved baseline supersedes it. WLDS remains outside this release; verify its separate current version from its own release/build evidence before recording a number.
 6. Resume Generation One work with the one-chair scope and the minimum essential development-system/installer foundation.
 7. Keep WLDS separate and independently versioned.
 8. Rename the temporary repository slug only as a separately planned administrative change.
