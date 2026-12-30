@@ -132,7 +132,6 @@ func _build_settings_menu() -> void:
 	gear.offset_top = 18.0
 	gear.offset_bottom = 72.0
 	gear.add_theme_font_size_override("font_size", 27)
-	gear.pressed.connect(func() -> void: panel.visible = not panel.visible)
 	root.add_child(gear)
 
 	var panel := PanelContainer.new()
@@ -145,6 +144,7 @@ func _build_settings_menu() -> void:
 	panel.offset_top = 82.0
 	panel.offset_bottom = 248.0
 	root.add_child(panel)
+	gear.pressed.connect(func() -> void: panel.visible = not panel.visible)
 
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation", 10)
