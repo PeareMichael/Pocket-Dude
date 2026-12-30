@@ -55,5 +55,9 @@ cat "$OUT/public-config.txt"
 echo
 echo "To upload secrets with GitHub CLI, run:"
 echo "  gh auth login"
-echo "  while IFS='=' read -r name value; do printf '%s' \"$value\" | gh secret set \"$name\" --repo $REPO; done < '$OUT/github-secrets.env'"
+cat <<'COMMANDS'
+  while IFS='=' read -r name value; do
+    printf '%s' "$value" | gh secret set "$name" --repo PeareMichael/Pocket-Dude
+  done < "$OUT/github-secrets.env"
+COMMANDS
 echo "Then update WorldLabUpdateConfig.java using the two public values above."
