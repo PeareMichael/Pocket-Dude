@@ -132,7 +132,7 @@ public final class WorldLabUpdateManifestTest {
             WorldLabArtifactVerifier.verifyVersionProgression(3L, "0.2.0", expected);
             fail("Same version code with a different version name must be rejected.");
         } catch (java.security.GeneralSecurityException expectedFailure) {
-            assertTrue(expectedFailure.getMessage().contains("downgrade"));
+            assertTrue(expectedFailure.getMessage().contains("version name"));
         }
     }
 
@@ -151,7 +151,7 @@ public final class WorldLabUpdateManifestTest {
             WorldLabArtifactVerifier.shouldInstall(8L, "0.2.6", updatedWls);
             fail("A lower candidate must never be installed over a newer component.");
         } catch (java.security.GeneralSecurityException expectedFailure) {
-            assertTrue(expectedFailure.getMessage().contains("version name"));
+            assertTrue(expectedFailure.getMessage().contains("downgrade"));
         }
     }
 
