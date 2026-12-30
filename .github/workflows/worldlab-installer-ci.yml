@@ -34,6 +34,18 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
+      - name: Verify signed update manifest generator
+        run: |
+          temp_dir="$(mktemp -d)"
+          trap 'rm -rf "$temp_dir"' EXIT
+          printf 'test apk bytes' > "$temp_dir/world-lab.apk"
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out "$temp_dir/publisher-private.pem"
+          openssl pkey -in "$temp_dir/publisher-private.pem" -pubout -out "$temp_dir/publisher-public.pem"
+          bash scripts/create_world_lab_update_manifest.sh "$temp_dir/world-lab.apk" v0.2.1 2 0.2.0-test "$temp_dir/publisher-private.pem" "$temp_dir/world-lab-update.json"
+          jq -r '[.schemaVersion, .keyId, .channel, .packageName, .versionCode, .versionName, .apkUrl, .sha256] | map(tostring) | join("\n")' "$temp_dir/world-lab-update.json" > "$temp_dir/payload.txt"
+          truncate -s -1 "$temp_dir/payload.txt"
+          jq -r '.signature' "$temp_dir/world-lab-update.json" | base64 -d > "$temp_dir/signature.bin"
+          openssl dgst -sha256 -verify "$temp_dir/publisher-public.pem" -signature "$temp_dir/signature.bin" "$temp_dir/payload.txt"
       - name: Run update security tests and build installer APK
         run: gradle -p installer testDebugUnitTest assembleDebug
       - name: Upload native installer APK
