@@ -96,20 +96,22 @@ jobs:
           # Validate secret transport without printing secret contents.
           WORLDLAB_KEYSTORE_B64="$WORLDLAB_KEYSTORE_B64" python3 - <<'PY'
           import base64, os, re, sys
-          value = re.sub(r"\s+", "", os.environ["WORLDLAB_KEYSTORE_B64"].strip())
+          value = re.sub(r"\\s+", "", os.environ["WORLDLAB_KEYSTORE_B64"].strip())
           if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
               value = value[1:-1]
           if value.startswith("data:") and "," in value:
               value = value.split(",", 1)[1]
+          value = value.replace(r"\\n", "").replace(r"\\r", "")
           current = value
           restored = False
-          for _ in range(3):
+          for layer in range(8):
               try:
                   decoded = base64.b64decode(current + "=" * ((-len(current)) % 4),
                                              altchars=b"-_", validate=True)
               except Exception:
                   break
-              if decoded.startswith(b"\xfe\xed\xfe\xed"):
+              print(f"World Lab keystore decode layer {layer + 1}: bytes={len(decoded)} header={decoded[:8].hex()}")
+              if decoded.startswith(b"\\xfe\\xed\\xfe\\xed"):
                   with open(os.environ["KEYSTORE_PATH"], "wb") as output:
                       output.write(decoded)
                   restored = True
@@ -119,7 +121,7 @@ jobs:
               except UnicodeDecodeError:
                   break
           if not restored:
-              sys.exit("Existing World Lab secret did not decode to the expected JKS container; refusing to sign or replace it.")
+              sys.exit("Existing World Lab secret did not decode to the pinned JKS container; refusing to sign or replace it.")
           if os.path.getsize(os.environ["KEYSTORE_PATH"]) <= 32:
               sys.exit("Existing World Lab keystore is unexpectedly small; refusing to sign.")
           PY
