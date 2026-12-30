@@ -67,6 +67,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p builds
+          # This is a real WLS change, so advance WLS only. WLI remains the no-op companion
+          # at its existing version; the installer verifies it and skips reinstalling it.
+          sed -i 's/version\/code=5/version\/code=6/' export_presets.cfg
+          sed -i 's/version\/name="0.2.3"/version\/name="0.2.4"/' export_presets.cfg
           sed -i 's/package\/signed=true/package\/signed=false/' export_presets.cfg
           /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --export-release "Android" builds/world-lab-grab-update-unsigned.apk
           test -s builds/world-lab-grab-update-unsigned.apk
@@ -75,8 +79,10 @@ jobs:
       - name: Validate WLS package identity and version progression
         run: |
           set -euo pipefail
-          aapt dump badging builds/world-lab-grab-update-unsigned.apk > builds/wls-metadata.txt
-          grep -F "name='org.worldlab.aisim' versionCode='5' versionName='0.2.3'" builds/wls-metadata.txt
+          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
+          test -x "$AAPT"
+          "$AAPT" dump badging builds/world-lab-grab-update-unsigned.apk > builds/wls-metadata.txt
+          grep -F "name='org.worldlab.aisim' versionCode='6' versionName='0.2.4'" builds/wls-metadata.txt
 
       - name: Build and test unsigned WLI containing the exact WLS candidate
         uses: gradle/actions/setup-gradle@v4
@@ -97,7 +103,7 @@ jobs:
           cmp builds/world-lab-grab-update-unsigned.apk builds/embedded-wls.apk
           unzip -p builds/world-lab-installer-unsigned.apk assets/world-lab-generation-two.apk.sha256 > builds/embedded-wls.sha256
           test "$(cat builds/embedded-wls.sha256)" = "$(sha256sum builds/world-lab-grab-update-unsigned.apk | awk '{print $1}')"
-          aapt dump badging builds/world-lab-installer-unsigned.apk > builds/wli-metadata.txt
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging builds/world-lab-installer-unsigned.apk > builds/wli-metadata.txt
           grep -F "name='org.worldlab.aisim.installer' versionCode='6' versionName='0.2.4'" builds/wli-metadata.txt
           (cd builds && sha256sum world-lab-grab-update-unsigned.apk world-lab-installer-unsigned.apk > SHA256SUMS)
 
@@ -110,8 +116,8 @@ jobs:
           UNSIGNED PRE-SIGNING CANDIDATE ONLY.
           Not installable as an update over the existing signed World Lab applications.
           No release signing, publication, merge, deployment or device installation was performed.
-          WLS target: org.worldlab.aisim, version 0.2.3, versionCode 5.
-          WLI target: org.worldlab.aisim.installer, version 0.2.4, versionCode 6.
+          WLS target: org.worldlab.aisim, version 0.2.4, versionCode 6 (real simulation change).
+          WLI companion: org.worldlab.aisim.installer, version 0.2.4, versionCode 6 (no-op companion; same installed version, verified and not reinstalled).
           Before any device update, both APKs must be signed with the existing pinned World Lab release identity, the combined schema-v2 manifest must be generated and verified, and the final bundle must pass update/install safety checks.
           EOF
           (cd handoff && zip -qr ../builds/world-lab-grab-update-unsigned-handoff.zip .)
