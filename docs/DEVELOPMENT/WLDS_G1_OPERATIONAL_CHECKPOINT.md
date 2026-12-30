@@ -40,3 +40,28 @@ This is a session-driven operator interface, not a persistent Android menu or ba
 
 ## Next authorised action
 Exercise the red risk-review workflow against the current active branch and record any confirmed defect separately from speculative risks; then run one bounded end-to-end task through ready → in progress → verified with evidence, without crossing protected approval boundaries.
+
+
+## Risk-review and bounded workflow evidence — 2026-12-30
+
+### Risk review (RED workflow)
+- **Confirmed documentation inconsistency:** earlier progress-register text described the installer as not implemented despite later successful installer CI runs. Mitigation: append a dated, evidence-linked reconciliation rather than erase historical records. Committed as `ce93b911d4724cb27a3bd9edd3f42ae1db539bec`.
+- **Confirmed recovery-path misunderstanding:** the canonical recovery record is under `docs/DEVELOPMENT/PROJECT_STATE_AND_RECOVERY.md`, not at repository root. Mitigation: read it back and add a dated current WLDS checkpoint. Commit `a64916469863bcf00ecff6a446237a7d5975f7cc`.
+- **Open operational risk:** WLCC is session-driven; no persistent in-app menu or unattended worker is present. This is an explicit scope limitation, not a defect in the minimal menu.
+- **Open assurance risk:** PR #4 head `dc72f01fbac7690e4e9af9b79230e4f4227e2565` had zero check runs and zero commit statuses when inspected. No CI validation is configured/evidenced for this documentation-only menu change; do not describe the PR as CI-passing.
+- **Open process risk:** canonical task/dependency automation and live approval enforcement remain design-only/manual. Keep protected actions blocked pending explicit owner approval.
+- **No additional confirmed code defect** was established in this bounded review. Speculative risks were not converted into defects.
+
+### Bounded task transition
+- **Task:** WLDS-OPS-RECONCILE-001 — reconcile current installer status and recovery checkpoint.
+- **Transition exercised:** Planned → Ready → In Progress → Implemented → Tested → Verified.
+- **Evidence:** progress-register correction committed/read back; canonical recovery checkpoint updated/read back; this operational checkpoint updated/read back. The test is repository write/read-back and content review, not automated unit/CI testing.
+- **Result:** Verified for the bounded documentation/recovery task. Not marked Accepted; no milestone acceptance is implied.
+
+### Current branch evidence
+- Menu PR #4 remains open and unmerged; no merge action taken.
+- PR head check-runs endpoint returned zero check runs; commit status endpoint returned zero statuses (state reported pending with no status entries).
+- Latest continuation commits: `ce93b911d4724cb27a3bd9edd3f42ae1db539bec`, `a64916469863bcf00ecff6a446237a7d5975f7cc`, plus this checkpoint update.
+
+## Next authorised action
+Run a focused menu workflow consistency check: verify the three displayed controls still map one-to-one to the documented Green/Amber/Red workflows and that all three refer to the same checkpoint/state source. Then update the PR evidence/checkpoint. Do not merge PR #4 or PR #3.
