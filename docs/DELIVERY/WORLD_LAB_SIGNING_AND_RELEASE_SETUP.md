@@ -1,56 +1,52 @@
 # World Lab release signing setup
 
-This process creates two independent World Lab identities:
-- Android APK signer: used to sign the installable game package and preserve Android's in-place update identity.
-- Update-manifest publisher: used to sign the release metadata verified by the installer.
+**Signing decision:** The owner has explicitly directed World Lab to reuse the existing SYNTAX signing identities. This supersedes the earlier World Lab-specific key-generation plan. Do not generate new World Lab signing identities.
 
-Never reuse Syntax keys. Never commit private keys, keystores, passwords, or the generated `github-secrets.env` file.
+## 1. Reused public trust identities
 
-## 1. Generate the keys on a trusted computer or private Termux environment
+World Lab reuses the existing SYNTAX Android APK signing certificate and RSA update-manifest publisher key:
 
-Install OpenSSL and a Java 17 JDK (including `keytool`). From the repository root, run:
+- Android signer SHA-256: `03:27:C1:6D:DF:E9:4A:05:F8:D9:07:CB:51:52:2E:DB:02:B1:12:EF:B5:48:0C:11:EE:EF:EB:08:17:E4:D3:BC`
+- Update publisher public key: the RSA public key pinned in `installer/app/src/main/java/org/worldlab/installer/WorldLabUpdateConfig.java`, sourced from the SYNTAX app's `browser_update_public_key`.
+- The separate SYNTAX plugin-publisher Ed25519 public key is **not** used; World Lab's current manifest verifier requires RSA.
 
-```bash
-bash scripts/generate_world_lab_signing_keys.sh
-```
+The Android package IDs remain distinct: SYNTAX is `com.pearemichael.syntax`; World Lab is `org.worldlab.aisim`. Reusing a certificate does not change either package ID.
 
-The script creates a private `worldlab-signing/` folder. Back it up securely before using it. The Android keystore and update private key are irreplaceable: losing either prevents future compatible updates. Keep at least two encrypted backups under your control.
+## 2. Securely provision the existing private material
 
-The script prints two public values in `worldlab-signing/public-config.txt`:
-- `PUBLISHER_PUBLIC_KEY_BASE64`
-- `APK_SIGNER_SHA256`
+Private values must never be committed, pasted into chat, placed in logs, or copied through an insecure channel. The GitHub connector cannot read or transfer Actions secret values between repositories. Therefore, add the same existing SYNTAX secret values to the `PeareMichael/Pocket-Dude` repository's Actions secrets using GitHub's secure secret UI or GitHub CLI in a trusted local environment.
 
-These public values must be copied into `installer/app/src/main/java/org/worldlab/installer/WorldLabUpdateConfig.java`. They are not secrets.
+Create these five World Lab repository secrets, using the corresponding already-existing SYNTAX values:
 
-## 2. Add private material as GitHub Actions secrets
+| World Lab repository secret | Source SYNTAX secret |
+|---|---|
+| `WORLDLAB_ANDROID_KEYSTORE_B64` | `SYNTAX_DEV_ANDROID_KEYSTORE_BASE64` |
+| `WORLDLAB_ANDROID_KEYSTORE_PASSWORD` | `SYNTAX_DEV_ANDROID_KEYSTORE_PASSWORD` |
+| `WORLDLAB_ANDROID_KEY_ALIAS` | `SYNTAX_DEV_ANDROID_KEY_ALIAS` |
+| `WORLDLAB_ANDROID_KEY_PASSWORD` | `SYNTAX_DEV_ANDROID_KEY_PASSWORD` |
+| `WORLDLAB_UPDATE_PRIVATE_KEY_B64` | `SYNTAX_UPDATE_MANIFEST_PRIVATE_KEY_BASE64` |
 
-Authenticate GitHub CLI with repository access, then run the loop printed by the generator. It uploads these repository secrets without putting their values in shell history:
-- `WORLDLAB_ANDROID_KEYSTORE_B64`
-- `WORLDLAB_ANDROID_KEYSTORE_PASSWORD`
-- `WORLDLAB_ANDROID_KEY_ALIAS`
-- `WORLDLAB_ANDROID_KEY_PASSWORD`
-- `WORLDLAB_UPDATE_PRIVATE_KEY_B64`
+Use the exact same existing secret values; do not generate or rotate them. GitHub Actions secrets are repository-scoped, so the values must be provisioned separately in Pocket-Dude. Never print or disclose them. If a source secret is unavailable, stop and report the missing item rather than generating a replacement.
 
-Do not paste private values into chat, issues, commits, or workflow logs.
+## 3. Verification before any release
 
-## 3. Publish a signed release
+The World Lab workflow must:
+1. Require all five secrets.
+2. Open the supplied Android keystore and verify that the alias is a private-key entry whose certificate SHA-256 matches the pinned SYNTAX fingerprint.
+3. Derive the publisher public key from the supplied private key and compare it with the public key pinned in `WorldLabUpdateConfig.java`.
+4. Sign and independently verify the APK and update manifest.
+5. Fail closed on missing or mismatched material.
 
-After the public values have been committed and all five Actions secrets are present:
-1. Open the [Publish signed World Lab update workflow](https://github.com/PeareMichael/Pocket-Dude/actions/workflows/publish-worldlab-signed-update.yml).
-2. Run it against successful game build run `52661293761`.
-3. Use a new release tag and a version code greater than the installed package's version code.
-4. Check that the workflow signs and verifies the APK, creates the signed manifest, and publishes both release assets.
-
-The workflow must not be run before the public trust values and private Actions secrets match. It publishes a public GitHub release, so treat that as a deliberate release action.
+The workflow has a manual dispatch trigger and publishes a public GitHub release. Updating trust configuration or adding secrets does not itself authorize running that release workflow. Obtain explicit release approval before publishing.
 
 ## 4. Device validation required
 
 Before calling the updater production-ready:
 - Install the signed APK on a test Android device.
 - Create a test save and record its state.
-- Publish a later signed version with the same Android application ID and APK signing key.
+- Publish a later signed version with the same World Lab package ID and reused Android signing identity.
 - Use the installer to discover, download, verify and hand off the update to Android's user-confirmed installer.
 - Confirm the app updates in place, the save remains intact, and the installed version is reported correctly.
 - Test invalid signatures, digest mismatch, wrong package, downgrade and interrupted download paths.
 
-The current debug APKs are not compatible evidence for this production signing/update test. Do not uninstall a valuable existing installation as a workaround; test with a disposable profile/device until signing continuity is established.
+Do not uninstall an existing installation as a workaround. Use a disposable test profile/device until signing continuity is established.
