@@ -27,6 +27,19 @@
       "approval_required": false,
       "last_reason": "Dependency readiness, blocker reporting and successor unlock tests passed in CI",
       "last_evidence": "Push CI run 52756516731: 11 tests passed, including dependency-ready, blocked and dependency-resolved cases"
+    },
+    {
+      "task_id": "WLDS-OPS-GRAPH-001",
+      "title": "Add dependency graph integrity and cycle detection",
+      "status": "Planned",
+      "dependencies": [
+        "WLDS-OPS-DEPENDENCY-001"
+      ],
+      "blocking_dependencies": [
+        "WLDS-OPS-DEPENDENCY-001"
+      ],
+      "approval_required": false,
+      "last_reason": "Graph integrity work follows the tested dependency-aware readiness capability"
     }
   ],
   "events": [
