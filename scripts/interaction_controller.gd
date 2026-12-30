@@ -49,8 +49,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		_perform_interaction()
 
 func _find_target() -> Node:
-	if actor.seated_chair != null and is_instance_valid(actor.seated_chair):
-		return actor.seated_chair
+	var seated_chair = actor.get("seated_chair")
+	if seated_chair != null and is_instance_valid(seated_chair):
+		return seated_chair
 	ray.force_raycast_update()
 	if not ray.is_colliding():
 		return null
