@@ -64,8 +64,8 @@ public final class WorldLabUpdateService {
         File staging = new File(context.getFilesDir(), "wlu001-staging");
         if (!staging.exists() && !staging.mkdirs()) throw new java.io.IOException("Could not create secure update staging directory.");
         JSONArray queue = new JSONArray();
-        // WLS first, then WLI. On Android 8/9 these require separate user confirmations.
-        for (String packageName : new String[]{WorldLabUpdateConfig.GAME_PACKAGE, WorldLabUpdateConfig.INSTALLER_PACKAGE}) {
+        // WLI first, then WLS. The upgraded installer can safely retry WLS if its later install fails.
+        for (String packageName : new String[]{WorldLabUpdateConfig.INSTALLER_PACKAGE, WorldLabUpdateConfig.GAME_PACKAGE}) {
             WorldLabUpdateManifest.Artifact artifact = manifest.find(packageName);
             if (artifact == null) throw new SecurityException("Combined manifest is missing a required package.");
             File apk = new File(staging, packageName.replace('.', '_') + "-" + artifact.versionCode + ".apk");
