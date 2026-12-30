@@ -36,16 +36,27 @@ command -v apksigner >/dev/null
 
 metadata() {
   local apk="$1" expected="$2" name="$3"
-  local line package code version
-  aapt dump badging "$apk" > "$TEMP_DIR/$name.badging"
-  line="$(grep -m1 '^package:' "$TEMP_DIR/$name.badging")"
-  package="$(sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p" <<<"$line")"
-  code="$(sed -n "s/^package: name='[^']*' versionCode='\\([^']*\\)'.*/\\1/p" <<<"$line")"
-  version="$(sed -n "s/^package: name='[^']*' versionCode='[^']*' versionName='\\([^']*\\)'.*/\\1/p" <<<"$line")"
-  [[ "$package" == "$expected" ]] || { echo "$name package ID mismatch: expected $expected, got $package" >&2; exit 1; }
-  [[ "$code" =~ ^[1-9][0-9]{0,9}$ ]] || { echo "$name version code is invalid." >&2; exit 1; }
-  [[ "$version" =~ ^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$ ]] || { echo "$name version name is invalid." >&2; exit 1; }
-  printf '%s\n%s\n' "$code" "$version"
+  python3 - "$apk" "$expected" "$name" <<'PYMETA'
+import re, subprocess, sys
+apk, expected, label = sys.argv[1:]
+try:
+    output = subprocess.check_output(["aapt", "dump", "badging", apk], text=True, stderr=subprocess.STDOUT)
+except subprocess.CalledProcessError as error:
+    sys.exit(f"{label}: aapt could not read APK metadata: {error.output}")
+line = next((row for row in output.splitlines() if row.startswith("package:")), "")
+match = re.match(r"^package: name='([^']+)' versionCode='([0-9]+)' versionName='([^']+)'(?:\\s|$)", line)
+if not match:
+    sys.exit(f"{label}: APK package metadata is missing or malformed: {line}")
+package, code, version = match.groups()
+if package != expected:
+    sys.exit(f"{label} package ID mismatch: expected {expected}, got {package}")
+if not re.fullmatch(r"[1-9][0-9]{0,9}", code):
+    sys.exit(f"{label} version code is invalid: {code}")
+if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._+-]{0,63}", version):
+    sys.exit(f"{label} version name is invalid: {version}")
+print(code)
+print(version)
+PYMETA
 }
 
 TEMP_DIR="$(mktemp -d)"
