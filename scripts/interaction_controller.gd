@@ -24,6 +24,8 @@ func _build_prompt() -> void:
 	layer.name = "InteractionControls"
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	# Let left/right gameplay touch gestures reach Player; the child button remains interactive.
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(root)
 
 	prompt_button = Button.new()
