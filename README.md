@@ -6,13 +6,19 @@ A mobile-first 3D world simulation project, developed through small, complete, u
 
 ## Current approved direction
 
-- **Generation One:** a small first-person 3D property: one basic house containing a bed and sofa, plus one basic garden outside.
-- First-person walking and looking only; no visible player body, avatar or hands.
-- No AI people or agents in Generation One.
+- Build World Lab in distinct generations, each with its own scope, version/patch history, tests and accepted product baseline.
+- Keep the development system and installer/update infrastructure shared across generations; do not duplicate them per generation.
 - **Production engine:** Godot 4.8 is approved as the initial production engine.
 - Preserve portable simulation/domain logic, world data, save schemas/migrations and delivery/update contracts; isolate engine-specific functionality where practical.
-- **Generation Two:** primarily debug and improve Generation One using the owner's testing feedback. Generations Three and Four continue the same test-and-improve cycle.
-- Develop the installer/update system alongside the application; verify first installation and later genuine in-place updates.
+- Generation Two work currently includes the small chair-world interaction slice and bundled Android installer. Generation-specific scope remains governed by the master product specification and current owner decisions.
+- Verify first installation and genuine in-place updates on the target device before claiming device acceptance or data retention.
+
+## Baseline records
+
+- [WLDS-G1 — World Lab Development System baseline](docs/BASELINES/WLDS-G1.md)
+- [WLI-G1 — World Lab Installer baseline](docs/BASELINES/WLI-G1.md)
+
+The G1 identifiers record the first baseline snapshots of the shared systems. They do not create separate generation-specific copies. Future accepted snapshots use G2, G3 and so on.
 
 ## Authoritative project records
 
@@ -46,6 +52,6 @@ A mobile-first 3D world simulation project, developed through small, complete, u
 
 ## Verified status boundary
 
-Godot 4.8 is approved, but approval is not proof of physical-device compatibility or release readiness. The installer/update protocol, release blueprint, validation matrix and recovery design are documented; the actual World Lab installer is not yet implemented or verified. The Master Roadmap still requires full cross-document reconciliation and the applicable WL-0 readiness gate remains separate. No Generation One production build, physical-device installation or accepted playable generation is claimed by this README.
+The Generation Two interaction and bundled-installer workflow at baseline source commit `ef2f6913ae0cd7a254fbbc3aebe586b908c24ebf` completed successfully. The native installer validation workflow also passed and uploaded its debug APK. These results establish CI build/test evidence only: no physical-device installation, in-place update, retained app-data/settings check or published release is claimed. The development-system and installer baseline records distinguish documented foundations and CI evidence from outstanding operational/device acceptance.
 
-See the [Master Roadmap Reconciliation Review](docs/DELIVERY/MASTER_ROADMAP_RECONCILIATION_REVIEW.md) and [Project Progress and Risk Register](docs/PROJECT_PROGRESS_AND_RISK_REGISTER.md) for current gaps, evidence and next actions.
+See the [Master Roadmap Reconciliation Review](docs/DELIVERY/MASTER_ROADMAP_RECONCILIATION_REVIEW.md), [Project Progress and Risk Register](docs/PROJECT_PROGRESS_AND_RISK_REGISTER.md), and the baseline records for current evidence and limitations.
