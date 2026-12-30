@@ -118,6 +118,15 @@ public final class WorldLabUpdateService {
         if (candidateVersion != manifest.versionCode || !manifest.versionName.equals(candidate.versionName)) {
             throw new SecurityException("Downloaded APK version does not match the signed manifest.");
         }
+        byte[][] candidateSigners = signerBytes(candidate);
+        String expectedSigner = WorldLabUpdateConfig.APK_SIGNER_SHA256.trim().toLowerCase(Locale.US);
+        if (!expectedSigner.matches("[0-9a-f]{64}")) {
+            throw new SecurityException("World Lab APK signing-certificate fingerprint has not been configured.");
+        }
+        String actualSigner = hex(MessageDigest.getInstance("SHA-256").digest(candidateSigners[0]));
+        if (!expectedSigner.equals(actualSigner)) {
+            throw new SecurityException("Downloaded APK signing certificate does not match the pinned World Lab signer.");
+        }
         try {
             PackageInfo installed = manager.getPackageInfo(WorldLabUpdateConfig.GAME_PACKAGE, flags);
             long installedVersion = Build.VERSION.SDK_INT >= 28
@@ -125,11 +134,11 @@ public final class WorldLabUpdateService {
             if (candidateVersion <= installedVersion) {
                 throw new SecurityException("Candidate is not newer than the installed World Lab version.");
             }
-            if (!sameSigners(signerBytes(candidate), signerBytes(installed))) {
+            if (!sameSigners(candidateSigners, signerBytes(installed))) {
                 throw new SecurityException("APK signing certificate does not match the installed World Lab app.");
             }
         } catch (PackageManager.NameNotFoundException firstInstall) {
-            // First install is authenticated by the pinned publisher signature and the signed APK digest.
+            // The pinned APK signer plus the signed manifest and APK digest authenticate first installation.
         }
     }
 
@@ -152,6 +161,12 @@ public final class WorldLabUpdateService {
             return a.length - b.length;
         });
         return values;
+    }
+
+    private static String hex(byte[] bytes) {
+        StringBuilder result = new StringBuilder(bytes.length * 2);
+        for (byte value : bytes) result.append(String.format(Locale.US, "%02x", value & 0xff));
+        return result.toString();
     }
 
     private static boolean sameSigners(byte[][] a, byte[][] b) {
