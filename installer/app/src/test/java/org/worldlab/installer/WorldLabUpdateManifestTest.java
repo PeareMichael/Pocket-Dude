@@ -76,8 +76,7 @@ public final class WorldLabUpdateManifestTest {
     }
 
     private static KeyPair keyPair() throws Exception {
-        KeyPairGenerator generator = KeyPairGenerator.getInstance("RSA");
-        generator.initialize(2048);
+        KeyPairGenerator generator = KeyPairGenerator.getInstance("Ed25519");
         return generator.generateKeyPair();
     }
 
@@ -85,7 +84,7 @@ public final class WorldLabUpdateManifestTest {
         String payload = WorldLabUpdateManifest.canonicalPayload(1,
                 WorldLabUpdateConfig.KEY_ID, WorldLabUpdateConfig.CHANNEL,
                 WorldLabUpdateConfig.GAME_PACKAGE, 2L, "0.2.1", apkUrl, digest);
-        Signature signer = Signature.getInstance("SHA256withRSA");
+        Signature signer = Signature.getInstance("Ed25519");
         signer.initSign(pair.getPrivate());
         signer.update(payload.getBytes(java.nio.charset.StandardCharsets.UTF_8));
         JSONObject object = new JSONObject();
