@@ -69,6 +69,8 @@ jobs:
           mkdir -p release
           APK="$(find incoming -type f -name '*.apk' -print -quit)"
           test -n "$APK"
+          aapt dump badging "$APK" > release/source-apk-badging.txt
+          grep -F "name='org.worldlab.aisim' versionCode='$VERSION_CODE' versionName='$VERSION_NAME'" release/source-apk-badging.txt
           printf '%s' "$KEYSTORE_B64" | base64 -d > release/worldlab-release.keystore
           printf '%s' "$UPDATE_PRIVATE_KEY_B64" | base64 -d > release/update-private.der
           openssl pkey -inform DER -in release/update-private.der -out release/update-private.pem
