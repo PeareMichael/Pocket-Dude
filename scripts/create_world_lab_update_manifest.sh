@@ -44,7 +44,7 @@ try:
 except subprocess.CalledProcessError as error:
     sys.exit(f"{label}: aapt could not read APK metadata: {error.output}")
 line = next((row for row in output.splitlines() if row.startswith("package:")), "")
-match = re.match(r"^package: name='([^']+)' versionCode='([0-9]+)' versionName='([^']+)'(?:\\s|$)", line)
+match = re.match(r"^package: name='([^']+)' versionCode='([0-9]+)' versionName='([^']+)'", line)
 if not match:
     sys.exit(f"{label}: APK package metadata is missing or malformed: {line}")
 package, code, version = match.groups()
