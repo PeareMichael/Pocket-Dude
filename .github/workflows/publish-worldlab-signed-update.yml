@@ -120,8 +120,8 @@ jobs:
           ACTUAL_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' release/apk-signature.txt | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
           test "$ACTUAL_CERT" = "$EXPECTED_CERT"
           mkdir -p release/signer-classes
-          javac -cp "$BC_JAR" -d release/signer-classes scripts/WorldLabManifestSigner.java
-          export SIGNER_CLASSES="release/signer-classes:$BC_JAR"
+          javac -d release/signer-classes scripts/WorldLabManifestSigner.java
+          export SIGNER_CLASSES="release/signer-classes"
           bash scripts/create_world_lab_update_manifest.sh \
             release/world-lab-generation-two.apk "$RELEASE_TAG" "$VERSION_CODE" "$VERSION_NAME" \
             release/worldlab-release.keystore release/world-lab-update.json
