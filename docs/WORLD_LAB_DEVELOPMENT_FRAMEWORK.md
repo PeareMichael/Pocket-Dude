@@ -139,26 +139,23 @@ Purpose: establish the complete product, engineering and delivery foundations be
 
 Bounded feasibility prototypes are permitted to answer material technical questions. They do not bypass owner approval or automatically count as production simulation implementation.
 
-### WL-0 exit gate
+### WL-0 progress and incremental prerequisite policy
 
-WL-0 is ready only when:
-1. WL Dev is finalised and adopted.
-2. WLCC is specified and its operating workflow is usable.
-3. WLEAS and the initial risk register are established.
-4. WLDM and continuity records are established.
-5. Master Specs and roadmap are consistent and read-back verified.
-6. Major simulation systems/modules are defined.
-7. Architecture, dependencies, interfaces and data ownership are mapped.
-8. End-state requirements and feature traceability are established.
-9. Technology selection is evidence-based and required owner approval is recorded.
-10. Mobile feasibility/performance are assessed with explicit limitations.
-11. Build, test, development and data infrastructure are prepared and the relevant path is proven.
-12. Security, quality, licensing, continuity, backup/recovery and governance procedures are established.
-13. The first playable implementation milestone and acceptance criteria are defined.
-14. The Full End-to-End Autonomous Development System is specified, integrated with WL Dev/WLCC/WLEAS/WLDM without merging their authorities, and supported by a dependency-ordered implementation plan plus an evidence-backed bounded end-to-end workflow. This is WL-0.15 and has P0 priority; it must be complete before the final review.
-15. Final readiness review (WL-0.14) is passed, critical risks resolved or explicitly dispositioned, and authoritative records committed and read-back verified.
+WL-0 remains a useful project-foundation workstream and its historical package identifiers/evidence are retained. However, the owner narrowed the former blanket readiness prerequisite on 2026-12-30. **Generation One must not be held until every WL-0 package, all WL-0.15 capabilities or the WL-0.14 final review is complete.**
 
-WL-0.15 is deliberately appended to preserve the existing WL-0.13 and WL-0.14 identifiers, but it is a prerequisite to WL-0.14. Only after all WL-0 packages, including WL-0.15, pass the WL-0.14 final review should normal simulation implementation proceed under WL Dev. This gate does not prohibit bounded feasibility experiments needed to complete WL-0.
+For each next Generation One increment, identify and complete only the foundations essential to that increment. These normally include:
+- Approved product scope and current acceptance criteria.
+- Stable domain/presentation/input boundaries for the affected capability.
+- A reproducible build and install path.
+- Original signing identity and verified update/package integrity for release operations.
+- Data compatibility and backup/recovery safeguards appropriate to the change.
+- Relevant automated/manual tests and physical-device checks.
+- Clear diagnostics, evidence and a recoverable checkpoint.
+
+WL Dev, WLCC, WLEAS and WLDM continue to be improved alongside playable development. WL-0.15 remains an important enabling workstream, but advanced automation, integrations, predictive planning, analytics and a full end-to-end operating proof are not blanket prerequisites for beginning bounded Generation One implementation. Resolve an essential blocker before the operation it affects; do not use an unrelated unfinished capability to stop independent safe work.
+
+WL-0.14 remains a historical final-review identifier and may be used to record a broader readiness assessment if useful. It is **not** a mandatory global gate for Generation One under the latest owner decision. Do not mark WL-0 complete unless its own recorded completion criteria are genuinely evidenced. This policy does not waive security, build integrity, signing safeguards, owner approval boundaries, data safety or verification.
+
 
 ## 6. Initial system catalogue
 
