@@ -4,15 +4,10 @@ import org.json.JSONObject;
 
 import java.net.URI;
 import java.security.GeneralSecurityException;
-import java.security.KeyFactory;
 import java.security.PublicKey;
 import java.security.Signature;
-import java.security.spec.X509EncodedKeySpec;
-import java.util.Base64;
 import java.util.Iterator;
 import java.util.Locale;
-import java.security.Security;
-import org.bouncycastle.jce.provider.BouncyCastleProvider;
 
 public final class WorldLabUpdateManifest {
     public final int schemaVersion;
@@ -36,15 +31,8 @@ public final class WorldLabUpdateManifest {
         this.sha256 = sha256;
     }
 
-    public static WorldLabUpdateManifest parseAndVerify(String json) throws Exception {
-        return parseAndVerify(json, WorldLabUpdateConfig.PUBLISHER_PUBLIC_KEY_BASE64);
-    }
-
-    public static WorldLabUpdateManifest parseAndVerify(String json, String configuredPublicKey) throws Exception {
-        String publicKeyText = configuredPublicKey == null ? "" : configuredPublicKey.trim();
-        if (publicKeyText.isEmpty()) {
-            throw new GeneralSecurityException("World Lab update publisher key has not been configured.");
-        }
+    public static WorldLabUpdateManifest parseAndVerify(String json, java.security.PublicKey trustedKey) throws Exception {
+        if (trustedKey == null) throw new GeneralSecurityException("Installed World Lab signing certificate is unavailable.");
         JSONObject object = new JSONObject(json);
         String[] allowed = {"schemaVersion", "keyId", "channel", "packageName",
             "versionCode", "versionName", "apkUrl", "sha256", "signature"};
@@ -92,18 +80,20 @@ public final class WorldLabUpdateManifest {
         }
         validateReleaseAssetUrl(apkUrl);
 
-        byte[] keyBytes;
         byte[] signatureBytes;
         try {
-            keyBytes = Base64.getDecoder().decode(publicKeyText);
-            signatureBytes = Base64.getDecoder().decode(signatureText);
+            signatureBytes = java.util.Base64.getDecoder().decode(signatureText);
         } catch (IllegalArgumentException error) {
             throw new GeneralSecurityException("Manifest signature encoding is invalid.", error);
         }
-        if (Security.getProvider("BC") == null) Security.addProvider(new BouncyCastleProvider());
-        PublicKey key = KeyFactory.getInstance("Ed25519", "BC").generatePublic(new X509EncodedKeySpec(keyBytes));
-        Signature verifier = Signature.getInstance("Ed25519", "BC");
-        verifier.initVerify(key);
+        String signatureAlgorithm;
+        switch (trustedKey.getAlgorithm().toUpperCase(Locale.US)) {
+            case "RSA": signatureAlgorithm = "SHA256withRSA"; break;
+            case "EC": signatureAlgorithm = "SHA256withECDSA"; break;
+            default: throw new GeneralSecurityException("Installed World Lab signing-key algorithm is unsupported.");
+        }
+        Signature verifier = Signature.getInstance(signatureAlgorithm);
+        verifier.initVerify(trustedKey);
         verifier.update(canonicalPayload(schemaVersion, keyId, channel, packageName,
                 versionCode, versionName, apkUrl, sha256).getBytes(java.nio.charset.StandardCharsets.UTF_8));
         if (!verifier.verify(signatureBytes)) throw new GeneralSecurityException("Update manifest signature is invalid.");
