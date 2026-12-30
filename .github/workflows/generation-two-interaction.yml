@@ -161,6 +161,7 @@ jobs:
           WORLDLAB_KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
           WORLDLAB_KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
           WORLDLAB_KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
+          KEYSTORE_PATH: ${{ runner.temp }}/worldlab-release.keystore
         run: |
           set -euo pipefail
           test -n "$WORLDLAB_KEYSTORE_B64" && test -n "$WORLDLAB_KEYSTORE_PASSWORD"
