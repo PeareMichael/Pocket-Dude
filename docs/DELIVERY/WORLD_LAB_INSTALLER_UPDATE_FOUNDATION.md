@@ -1,12 +1,12 @@
 # World Lab: AI Sim — Installer and Update Foundation
 
-**Status:** Prerequisite in progress; source audit and compatibility boundary verified. No installer code has been copied into World Lab and no signing key has been accessed or used.
+**Status:** Installer/update design foundation prepared; implementation is planned alongside World Lab application development. No installer code has yet been implemented in World Lab and no signing key has been accessed or used. No installer code has been copied into World Lab and no signing key has been accessed or used.
 **Source:** `PeareMichael/Syntax`, installer branch `feature/installer-full-ui-milestone`, observed head `b5a5f990b38d0d30a2abd3d17a523e3fb6159ed2`.
 **Target:** `PeareMichael/Pocket-Dude` (World Lab: AI Sim), isolated branch `prereq/worldlab-installer-update-foundation`.
 
 ## Goal
 
-Reuse and adapt the Syntax installer and update-template foundations for World Lab before the Master Roadmap review and Generation One playable sprint. Preserve Syntax unchanged. The World Lab delivery path must support verified APK delivery and genuine in-place updates across generations.
+Reuse and adapt the Syntax installer and update-template foundations for World Lab while building the application. Preserve Syntax unchanged. Installer implementation is not a separate blocker to beginning Generation One once WL-0 readiness passes. The World Lab delivery path must support verified APK delivery and genuine in-place updates across generations.
 
 ## Source audit — verified from GitHub
 
@@ -31,11 +31,11 @@ The previous draft incorrectly described World Lab `main` as a Godot project. Re
 - The prototype presets use temporary feasibility package IDs `org.worldlab.aisim.feasibility.compat` and `org.worldlab.aisim.feasibility.mobile`. These are not approved production application IDs and must not be reused as release identity without an explicit decision.
 - The production Android build/export integration therefore cannot yet be selected or implemented safely. A Godot-specific Android plugin/bridge, a native Android shell, or another engine-specific adapter would be premature before the engine gate is resolved.
 
-The installer protocol, manifest contract, cryptographic policy, release evidence requirements and generic CI security pattern can be prepared independently of the production engine. The native in-app installer/update UI and engine-specific APK build workflow must wait for the production engine decision and a stable application identity.
+The installer protocol, manifest contract, cryptographic policy, release evidence requirements and generic CI security pattern can be prepared independently of the production engine. The native in-app installer/update UI and engine-specific APK build workflow may now be planned against the approved Godot 4.8 engine. Production signing and release configuration still require a stable application identity and an approved World Lab signing/trust strategy.
 
 ## Product-direction reconciliation
 
-The older repository README and feasibility notes describe top-down 3D. The owner's later accepted Generation One direction is first-person only, with no visible body/avatar/hands and no AI people/agents. The Generation One roadmap and implementation documents must be reconciled to the latest accepted direction during the planned Master Roadmap review. This installer prerequisite does not change or override that product decision.
+The older repository README and feasibility notes describe top-down 3D. The owner's later accepted Generation One direction is first-person only, with no visible body/avatar/hands and no AI people/agents. The Generation One roadmap and implementation documents must be reconciled to the latest accepted direction during the planned Master Roadmap review. Installer development proceeds alongside the approved first-person Generation One scope and does not delay the start of production implementation after WL-0 readiness.
 
 ## Signing and key custody
 
@@ -74,8 +74,9 @@ No key generation, export, copying, custody change, signing, build, release publ
 4. Confirm the stable production application ID and World Lab signing/trust boundary before the first signed release.
 5. Implement the engine-compatible native installer/update hand-off and production APK build workflow.
 6. Run automated policy tests and CI verification; do not claim physical-device acceptance without device evidence.
-7. Complete the Master Roadmap review, reconciling first-person Generation One.
-8. Start the bounded Generation One playable sprint only after the applicable readiness and delivery gates pass.
+7. Complete the Master Roadmap reconciliation and confirm Generation One acceptance criteria.
+8. Once WL-0 readiness passes, build Generation One while implementing the installer/update system alongside it.
+9. Verify first installation and genuine in-place update/save preservation before declaring delivery/update capability complete.
 
 ## Current evidence and limitations
 
