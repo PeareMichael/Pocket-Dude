@@ -8,17 +8,21 @@ on:
         required: true
         type: string
       release_tag:
-        description: New release tag, for example v0.2.1
-        required: true
+        description: Optional release tag (defaults to v plus APK version name)
+        required: false
         type: string
       version_code:
-        description: Android version code (must exceed installed version)
-        required: true
+        description: Optional version code (defaults to APK metadata)
+        required: false
         type: string
       version_name:
-        description: Android version name
-        required: true
+        description: Optional version name (defaults to APK metadata)
+        required: false
         type: string
+  workflow_run:
+    workflows: ["Generation Two interaction checks and bundled Android installer"]
+    types: [completed]
+    branches: [generation-two/interaction-installer-sprint]
 
 permissions:
   actions: read
@@ -26,52 +30,85 @@ permissions:
 
 jobs:
   sign-and-publish:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    env:
+      SOURCE_RUN_ID: ${{ github.event.workflow_run.id || inputs.source_run_id }}
+      RELEASE_TAG_INPUT: ${{ inputs.release_tag }}
+      VERSION_CODE_INPUT: ${{ inputs.version_code }}
+      VERSION_NAME_INPUT: ${{ inputs.version_name }}
     steps:
-      - name: Check out World Lab source
+      - name: Verify successful Generation Two source build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          RUN_JSON="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID")"
+          test "$(jq -r .conclusion <<<"$RUN_JSON")" = "success"
+          test "$(jq -r .head_branch <<<"$RUN_JSON")" = "generation-two/interaction-installer-sprint"
+          SOURCE_SHA="$(jq -r .head_sha <<<"$RUN_JSON")"
+          test -n "$SOURCE_SHA" && test "$SOURCE_SHA" != "null"
+          ARTIFACT_COUNT="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name == "world-lab-generation-two-debug-apk" and .expired == false)] | length')"
+          test "$ARTIFACT_COUNT" -eq 1
+          echo "SOURCE_SHA=$SOURCE_SHA" >> "$GITHUB_ENV"
+      - name: Check out exact tested World Lab source
         uses: actions/checkout@v4
         with:
-          ref: generation-two/interaction-installer-sprint
+          ref: ${{ env.SOURCE_SHA }}
       - name: Download tested Generation Two APK
         uses: actions/download-artifact@v4
         with:
           name: world-lab-generation-two-debug-apk
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
-          run-id: ${{ inputs.source_run_id }}
+          run-id: ${{ env.SOURCE_RUN_ID }}
           path: incoming
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
       - name: Install Android build tools
-        run: sdkmanager "build-tools;35.0.0"
-      - name: Add Android build-tools to PATH
-        run: echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
-      - name: Sign APK and update manifest with the existing World Lab keystore
+        run: |
+          set -euo pipefail
+          sdkmanager "build-tools;35.0.0"
+          test -x "$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          test -x "$ANDROID_HOME/build-tools/35.0.0/aapt"
+          echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
+      - name: Sign APK and manifest with the existing World Lab keystore
         env:
           KEYSTORE_B64: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
           KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
           KEY_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
-          RELEASE_TAG: ${{ inputs.release_tag }}
-          VERSION_CODE: ${{ inputs.version_code }}
-          VERSION_NAME: ${{ inputs.version_name }}
         run: |
           set -euo pipefail
           test -n "$KEYSTORE_B64" && test -n "$KEYSTORE_PASSWORD" && test -n "$KEY_ALIAS" && test -n "$KEYSTORE_FILENAME"
           test "$KEY_ALIAS" = "worldlabrelease"
           test "$KEYSTORE_FILENAME" = "worldlab-release.keystore"
           test -n "$KEY_PASSWORD"
+          APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
           mkdir -p release
           APK="$(find incoming -type f -name '*.apk' -print -quit)"
           test -n "$APK"
+          "$AAPT" dump badging "$APK" > release/source-apk-badging.txt
+          PACKAGE_LINE="$(grep -m1 "^package:" release/source-apk-badging.txt)"
+          APK_VERSION_CODE="$(sed -n "s/.*versionCode='\\([^']*\\)'.*/\\1/p" <<<"$PACKAGE_LINE")"
+          APK_VERSION_NAME="$(sed -n "s/.*versionName='\\([^']*\\)'.*/\\1/p" <<<"$PACKAGE_LINE")"
+          VERSION_CODE="${VERSION_CODE_INPUT:-$APK_VERSION_CODE}"
+          VERSION_NAME="${VERSION_NAME_INPUT:-$APK_VERSION_NAME}"
+          RELEASE_TAG="${RELEASE_TAG_INPUT:-v$VERSION_NAME}"
+          test "$VERSION_CODE" = "$APK_VERSION_CODE"
+          test "$VERSION_NAME" = "$APK_VERSION_NAME"
+          echo "VERSION_CODE=$VERSION_CODE" >> "$GITHUB_ENV"
+          echo "VERSION_NAME=$VERSION_NAME" >> "$GITHUB_ENV"
+          echo "RELEASE_TAG=$RELEASE_TAG" >> "$GITHUB_ENV"
           printf '%s' "$KEYSTORE_B64" | base64 -d > release/worldlab-release.keystore
           chmod 600 release/worldlab-release.keystore
           cp "$APK" release/unsigned.apk
-          apksigner sign --ks release/worldlab-release.keystore --ks-type JKS \
+          "$APKSIGNER" sign --ks release/worldlab-release.keystore --ks-type JKS \
             --ks-pass env:KEYSTORE_PASSWORD --ks-key-alias "$KEY_ALIAS" \
             --key-pass env:KEY_PASSWORD --out release/world-lab-generation-two.apk release/unsigned.apk
-          apksigner verify --verbose --print-certs release/world-lab-generation-two.apk > release/apk-signature.txt
+          "$APKSIGNER" verify --verbose --print-certs release/world-lab-generation-two.apk > release/apk-signature.txt
           EXPECTED_CERT="fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
           ACTUAL_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' release/apk-signature.txt | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
           test "$ACTUAL_CERT" = "$EXPECTED_CERT"
@@ -85,10 +122,11 @@ jobs:
       - name: Publish signed release assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
+          set -euo pipefail
           gh release create "$RELEASE_TAG" \
             release/world-lab-generation-two.apk \
             release/world-lab-update.json \
             --title "World Lab $RELEASE_TAG" \
+            --target "$SOURCE_SHA" \
             --notes "Signed World Lab Android update. Install through the World Lab installer."
