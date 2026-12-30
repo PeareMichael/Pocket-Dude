@@ -448,3 +448,22 @@ Python 3.13.5 execution in an isolated temporary workspace returned **12 passed,
 **WL-0.15:** In progress — not ready. No WL-0 readiness or production implementation gate is passed.
 
 **Next action:** continue with a bounded repository-native checkout/runner route if available; otherwise record the exact tool/permission blocker and use an explicitly owner-operated local checkout procedure. Then extend the proof to cover live state transitions, failure/recovery and approval pause without touching production code, CI workflows, secrets, release or deployment.
+
+
+## WL-ADE bounded operational workflow run — 2026-12-30
+
+**Proof record:** [WL-ADE Bounded Workflow Run](DEVELOPMENT/PROOFS/WL_ADE_BOUNDED_WORKFLOW_RUN_2026-12-30.md), read-back verified on `prereq/worldlab-installer-update-foundation`; commit `d784b2798eaf252c59f076cef213a93cf640abd9`; proof-record blob SHA `e39ee15477ddffe816b21c5a39568c8fa920d409`.
+
+**Executed evidence:**
+- Exact committed proof validator, tests and fixture were hash-verified against their GitHub blobs.
+- Python 3.13.5 isolated execution: 12 tests passed, 0 failed; sample CLI PASS.
+- Injected orphan dependency: validator returned expected failure (exit 1).
+- Restored the valid fixture from a saved temporary checkpoint: validator returned PASS (exit 0).
+- Protected signing/release path remained blocked; no keys or release operations were touched.
+- Evidence extension on the isolated proof branch was committed as `86cabba9030826f4c12b43c2431905a60f4d7d8f` and read back.
+
+**Limitations:** exact-blob isolated execution, not a fresh Git checkout or repository-native CI; temporary fixture recovery, not project checkpoint restoration; protected-action pause was manual policy handling, not live automated approval enforcement. No canonical task-state engine or automatic dependency scheduler is implemented.
+
+**Updated assessment:** ADE-G03 is partially evidenced with session Python execution added to the tool register. ADE-G06 has stronger partial proof, but remains incomplete. ADE-G02 and ADE-G04 remain designed/partially exercised; full lifecycle handoffs and canonical live state transitions are not proven. WL-0.15 remains In progress — not ready.
+
+**Next action:** secure a repeatable fresh-checkout runner path, then prove repository-backed task-state transitions and checkpoint recovery. Keep all production/release boundaries unchanged.
