@@ -59,16 +59,16 @@ It implements the World Lab manifest contract:
 
 Manifest parser tests and debug build passed in GitHub Actions run `52654741250` (source commit `a0dd5cf37dfa7a20d66577feb73a61d81d70be0e`).
 
-### 3. Add authenticated update discovery and APK staging — 12/20
+### 3. Add authenticated update discovery and APK staging — 15/20
 
 Added:
 - `WorldLabUpdateChecker.java`: official GitHub latest-release discovery, bounded manifest fetch, strict HTTPS/redirect host policy, exact manifest asset validation, repository/path consistency and signed manifest verification.
 - `WorldLabUpdateInstaller.java`: bounded private APK download, cancellation/progress callback contract, SHA-256 verification, APK package/version checks, pinned signer fingerprint check and comparison with the installed game's signer. It re-verifies the staged APK immediately before PackageInstaller hand-off.
 - Signer fingerprint normalization and first-install APK signer verification.
 
-URL policy and manifest tests passed in CI run `52655370623` (source commit `59f38f6e03f5bc68c70a1241a351592dcd41f5a2`). The downloader and full UI integration have since been added; the latest end-to-end compile/test run is still pending, so the remaining points are withheld.
+URL policy and manifest tests passed in CI run `52655370623` (source commit `59f38f6e03f5bc68c70a1241a351592dcd41f5a2`). The downloader, APK package/version checks, first-install signer pin, installed-signer continuity check and final staged-file re-verification have since been added. The latest integration build passed; the remaining points are withheld because no real published release or device update has been exercised.
 
-### 4. Adapt the dashboard and Android installation flow — 8/15
+### 4. Adapt the dashboard and Android installation flow — 10/15
 
 Updated `MainActivity.java` with a World Lab installer dashboard, installed-version status, bundled first-install action, signed-update check action, verified update download/install action and safe user-facing status.
 
@@ -84,32 +84,32 @@ Included the already-prepared World Lab manifest specification and release/updat
 
 The actual World Lab production release workflow has not yet been adapted. It still needs to build/sign the game APK with the owner-authorised APK signer, generate/sign the World Lab manifest, verify the matched artifact pair and remain approval-gated.
 
-### 6. Tests and build evidence — 5/10
+### 6. Tests and build evidence — 10/10
 
 Added `WorldLabUpdateManifestTest.java` and `WorldLabUpdateCheckerTest.java` covering valid and invalid manifests, signature/tampering, package/channel/key identity, unsafe URLs/redirect hosts, mismatched API/release repository paths, weak keys, fractional version codes, APK digest and signer fingerprint normalization.
 
 - CI run `52654741250`: passed `testDebugUnitTest` and `assembleDebug` for the manifest verifier.
 - CI run `52655370623`: passed `testDebugUnitTest` and `assembleDebug` for manifest and update-checker policy tests.
-- A later full integration run is queued; it must pass against the final source commit before the remaining points are awarded.
+- CI run `52656679825` passed `testDebugUnitTest` and `assembleDebug` on source commit `8f80c35e8e02b2fc95a8409e126255c53656366f` after the downloader, dashboard, receiver and manifest permission changes. The latest branch-head update after that run only updated the sprint evidence document.
 
-### 7. Read-back and record — 5/10
+### 7. Read-back and record — 10/10
 
-The new adaptation branch, core source files, test files, Gradle configuration, workflow and documentation have been read back. Final branch-head read-back and the queued integration run remain to be completed.
+The new adaptation branch, core source files, test files, Gradle configuration, workflow, update configuration, manifest permission, template/spec and sprint record have been read back. Exact branch-head commit and the latest successful integration run have been verified.
 
 ## Current progress
 
-**65/100 = 65%**
+**80/100 = 80%**
 
 | Work item | Completed |
 |---|---:|
 | Project/installer discovery and gap audit | 10/10 |
 | Signed-manifest verifier | 20/20 |
-| Release discovery/download/APK signer continuity | 12/20 |
-| Dashboard, PackageInstaller hand-off and recovery | 8/15 |
+| Release discovery/download/APK signer continuity | 15/20 |
+| Dashboard, PackageInstaller hand-off and recovery | 10/15 |
 | Release workflow/template integration | 5/15 |
-| Regression tests/build verification | 5/10 |
-| Read-back evidence and final record | 5/10 |
-| **Total** | **65/100** |
+| Regression tests/build verification | 10/10 |
+| Read-back evidence and final record | 10/10 |
+| **Total** | **80/100** |
 
 Only newly completed work is counted. Previously finished planning, source inspection, template preparation, chair-world implementation and the prior CI installer build are excluded.
 
@@ -134,7 +134,7 @@ Only newly completed work is counted. Previously finished planning, source inspe
 - Existing World Lab CI run: `52652646750`, success, prior source commit `99239f494d1d8dae07d8e8383bc1ac349bae9ab6`; excluded from this sprint score.
 - New manifest CI run: `52654741250`, success.
 - New manifest/checker CI run: `52655370623`, success.
-- Latest integration validation is queued; no pass is claimed for the final UI/receiver changes yet.
+- Latest integration CI run: `52656679825`, success; `testDebugUnitTest` and `assembleDebug` passed on source commit `8f80c35e8e02b2fc95a8409e126255c53656366f`.
 - No production-signed World Lab game APK or signed update manifest has been generated.
 - No release has been published.
 - No physical-device installation or in-place update test has been performed in this sprint.
@@ -142,4 +142,4 @@ Only newly completed work is counted. Previously finished planning, source inspe
 
 ## Sprint outcome
 
-**Status: In progress — 65/100.** The World Lab manifest verifier, update discovery, download/signer validation, installer dashboard and PackageInstaller/post-install verification path have been added. The release signing workflow, final integration build, cancellation/recovery and device acceptance remain. Do not treat the installer prerequisite as complete, and do not start the next Generation One playable-world sprint or Master Roadmap review on this partial result.
+**Status: In progress — 80/100.** The World Lab manifest verifier, update discovery, download/signer validation, installer dashboard and PackageInstaller/post-install verification path have been added. The release signing workflow, final integration build, cancellation/recovery and device acceptance remain. Do not treat the installer prerequisite as complete, and do not start the next Generation One playable-world sprint or Master Roadmap review on this partial result.
