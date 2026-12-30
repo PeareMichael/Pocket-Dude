@@ -41,6 +41,20 @@
       "approval_required": false,
       "last_reason": "Graph integrity, valid-chain, cycle and invalid-reference tests passed in push and PR CI",
       "last_evidence": "Push run 52756951180 and PR run 52756962646: 15 tests passed in each"
+    },
+    {
+      "task_id": "WLDS-OPS-PERSIST-GRAPH-001",
+      "title": "Enforce dependency graph integrity at state persistence boundaries",
+      "status": "Tested",
+      "dependencies": [
+        "WLDS-OPS-GRAPH-001"
+      ],
+      "blocking_dependencies": [
+        "WLDS-OPS-GRAPH-001"
+      ],
+      "approval_required": false,
+      "last_reason": "Load and save now reject invalid dependency graphs; CI passed both persistence-boundary regression tests.",
+      "last_evidence": "PR workflow run 52757749511 succeeded on commit 4c704137cbf83b4a2fb8c2a22e8ad6fabe847c06."
     }
   ],
   "events": [
@@ -132,6 +146,42 @@
       "to": "Tested",
       "reason": "Valid chain, circular dependency, invalid reference and complete WLDS suite passed",
       "evidence": "https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756951180; https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756962646",
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0011",
+      "task_id": "WLDS-OPS-PERSIST-GRAPH-001",
+      "from": "Planned",
+      "to": "Ready",
+      "reason": "Graph-integrity predecessor was already Tested.",
+      "evidence": null,
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0012",
+      "task_id": "WLDS-OPS-PERSIST-GRAPH-001",
+      "from": "Ready",
+      "to": "In Progress",
+      "reason": "Persistence-boundary hardening started.",
+      "evidence": null,
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0013",
+      "task_id": "WLDS-OPS-PERSIST-GRAPH-001",
+      "from": "In Progress",
+      "to": "Implemented",
+      "reason": "load_state and save_state now validate the complete dependency graph.",
+      "evidence": null,
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0014",
+      "task_id": "WLDS-OPS-PERSIST-GRAPH-001",
+      "from": "Implemented",
+      "to": "Tested",
+      "reason": "Two new persistence-boundary tests and the full WLDS suite passed in CI.",
+      "evidence": "https://github.com/PeareMichael/Pocket-Dude/actions/runs/52757749511",
       "approval_id": null
     }
   ],
