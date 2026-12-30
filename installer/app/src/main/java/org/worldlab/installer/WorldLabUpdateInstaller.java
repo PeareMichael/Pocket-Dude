@@ -52,8 +52,10 @@ public final class WorldLabUpdateInstaller {
         try {
             download(manifest, staged, listener);
             if (listener != null) listener.onProgress("Verifying APK digest", -1, staged.length(), staged.length());
-            if (!manifest.verifyApkDigest(new java.io.FileInputStream(staged))) {
-                throw new SecurityException("Downloaded World Lab APK SHA-256 does not match the signed manifest.");
+            try (InputStream stagedInput = new java.io.FileInputStream(staged)) {
+                if (!manifest.verifyApkDigest(stagedInput)) {
+                    throw new SecurityException("Downloaded World Lab APK SHA-256 does not match the signed manifest.");
+                }
             }
             verifyPackageAndSigner(context, staged, manifest, expectedSigner);
             verified = true;
@@ -78,8 +80,10 @@ public final class WorldLabUpdateInstaller {
         if (expectedSigner == null) {
             throw new SecurityException("World Lab APK signing certificate fingerprint is not configured.");
         }
-        if (!manifest.verifyApkDigest(new java.io.FileInputStream(stagedApk))) {
-            throw new SecurityException("Staged World Lab APK changed after verification.");
+        try (InputStream stagedInput = new java.io.FileInputStream(stagedApk)) {
+            if (!manifest.verifyApkDigest(stagedInput)) {
+                throw new SecurityException("Staged World Lab APK changed after verification.");
+            }
         }
         verifyPackageAndSigner(context, stagedApk, manifest, expectedSigner);
 
