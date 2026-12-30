@@ -91,3 +91,14 @@ Never convert Not Run to Passed without executing and recording the check.
 ## 8. Update discipline
 
 Update this file whenever branch/commit, active task, test/build evidence, risk, blocker, decision or acceptance status changes. Record exact commit references and distinguish planned, implemented, tested, verified and accepted states.
+
+
+## Owner-approved Generation One sprint exemption — 2026-12-30
+
+The owner authorises bypassing or deferring readiness gates, process requirements and development-system capabilities that do not materially affect the bounded Generation One sprint goal. WL-0.15 is not a blanket blocker for this sprint solely because unrelated development-system automation remains incomplete. Record unrelated gaps as deferred; do not mark WL-0.15 complete or change its overall status on that basis.
+
+**Sprint-critical controls retained:** the tiny first-person one-chair world must build and run; the actual World Lab Android installer must install the World Lab APK through Android's normal user-confirmed package installation flow; package/signature integrity and save-data safety must not be weakened; and build, automated test, installation and device results must be reported only when evidenced.
+
+**Protected actions remain gated:** no exposure or unsafe handling of signing secrets/credentials, no spending or paid commitments, no irreversible external actions, and no public release/deployment without the required explicit approval. Syntax remains unchanged; work remains isolated from main.
+
+This is a bounded sprint exemption, not a general waiver of project governance or a claim that any readiness gate, build, test, installer or device acceptance has passed.
