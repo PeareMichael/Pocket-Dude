@@ -1,6 +1,6 @@
 # World Lab Installer + Movement Baseline Candidate
 
-**Status:** Candidate baseline — pending automated build verification and owner acceptance.  
+**Status:** CI-verified candidate baseline — pending owner-device acceptance and explicit baseline promotion.  
 **Prepared:** 2026-12-30  
 **Purpose:** Establish one reproducible working baseline for the repaired World Lab Installer (WLI), its compatible signed combined-update template, and the WLS movement-control correction.
 
@@ -53,11 +53,11 @@ This candidate implements strict combined-manifest schema v2. It does not accept
 
 ## Acceptance gates before promotion
 
-- [ ] CI build succeeds.
-- [ ] WLS touch regression tests pass.
-- [ ] WLI unit tests pass, including schema-v2 manifest validation.
-- [ ] Both APKs pass Android package/signature verification and match the pinned certificate.
-- [ ] Bundle contains WLS APK, WLI APK, signed update manifest, checksums and verification reports.
+- [x] CI build succeeds (run 52820180799; source `bf549d1bdc17b94acc563b7b62a2859f7e9e16ab`).
+- [x] WLS touch/movement and chair-interaction regression tests pass in Godot 4.8 headless CI.
+- [x] WLI Gradle unit tests pass (`testDebugUnitTest`); signed schema-v2 manifest generation and structural validation pass.
+- [x] Both APKs pass Android package/signature verification and match the pinned original certificate fingerprint.
+- [x] Candidate bundle contains WLS APK, WLI APK, signed update manifest, checksums, package metadata and signature verification reports.
 - [ ] The exact WLI APK is confirmed compatible with the currently installed WLI package/version.
 - [ ] Owner-device test confirms update detection, installation, correct movement controls, and preservation of WLS data.
 - [ ] Owner explicitly approves promotion of this candidate to the accepted master baseline.
