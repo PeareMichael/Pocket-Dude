@@ -1,4 +1,4 @@
-name: Generation Two interaction checks and Android build
+name: Generation Two interaction checks and bundled Android installer
 
 on:
   push:
@@ -71,7 +71,37 @@ jobs:
           keytool -genkeypair -v -keystore "$RUNNER_TEMP/worldlab-debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --export-debug "Android" builds/world-lab-generation-two-debug.apk
           test -s builds/world-lab-generation-two-debug.apk
-      - name: Upload Android debug APK
+      - name: Set up Gradle for native installer
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+      - name: Bundle and checksum the exact Generation Two game APK
+        run: |
+          set -euo pipefail
+          mkdir -p installer/app/src/main/assets
+          cp builds/world-lab-generation-two-debug.apk installer/app/src/main/assets/world-lab-generation-two.apk
+          sha256sum installer/app/src/main/assets/world-lab-generation-two.apk | awk '{print $1}' > installer/app/src/main/assets/world-lab-generation-two.apk.sha256
+          test -s installer/app/src/main/assets/world-lab-generation-two.apk
+          test -s installer/app/src/main/assets/world-lab-generation-two.apk.sha256
+          test "$(wc -c < installer/app/src/main/assets/world-lab-generation-two.apk)" -eq "$(wc -c < builds/world-lab-generation-two-debug.apk)"
+          cmp builds/world-lab-generation-two-debug.apk installer/app/src/main/assets/world-lab-generation-two.apk
+      - name: Test installer and build single bundled installer APK
+        run: |
+          set -euo pipefail
+          gradle -p installer --no-daemon testDebugUnitTest assembleDebug
+          mkdir -p builds
+          cp installer/app/build/outputs/apk/debug/app-debug.apk builds/world-lab-generation-two-installer.apk
+          test -s builds/world-lab-generation-two-installer.apk
+          unzip -l builds/world-lab-generation-two-installer.apk | grep -F "assets/world-lab-generation-two.apk"
+          unzip -l builds/world-lab-generation-two-installer.apk | grep -F "assets/world-lab-generation-two.apk.sha256"
+      - name: Upload single bundled installer APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: world-lab-generation-two-installer-apk
+          path: builds/world-lab-generation-two-installer.apk
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload standalone Generation Two game APK
         uses: actions/upload-artifact@v4
         with:
           name: world-lab-generation-two-debug-apk
