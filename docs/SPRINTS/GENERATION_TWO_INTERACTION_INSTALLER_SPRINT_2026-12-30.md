@@ -17,8 +17,8 @@ Keep the Generation One world footprint and exactly one chair. Preserve the exis
 | Implement reusable interaction targeting and on-screen prompt/icon | 20 | Implemented; validation pending | `scripts/interaction_controller.gd`, `scripts/chair_interactable.gd` |
 | Implement chair sit/stand state, player pose/camera handling and safe return to movement | 15 | Implemented; validation pending | `scripts/player_controller.gd`; movement constants retained |
 | Add automated interaction/scope regression tests and run Godot CI | 10 | Passed | `tests/test_first_world.gd`; GitHub Actions run #52659568556 passed import, sit/stand/scope test and scene smoke test; Android export continues |
-| Adapt/build native World Lab installer dashboard and integrate with app delivery | 15 | Not started | Pending |
-| Implement genuine update discovery, download, verification, Android hand-off and recovery | 20 | Not started | Pending; previous prototype lacks update service |
+| Adapt/build native World Lab installer dashboard and integrate with app delivery | 15 | Implemented in source; build validation pending | `installer/app` native dashboard, Android manifest, Gradle module and install-status receiver |
+| Implement genuine update discovery, download, verification, Android hand-off and recovery | 20 | Core implementation added; trust configuration and validation pending | `WorldLabUpdateConfig`, `WorldLabUpdateManifest`, `WorldLabUpdateService`; publisher public key intentionally unset, so checks fail closed until configured |
 | Record evidence, read back branch and close sprint checkpoint | 5 | Not started | Pending |
 | **Total** | **100** |  |  |
 
@@ -36,7 +36,7 @@ Keep the Generation One world footprint and exactly one chair. Preserve the exis
 - No production signing secrets, credentials, public release, deployment or irreversible signing actions.
 - Keep all work on the isolated Generation Two branch; do not merge to main or alter the Syntax repository.
 
-## Evidence boundary
+## Current installer implementation and blocker\nThe isolated branch now contains a native installer dashboard, GitHub latest-release discovery, strict signed-manifest parsing, APK digest/package/version checks, signer continuity for upgrades, and Android PackageInstaller hand-off. Unit tests for signed-manifest acceptance/tampering/host policy have been added. The dedicated World Lab publisher public key is intentionally not embedded or fabricated; until its public key is configured and a matching signed release is published, update discovery fails closed and cannot yet be described as operational. CI compilation/test results are pending.\n\n## Evidence boundary
 The Generation One Android debug APK and CI are verified. The previous World Lab installer branch contains an early standalone installer prototype that bundles a fixed APK and checksum; this does not establish genuine update discovery, signed-manifest validation, update download, signer continuity or save-preserving in-place update acceptance. Those gaps must be closed before claiming a working update installer.
 
 ## Progress
