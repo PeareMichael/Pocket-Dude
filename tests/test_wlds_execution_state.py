@@ -1,5 +1,6 @@
 """Tests for the shared WLDS-G1 structured execution-state engine."""
 from copy import deepcopy
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -195,7 +196,7 @@ class ExecutionStateTests(unittest.TestCase):
                 {"task_id": "A", "title": "Task A", "status": "Ready", "dependencies": ["B"]},
                 {"task_id": "B", "title": "Task B", "status": "Ready", "dependencies": ["A"]},
             ]
-            path.write_text(__import__("json").dumps(invalid), encoding="utf-8")
+            path.write_text(json.dumps(invalid), encoding="utf-8")
             with self.assertRaisesRegex(StateError, "dependency cycle detected"):
                 load_state(path)
 
