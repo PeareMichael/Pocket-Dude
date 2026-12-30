@@ -66,3 +66,14 @@ Move to Generation Three only after all three interaction increments are impleme
 - Interaction increments 1–3: approved plan; not yet claimed implemented or tested.
 - Generation Three: not started; gated on completion and review of all three increments.
 - Update reliability: mandatory acceptance concern for every update, not a one-time check.
+
+
+## Mandatory continuous-update rule
+Continue from the **current working World Lab version** through Generation Three. Each increment is delivered as a small compatible update based on the latest accepted version. Do not restart or replace the baseline. Every update must pass build/package checks, update detection and installation checks, file/stream handling checks, targeted tests and regression tests. Verify on the owner's physical device when required. If any check fails, stop, keep the last known-good version, fix the failure and retest; do not promote or describe a failed update as accepted. The next increment starts only from the latest verified, accepted update.
+
+## Interaction sequence
+1. **Universal GRAB and carry only:** reusable/object-agnostic; pick up and carry the can; no throwing or hitting.
+2. **Pick up and throw:** extend the accepted grab/carry behaviour.
+3. **Hit the can off the table:** extend the accepted pickup/throw behaviour to hit or knock the can off the table.
+
+The current one-chair world remains intact and the table/can are additions to it. Proceed to Generation Three only after all three increments are implemented, tested and reviewed.
