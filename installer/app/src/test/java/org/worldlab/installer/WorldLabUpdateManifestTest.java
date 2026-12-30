@@ -151,7 +151,7 @@ public final class WorldLabUpdateManifestTest {
             WorldLabArtifactVerifier.shouldInstall(7L, "0.2.5", updatedWls);
             fail("A lower candidate must never be installed over a newer component.");
         } catch (java.security.GeneralSecurityException expectedFailure) {
-            assertTrue(expectedFailure.getMessage().contains("downgrade"));
+            assertTrue(expectedFailure.getMessage().contains("version name"));
         }
     }
 
