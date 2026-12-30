@@ -48,3 +48,61 @@ Routine reversible engineering decisions may be made autonomously under the deci
 
 ## 6. Session behaviour
 At session start, recover repository state and the active milestone. During work, keep the task queue current and continue through dependency-ready authorised tasks. At a natural pause, report verified accomplishments, remaining work, blockers and the exact next task. Do not imply background execution after the active session ends.
+
+## 7. Generation and patch release system
+
+World Lab uses explicit generation numbers and incremental patch versions. A generation is a major product baseline; patches are small, focused improvements made within that baseline.
+
+### 7.1 Version format
+
+Use the human-readable format **Gen N vX.Y**:
+- **Gen 1 v0.1:** first usable baseline for that generation.
+- **Gen 1 v0.2, v0.3, etc.:** subsequent accepted patch releases within Generation 1.
+- **Gen 2 v1.0:** the first stable, consolidated baseline of Generation 2 after its generation review.
+
+The examples establish the versioning convention; actual release numbers must reflect the repository's verified release history. Do not label an unbuilt or untested change as a release.
+
+### 7.2 Patch rules
+
+1. Prefer small, independently understandable patches over large batches of unrelated changes.
+2. Each patch must state its version, purpose, changed areas, compatibility impact and test evidence.
+3. Keep each patch tied to the active generation and its current baseline.
+4. Build and run relevant automated and manual regression checks before accepting a patch.
+5. Update release notes and project records with the exact commit and build/artifact evidence.
+6. Distribute accepted updates through the established update/installer workflow where supported; never claim an update is installable until the packaged artifact and installation path have been verified.
+7. Preserve the previous known-good release and a practical rollback path. Do not overwrite the only recoverable baseline.
+8. Failed, experimental or reverted work does not receive a completed release version.
+
+### 7.3 Mandatory generation review
+
+Before promoting work to a new major generation's v1.0 baseline, perform and record a formal review of the previous generation. This review is a default required development step, not an optional tidy-up.
+
+The review must:
+- Inventory the previous generation's baseline, accepted patches, outstanding changes and known defects.
+- Confirm which patch changes are accepted and consolidate them into the new baseline.
+- Remove obsolete, duplicated, temporary and superseded code where safe.
+- Refactor and tidy code to establish clear module boundaries and maintainability.
+- Harden error handling, data handling, security-sensitive areas and recovery paths.
+- Review dependencies, configuration, build/export workflows and version compatibility.
+- Run the full available test suite, build/package validation and relevant regression/device checks.
+- Record unresolved issues and explicitly carry forward anything not fixed.
+- Establish a clean, reproducible, tested baseline for future development.
+
+A generation review must not silently discard useful behaviour or make unapproved product-scope changes. Preserve history and rollback capability.
+
+### 7.4 Promotion and release gate
+
+A new generation may be called **v1.0 stable** only after the generation review is documented, required checks pass, release artifacts are verified, and known limitations are recorded. If any required check fails or remains unverified, keep the candidate clearly marked as pre-release/in progress.
+
+### 7.5 Release record
+
+For every patch and major baseline, record at minimum:
+- Generation and version.
+- Release type (patch or major baseline).
+- Summary of changes and relevant issues.
+- Source branch and exact commit SHA.
+- Build workflow/run and result.
+- Artifact name and verified download location.
+- Test and installation/update evidence.
+- Known issues, compatibility notes and rollback target.
+
