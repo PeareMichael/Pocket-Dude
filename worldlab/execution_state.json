@@ -8,12 +8,32 @@
     {
       "task_id": "WLDS-OPS-STATE-001",
       "title": "Establish canonical structured WLDS execution state",
-      "status": "In Progress",
-      "last_reason": "Implementing the first shared machine-readable state capability",
+      "status": "Tested",
+      "last_reason": "Structured state implementation and lifecycle/recovery tests passed in GitHub Actions",
       "blocking_dependencies": [],
-      "approval_required": false
+      "approval_required": false,
+      "last_evidence": "Push run 52756046208 and pull request run 52756053209; both successful on 95a2286bf6ea37c1371d6d26769b07486fbd29e4"
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "event_id": "EV-0001",
+      "task_id": "WLDS-OPS-STATE-001",
+      "from": "In Progress",
+      "to": "Implemented",
+      "reason": "Added structured state module, canonical JSON record and transition tests",
+      "evidence": "Commits 40509959ae65581e4f666ff6d9bc4231891fa238 through 95a2286bf6ea37c1371d6d26769b07486fbd29e4",
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0002",
+      "task_id": "WLDS-OPS-STATE-001",
+      "from": "Implemented",
+      "to": "Tested",
+      "reason": "Automated lifecycle, blocked transition, approval guard, evidence guard and recovery tests passed",
+      "evidence": "https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756046208; https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756053209",
+      "approval_id": null
+    }
+  ],
   "notes": "Single shared state source for all three WLCC workflows. Repository file is authoritative; no database or background worker is implied."
 }
