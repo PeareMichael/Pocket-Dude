@@ -141,9 +141,18 @@ public final class WorldLabUpdateManifestTest {
         // The installer verifies its signed artifact, then skips reinstalling it.
         WorldLabUpdateManifest.Artifact unchangedWli = new WorldLabUpdateManifest.Artifact(
                 WorldLabUpdateConfig.INSTALLER_PACKAGE, 6L, "0.2.4", WLI_URL, DIGEST, PIN);
-        WorldLabArtifactVerifier.verifyVersionProgression(6L, "0.2.4", unchangedWli);
+        assertFalse(WorldLabArtifactVerifier.shouldInstall(6L, "0.2.4", unchangedWli));
         assertEquals(6L, unchangedWli.versionCode);
         assertEquals("0.2.4", unchangedWli.versionName);
+        WorldLabUpdateManifest.Artifact updatedWls = new WorldLabUpdateManifest.Artifact(
+                WorldLabUpdateConfig.GAME_PACKAGE, 7L, "0.2.5", WLS_URL, DIGEST, PIN);
+        assertTrue(WorldLabArtifactVerifier.shouldInstall(6L, "0.2.4", updatedWls));
+        try {
+            WorldLabArtifactVerifier.shouldInstall(7L, "0.2.5", updatedWls);
+            fail("A lower candidate must never be installed over a newer component.");
+        } catch (java.security.GeneralSecurityException expectedFailure) {
+            assertTrue(expectedFailure.getMessage().contains("downgrade"));
+        }
     }
 
     @Test public void verifiesSha256ForEachSignedApk() throws Exception {
