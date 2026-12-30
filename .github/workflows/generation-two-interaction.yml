@@ -176,28 +176,6 @@ jobs:
           ACTUAL_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/wls-signature.txt" | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
           test "$ACTUAL_CERT" = "fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
           rm -f "$KEYSTORE"
-      - name: Sign and verify the WLS APK
-        env:
-          WORLDLAB_KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
-          WORLDLAB_KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
-        run: |
-          set -euo pipefail
-          KEYSTORE="$RUNNER_TEMP/worldlab-release.keystore"
-          KEYSTORE_TYPE="JKS"
-          KEYSTORE_INFO="$(keytool -list -storetype "$KEYSTORE_TYPE" -keystore "$KEYSTORE" -storepass "$WORLDLAB_KEYSTORE_PASSWORD" -alias "$WORLDLAB_KEY_ALIAS" 2>&1)" || { printf '%s\\n' "$KEYSTORE_INFO"; exit 1; }
-          grep -F "$WORLDLAB_KEY_ALIAS" <<<"$KEYSTORE_INFO" >/dev/null
-          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
-          APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
-          "$AAPT" dump badging builds/world-lab-generation-two-unsigned.apk > "$RUNNER_TEMP/wls-badging.txt"
-          grep -F "name='org.worldlab.aisim'" "$RUNNER_TEMP/wls-badging.txt"
-          grep -F "versionCode='3' versionName='0.2.1'" "$RUNNER_TEMP/wls-badging.txt"
-          "$APKSIGNER" sign --ks "$KEYSTORE" --ks-type "$KEYSTORE_TYPE" --ks-pass env:WORLDLAB_KEYSTORE_PASSWORD \
-            --ks-key-alias "$WORLDLAB_KEY_ALIAS" --key-pass env:WORLDLAB_KEYSTORE_PASSWORD \
-            --out builds/world-lab-generation-two.apk builds/world-lab-generation-two-unsigned.apk
-          "$APKSIGNER" verify --verbose --print-certs builds/world-lab-generation-two.apk > "$RUNNER_TEMP/wls-signature.txt"
-          ACTUAL_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/wls-signature.txt" | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
-          test "$ACTUAL_CERT" = "fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
-          rm -f "$KEYSTORE"
       - name: Set up Gradle for native installer
         uses: gradle/actions/setup-gradle@v4
         with:
