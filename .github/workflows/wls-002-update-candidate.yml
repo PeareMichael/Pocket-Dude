@@ -89,6 +89,10 @@ jobs:
           test "$WORLDLAB_KEYSTORE_FILENAME" = "worldlab-release.keystore"
           sed -i 's/package\/signed=true/package\/signed=false/' export_presets.cfg
           mkdir -p builds
+          # Godot may query connected Android devices during export; restart ADB in this same step.
+          adb kill-server || true
+          adb start-server
+          adb devices
           /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --export-release "Android" builds/world-lab-generation-two-0.2.2-unsigned.apk
           test -s builds/world-lab-generation-two-0.2.2-unsigned.apk
           # Decode the existing release keystore defensively; never regenerate or replace it.
