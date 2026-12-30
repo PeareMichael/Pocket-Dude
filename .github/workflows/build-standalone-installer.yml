@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: worldlab-standalone-installer
+  group: worldlab-standalone-installer-v023
   cancel-in-progress: false
 
 jobs:
