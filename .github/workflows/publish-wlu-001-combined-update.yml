@@ -91,23 +91,14 @@ jobs:
           test "${#KEYSTORE_PASSWORD}" -eq 64
           test "$KEY_ALIAS" = "worldlabrelease"
           test "$KEYSTORE_FILENAME" = "worldlab-release.keystore"
-          # Verify the certificate bound to this exact alias before any APK signing.
-          KEYTOOL_REPORT="$(keytool -list -v -keystore "$RUNNER_TEMP/$KEYSTORE_FILENAME" -storetype JKS -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" 2>/dev/null || true)"
-          if [ -z "$KEYTOOL_REPORT" ]; then
-            echo "World Lab keystore/password/alias preflight failed; no secret values were printed."
-            exit 1
-          fi
-          STORE_CERT="$(sed -n 's/^[[:space:]]*SHA256: //p' <<<"$KEYTOOL_REPORT" | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
-          test "$STORE_CERT" = "fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
-          # Accept standard or URL-safe base64, wrapped lines, and any valid padding form.
-          # Strip existing padding, then recalculate canonical padding from payload length.
+          # Decode first: the certificate cannot be inspected until the JKS exists on disk.
           NORMALIZED_B64="$(printf '%s' "$KEYSTORE_B64" | tr -d '[:space:]' | tr '_-' '/+')"
           if [ -z "$NORMALIZED_B64" ] || ! [[ "$NORMALIZED_B64" =~ ^[A-Za-z0-9+/]*={0,2}$ ]]; then
             echo "Keystore secret is empty or contains invalid Base64 characters; no secret contents were printed."
             exit 1
           fi
           UNPADDED_B64="${NORMALIZED_B64%%=*}"
-          case $((${#UNPADDED_B64} % 4)) in
+          case $(("${#UNPADDED_B64}" % 4)) in
             0) NORMALIZED_B64="$UNPADDED_B64" ;;
             2) NORMALIZED_B64="${UNPADDED_B64}==" ;;
             3) NORMALIZED_B64="${UNPADDED_B64}=" ;;
@@ -119,8 +110,16 @@ jobs:
           fi
           chmod 600 "$RUNNER_TEMP/$KEYSTORE_FILENAME"
           test "$(od -An -tx1 -N8 "$RUNNER_TEMP/$KEYSTORE_FILENAME" | tr -d ' \\n')" = "feedfeed00000002"
-          keytool -list -keystore "$RUNNER_TEMP/$KEYSTORE_FILENAME" -storetype JKS -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
-          echo "Existing World Lab JKS opened successfully; secret values were not printed."
+          # Validate the password and alias against the decoded keystore before signing.
+          KEYTOOL_REPORT="$(keytool -list -v -keystore "$RUNNER_TEMP/$KEYSTORE_FILENAME" -storetype JKS -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" 2>/dev/null || true)"
+          if [ -z "$KEYTOOL_REPORT" ]; then
+            echo "World Lab keystore/password/alias preflight failed; no secret values were printed."
+            exit 1
+          fi
+          STORE_CERT="$(sed -n 's/^[[:space:]]*SHA256: //p' <<<"$KEYTOOL_REPORT" | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
+          test "$STORE_CERT" = "fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
+          echo "Original World Lab JKS, password, alias and pinned certificate verified."
+
       - name: Sign the tested WLS APK with the original World Lab identity
         env:
           KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
@@ -195,9 +194,8 @@ jobs:
           javac -d release scripts/WorldLabManifestSigner.java
           export SIGNER_CLASSES=release
           bash scripts/create_world_lab_update_manifest.sh \\
-            release/world-lab-generation-two.apk \\
-            release/world-lab-generation-two-installer.apk \\
-            "$RELEASE_TAG" "$RUNNER_TEMP/$KEYSTORE_FILENAME" release/world-lab-update.json
+            release/world-lab-generation-two.apk "$RELEASE_TAG" 3 0.2.1 \\
+            "$RUNNER_TEMP/$KEYSTORE_FILENAME" release/world-lab-update.json
           test -s release/world-lab-update.json
       - name: Publish WLS, WLI and the signed update manifest as one release
         env:
