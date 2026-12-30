@@ -40,13 +40,13 @@ jobs:
           temp_dir="$(mktemp -d)"
           trap 'rm -rf "$temp_dir"' EXIT
           printf 'test apk bytes' > "$temp_dir/world-lab.apk"
-          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out "$temp_dir/publisher-private.pem"
+          openssl genpkey -algorithm ED25519 -out "$temp_dir/publisher-private.pem"
           openssl pkey -in "$temp_dir/publisher-private.pem" -pubout -out "$temp_dir/publisher-public.pem"
           bash scripts/create_world_lab_update_manifest.sh "$temp_dir/world-lab.apk" v0.2.1 2 0.2.0-test "$temp_dir/publisher-private.pem" "$temp_dir/world-lab-update.json"
           jq -r '[.schemaVersion, .keyId, .channel, .packageName, .versionCode, .versionName, .apkUrl, .sha256] | map(tostring) | join("\n")' "$temp_dir/world-lab-update.json" > "$temp_dir/payload.txt"
           truncate -s -1 "$temp_dir/payload.txt"
           jq -r '.signature' "$temp_dir/world-lab-update.json" | base64 -d > "$temp_dir/signature.bin"
-          openssl dgst -sha256 -verify "$temp_dir/publisher-public.pem" -signature "$temp_dir/signature.bin" "$temp_dir/payload.txt"
+          openssl pkeyutl -verify -pubin -inkey "$temp_dir/publisher-public.pem" -rawin -sigfile "$temp_dir/signature.bin" -in "$temp_dir/payload.txt"
       - name: Validate local signing-key generator
         run: |
           set -euo pipefail
