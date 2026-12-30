@@ -90,8 +90,8 @@ jobs:
           grep -F "name='org.worldlab.aisim.installer' versionCode='6' versionName='0.2.4'" /tmp/wli-unsigned.txt
           OLD_WLS_CODE="$(jq -er '.artifacts[] | select(.packageName == "org.worldlab.aisim") | .versionCode' "$PREVIOUS_MANIFEST")"
           OLD_WLI_CODE="$(jq -er '.artifacts[] | select(.packageName == "org.worldlab.aisim.installer") | .versionCode' "$PREVIOUS_MANIFEST")"
-          NEW_WLS_CODE="$(sed -n "s/^package: name='org.worldlab.aisim' versionCode='\\([0-9]*\\)'.*/\\1/p" /tmp/wls-unsigned.txt)"
-          NEW_WLI_CODE="$(sed -n "s/^package: name='org.worldlab.aisim.installer' versionCode='\\([0-9]*\\)'.*/\\1/p" /tmp/wli-unsigned.txt)"
+          NEW_WLS_CODE="$(sed -n "s/^package: name='org.worldlab.aisim' versionCode='\([0-9]*\)'.*/\\1/p" /tmp/wls-unsigned.txt)"
+          NEW_WLI_CODE="$(sed -n "s/^package: name='org.worldlab.aisim.installer' versionCode='\([0-9]*\)'.*/\\1/p" /tmp/wli-unsigned.txt)"
           test -n "$OLD_WLS_CODE" && test -n "$OLD_WLI_CODE" && test -n "$NEW_WLS_CODE" && test -n "$NEW_WLI_CODE"
           test "$NEW_WLS_CODE" -ge "$OLD_WLS_CODE"
           test "$NEW_WLI_CODE" -ge "$OLD_WLI_CODE"
