@@ -31,6 +31,7 @@ A mobile-first 3D world simulation project, developed through small, complete, u
 
 - [Full End-to-End Autonomous Development System (WL-ADE)](docs/DEVELOPMENT/FULL_END_TO_END_AUTONOMOUS_DEVELOPMENT_SYSTEM.md)
 - [WL-0.15 Capability Audit](docs/DEVELOPMENT/WL_0_15_CAPABILITY_AUDIT.md)
+- [WL-ADE Bounded Workflow Run — 2026-12-30](docs/DEVELOPMENT/PROOFS/WL_ADE_BOUNDED_WORKFLOW_RUN_2026-12-30.md)
 - [Lifecycle Handoff Contracts](docs/DEVELOPMENT/LIFECYCLE_HANDOFF_CONTRACTS.md)
 - [Tool, Permission, Environment and Fallback Register](docs/DEVELOPMENT/TOOL_PERMISSION_ENVIRONMENT_REGISTER.md)
 - [Canonical Execution State and Dependency Model](docs/DEVELOPMENT/CANONICAL_EXECUTION_STATE_AND_DEPENDENCY_MODEL.md)
