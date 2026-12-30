@@ -78,34 +78,28 @@ jobs:
           WORLDLAB_KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
         run: |
           set -euo pipefail
-          test -n "$WORLDLAB_KEYSTORE_PASSWORD" || { echo "::error::Signing password secret is missing."; exit 1; }
-          test "$WORLDLAB_KEY_ALIAS" = "worldlabrelease" || { echo "::error::Signing alias does not match the established World Lab release identity."; exit 1; }
-          test -n "$WORLDLAB_KEYSTORE_FILENAME" || { echo "::error::Keystore filename secret is missing."; exit 1; }
-          test -n "$WORLDLAB_KEYSTORE_B64" || { echo "::error::Keystore data secret is missing."; exit 1; }
+          test -n "$WORLDLAB_KEYSTORE_B64" && test -n "$WORLDLAB_KEYSTORE_PASSWORD" && test -n "$WORLDLAB_KEY_ALIAS" && test -n "$WORLDLAB_KEYSTORE_FILENAME"
+          test "$WORLDLAB_KEY_ALIAS" = "worldlabrelease"
+          test "$WORLDLAB_KEYSTORE_FILENAME" = "worldlab-release.keystore"
           sed -i 's/package\/signed=true/package\/signed=false/' export_presets.cfg
           mkdir -p builds
-          echo "Exporting unsigned Android APK."
           /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --export-release "Android" builds/world-lab-generation-two-0.2.2-unsigned.apk
-          test -s builds/world-lab-generation-two-0.2.2-unsigned.apk || { echo "::error::Unsigned APK export did not produce an artifact."; exit 1; }
-          echo "Decoding temporary keystore."
-          printf '%s' "$WORLDLAB_KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
-          chmod 600 "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
-          echo "Validating existing World Lab signing identity without assuming a password length or keystore encoding."
-          KEYSTORE_INFO="$(keytool -list -keystore "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME" -storepass "$WORLDLAB_KEYSTORE_PASSWORD" -alias "$WORLDLAB_KEY_ALIAS" 2>&1)" || { echo "::error::Existing World Lab keystore could not be opened with the configured credentials."; printf '%s\n' "$KEYSTORE_INFO"; exit 1; }
+          test -s builds/world-lab-generation-two-0.2.2-unsigned.apk
+          printf '%s' "$WORLDLAB_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/worldlab-release.keystore"
+          chmod 600 "$RUNNER_TEMP/worldlab-release.keystore"
+          KEYSTORE_INFO="$(keytool -list -keystore "$RUNNER_TEMP/worldlab-release.keystore" -storepass "$WORLDLAB_KEYSTORE_PASSWORD" -alias "$WORLDLAB_KEY_ALIAS" 2>&1)" || { echo "::error::Existing World Lab keystore could not be opened with the configured credentials."; printf '%s\n' "$KEYSTORE_INFO"; exit 1; }
           KEYSTORE_TYPE="$(sed -n 's/^Keystore type: //p' <<<"$KEYSTORE_INFO" | head -n 1)"
-          test "$KEYSTORE_TYPE" = "JKS" || test "$KEYSTORE_TYPE" = "PKCS12" || { echo "::error::Unsupported keystore type."; exit 1; }
+          test "$KEYSTORE_TYPE" = "JKS" || test "$KEYSTORE_TYPE" = "PKCS12"
           echo "WORLDLAB_KEYSTORE_TYPE=$KEYSTORE_TYPE" >> "$GITHUB_ENV"
-          echo "Signing identity preflight passed."
-          
+
       - name: Align, sign and verify WLS package, version and existing certificate
         env:
           WORLDLAB_KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
           WORLDLAB_KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
-          WORLDLAB_KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
         run: |
           set -euo pipefail
           BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
-          KEYSTORE="$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
+          KEYSTORE="$RUNNER_TEMP/worldlab-release.keystore"
           "$BUILD_TOOLS/zipalign" -f 4 builds/world-lab-generation-two-0.2.2-unsigned.apk builds/world-lab-generation-two-0.2.2-aligned.apk
           "$BUILD_TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-type "$WORLDLAB_KEYSTORE_TYPE" --ks-pass env:WORLDLAB_KEYSTORE_PASSWORD --ks-key-alias "$WORLDLAB_KEY_ALIAS" --key-pass env:WORLDLAB_KEYSTORE_PASSWORD --out builds/world-lab-generation-two.apk builds/world-lab-generation-two-0.2.2-aligned.apk
           "$BUILD_TOOLS/apksigner" verify --verbose --print-certs builds/world-lab-generation-two.apk > builds/apk-signature.txt
@@ -127,7 +121,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$SIGNER_CLASSES"
           javac -d "$SIGNER_CLASSES" scripts/WorldLabManifestSigner.java
-          printf '%s' "$KEYSTORE_B64" | tr -cd 'A-Za-z0-9+/=' | base64 --decode > "$RUNNER_TEMP/worldlab-release.keystore"
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/worldlab-release.keystore"
           chmod 600 "$RUNNER_TEMP/worldlab-release.keystore"
           keytool -list -keystore "$RUNNER_TEMP/worldlab-release.keystore" -storetype "$WORLDLAB_KEYSTORE_TYPE" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
           RELEASE_TAG="${{ inputs.release_tag }}"
