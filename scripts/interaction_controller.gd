@@ -24,11 +24,13 @@ func _build_prompt() -> void:
 	layer.name = "InteractionControls"
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	# Let movement/look input pass through everywhere except the actual button.
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(root)
 
 	prompt_button = Button.new()
 	prompt_button.name = "InteractionButton"
-	prompt_button.text = "◉  SIT"
+	prompt_button.text = "◉  INTERACT"
 	prompt_button.visible = false
 	prompt_button.custom_minimum_size = Vector2(156.0, 54.0)
 	prompt_button.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
@@ -72,5 +74,6 @@ func _perform_interaction() -> void:
 	if current_target.has_method("interact"):
 		current_target.interact(actor)
 	current_target = _find_target()
+	prompt_button.visible = current_target != null
 	if current_target != null:
 		prompt_button.text = _prompt_for(current_target)
