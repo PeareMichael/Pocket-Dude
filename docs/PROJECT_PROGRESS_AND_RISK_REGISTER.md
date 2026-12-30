@@ -513,3 +513,23 @@ The tests cover valid/invalid transitions, blocked-task resumption, exact action
 **Boundary:** the helper is a pure validator only. It does not persist canonical state, authenticate an approver, check approval expiry or branch/version limits, or execute actions. This is not live approval enforcement or an operational task engine.
 
 **Updated ADE-G06 assessment:** proof now includes a bounded status-transition and approval-binding validation helper with eight passing tests. Canonical task state, persisted event history, actual dependency-driven transitions, automatic checkpoint restore and live approval integration remain outstanding. WL-0.15 remains In progress — not ready.
+
+
+## Installer UI and update-template preparation checkpoint — 2026-12-30
+
+**Owner-approved scope:** Reuse and adapt the existing Syntax installer UI, installer/update implementation and update template for World Lab. Preserve the Syntax repository unchanged.
+
+**Completed and read-back verified on this branch:**
+- Audited the native Android Syntax installer dashboard source, including its overview/package/security panels, update check/download/progress/cancel/install/retry/recovery actions, retained download-session handling and post-install verification flow.
+- Added `docs/DELIVERY/WORLD_LAB_INSTALLER_UI_ADAPTATION.md`, defining the World Lab dashboard structure, UI behaviour, component adaptation inventory, security substitutions, accessibility checks and the native Android/Godot 4.8 integration boundary.
+- Added `docs/templates/WORLD_LAB_UPDATE_TEMPLATE.md`, adapted from the Syntax master update template for World Lab identity, Godot/Android compatibility, signed manifest, APK signer/hash checks, save-data migration, installer acceptance and protected release approvals.
+- Existing World Lab signed-manifest, state-recovery, release-workflow and validation-matrix specifications remain the implementation contracts; the new template links those concerns into each future update record.
+
+**Exact commits:**
+- UI adaptation specification: `26a5a6e22fa4235275c5acbd53d816b72b00cccb`.
+- World Lab update template: `25534974e5a90b99bf1cdfbfd7567c63dfcf921a`.
+- Latest branch head at checkpoint: `25534974e5a90b99bf1cdfbfd7567c63dfcf921a`.
+
+**Completion boundary:** The source UI audit, adaptation design and update template are prepared. The World Lab native Activity, Godot bridge, update-service code, APK build, signing, installation and physical-device tests are **not** implemented or verified. The UI is implementation-ready as a design/integration specification, not yet a working World Lab installer. No Syntax files were changed; no secrets were accessed; no release action was taken.
+
+**Next implementation path:** Once the Android delivery module is created alongside the playable world, adapt the approved Syntax native dashboard and verification services into the World Lab package, connect the narrow Godot bridge, then run the update/security test matrix and device installation/update checks. Generation Two feedback remains the basis for later product improvements; the installer/update capability is a shared delivery foundation, not a Generation Two-only feature.
