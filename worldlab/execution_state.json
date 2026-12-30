@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "project_id": "WORLD-LAB-AI-SIM",
+  "repository": "PeareMichael/Pocket-Dude",
+  "active_branch": "wlds-g1-minimal-operational-menu",
+  "baseline_commit": "161fd45ca61175fb46ce770704f60bbb9e1373a5",
+  "tasks": [
+    {
+      "task_id": "WLDS-OPS-STATE-001",
+      "title": "Establish canonical structured WLDS execution state",
+      "status": "In Progress",
+      "last_reason": "Implementing the first shared machine-readable state capability",
+      "blocking_dependencies": [],
+      "approval_required": false
+    }
+  ],
+  "events": [],
+  "notes": "Single shared state source for all three WLCC workflows. Repository file is authoritative; no database or background worker is implied."
+}
