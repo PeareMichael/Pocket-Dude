@@ -189,9 +189,9 @@ jobs:
         run: |
           set -euo pipefail
           KEYSTORE="$RUNNER_TEMP/worldlab-release.keystore"
-          KEYSTORE_INFO="$(keytool -list -keystore "$KEYSTORE" -storepass "$WORLDLAB_KEYSTORE_PASSWORD" -alias "$WORLDLAB_KEY_ALIAS" 2>&1)" || { printf '%s\\n' "$KEYSTORE_INFO"; exit 1; }
-          KEYSTORE_TYPE="$(sed -n 's/^Keystore type: //p' <<<"$KEYSTORE_INFO" | head -n 1)"
-          test "$KEYSTORE_TYPE" = "JKS" || test "$KEYSTORE_TYPE" = "PKCS12"
+          KEYSTORE_TYPE="JKS"
+          KEYSTORE_INFO="$(keytool -list -storetype "$KEYSTORE_TYPE" -keystore "$KEYSTORE" -storepass "$WORLDLAB_KEYSTORE_PASSWORD" -alias "$WORLDLAB_KEY_ALIAS" 2>&1)" || { printf '%s\\n' "$KEYSTORE_INFO"; exit 1; }
+          grep -F "$WORLDLAB_KEY_ALIAS" <<<"$KEYSTORE_INFO" >/dev/null
           AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
           APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
           "$AAPT" dump badging builds/world-lab-generation-two-unsigned.apk > "$RUNNER_TEMP/wls-badging.txt"
