@@ -62,8 +62,8 @@ The project retains ten dependency-oriented product stages, but delivery inside 
 |---|---|---|
 | 0 | Specification, architecture and baseline | Agreed scope, approved Godot 4.8 production-engine direction, architecture, test strategy and repository baseline |
 | 1 | Core simulation foundation | A real 3D-capable world state that advances, saves, loads and can be tested without the renderer |
-| 2 | Living world and autonomous agents | Multiple agents perceive, decide and act in the world |
-| 3 | Interactive simulator experience | **First-person house-and-garden property, enterable and testable on Android** |
+| 2 | Later agent and simulation capabilities | Autonomous-agent foundations for later generations; not a Generation One or Generation Two prerequisite |
+| 3 | Interactive first-person property experience | **Generation One house-and-garden property, enterable and testable on Android** |
 | 4 | World creation and customisation | Users create, edit, configure, save and import/export worlds |
 | 5 | Advanced artificial life and intelligence | Pluggable and comparable agent approaches; expanded behaviours and populations |
 | 6 | Experimentation laboratory | Defined, repeatable and inspectable experiment runs |
@@ -260,9 +260,9 @@ Each checkpoint has its own acceptance evidence. If an essential capability is u
 
 **Work phases and milestones**
 - **S3.1 — Mobile application shell:** launch flow, world loading, basic navigation and error/status surfaces.
-- **S3.2 — First-person 3D presentation:** render the authoritative world through the selected 3D engine; display terrain, objects and simple structures. Agent presentation is added for Later agent-enabled generation.
-- **S3.3 — Camera and navigation:** implement first-person camera, zoom, rotation and touch-friendly movement/navigation.
-- **S3.4 — User presence and selection:** implement a controllable avatar or other user presence if confirmed by the Stage 0 interaction design; select and inspect entities.
+- **S3.2 — First-person 3D presentation:** use Godot 4.8 to render the basic house, its bed and sofa, and the basic garden. No agent presentation is part of Generation One.
+- **S3.3 — First-person navigation:** implement simple first-person looking and walking with touch-friendly controls; no top-down zoom/rotation controls.
+- **S3.4 — Player presentation boundary:** no visible player body, avatar or hands in Generation One. Do not implement entity selection/inspection unless separately approved.
 - **S3.5 — Basic interaction:** interact with agreed world objects through validated simulation actions. Agent interaction is added for Later agent-enabled generation.
 - **S3.6 — Simulation controls:** pause, resume, single-step and speed controls with clear status.
 - **S3.7 — Generation One candidate:** combine the 3D presentation, Stage 1 simulation core, navigation, object interaction, persistence and simulation controls into a playable test build.
