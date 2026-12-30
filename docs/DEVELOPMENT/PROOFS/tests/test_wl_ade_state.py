@@ -54,7 +54,7 @@ class StateTransitionTests(unittest.TestCase):
             "status": "Pending",
         }]
         errors = validate_transition(
-            self.task(protected_action=protected), "In Progress", approvals
+            self.task("Ready", protected_action=protected), "In Progress", approvals
         )
         self.assertTrue(any("not Approved" in error for error in errors))
 
@@ -65,7 +65,7 @@ class StateTransitionTests(unittest.TestCase):
             "target": "release-candidate-a",
         }
         errors = validate_transition(
-            self.task(protected_action=protected), "In Progress", []
+            self.task("Ready", protected_action=protected), "In Progress", []
         )
         self.assertTrue(any("was not found" in error for error in errors))
 
@@ -82,7 +82,7 @@ class StateTransitionTests(unittest.TestCase):
             "status": "Approved",
         }]
         errors = validate_transition(
-            self.task(protected_action=protected), "In Progress", approvals
+            self.task("Ready", protected_action=protected), "In Progress", approvals
         )
         self.assertTrue(any("does not match" in error for error in errors))
 
