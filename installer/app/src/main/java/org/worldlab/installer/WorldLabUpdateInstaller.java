@@ -69,6 +69,36 @@ public final class WorldLabUpdateInstaller {
         }
     }
 
+    /** Verifies the bundled first-install APK against the owner-approved World Lab signer pin. */
+    public static void verifyBundledApkSigner(Context context, File apk, String expectedPackage,
+            String expectedSignerSha256) throws Exception {
+        if (context == null || apk == null || !apk.isFile() || expectedPackage == null
+                || expectedPackage.trim().isEmpty()) {
+            throw new IllegalArgumentException("A readable APK and configured World Lab package ID are required.");
+        }
+        String expectedSigner = normalizeFingerprint(expectedSignerSha256);
+        if (expectedSigner == null) {
+            throw new SecurityException("World Lab APK signing certificate fingerprint is not configured.");
+        }
+        PackageManager manager = context.getPackageManager();
+        PackageInfo candidate = getArchiveInfo(manager, apk, signingFlags());
+        if (candidate == null || !expectedPackage.equals(candidate.packageName)) {
+            throw new SecurityException("Bundled APK package ID does not match World Lab.");
+        }
+        String candidateSigner = singleSignerFingerprint(candidate);
+        if (!expectedSigner.equals(candidateSigner)) {
+            throw new SecurityException("Bundled APK signing certificate does not match the configured World Lab signer.");
+        }
+        try {
+            PackageInfo installed = getInstalledInfo(manager, expectedPackage, signingFlags());
+            if (!candidateSigner.equals(singleSignerFingerprint(installed))) {
+                throw new SecurityException("Bundled APK signer does not match the installed World Lab app.");
+            }
+        } catch (PackageManager.NameNotFoundException firstInstall) {
+            // First installation is anchored by the configured signer fingerprint above.
+        }
+    }
+
     /** Re-verifies the staged file immediately before submitting it to Android PackageInstaller. */
     public static int submitVerifiedUpdate(Context context, File stagedApk,
             WorldLabUpdateManifest manifest, String expectedSignerSha256) throws Exception {
