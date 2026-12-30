@@ -39,7 +39,10 @@ jobs:
         run: |
           set -euo pipefail
           bash -n scripts/create_world_lab_update_manifest.sh
+          mkdir -p "$RUNNER_TEMP/worldlab-signer"
           javac -d "$RUNNER_TEMP/worldlab-signer" scripts/WorldLabManifestSigner.java
+          grep -F '<package android:name="org.worldlab.aisim" />' installer/app/src/main/AndroidManifest.xml
+          grep -F '<package android:name="org.worldlab.aisim.installer" />' installer/app/src/main/AndroidManifest.xml
       - name: Run update security tests and build installer APK
         run: gradle -p installer testDebugUnitTest assembleDebug
       - name: Upload native installer APK
