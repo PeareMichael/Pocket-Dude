@@ -133,3 +133,5 @@ jobs:
           path: builds/world-lab-pebble-throw-aiming-unsigned-handoff.zip
           if-no-files-found: error
           retention-days: 7
+
+# Re-run candidate after the merged release-progression gate was corrected on main.
