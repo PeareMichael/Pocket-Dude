@@ -16,15 +16,23 @@ func _run() -> void:
 	assert(world.get_node_or_null("Player/UniversalGrabController") != null, "Universal grab controller missing")
 	assert(get_nodes_in_group("world_lab_support_surface").size() == 1, "World must contain exactly one support table")
 	assert(get_nodes_in_group("world_lab_grabbable").size() == 1, "World must contain exactly one grabbable object")
-	assert(get_nodes_in_group("world_lab_interactable").is_empty(), "The table/can test must not use generic interaction")
+	assert(get_nodes_in_group("world_lab_interactable").size() == 1, "Existing chair interaction must remain available")
+	assert(get_nodes_in_group("world_lab_chair").size() == 1, "Existing chair must remain in the world")
 	assert(world.get_node_or_null("Ground") != null, "Ground collision body missing")
 
 	var player: CharacterBody3D = world.get_node("Player")
 	var table: Node3D = get_nodes_in_group("world_lab_support_surface")[0]
 	var can: RigidBody3D = get_nodes_in_group("world_lab_grabbable")[0]
+	var chair: Node3D = get_nodes_in_group("world_lab_chair")[0]
 	var grab = player.get_node("UniversalGrabController")
 	assert(can.has_method("can_be_grabbed"), "Can must implement generic grabbable contract")
 	assert(player.MOVE_SPEED == 3.8, "Existing movement speed must remain unchanged")
+	assert(chair.has_method("interact") and chair.has_method("can_interact"), "Chair must retain its INTERACT contract")
+	assert(chair.can_interact(player), "Player must be able to use the chair")
+	chair.interact(player)
+	assert(player.get("seated_chair") == chair, "Chair interaction must still seat the player")
+	chair.interact(player)
+	assert(player.get("seated_chair") == null, "Chair interaction must still let the player stand")
 
 	# Exercise generic grab independently of the can's identity.
 	assert(grab.grab_object(can), "Universal grab must acquire a registered grabbable object")
@@ -37,5 +45,5 @@ func _run() -> void:
 	assert(can.collision_layer != 0 and can.collision_mask != 0, "Released object collision must be restored")
 	assert(is_equal_approx(can.global_position.y, table.global_position.y + 1.0), "Can should be positioned on the tabletop")
 
-	print("PASS: one table, one generic grabbable object, universal grab, held-object state, placement on support surface and collision restoration")
+	print("PASS: retained chair sit/stand, one table, one generic grabbable object, universal grab, carrying state, placement and collision restoration")
 	quit()
