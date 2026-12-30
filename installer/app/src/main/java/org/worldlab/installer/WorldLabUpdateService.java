@@ -81,6 +81,8 @@ public final class WorldLabUpdateService {
                 while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
                 session.fsync(output);
                 Intent callback = new Intent(context, InstallStatusReceiver.class);
+                callback.putExtra("expected_version_code", manifest.versionCode);
+                callback.putExtra("expected_version_name", manifest.versionName);
                 int flags = PendingIntent.FLAG_UPDATE_CURRENT;
                 if (Build.VERSION.SDK_INT >= 31) flags |= PendingIntent.FLAG_MUTABLE;
                 PendingIntent pending = PendingIntent.getBroadcast(context, sessionId, callback, flags);
