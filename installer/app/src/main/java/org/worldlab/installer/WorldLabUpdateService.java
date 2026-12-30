@@ -27,6 +27,7 @@ public final class WorldLabUpdateService {
     static final String PREFS = "worldlab_installer";
     static final String QUEUE_KEY = "wlu001_install_queue";
     static final String INDEX_KEY = "wlu001_install_index";
+    static final String FAILED_KEY = "wlu001_install_failed";
     private static final int MAX_MANIFEST_BYTES = 64 * 1024;
     private static final long MAX_APK_BYTES = 250L * 1024L * 1024L;
 
@@ -60,6 +61,32 @@ public final class WorldLabUpdateService {
             throws Exception {
         if (manifest == null || manifest.artifacts.size() != 2)
             throw new SecurityException("A verified WLS + WLI combined update manifest is required.");
+        android.content.SharedPreferences existing = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        String pendingQueue = existing.getString(QUEUE_KEY, null);
+        if (pendingQueue != null) {
+            if (!existing.getBoolean(FAILED_KEY, false))
+                throw new java.io.IOException("A combined update is already awaiting Android installation confirmation.");
+            JSONArray recovery = new JSONArray(pendingQueue);
+            int recoveryIndex = existing.getInt(INDEX_KEY, 0);
+            if (recoveryIndex < 0 || recoveryIndex > recovery.length())
+                throw new SecurityException("Saved WLU-001 recovery position is invalid.");
+            if (recoveryIndex < recovery.length()) {
+                JSONObject current = recovery.getJSONObject(recoveryIndex);
+                String packageName = current.getString("packageName");
+                long expectedCode = current.getLong("versionCode");
+                String expectedName = current.getString("versionName");
+                if (getInstalledVersionCode(context, packageName) == expectedCode
+                        && expectedName.equals(getInstalledVersionName(context, packageName))) {
+                    recoveryIndex++;
+                    if (!existing.edit().putInt(INDEX_KEY, recoveryIndex).commit())
+                        throw new java.io.IOException("Could not save the recovered WLU-001 install position.");
+                }
+            }
+            if (!existing.edit().remove(FAILED_KEY).commit())
+                throw new java.io.IOException("Could not save WLU-001 recovery state.");
+            commitNextStaged(context);
+            return "Resuming the previously verified combined update from its saved installation position.";
+        }
         File staging = new File(context.getFilesDir(), "wlu001-staging");
         if (!staging.exists() && !staging.mkdirs()) throw new java.io.IOException("Could not create secure update staging directory.");
         JSONArray queue = new JSONArray();
@@ -160,7 +187,7 @@ public final class WorldLabUpdateService {
         PackageInfo info = context.getPackageManager().getPackageInfo(packageName, 0);
         if (installed != expectedVersion || !expectedName.equals(info.versionName))
             throw new SecurityException("Android reported success, but installed version verification failed for " + packageName + ".");
-        if (!prefs.edit().putInt(INDEX_KEY, index + 1).commit())
+        if (!prefs.edit().putInt(INDEX_KEY, index + 1).remove(FAILED_KEY).commit())
             throw new java.io.IOException("Could not durably advance the WLU-001 install queue.");
         commitNextStaged(context);
     }
@@ -170,7 +197,7 @@ public final class WorldLabUpdateService {
         // A later check can rebuild the queue from installed package versions without
         // losing evidence or deleting files that may still be referenced by recovery.
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-                .putString("status", message).commit();
+                .putString("status", message).putBoolean(FAILED_KEY, true).commit();
     }
 
     private static void clearQueue(Context context, JSONArray queue) {
@@ -179,7 +206,7 @@ public final class WorldLabUpdateService {
             //noinspection ResultOfMethodCallIgnored
             file.delete();
         }
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(QUEUE_KEY).remove(INDEX_KEY).apply();
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(QUEUE_KEY).remove(INDEX_KEY).remove(FAILED_KEY).apply();
     }
 
     private static void deleteTree(File file) {
