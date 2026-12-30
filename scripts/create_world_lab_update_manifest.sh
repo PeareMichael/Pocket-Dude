@@ -24,7 +24,7 @@ APK_ASSET_NAME="world-lab-generation-two.apk"
 [[ -s "$APK_PATH" ]] || { echo "APK file is missing or empty." >&2; exit 1; }
 [[ -s "$PRIVATE_KEY_PEM" ]] || { echo "Publisher private key file is missing or empty." >&2; exit 1; }
 [[ "$RELEASE_TAG" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || { echo "Release tag contains unsupported characters." >&2; exit 1; }
-[[ "$VERSION_CODE" =~ ^[1-9][0-9]{0,18}$ ]] || { echo "Version code must be a positive integer." >&2; exit 1; }
+[[ "$VERSION_CODE" =~ ^[1-9][0-9]{0,9}$ ]] && (( VERSION_CODE <= 2100000000 )) || { echo "Version code must be between 1 and 2100000000." >&2; exit 1; }
 [[ "$VERSION_NAME" =~ ^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$ ]] || { echo "Version name contains unsupported characters." >&2; exit 1; }
 command -v openssl >/dev/null
 command -v jq >/dev/null
