@@ -36,6 +36,16 @@ The manifest has schema version 2 and exactly two artifact records. Each record 
 
 The parser rejects unknown or duplicate packages, missing WLS/WLI entries, untrusted release URLs, invalid checksums, mismatched signer fingerprints, extra fields, unsupported schema versions and invalid signatures. Canonical signing order is WLS first, then WLI.
 
+## Paired-update and no-op companion rule
+
+The paired WLS/WLI protocol is a core product and development-system contract, not an optional release convenience. Every release manifest accounts for both package identities in one signed update. A change to either component must be accompanied by a compatible descriptor and verified artifact for the other component.
+
+When one component has no code change, its companion is a **no-op** at the exact already-installed version and version name. It is not a fabricated version bump. Under schema v2, the no-op companion remains represented by its normal signed APK descriptor; the installer downloads and validates its package identity, checksum, pinned signer and version metadata, then skips reinstalling it when the installed version code and name already match. A lower version is always rejected, and an equal version code with a different version name is rejected. If the installed companion is newer than the candidate, the pair is rejected rather than overwritten.
+
+The complete pair must be authenticated and staged before installation starts. Both descriptors must be present and valid before either package is changed. The installer then queues only components whose signed target version is newer. This preserves one coherent update decision while avoiding needless replacement of an unchanged component. A no-op companion must not be used to bypass signer, checksum, package-identity or compatibility checks.
+
+Development and CI must exercise WLS-only change/WLI no-op, WLI-only change/WLS no-op, both changed, equal-version skip, stale-version rejection, checksum/signature mismatch and interrupted-install recovery. Any future schema that represents no-op entries without an APK must explicitly bind the no-op to the installed package ID, exact version and verified installed signer identity, and must be introduced as a separately tested schema migration.
+
 ## Installation behavior
 
 The installer authenticates the manifest using the installed pinned World Lab certificate. It downloads both APKs before starting installation and verifies each APK's package ID, version, SHA-256 digest, pinned signer and (when already installed) signer continuity.
