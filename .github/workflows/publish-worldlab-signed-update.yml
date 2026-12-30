@@ -100,35 +100,9 @@ jobs:
           test "$KEY_ALIAS" = "worldlabrelease"
           test "$KEYSTORE_FILENAME" = "worldlab-release.keystore"
           mkdir -p release
-          KEYSTORE_B64="$KEYSTORE_B64" python3 - <<'PY'
-          import base64, os, re, sys
-          value = os.environ["KEYSTORE_B64"].strip()
-          if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
-              value = value[1:-1].strip()
-          if value.startswith("data:") and "," in value:
-              value = value.split(",", 1)[1]
-          value = re.sub(r"\s+", "", value)
-          current = value
-          for _ in range(3):
-              try:
-                  current = base64.b64decode(current + "=" * ((-len(current)) % 4), altchars=b"-_", validate=True)
-              except Exception:
-                  break
-              if current.startswith(b"\xfe\xed\xfe\xed") or current[:1] == b"\x30":
-                  with open("release/worldlab-release.keystore", "wb") as output:
-                      output.write(current)
-                  break
-              try:
-                  current = current.decode("ascii").strip()
-              except UnicodeDecodeError:
-                  break
-          else:
-              sys.exit("Existing World Lab keystore secret did not decode to a JKS file; refusing to replace or generate signing material.")
-          if not os.path.exists("release/worldlab-release.keystore"):
-              sys.exit("Existing World Lab keystore secret did not decode to a JKS file; refusing to replace or generate signing material.")
-          if os.path.getsize("release/worldlab-release.keystore") < 32:
-              sys.exit("Existing World Lab keystore file is unexpectedly small; refusing to sign.")
-          PY
+          printf '%s' "$KEYSTORE_B64" | tr -cd 'A-Za-z0-9+/=' | base64 --decode > release/worldlab-release.keystore
+          test "$(od -An -tx1 -N8 release/worldlab-release.keystore | tr -d ' \\n')" = "feedfeed00000002"
+          test "$(wc -c < release/worldlab-release.keystore)" -gt 32
           chmod 600 release/worldlab-release.keystore
           KEYSTORE_INFO="$(keytool -list -keystore release/worldlab-release.keystore -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" 2>&1)" || { printf '%s\n' "$KEYSTORE_INFO"; exit 1; }
           grep -F "$KEY_ALIAS" <<<"$KEYSTORE_INFO" >/dev/null
