@@ -58,6 +58,6 @@ echo "  gh auth login"
 cat <<'COMMANDS'
   while IFS='=' read -r name value; do
     printf '%s' "$value" | gh secret set "$name" --repo PeareMichael/Pocket-Dude
-  done < "$OUT/github-secrets.env"
 COMMANDS
+printf '  done < "%s/github-secrets.env"\n' "$OUT"
 echo "Then update WorldLabUpdateConfig.java using the two public values above."
