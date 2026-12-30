@@ -38,7 +38,7 @@ jobs:
         with:
           packages: ''
       - name: Install Android SDK packages
-        run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.1.0" "ndk;29.0.14206865" "cmake;3.22.1"
+        run: sdkmanager "platform-tools" "platforms;android-35" "platforms;android-36" "build-tools;35.0.0" "build-tools;36.1.0" "ndk;29.0.14206865" "cmake;3.22.1"
       - name: Install Godot 4.8 Android export templates
         run: |
           curl --fail --location --retry 3 https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz --output /tmp/godot-templates.tpz
