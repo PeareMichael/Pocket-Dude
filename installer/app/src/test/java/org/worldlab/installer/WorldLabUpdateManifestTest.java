@@ -47,32 +47,34 @@ public final class WorldLabUpdateManifestTest {
         }
     }
 
-package org.worldlab.installer;
-
-import java.security.GeneralSecurityException;
-import java.security.MessageDigest;
-import java.util.Locale;
-
-/** Verifies the APK signer independently from the release-manifest publisher key. */
-public final class WorldLabSignerVerifier {
-    private WorldLabSignerVerifier() { }
-
-    public static void verify(byte[][] signers, String expectedFingerprint) throws GeneralSecurityException {
-        if (signers == null || signers.length != 1 || signers[0] == null || signers[0].length == 0) {
-            throw new GeneralSecurityException("World Lab APK must have exactly one signing certificate.");
+    @Test public void acceptsPinnedSingleApkSigner() throws Exception {
+        byte[] certificate = "world-lab-test-certificate".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        java.security.MessageDigest digest = java.security.MessageDigest.getInstance("SHA-256");
+        StringBuilder fingerprint = new StringBuilder(64);
+        for (byte value : digest.digest(certificate)) {
+            fingerprint.append(String.format(java.util.Locale.US, "%02x", value & 0xff));
         }
-        String expected = expectedFingerprint == null ? "" : expectedFingerprint.trim().toLowerCase(Locale.US);
-        if (!expected.matches("[0-9a-f]{64}")) {
-            throw new GeneralSecurityException("World Lab APK signing-certificate fingerprint has not been configured.");
+        WorldLabSignerVerifier.verify(new byte[][] {certificate}, fingerprint.toString());
+    }
+
+    @Test public void rejectsMissingOrMismatchedApkSignerPin() throws Exception {
+        byte[][] certificate = new byte[][] {
+                "test".getBytes(java.nio.charset.StandardCharsets.UTF_8)
+        };
+        try {
+            WorldLabSignerVerifier.verify(certificate, "");
+            fail("Missing signer pin must fail closed");
+        } catch (java.security.GeneralSecurityException expected) {
+            assertTrue(expected.getMessage().contains("not been configured"));
         }
-        byte[] digest = MessageDigest.getInstance("SHA-256").digest(signers[0]);
-        StringBuilder actual = new StringBuilder(64);
-        for (byte value : digest) actual.append(String.format(Locale.US, "%02x", value & 0xff));
-        if (!expected.contentEquals(actual)) {
-            throw new GeneralSecurityException("Downloaded APK signing certificate does not match the pinned World Lab signer.");
+        try {
+            WorldLabSignerVerifier.verify(certificate, "0".repeat(64));
+            fail("Mismatched signer pin must be rejected");
+        } catch (java.security.GeneralSecurityException expected) {
+            assertTrue(expected.getMessage().contains("does not match"));
         }
     }
-}
+
     private static KeyPair keyPair() throws Exception {
         KeyPairGenerator generator = KeyPairGenerator.getInstance("RSA");
         generator.initialize(2048);
