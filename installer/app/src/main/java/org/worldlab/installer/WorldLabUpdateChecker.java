@@ -107,12 +107,21 @@ public final class WorldLabUpdateChecker {
         try {
             URI uri = new URI(config.releaseApiUrl);
             String path = uri.getRawPath();
+            java.util.regex.Matcher repository = path == null ? java.util.regex.Pattern.compile("$").matcher("")
+                : java.util.regex.Pattern.compile("^/repos/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)/releases/latest$")
+                    .matcher(path);
             if (!"https".equalsIgnoreCase(uri.getScheme())
                     || !"api.github.com".equalsIgnoreCase(uri.getHost())
                     || uri.getUserInfo() != null || (uri.getPort() != -1 && uri.getPort() != 443)
                     || uri.getQuery() != null || uri.getFragment() != null
-                    || path == null || !path.matches("/repos/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/releases/latest")) {
+                    || !repository.matches()) {
                 throw new GeneralSecurityException("Release API URL is not an official GitHub latest-release endpoint.");
+            }
+            String expectedPrefix = "/" + repository.group(1) + "/" + repository.group(2) + "/releases/download/";
+            String configuredPrefix = config.allowedReleasePathPrefix.endsWith("/")
+                ? config.allowedReleasePathPrefix : config.allowedReleasePathPrefix + "/";
+            if (!expectedPrefix.equals(configuredPrefix)) {
+                throw new GeneralSecurityException("Release API repository and APK release path do not match.");
             }
         } catch (java.net.URISyntaxException error) {
             throw new GeneralSecurityException("Release API URL is malformed.", error);
