@@ -92,18 +92,29 @@ jobs:
           adb kill-server || true
           adb start-server
           adb devices
-          # Godot 4.8 can return a non-zero status after completing APK alignment
-          # when optional project metadata (such as the app icon) is absent.
-          # Accept that status only when a non-empty, structurally valid APK exists.
-          set +e
-          /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --export-release "Android" builds/world-lab-generation-two-0.2.2-unsigned.apk
-          GODOT_EXPORT_STATUS=$?
-          set -e
-          test -s builds/world-lab-generation-two-0.2.2-unsigned.apk
-          unzip -t builds/world-lab-generation-two-0.2.2-unsigned.apk >/dev/null
-          if [ "$GODOT_EXPORT_STATUS" -ne 0 ]; then
-            echo "::warning::Godot returned status $GODOT_EXPORT_STATUS after producing a structurally valid APK; continuing with independent package and signature verification."
-          fi
+          # Run Godot as a child process so its non-zero export status cannot
+          # terminate this workflow shell before APK diagnostics are collected.
+          python3 - <<'PY'
+          import os, subprocess, sys, zipfile
+          target = "builds/world-lab-generation-two-0.2.2-unsigned.apk"
+          result = subprocess.run([
+              "/tmp/godot/Godot_v4.8-stable_linux.x86_64", "--headless",
+              "--path", ".", "--export-release", "Android", target
+          ])
+          print("Godot export exit status:", result.returncode)
+          print("Build directory:", os.listdir("builds"))
+          if not os.path.isfile(target) or os.path.getsize(target) == 0:
+              print("Godot did not produce the expected unsigned APK.")
+              sys.exit(1)
+          with zipfile.ZipFile(target) as apk:
+              bad_entry = apk.testzip()
+              if bad_entry:
+                  print("APK archive integrity check failed at:", bad_entry)
+                  sys.exit(1)
+          print("Unsigned APK exists and passes ZIP integrity validation.")
+          if result.returncode:
+              print("::warning::Godot returned a non-zero status, but the generated APK passed independent ZIP validation.")
+          PY
           WORLDLAB_KEYSTORE_B64="$WORLDLAB_KEYSTORE_B64" KEYSTORE_OUTPUT="$RUNNER_TEMP/worldlab-release.keystore" python3 - <<'PY'
           import base64, os, re, sys
           value = re.sub(r"\s+", "", os.environ["WORLDLAB_KEYSTORE_B64"])
