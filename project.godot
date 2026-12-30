@@ -1,10 +1,10 @@
-; World Lab: AI Sim — disposable Stage 0 feasibility prototype.
-; This branch is an experiment only; it does not select Godot as the production engine.
+; World Lab: AI Sim — Generation One minimal playable build.
+; Sprint scope: one chair in a tiny first-person world; no other furniture or buildings.
 
 config_version=5
 
 [application]
-config/name="World Lab: AI Sim — Stage 0 Feasibility"
+config/name="World Lab: AI Sim"
 run/main_scene="res://scenes/feasibility_world.tscn"
 
 [display]
