@@ -16,10 +16,7 @@ CONTROLS = (
     "## AMBER — APPROVAL SEQUENCE",
     "## RED — POSSIBLE FUTURE PROBLEMS & FIXES",
 )
-SHARED_PREFLIGHT = (
-    "**Shared-state preflight:** Read the same canonical checkpoint and "
-    "project-state records described under “One shared operating state”"
-)
+SHARED_PREFLIGHT = "**Shared-state preflight:** Read and validate `worldlab/execution_state.json`"
 
 
 def contract_errors(markdown: str) -> list[str]:
@@ -38,6 +35,9 @@ def contract_errors(markdown: str) -> list[str]:
         "## AMBER — APPROVAL SEQUENCE"
     ) + markdown.count("## RED — POSSIBLE FUTURE PROBLEMS & FIXES") != 3:
         errors.append("menu must expose exactly three documented controls")
+
+    if markdown.count("worldlab/execution_state.json") < 4:
+        errors.append("all three controls and the shared-state section must reference the canonical JSON state")
 
     if markdown.count("## One shared operating state") != 1:
         errors.append("one canonical shared operating-state section is required")
