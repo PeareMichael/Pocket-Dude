@@ -1,33 +1,50 @@
-# WorldLab Android release signing
+# WorldLab Android release and update signing
 
-Status: implementation prepared on `worldlab/release-signing-setup`; secrets still need to be entered and the workflow run verified.
+**Status:** Signing implementation prepared on `worldlab/release-signing-setup`. Fresh WorldLab-only keys have been generated for initial configuration; GitHub secrets still need to be entered and the workflow run verified.
 
-## Workflow
+## Design copied from the SYNTAX signing pattern
 
-- `.github/workflows/worldlab-signed-android.yml`
-- Manual trigger only (`workflow_dispatch`).
-- Builds signed Compatibility and Mobile APKs and uploads them as a short-lived Actions artifact for review.
-- Does not create a GitHub Release, publish to a store, deploy, or merge anything.
+WorldLab uses its own permanent identities. No SYNTAX private key, keystore, password, alias, certificate or update-signing key is reused.
 
-## Required GitHub Actions repository secrets
+- Android APK identity: a dedicated JKS keystore with alias `worldlabrelease`.
+- Update metadata identity: a separate Ed25519 private key stored only as a GitHub Actions secret.
+- Public update-verification key: `signing/worldlab-update-public-key.base64`, safe to keep in source control.
+- The workflow checks that the restored Android keystore has a private-key entry, validates the alias/password, and checks that the Ed25519 private key matches the pinned public key.
+- Each APK is verified with Android `apksigner`; each update manifest is signed and then independently verified with the Ed25519 keypair.
+- APKs, signed manifests, public key and evidence are uploaded as a seven-day review artifact only.
 
-Create these four secrets in `PeareMichael/Pocket-Dude`:
+## Five GitHub Actions repository secrets
 
-1. `WORLDLAB_ANDROID_KEYSTORE_BASE64` — base64-encoded WorldLab JKS keystore.
-2. `WORLDLAB_ANDROID_KEYSTORE_PASSWORD` — keystore password; the generated key uses the same password, so no separate key-password secret is required.
-3. `WORLDLAB_ANDROID_KEY_ALIAS` — `worldlabrelease`.
-4. `WORLDLAB_ANDROID_KEYSTORE_FILENAME` — `worldlab-release.keystore`.
+Create these in `PeareMichael/Pocket-Dude` under Settings → Secrets and variables → Actions:
 
-Values are supplied separately to the repository owner and must never be committed, printed in workflow logs, or stored in repository files.
+1. `WORLDLAB_ANDROID_KEYSTORE_BASE64` — Base64-encoded dedicated WorldLab JKS keystore.
+2. `WORLDLAB_ANDROID_KEYSTORE_PASSWORD` — password for the keystore and its private-key entry.
+3. `WORLDLAB_ANDROID_KEY_ALIAS` — exact value `worldlabrelease`.
+4. `WORLDLAB_ANDROID_KEYSTORE_FILENAME` — exact value `worldlab-release.keystore`.
+5. `WORLDLAB_UPDATE_SIGNING_PRIVATE_KEY_PKCS8_BASE64` — Base64-encoded Ed25519 PKCS#8 private key.
 
-## Security and verification
+The five values are delivered separately in the owner's private setup bundle. Never commit the bundle, keystore, private key or passwords. Never print secret values in workflow logs.
 
-- The WorldLab signing identity is newly generated and separate from Syntax.
-- The workflow validates the restored JKS keystore and alias before export.
-- The workflow verifies APK signatures and uploads artifacts for review only.
-- Do not publish or release without explicit owner approval.
-- Do not rotate or replace this keystore after distributing signed builds; Android update compatibility depends on retaining the same signing identity and private key.
+## Update manifest format
 
-## Current limitation
+The workflow creates one signed manifest for each Android variant. The Ed25519 signature covers these exact newline-separated fields, in order:
 
-The workflow has been committed to the setup branch but has not yet been executed with repository secrets. A successful workflow run is required before claiming release signing is operational.
+1. package name
+2. version code
+3. version name
+4. APK filename
+5. APK SHA-256
+
+The JSON manifest carries those values plus the Base64 signature. A future in-app updater must pin/use the repository public key and verify this signature and APK hash before trusting an update. This repository change creates signed update metadata; it does **not** yet implement an in-app download/install updater.
+
+## Release and approval boundary
+
+- Manual workflow trigger only (`workflow_dispatch`).
+- No GitHub Release creation, store publication, deployment, merge or installation.
+- The artifact is for review and expires after seven days.
+- Keep the same Android keystore and both passwords for every future Android update. Losing the keystore prevents normal update compatibility.
+- Keep a secure offline backup of the Android keystore and credential bundle. The repository contains only the public update key.
+
+## Verification still required
+
+The workflow has not yet run with the five repository secrets. Do not claim signing is operational until a successful run confirms both APK signatures and both update-manifest signatures.
