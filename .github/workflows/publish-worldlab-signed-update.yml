@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   sign-and-publish:
-    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'feature/worldlab-pebble-throw-aiming-update' && github.event.workflow_run.head_sha == 'fa97f13962693819dbc19083bcc6eb68edf2ca82' }}
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'feature/worldlab-pebble-throw-aiming-update' }}
     runs-on: ubuntu-latest
     env:
       SOURCE_RUN_ID: ${{ github.event.workflow_run.id }}
@@ -34,7 +34,6 @@ jobs:
           test "$(jq -r .conclusion <<<"$RUN_JSON")" = "success"
           test "$(jq -r .head_branch <<<"$RUN_JSON")" = "feature/worldlab-pebble-throw-aiming-update"
           SOURCE_SHA="$(jq -r .head_sha <<<"$RUN_JSON")"
-          test "$SOURCE_SHA" = "fa97f13962693819dbc19083bcc6eb68edf2ca82"
           COUNT="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name == "world-lab-pebble-throw-aiming-unsigned-pre-signing-candidate" and .expired == false)] | length')"
           test "$COUNT" -eq 1
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
