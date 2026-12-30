@@ -258,8 +258,10 @@ public final class MainActivity extends Activity {
                     candidate = result;
                     if (result == null) status.setText("No newer World Lab release is available.");
                     else {
-                        status.setText("Verified update found: " + result.versionName
-                                + " (version " + result.versionCode + ").");
+                        WorldLabUpdateManifest.Artifact installer = result.find(WorldLabUpdateConfig.INSTALLER_PACKAGE);
+                        status.setText("Verified combined update found: WLS " + result.versionName
+                                + " (version " + result.versionCode + "), WLI " + installer.versionName
+                                + " (version " + installer.versionCode + ").");
                         updateInstallButton.setEnabled(true);
                     }
                 });
@@ -281,7 +283,7 @@ public final class MainActivity extends Activity {
             return;
         }
         updateInstallButton.setEnabled(false);
-        status.setText("Downloading and verifying the signed World Lab update…");
+        status.setText("Downloading and verifying both signed World Lab components…");
         WorldLabUpdateManifest selected = candidate;
         new Thread(() -> {
             try {
