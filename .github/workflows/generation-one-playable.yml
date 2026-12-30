@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - generation-one/playable-chair-world
+      - feature/universal-grab-table-can-update
   pull_request:
     branches:
       - main
