@@ -1,55 +1,58 @@
-# World Lab: AI Sim — First Steps / Generation One Playable Implementation Slice
+# World Lab: AI Sim — Generation One Playable Implementation Slice
 
-**Status:** Owner-approved minimal product scope for Generation One; implementation remains gated by the existing WL-0.14 readiness decision. This document defines the intended scope, not evidence that a playable build exists.
+**Status:** Current owner-approved Generation One scope, reconciled 2026-12-30.  
+**Authority:** This document supersedes the older house-and-garden, bed-and-sofa scope. The Master Product Specification and dated owner decision in the Project Master Record are authoritative if an older planning record conflicts.
 
 ## Purpose
 
-Deliver the smallest complete, genuinely usable first World Lab property on a physical Android device. Generation One establishes a real top-down 3D foundation through one basic house and its garden. Keep the experience deliberately small so it can be built, tested and improved quickly. The same underlying simulation and data foundations must support later generations without requiring a throwaway rebuild.
+Deliver the smallest complete, genuinely usable World Lab experience on a physical Android device, while establishing compatible foundations for later generations.
 
-## Generation One — approved content scope
+## Generation One — exact content and interaction scope
 
-- One basic 3D house.
-- A simple interior with a bed and a sofa.
-- One basic garden outside the house; this is the only outside environment in Generation One.
+- One tiny genuine 3D world.
+- **One chair only** as the world-content object.
+- First-person viewpoint.
+- No visible player body.
+- Working movement using Android-appropriate touch controls.
+- Approach the chair and interact with it to sit.
+- Clear, reliable feedback for movement and sitting.
 
-Do not expand this into a neighbourhood, a wider world, a populated ecosystem or a large catalogue of objects. Autonomous agents, advanced AI, world editing, multiplayer, cloud dependency, complex simulation systems and extensive content are outside this generation.
+Do not add a house, garden, bed, sofa, additional furniture, populated ecosystem, autonomous agents, world editor, multiplayer, cloud dependency, advanced AI or decorative content to Generation One unless the owner explicitly changes the scope.
 
-## Minimum functional requirements
+## Minimum technical requirements
 
-Only the minimum functionality needed to make the small property genuinely usable and testable is in scope:
-- Launch the Android application and enter the house-and-garden property.
-- Present the property as a genuine top-down 3D scene, backed by authoritative spatial/simulation state independent of rendering, camera, UI and input.
-- Provide the simplest reliable camera navigation and interaction needed to inspect and use the small property.
-- Make the bed and sofa meaningful, inspectable/interactable objects only to the extent needed for a coherent first experience; do not invent complex needs or agent behaviours.
-- Provide a basic simulation clock only if required by the chosen minimal interaction; rendering frame rate must not determine authoritative simulation correctness.
-- Save and reload the minimum supported property state reliably, or explicitly document and justify any narrower persistence boundary before acceptance.
-- Provide essential status/error feedback and diagnostics sufficient to identify failures.
-- Build, install and exercise the app on the selected physical Android target.
+- Launch and enter the world reliably on the target Android device.
+- Use Godot 4.8 as the accepted initial engine direction, while keeping authoritative simulation/world/save logic behind engine-independent boundaries.
+- Keep simulation state authoritative and separate from rendering, camera, UI and input.
+- Use touch movement controls on Android; do not show desktop keyboard/mouse movement instructions as the phone's control scheme.
+- Make the chair interaction real and repeatable; sitting must change the appropriate authoritative interaction/player state rather than being a visual-only effect.
+- Preserve existing application data across compatible updates and validate update/install integrity.
+- Provide essential status, error feedback and diagnostics.
+- Build and verify on the physical target device; record the tested build, device, OS and results.
 
-## First-four-generation feedback and improvement policy
+Implement only the persistence and simulation-clock features actually required by the approved slice and its data contract. Do not invent broader systems solely to satisfy an older generic checklist.
 
-Generation One is followed by a user-led testing and refinement cycle:
+## Generation Two — feedback-led refinement
 
-- **Generation Two:** debug Generation One and implement the general improvements and fixes identified by the user during testing.
-- **Generations Three and Four:** continue the same test → findings → prioritised fixes/improvements → regression testing cycle. Their exact additions are not precommitted; determine them from observed results and the user's feedback. Stabilise and strengthen the base before meaningful expansion.
+Generation Two uses owner testing of Generation One to identify and fix defects, usability issues, update/install problems and general improvements. Preserve working movement and sitting, the one-chair experience and compatible data. Do not pre-commit unrelated feature additions.
 
-For every generation, preserve working behaviour and compatible data, test both changed and existing functionality, and fix regressions before proceeding. Add new scope only when the current foundation is reliable and testing demonstrates a worthwhile need. This feedback-led approach is intended to reduce rework and total development time.
-
-## Explicit non-goals
-
-No autonomous-agent population, advanced AI/learning, world editor, multiplayer, cloud dependency, neighbourhood, large outside world, advanced camera modes, scientific experiment suite, large content catalogue or polished art pipeline. Do not treat a visually rendered but non-functional scene as a successful playable generation.
+Generations Three and Four continue the test → findings → prioritised fixes/improvements → regression testing cycle. Their exact scope remains evidence-led and owner-directed.
 
 ## Acceptance evidence
 
-- Reproducible build and test commands, with results recorded.
-- Tests for the authoritative property state and any implemented interactions.
-- Evidence that rendering cadence does not corrupt simulation correctness, where a simulation clock is used.
-- Save/load round-trip and invalid-data/recovery tests for the supported property state.
-- Android build/export and physical-device installation/use evidence.
-- Screenshots or a short screen capture, plus relevant logs/metrics.
-- Documented performance, compatibility limitations and unresolved risks.
-- User testing findings recorded as inputs to Generation Two.
+- Reproducible build/export and test commands.
+- Automated checks for the relevant authoritative state and chair interaction.
+- Physical-device installation and launch evidence.
+- Owner/device check for touch movement and sitting.
+- Update/install and data-preservation checks appropriate to the release.
+- Screenshots or recording, relevant logs and build/device details.
+- Regression results and documented limitations.
+- Owner feedback captured for Generation Two.
 
-## Gate and status
+## Prerequisite policy
 
-The scope definition does not bypass WL-0.13 planning/acceptance work or the WL-0.14 readiness gate. Normal production implementation begins only when the existing readiness gate passes. Bounded feasibility work remains governed by WL-0. No implementation, build, device test or acceptance is claimed by this document update.
+Do not reinstate the former blanket requirement to complete every WL-0 work package or the full WL-0.14 readiness gate before useful Generation One work can proceed. Resolve essential foundations as needed for the next safe increment: approved scope, stable core/presentation boundary, build and install path, signing/update integrity, essential data safety, tests and recovery appropriate to the change. Keep the remaining development-system capabilities progressing in parallel where useful. A missing essential safety or correctness dependency still blocks the affected operation; this narrowing is not permission to bypass build integrity, signing safeguards, owner approvals or verification.
+
+## Status
+
+The owner has confirmed that movement and sitting work perfectly in the current phone-installed build, and WLU-001 component/version verification passed. This is functional evidence, not a claim that every Generation One acceptance criterion has passed or that the entire Generation One milestone is formally accepted.
