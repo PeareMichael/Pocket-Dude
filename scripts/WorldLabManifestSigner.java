@@ -7,17 +7,18 @@ import java.util.Base64;
 import java.util.Locale;
 import java.security.KeyStore;
 
-/** Signs the canonical World Lab update payload with the existing Android release keystore. */
+/** Signs a World Lab update payload with the existing Android release keystore. */
 public final class WorldLabManifestSigner {
   private static final String EXPECTED_CERT = "fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad";
   public static void main(String[] args) throws Exception {
-    if (args.length != 9) throw new IllegalArgumentException("Expected keystore, alias, passwords and manifest fields.");
-    char[] storePass = args[2].toCharArray();
-    char[] keyPass = args[3].toCharArray();
+    if (args.length != 2) throw new IllegalArgumentException("Expected keystore path and canonical payload path.");
+    char[] storePass = requiredEnv("KEYSTORE_PASSWORD").toCharArray();
+    char[] keyPass = requiredEnv("KEY_PASSWORD").toCharArray();
+    String alias = requiredEnv("KEY_ALIAS");
     KeyStore store = KeyStore.getInstance("JKS");
     try (InputStream in = new FileInputStream(args[0])) { store.load(in, storePass); }
-    Key key = store.getKey(args[1], keyPass);
-    Certificate certificate = store.getCertificate(args[1]);
+    Key key = store.getKey(alias, keyPass);
+    Certificate certificate = store.getCertificate(alias);
     if (!(key instanceof PrivateKey) || !(certificate instanceof X509Certificate))
       throw new GeneralSecurityException("World Lab release alias is not a private-key entry.");
     byte[] certDigest = MessageDigest.getInstance("SHA-256").digest(certificate.getEncoded());
@@ -31,14 +32,15 @@ public final class WorldLabManifestSigner {
       case "EC": algorithm = "SHA256withECDSA"; break;
       default: throw new GeneralSecurityException("Unsupported World Lab Android signing-key algorithm.");
     }
-    String payload = String.join("\n", args[4], args[5], args[6], args[7], args[8],
-        ""); // replaced below; arguments include fixed canonical fields encoded as one final field
-    String[] fields = args[8].split("\\n", -1);
-    if (fields.length != 8) throw new IllegalArgumentException("Canonical payload must contain exactly eight lines.");
-    payload = String.join("\n", fields);
+    byte[] payload = java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(args[1]));
     Signature signer = Signature.getInstance(algorithm);
     signer.initSign((PrivateKey) key);
-    signer.update(payload.getBytes(StandardCharsets.UTF_8));
+    signer.update(payload);
     System.out.println(Base64.getEncoder().encodeToString(signer.sign()));
+  }
+  private static String requiredEnv(String name) {
+    String value = System.getenv(name);
+    if (value == null || value.isEmpty()) throw new IllegalStateException("Missing required signing environment variable: " + name);
+    return value;
   }
 }
