@@ -131,3 +131,23 @@ Using the exact-blob-verified validator in the same isolated Python workspace:
 **Result:** injected invalid dependency detected; temporary fixture restored; validator returned to PASS.
 
 **Limit:** this proves failure detection and recovery of a temporary proof fixture only. It does not prove restoration of a Git repository checkpoint, live WLDM task state, application data, or automated recovery orchestration. The test remains isolated from production files and the proof branch remains unmerged.
+
+
+## 8. Task transition and approval-binding proof — 2026-12-30
+
+**Proof-only additions:**
+- `docs/DEVELOPMENT/PROOFS/tools/wl_ade_state.py` — pure task-transition and approval-binding validator; blob SHA `38929b1c9005a0fa68a85b123c01ecd7903a089c`.
+- `docs/DEVELOPMENT/PROOFS/tests/test_wl_ade_state.py` — eight unit tests; blob SHA `cf1b4ba02ffdcf5b3fc9a6c348857187ff483ad3`.
+
+**Checks covered:** valid Planned → Ready transition; illegal state jump; Blocked task resumption; exact approved action/target; Pending approval blocks protected execution; missing approval blocks; mismatched target does not authorise; Accepted is terminal.
+
+**Execution:** Both files were fetched back from the proof branch. Their local Git blob SHA-1 values matched the exact committed blob SHAs. Python 3.13.5 isolated-workspace execution returned **8 passed, 0 failed**.
+
+**Defects found and corrected during the test cycle:**
+- Initial test discovery could not import the helper module; the test path was made self-contained.
+- Initial protected-action tests used an invalid Planned → In Progress transition; the fixtures were corrected to begin from Ready.
+- The validator initially returned early on an invalid status transition before also checking the protected approval. Approval validation was separated from transition errors so missing/pending/mismatched approvals are still reported and cannot be masked by another error.
+
+**Important boundary:** This is a pure validation helper, not a canonical task engine, state store or approval service. It does not mutate tasks, persist approvals, authenticate the approver, check expiry, bind branch/version/limits, or execute protected actions. The proof does not constitute live approval enforcement.
+
+**Next action:** run both WL-ADE proof suites together from exact committed blobs; then connect this pure validation to a repository-backed state-transition/checkpoint proof without introducing production dependencies or a premature database.
