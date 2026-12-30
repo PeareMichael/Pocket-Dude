@@ -46,6 +46,10 @@ jobs:
           RUN_JSON="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID")"
           test "$(jq -r .conclusion <<<"$RUN_JSON")" = "success"
           test "$(jq -r .head_branch <<<"$RUN_JSON")" = "generation-two/interaction-installer-sprint"
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_run" ]]; then
+            LATEST_RUN_ID="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/generation-two-interaction.yml/runs?branch=generation-two/interaction-installer-sprint&per_page=1" --jq '.workflow_runs[0].id')"
+            test "$SOURCE_RUN_ID" = "$LATEST_RUN_ID"
+          fi
           SOURCE_SHA="$(jq -r .head_sha <<<"$RUN_JSON")"
           test -n "$SOURCE_SHA" && test "$SOURCE_SHA" != "null"
           ARTIFACT_COUNT="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name == "world-lab-generation-two-debug-apk" and .expired == false)] | length')"
