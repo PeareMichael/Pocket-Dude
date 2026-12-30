@@ -1,0 +1,133 @@
+# World Lab Patch Record — Mobile Movement Fix
+
+**Record type:** Per-release record populated from `docs/templates/WORLD_LAB_UPDATE_TEMPLATE.md`  
+**Status:** Implemented in source; CI validation/build passed; release candidate not yet eligible for installation or publication.  
+**Repository:** `PeareMichael/Pocket-Dude`  
+**Branch:** `generation-two/interaction-installer-sprint`
+
+## Identity and scope
+
+- Change/release name: First World Lab update-system patch — mobile movement input fix.
+- Exact base commit: `a7f932b32f45705aad76917a4cccd04827ff1a8c` (PackageInstaller stream-close fix; prior baseline).
+- Candidate source commit: `b9584d5eb6b7bab0a84a41307ed31a577153e397`.
+- Current project metadata read-back: Android package `org.worldlab.aisim`; version name `0.2.0-generation-two`; version code `2`.
+- Proposed next patch version: `0.2.1`, version code `3` (not yet applied or approved as the final release identity; must be reconciled with the actual installed baseline before producing an update).
+- Release channel: internal test only.
+- Status: source implemented; CI tested; Android device update not tested.
+
+### Objective
+
+Fix mobile touch movement being intercepted by the full-screen settings overlay, and use this change as the first controlled test of the World Lab patch/update process.
+
+### Included
+
+- In `scripts/first_world.gd`, set the full-screen settings root to `Control.MOUSE_FILTER_IGNORE` so gameplay touch input can reach the player controller.
+- Preserve the current world scope and existing gameplay features.
+- Build and test the single bundled installer artifact.
+
+### Explicitly excluded
+
+- New gameplay features or world expansion.
+- Changes to save-data format.
+- Production signing, release publication or deployment.
+- Claiming physical-device movement or update success without owner-device evidence.
+
+## Product and platform identity
+
+- Product: World Lab: AI Sim.
+- Engine: Godot 4.8 in the current Generation Two CI workflow.
+- Game application ID: `org.worldlab.aisim`.
+- Current game metadata: version `0.2.0-generation-two`, version code `2`.
+- Installer application ID: `org.worldlab.aisim.installer`.
+- Android build: arm64-v8a export; CI uses Java 17, Android SDK 35/36 and Gradle 8.9.
+- Release channel: internal test.
+- APK signer identity: CI workflow currently generates and uses a temporary Android debug keystore. This is not evidence of compatibility with the existing installed World Lab signer or the owner-approved Syntax signing identity.
+- Manifest publisher key: no production key configured or verified by this build.
+
+## Compatibility and data impact
+
+- Package identity in project export configuration is `org.worldlab.aisim`.
+- Current candidate CI APK is debug-signed using a temporary generated debug key.
+- Installed baseline version and signer on the owner's device: not verified.
+- Save-data schema: unchanged by this source patch.
+- Save/settings preservation: not yet tested on a device.
+- Rollback: retain the previously installed APK; no rollback test performed.
+
+## Architecture and implementation
+
+- Affected file: `scripts/first_world.gd`.
+- Change: set `root.mouse_filter = Control.MOUSE_FILTER_IGNORE` on the full-screen settings root.
+- Existing native installer and Android PackageInstaller hand-off retained.
+- PackageInstaller stream-close fix from commit `a7f932b32f45705aad76917a4cccd04827ff1a8c` remains in the build.
+- No new dependencies.
+
+## Security and privacy review
+
+- The CI artifact is debug-signed, not verified as compatible with the production/installed signer.
+- The native installer validation workflow's generated test keys are temporary test fixtures only.
+- APK signing identity and update-manifest publisher identity are separate trust roles.
+- No private key or secret values are recorded here.
+- Do not hand this debug-signed candidate to the owner as an in-place update until signer continuity is proven.
+
+## Test plan and evidence
+
+| Requirement | Test/command | Exact source SHA | Run/artifact | Result | Limitation |
+|---|---|---|---|---|---|
+| Godot project import | Godot 4.8 headless import | `b9584d5eb6b7bab0a84a41307ed31a577153e397` | Run 52682252722 | PASS | CI only |
+| Chair interaction/sit-stand/world scope | `tests/test_first_world.gd` | same | Run 52682252722 | PASS | CI only |
+| Main scene smoke test | Godot headless smoke test | same | Run 52682252722 | PASS | CI only |
+| Installer update-manifest generator/security tests | `worldlab-installer-ci.yml` | same | Run 52682252929 | PASS | Test keys only; not production signing |
+| Installer unit tests and APK build | Gradle `testDebugUnitTest assembleDebug` | same | Run 52682252722 | PASS | Debug build |
+| Mobile touch movement on physical device | Owner-device gameplay test | same | Not run | NOT VERIFIED | Requires device test |
+| In-place update over existing app | Android PackageInstaller update | same | Not run | NOT VERIFIED | Installed baseline and signer unknown |
+| Save/settings preservation | Before/after device comparison | same | Not run | NOT VERIFIED | No device evidence |
+
+## Release pipeline
+
+- Game build workflow: `.github/workflows/generation-two-interaction.yml`.
+- Installer validation workflow: `.github/workflows/worldlab-installer-ci.yml`.
+- Source SHA: `b9584d5eb6b7bab0a84a41307ed31a577153e397`.
+- Game build run: https://github.com/PeareMichael/Pocket-Dude/actions/runs/52682252722 — completed successfully.
+- Installer validation run: https://github.com/PeareMichael/Pocket-Dude/actions/runs/52682252929 — completed successfully.
+- Bundled installer artifact: `world-lab-generation-two-installer-apk`, artifact ID `18212870467`, archive SHA-256 `2f550a33ba1e3001b01bf5ce1c0373a962b0235f18c9efea0e7a9b70111d13b9`, expires 2027-01-06.
+- This archive digest is the GitHub artifact ZIP digest, not the embedded game APK digest.
+- The workflow bundles the exact game APK and checksum inside the installer, but builds the game with a temporary debug keystore.
+- No signed production update manifest or production-signed APK was produced.
+
+## Installation and device acceptance
+
+- Installer hand-off: Android system PackageInstaller; user confirmation required.
+- Installed prior version and signer: not yet read from device.
+- Candidate APK version/signer: CI export metadata is version `0.2.0-generation-two`, code `2`; temporary debug signer.
+- First install result: not tested in this record.
+- In-place update result: not tested.
+- Save/world/settings preservation: not tested.
+- Physical-device acceptance: **Not performed — no owner-device acceptance claimed.**
+
+## Rollback and recovery
+
+- Keep the currently installed app untouched until the update candidate's package, version and signing identity are verified.
+- If Android rejects the update, do not uninstall the existing app or clear its data as a workaround.
+- Use the previously installed known-good package as the recovery baseline.
+- No device rollback test performed.
+
+## Approval gates
+
+| Action | Status |
+|---|---|
+| Source implementation | Completed in commit `b9584d5eb6b7bab0a84a41307ed31a577153e397` |
+| CI build/test | Passed in runs above |
+| Production APK signing | Not performed; signer continuity must be verified |
+| Manifest signing | Not performed |
+| Publication | Not authorised/performed |
+| Device installation | Owner action required after a compatible candidate exists |
+| Final acceptance | Pending owner-device evidence |
+
+## Completion report
+
+- Verified outcome: the movement-input fix is committed and both CI workflows pass.
+- Exact source branch/commit: `generation-two/interaction-installer-sprint` / `b9584d5eb6b7bab0a84a41307ed31a577153e397`.
+- Exact artifact: bundled installer artifact ID `18212870467`; contains a debug-signed game APK.
+- Known limitations: version has not yet been incremented for a patch; installed baseline is not verified; production signer compatibility is not verified; no physical-device test has been performed.
+- Next actions: verify installed baseline/package/signing certificate; configure the approved release-signing path without exposing secrets; increment the game patch version and version code from the verified baseline; rebuild; verify the embedded APK's package/version/certificate/hash; then perform owner-confirmed in-place update and data-preservation tests.
+- Final state: **implemented and CI-tested; not signed for production, not published, not installed as an update, and not accepted on device.**
