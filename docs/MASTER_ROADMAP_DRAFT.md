@@ -605,3 +605,35 @@ The first four generations form a deliberate foundation-building cycle. After ea
 This approach is intended to establish a solid base early and reduce total development time by preventing defects and weak design decisions from compounding across later generations. It does not waive WL-0 readiness, technical validation, physical-device testing, acceptance evidence or existing approval boundaries.
 
 **Status and evidence boundary:** This is an approved roadmap/scope change only. It does not mean Generation One has been implemented, built, installed, tested or accepted. Existing WL-0 and production-readiness statuses remain unchanged.
+
+
+## Owner-approved Generation One scope change — 2026-12-30 (supersedes earlier environment descriptions)
+
+The owner has changed Generation One from the previously approved house-and-garden environment to a deliberately tiny world containing **one chair only**. This is the current authoritative Generation One content decision and supersedes every earlier roadmap, milestone, acceleration-rule or acceptance description that calls for a house, bed, sofa or garden.
+
+**Generation One playable-world scope**
+- One tiny, genuine 3D world.
+- One chair as the only required world object.
+- First-person viewpoint with simple walking and looking.
+- No house, bed, sofa or garden.
+- No visible player body, avatar or hands.
+- No AI people or agents.
+- No extra objects, interactions or features unless separately approved.
+
+**Mandatory delivery requirement — actual installer**
+Generation One must include a real, working World Lab Android installer, not merely an updater, update template, installer specification or dashboard mock-up. The installer must provide a genuine first-install path for the World Lab APK using Android's normal user-confirmed package installation flow. Reusable update infrastructure remains part of the shared delivery foundation, but does not substitute for the installer. Do not claim installer acceptance until its implementation, build and installation flow have been tested with evidence. Android may require the user to confirm installation; silent installation is not promised.
+
+**Generation One completion gate**
+Both deliverables are mandatory: (1) a playable first-person tiny 3D world containing the single chair; and (2) the actual working Android installer capable of installing the World Lab application. The app and installer must be integrated into one coherent delivery path. A playable game without the installer, or an installer UI/specification without a working install flow, is not Generation One completion.
+
+The existing WL-0 readiness gate remains in force. This scope change does not waive WL-0.15, WL-0.14 or any required build, security, device and evidence controls. Any time-boxed sprint is an implementation attempt, not authority to bypass readiness or claim unverified results.
+
+**Estimate basis for the requested 69-minute sprint (planning estimate, not a promise):**
+- Scope/branch and acceptance alignment: 5 minutes.
+- Minimal chair-world scene and first-person movement: 15 minutes.
+- Native Android installer adaptation and narrow Godot launch/bridge: 25 minutes.
+- Build/package integration and automated checks: 12 minutes.
+- Read-back, evidence capture and remaining-risk report: 12 minutes.
+Total: 69 minutes. These are optimistic work allocations, not measured elapsed time or guaranteed completion. The installer integration and Android build are the highest-risk items; physical-device installation may exceed the sprint and must remain explicitly unverified until tested.
+
+**Status at decision:** owner-approved scope and acceptance update only. It does not assert that the chair world, installer, APK, build, installation or device test has been implemented or passed. Existing WL-0 readiness status is unchanged.
