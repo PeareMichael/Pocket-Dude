@@ -141,7 +141,7 @@ public final class WorldLabUpdateService {
         if (signatures == null || signatures.length == 0) throw new SecurityException("APK signer is missing.");
         byte[][] values = new byte[signatures.length][];
         for (int i = 0; i < signatures.length; i++) values[i] = signatures[i].toByteArray();
-        Arrays.sort(values, (a, b) -> Arrays.compareUnsigned(a, b));
+        Arrays.sort(values, (a, b) -> {\n            int length = Math.min(a.length, b.length);\n            for (int i = 0; i < length; i++) {\n                int difference = (a[i] & 0xff) - (b[i] & 0xff);\n                if (difference != 0) return difference;\n            }\n            return a.length - b.length;\n        });
         return values;
     }
 
