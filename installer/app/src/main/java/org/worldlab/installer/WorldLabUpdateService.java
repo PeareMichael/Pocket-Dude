@@ -168,10 +168,11 @@ public final class WorldLabUpdateService {
     }
 
     static void failQueue(Context context, String message) {
+        // Preserve the durable queue and verified staged APKs after a failed component.
+        // A later check can rebuild the queue from installed package versions without
+        // losing evidence or deleting files that may still be referenced by recovery.
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-                .remove(QUEUE_KEY).remove(INDEX_KEY).putString("status", message).apply();
-        File staging = new File(context.getFilesDir(), "wlu001-staging");
-        deleteTree(staging);
+                .putString("status", message).commit();
     }
 
     private static void clearQueue(Context context, JSONArray queue) {
