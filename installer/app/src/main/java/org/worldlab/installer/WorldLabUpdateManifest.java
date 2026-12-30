@@ -91,6 +91,10 @@ public final class WorldLabUpdateManifest {
             if (!WorldLabUpdateConfig.APK_SIGNER_SHA256.equals(signer))
                 throw new GeneralSecurityException("Artifact signer fingerprint is not the pinned World Lab identity.");
             validateReleaseAssetUrl(url);
+            String expectedAsset = WorldLabUpdateConfig.GAME_PACKAGE.equals(pkg)
+                    ? "world-lab-generation-two.apk" : "world-lab-generation-two-installer.apk";
+            if (!url.endsWith("/" + expectedAsset))
+                throw new GeneralSecurityException("Artifact URL does not match package identity.");
             artifacts.add(new Artifact(pkg, version, name, url, digest, signer));
         }
         if (findIn(artifacts, WorldLabUpdateConfig.GAME_PACKAGE) == null
