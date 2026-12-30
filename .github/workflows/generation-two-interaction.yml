@@ -32,12 +32,9 @@ jobs:
           WORLDLAB_KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
         run: |
           set -euo pipefail
-          PASSWORD_LENGTH="${#WORLDLAB_KEYSTORE_PASSWORD}"
-          if [ "$PASSWORD_LENGTH" -ne 32 ]; then
-            echo "World Lab APK signing secret binding is invalid: expected the confirmed 32-character password, received $PASSWORD_LENGTH characters."
-            echo "The existing WORLDLAB_ANDROID_KEYSTORE_PASSWORD Actions secret is expected to contain the confirmed 32-character password; do not substitute another key or generate a replacement."
-            exit 1
-          fi
+          # Do not infer password validity from its character count. The existing
+          # keystore and alias are validated cryptographically by keytool below.
+          test -n "$WORLDLAB_KEYSTORE_PASSWORD"
           test "$WORLDLAB_KEY_ALIAS" = "worldlabrelease"
           test "$WORLDLAB_KEYSTORE_FILENAME" = "worldlab-release.keystore"
       - name: Download Godot 4.8
