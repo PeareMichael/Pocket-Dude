@@ -116,6 +116,8 @@ jobs:
               f.write(data)
           PY
           chmod 600 release/worldlab-release.keystore
+          printf '%s' "$KEYSTORE_PASSWORD" > release/worldlab-signing-password.txt
+          chmod 600 release/worldlab-signing-password.txt
           FULL_INFO="$(keytool -list -keystore release/worldlab-release.keystore -storepass "$KEYSTORE_PASSWORD" 2>&1)" || { printf '%s\\n' "$FULL_INFO"; exit 1; }
           KEYSTORE_TYPE="$(sed -n 's/^Keystore type: //p' <<<"$FULL_INFO" | head -n 1)"
           test "$KEYSTORE_TYPE" = "JKS" || test "$KEYSTORE_TYPE" = "PKCS12"
@@ -141,7 +143,7 @@ jobs:
           grep -F "name='org.worldlab.aisim' versionCode='6' versionName='0.2.4'" release/wls-unsigned-metadata.txt
           grep -F "name='org.worldlab.aisim.installer' versionCode='6' versionName='0.2.4'" release/wli-unsigned-metadata.txt
           "$APKSIGNER" sign --ks release/worldlab-release.keystore --ks-type "$KEYSTORE_TYPE" \\
-            --ks-pass env:KEYSTORE_PASSWORD --ks-key-alias "$KEY_ALIAS" --key-pass env:KEYSTORE_PASSWORD \\
+            --ks-pass file:release/worldlab-signing-password.txt --ks-key-alias "$KEY_ALIAS" --key-pass file:release/worldlab-signing-password.txt \\
             --out release/world-lab-generation-two.apk "$WLS_SOURCE"
           "$APKSIGNER" verify --verbose --print-certs release/world-lab-generation-two.apk > release/wls-signature.txt
           EXPECTED_CERT="fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
@@ -176,7 +178,7 @@ jobs:
           set -euo pipefail
           APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
           "$APKSIGNER" sign --ks release/worldlab-release.keystore --ks-type "$KEYSTORE_TYPE" \\
-            --ks-pass env:KEYSTORE_PASSWORD --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASSWORD \\
+            --ks-pass file:release/worldlab-signing-password.txt --ks-key-alias "$KEY_ALIAS" --key-pass file:release/worldlab-signing-password.txt \\
             --out release/world-lab-generation-two-installer.apk release/world-lab-generation-two-installer-unsigned.apk
           javac -d release scripts/WorldLabManifestSigner.java
           export SIGNER_CLASSES=release
@@ -184,7 +186,7 @@ jobs:
           bash scripts/create_world_lab_update_manifest.sh \\
             release/world-lab-generation-two.apk release/world-lab-generation-two-installer.apk \\
             "$RELEASE_TAG" release/worldlab-release.keystore release/world-lab-update.json
-          rm -f release/worldlab-release.keystore
+          rm -f release/worldlab-release.keystore release/worldlab-signing-password.txt
           sha256sum release/world-lab-generation-two.apk release/world-lab-generation-two-installer.apk release/world-lab-update.json > release/SHA256SUMS
 
       - name: Publish signed combined update
