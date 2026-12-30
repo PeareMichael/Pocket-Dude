@@ -136,6 +136,16 @@ public final class WorldLabUpdateManifestTest {
         }
     }
 
+    @Test public void acceptsSameVersionNoOpCompanionWithoutVersionBump() throws Exception {
+        // A paired release may carry an unchanged companion at its exact installed version.
+        // The installer verifies its signed artifact, then skips reinstalling it.
+        WorldLabUpdateManifest.Artifact unchangedWli = new WorldLabUpdateManifest.Artifact(
+                WorldLabUpdateConfig.INSTALLER_PACKAGE, 6L, "0.2.4", WLI_URL, DIGEST, PIN);
+        WorldLabArtifactVerifier.verifyVersionProgression(6L, "0.2.4", unchangedWli);
+        assertEquals(6L, unchangedWli.versionCode);
+        assertEquals("0.2.4", unchangedWli.versionName);
+    }
+
     @Test public void verifiesSha256ForEachSignedApk() throws Exception {
         WorldLabUpdateManifest.Artifact expected = new WorldLabUpdateManifest.Artifact(
                 WorldLabUpdateConfig.GAME_PACKAGE, 3L, "0.2.1", WLS_URL, DIGEST, PIN);
