@@ -91,7 +91,7 @@ jobs:
           /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path "$RUNNER_TEMP/worldlab-baseline-source" --export-debug "Android" "$RUNNER_TEMP/worldlab-baseline/world-lab-generation-two-v0.2.0-unsigned.apk"
           test -s "$RUNNER_TEMP/worldlab-baseline/world-lab-generation-two-v0.2.0-unsigned.apk"
           # Validate secret transport without printing secret contents.
-          printf '%s' "$WORLDLAB_KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
+          printf '%s' "$WORLDLAB_KEYSTORE_B64" | tr -cd 'A-Za-z0-9+/=' | base64 --decode > "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
           chmod 600 "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
           KEYSTORE_FILE="$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
           KEYSTORE_HEADER="$(od -An -tx1 -N8 "$KEYSTORE_FILE" | tr -d ' \\n')"
