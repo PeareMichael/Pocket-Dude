@@ -26,22 +26,31 @@ import java.util.Locale;
 
 public final class WorldLabUpdateService {
     private static final int MAX_MANIFEST_BYTES = 64 * 1024;
+    private static final int MAX_RELEASES_BYTES = 256 * 1024;
     private static final long MAX_APK_BYTES = 250L * 1024L * 1024L;
 
     private WorldLabUpdateService() { }
 
     public static WorldLabUpdateManifest checkForUpdate(Context context) throws Exception {
-        JSONObject release = new JSONObject(readUrl(WorldLabUpdateConfig.RELEASE_API, MAX_MANIFEST_BYTES, true));
-        JSONArray assets = release.getJSONArray("assets");
+        // Installer-only releases must not hide the latest game update. Search published
+        // releases newest-first and select the first one that actually carries a signed manifest.
+        JSONArray releases = new JSONArray(readUrl(
+                WorldLabUpdateConfig.RELEASE_API, MAX_RELEASES_BYTES, true));
         String manifestUrl = null;
-        for (int i = 0; i < assets.length(); i++) {
-            JSONObject asset = assets.getJSONObject(i);
-            if (WorldLabUpdateConfig.MANIFEST_ASSET.equals(asset.optString("name"))) {
-                manifestUrl = asset.getString("browser_download_url");
-                break;
+        for (int releaseIndex = 0; releaseIndex < releases.length() && manifestUrl == null; releaseIndex++) {
+            JSONObject release = releases.getJSONObject(releaseIndex);
+            if (release.optBoolean("draft", false) || release.optBoolean("prerelease", false)) continue;
+            JSONArray assets = release.optJSONArray("assets");
+            if (assets == null) continue;
+            for (int assetIndex = 0; assetIndex < assets.length(); assetIndex++) {
+                JSONObject asset = assets.getJSONObject(assetIndex);
+                if (WorldLabUpdateConfig.MANIFEST_ASSET.equals(asset.optString("name"))) {
+                    manifestUrl = asset.getString("browser_download_url");
+                    break;
+                }
             }
         }
-        if (manifestUrl == null) throw new java.io.IOException("Latest World Lab release has no signed update manifest.");
+        if (manifestUrl == null) throw new java.io.IOException("No published World Lab release contains a signed update manifest.");
         validateManifestUrl(manifestUrl);
         java.security.PublicKey installedSigner = getInstalledWorldLabPublicKey(context);
         WorldLabUpdateManifest manifest = WorldLabUpdateManifest.parseAndVerify(
@@ -100,10 +109,36 @@ public final class WorldLabUpdateService {
         PackageManager manager = context.getPackageManager();
         int flags = Build.VERSION.SDK_INT >= 28
                 ? PackageManager.GET_SIGNING_CERTIFICATES : PackageManager.GET_SIGNATURES;
-        PackageInfo installed = manager.getPackageInfo(WorldLabUpdateConfig.GAME_PACKAGE, flags);
-        byte[][] signers = signerBytes(installed);
+        PackageInfo worldLab;
+        try {
+            // Prefer the installed app's certificate so update verification is tied to the
+            // currently installed World Lab identity.
+            worldLab = manager.getPackageInfo(WorldLabUpdateConfig.GAME_PACKAGE, flags);
+        } catch (PackageManager.NameNotFoundException notInstalled) {
+            // First-install path: the installer already bundles the official game APK.
+            // Extract its certificate instead of asking PackageManager for a package that
+            // does not exist yet.
+            File bundledApk = new File(context.getCacheDir(), "world-lab-generation-two.apk");
+            try (InputStream input = context.getAssets().open("world-lab-generation-two.apk");
+                 FileOutputStream output = new FileOutputStream(bundledApk)) {
+                byte[] buffer = new byte[64 * 1024];
+                int count;
+                while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
+                output.getFD().sync();
+            }
+            try {
+                worldLab = manager.getPackageArchiveInfo(bundledApk.getAbsolutePath(), flags);
+            } finally {
+                //noinspection ResultOfMethodCallIgnored
+                bundledApk.delete();
+            }
+            if (worldLab == null || !WorldLabUpdateConfig.GAME_PACKAGE.equals(worldLab.packageName)) {
+                throw new SecurityException("Bundled World Lab APK package identity is invalid.");
+            }
+        }
+        byte[][] signers = signerBytes(worldLab);
         WorldLabSignerVerifier.verify(signers, WorldLabUpdateConfig.APK_SIGNER_SHA256);
-        if (signers.length != 1) throw new SecurityException("World Lab must have exactly one installed signing certificate.");
+        if (signers.length != 1) throw new SecurityException("World Lab must have exactly one signing certificate.");
         java.security.cert.Certificate certificate = java.security.cert.CertificateFactory
                 .getInstance("X.509")
                 .generateCertificate(new java.io.ByteArrayInputStream(signers[0]));
