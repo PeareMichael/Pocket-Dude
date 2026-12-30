@@ -4,7 +4,10 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from worldlab.wlds_execution_state import (StateError, dependency_readiness, load_state,\n                                           save_state, select_next_task, transition)
+from worldlab.wlds_execution_state import (
+    StateError, dependency_readiness, load_state, save_state,
+    select_next_task, transition,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = ROOT / "worldlab" / "execution_state.json"
@@ -13,29 +16,29 @@ SEED = ROOT / "worldlab" / "execution_state.json"
 class ExecutionStateTests(unittest.TestCase):
     def setUp(self):
         self.state = load_state(SEED)
-        # Each test gets a deterministic in-progress task, independent of the
-        # checked-in seed's latest evidence-backed lifecycle status.
-        self.state[\"tasks\"][0][\"status\"] = \"In Progress\"
-        self.state[\"events\"] = []
+        # Deterministic fixture independent of the seed's latest recorded status.
+        self.state["tasks"][0]["status"] = "In Progress"
+        self.state["events"] = []
 
     def test_valid_lifecycle_transitions_are_recorded(self):
         state = transition(self.state, "WLDS-OPS-STATE-001", "Implemented",
                            reason="Implementation committed")
         state = transition(state, "WLDS-OPS-STATE-001", "Tested",
-                           reason="Automated tests executed", evidence="CI run #123 passed")
+                           reason="Automated tests executed", evidence="CI run passed")
         state = transition(state, "WLDS-OPS-STATE-001", "Verified",
-                           reason="Acceptance criteria reviewed", evidence="Read-back and test evidence")
-        task = state["tasks"][0]
-        self.assertEqual(task["status"], "Verified")
-        self.assertEqual([event["to"] for event in state["events"]], ["Implemented", "Tested", "Verified"])
+                           reason="Acceptance criteria reviewed", evidence="Read-back evidence")
+        self.assertEqual(state["tasks"][0]["status"], "Verified")
+        self.assertEqual([event["to"] for event in state["events"]],
+                         ["Implemented", "Tested", "Verified"])
 
-    def test_blocked_transition_requires_recovery_reason_and_can_resume(self):
+    def test_blocked_transition_can_resume(self):
         blocked = transition(self.state, "WLDS-OPS-STATE-001", "Blocked",
                              reason="Dependency unavailable")
         resumed = transition(blocked, "WLDS-OPS-STATE-001", "In Progress",
                              reason="Dependency restored; retry authorised")
         self.assertEqual(resumed["tasks"][0]["status"], "In Progress")
-        self.assertEqual([event["to"] for event in resumed["events"]], ["Blocked", "In Progress"])
+        self.assertEqual([event["to"] for event in resumed["events"]],
+                         ["Blocked", "In Progress"])
 
     def test_unsafe_transitions_and_missing_evidence_are_rejected(self):
         with self.assertRaises(StateError):
@@ -48,8 +51,7 @@ class ExecutionStateTests(unittest.TestCase):
             transition(self.state, "WLDS-OPS-STATE-001", "Verified",
                        reason="Skip implementation")
         with self.assertRaises(StateError):
-            transition(self.state, "MISSING", "In Progress",
-                       reason="Unknown task")
+            transition(self.state, "MISSING", "In Progress", reason="Unknown task")
 
     def test_accepted_requires_explicit_approval(self):
         verified = deepcopy(self.state)
@@ -58,7 +60,8 @@ class ExecutionStateTests(unittest.TestCase):
             transition(verified, "WLDS-OPS-STATE-001", "Accepted",
                        reason="No owner approval")
         accepted = transition(verified, "WLDS-OPS-STATE-001", "Accepted",
-                              reason="Owner accepted bounded task", approval_id="OWNER-APPROVAL-001")
+                              reason="Owner accepted bounded task",
+                              approval_id="OWNER-APPROVAL-001")
         self.assertEqual(accepted["tasks"][0]["approval_id"], "OWNER-APPROVAL-001")
 
     def test_dependency_ready_task_is_selected(self):
@@ -85,17 +88,19 @@ class ExecutionStateTests(unittest.TestCase):
         self.assertEqual(readiness[1]["blockers"], ["A"])
         self.assertEqual(select_next_task(self.state)["task_id"], "A")
 
-    def test_dependency_resolution_unlocks_task(self):
+    def test_dependency_resolution_unlocks_successor(self):
         self.state["tasks"] = [
             {"task_id": "A", "title": "Predecessor", "status": "In Progress",
              "dependencies": [], "approval_required": False},
             {"task_id": "B", "title": "Successor", "status": "Ready",
              "dependencies": ["A"], "approval_required": False},
         ]
-        self.state = transition(self.state, "A", "Implemented", reason="Predecessor complete")
-        readiness = dependency_readiness(self.state)
+        self.assertFalse(dependency_readiness(self.state)[1]["ready"])
+        resolved = transition(self.state, "A", "Implemented",
+                              reason="Predecessor completed")
+        readiness = dependency_readiness(resolved)
         self.assertTrue(readiness[1]["ready"])
-        self.assertEqual(select_next_task(self.state)["task_id"], "A")
+        self.assertEqual(select_next_task(resolved)["task_id"], "B")
 
     def test_unknown_dependency_and_missing_approval_block_or_reject(self):
         self.state["tasks"] = [
@@ -113,12 +118,12 @@ class ExecutionStateTests(unittest.TestCase):
             path = Path(directory) / "state.json"
             save_state(path, self.state)
             known_good = path.read_bytes()
-            path.write_text('{"schema_version":999,"project_id":"bad","tasks":[],"events":[]}', encoding="utf-8")
+            path.write_text('{"schema_version":999,"project_id":"bad","tasks":[],"events":[]}',
+                            encoding="utf-8")
             with self.assertRaises(StateError):
                 load_state(path)
             path.write_bytes(known_good)
-            recovered = load_state(path)
-            self.assertEqual(recovered, self.state)
+            self.assertEqual(load_state(path), self.state)
 
 
 if __name__ == "__main__":
