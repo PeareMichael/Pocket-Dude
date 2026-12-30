@@ -63,6 +63,14 @@ jobs:
           run-id: ${{ env.SOURCE_RUN_ID }}
           path: incoming
 
+      - name: Set up Android SDK and build tools
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'build-tools;35.0.0'
+
+      - name: Add Android build tools to PATH
+        run: echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
+
       - name: Unpack and validate unsigned candidate payload
         run: |
           set -euo pipefail
@@ -152,6 +160,8 @@ jobs:
           sha256sum release/*.apk > release/SHA256SUMS
 
       - name: Sign and verify combined update manifest
+        env:
+          SIGNER_CLASSES: release/manifest-signer
         run: |
           set -euo pipefail
           mkdir -p release/manifest-signer
