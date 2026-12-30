@@ -78,6 +78,12 @@ jobs:
           test "$WORLDLAB_KEYSTORE_FILENAME" = "worldlab-release.keystore"
           git worktree add "$RUNNER_TEMP/worldlab-baseline-source" a7f932b32f45705aad76917a4cccd04827ff1a8c
           sed -i 's/package\/signed=true/package\/signed=false/' "$RUNNER_TEMP/worldlab-baseline-source/export_presets.cfg"
+          # The original baseline predates the project icon setting. Supply a temporary
+          # neutral icon in the isolated worktree so Godot's Android exporter completes cleanly.
+          cat > "$RUNNER_TEMP/worldlab-baseline-source/worldlab-baseline-icon.svg" <<'SVG'
+          <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><rect width="256" height="256" rx="48" fill="#17232e"/><circle cx="128" cy="128" r="76" fill="none" stroke="#8db5c7" stroke-width="16"/><path d="M82 134h92M128 88v92" stroke="#8db5c7" stroke-width="16" stroke-linecap="round"/></svg>
+          SVG
+          printf '\n[application]\nconfig/icon="res://worldlab-baseline-icon.svg"\n' >> "$RUNNER_TEMP/worldlab-baseline-source/project.godot"
           /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --editor --path "$RUNNER_TEMP/worldlab-baseline-source" --quit
           mkdir -p builds "$RUNNER_TEMP/worldlab-baseline"
           /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path "$RUNNER_TEMP/worldlab-baseline-source" --export-debug "Android" "$RUNNER_TEMP/worldlab-baseline/world-lab-generation-two-v0.2.0-unsigned.apk"
@@ -86,8 +92,13 @@ jobs:
           chmod 600 "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
           echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
           "$ANDROID_HOME/build-tools/35.0.0/zipalign" -f 4 "$RUNNER_TEMP/worldlab-baseline/world-lab-generation-two-v0.2.0-unsigned.apk" "$RUNNER_TEMP/worldlab-baseline/world-lab-generation-two-v0.2.0-aligned.apk"
+          echo "Checking recovered WorldLab keystore and alias (no private material printed)"
+          keytool -list -keystore "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME" -storetype JKS -storepass "$WORLDLAB_KEYSTORE_PASSWORD" -alias "$WORLDLAB_KEY_ALIAS" >/dev/null
+          echo "Signing v0.2.0 baseline with the existing WorldLab release identity"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME" --ks-type JKS --ks-pass env:WORLDLAB_KEYSTORE_PASSWORD --ks-key-alias "$WORLDLAB_KEY_ALIAS" --key-pass env:WORLDLAB_KEYSTORE_PASSWORD --out builds/world-lab-generation-two-baseline.apk "$RUNNER_TEMP/worldlab-baseline/world-lab-generation-two-v0.2.0-aligned.apk"
+          echo "Verifying baseline APK signature"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs builds/world-lab-generation-two-baseline.apk > "$RUNNER_TEMP/worldlab-baseline/apk-signature.txt"
+          cat "$RUNNER_TEMP/worldlab-baseline/apk-signature.txt"
           ACTUAL_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/worldlab-baseline/apk-signature.txt" | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
           test "$ACTUAL_CERT" = "fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging builds/world-lab-generation-two-baseline.apk > "$RUNNER_TEMP/worldlab-baseline/badging.txt"
