@@ -96,7 +96,21 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/zipalign" -f 4 "$RUNNER_TEMP/worldlab-baseline/world-lab-generation-two-v0.2.0-unsigned.apk" "$RUNNER_TEMP/worldlab-baseline/world-lab-generation-two-v0.2.0-aligned.apk"
           echo "Loading existing World Lab JKS keystore (no private material printed)"
           KEYSTORE_TYPE="JKS"
-          keytool -list -keystore "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME" -storetype "$KEYSTORE_TYPE" -storepass "$WORLDLAB_KEYSTORE_PASSWORD" -alias "$WORLDLAB_KEY_ALIAS" >/dev/null
+          echo "Validating World Lab keystore container and password (no secret values printed)"
+          if ! keytool -list -keystore "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME" -storetype "$KEYSTORE_TYPE" -storepass "$WORLDLAB_KEYSTORE_PASSWORD" > "$RUNNER_TEMP/worldlab-keystore-list.txt" 2> "$RUNNER_TEMP/worldlab-keystore-error.txt"; then
+            echo "World Lab keystore could not be opened with the configured JKS type and saved store password."
+            sed -E 's/(password|passphrase)[^:]*:.*/\\1: [redacted]/I' "$RUNNER_TEMP/worldlab-keystore-error.txt"
+            exit 1
+          fi
+          echo "Keystore opened. Available alias names:"
+          sed -n 's/^Your keystore contains [0-9]* entries//p; /^[[:space:]]*[A-Za-z0-9_.-][A-Za-z0-9_.-]*, [A-Z][a-z][a-z] /s/, .*//p' "$RUNNER_TEMP/worldlab-keystore-list.txt"
+          if ! grep -Eq "^[[:space:]]*$WORLDLAB_KEY_ALIAS, " "$RUNNER_TEMP/worldlab-keystore-list.txt"; then
+            echo "Configured World Lab alias is absent from the opened keystore."
+            exit 1
+          fi
+          echo "Configured World Lab alias exists; validating private-key entry and certificate."
+          keytool -list -v -keystore "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME" -storetype "$KEYSTORE_TYPE" -storepass "$WORLDLAB_KEYSTORE_PASSWORD" -alias "$WORLDLAB_KEY_ALIAS" > "$RUNNER_TEMP/worldlab-key-entry.txt"
+          grep -E 'Entry type:|Certificate fingerprint \(SHA-256\):' "$RUNNER_TEMP/worldlab-key-entry.txt"
           echo "KEYSTORE_TYPE=$KEYSTORE_TYPE" >> "$GITHUB_ENV"
           echo "Signing v0.2.0 baseline with the existing World Lab release identity"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME" --ks-type "$KEYSTORE_TYPE" --ks-pass env:WORLDLAB_KEYSTORE_PASSWORD --ks-key-alias "$WORLDLAB_KEY_ALIAS" --key-pass env:WORLDLAB_KEYSTORE_PASSWORD --out builds/world-lab-generation-two-baseline.apk "$RUNNER_TEMP/worldlab-baseline/world-lab-generation-two-v0.2.0-aligned.apk"
