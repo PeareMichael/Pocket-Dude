@@ -19,7 +19,7 @@ Keep the Generation One world footprint and exactly one chair. Preserve the exis
 | Add automated interaction/scope regression tests and run Godot CI | 10 | Passed | `tests/test_first_world.gd`; Generation Two run #52659969110 passed import, one-chair/prompt/sit-stand tests and scene smoke test |
 | Adapt/build native World Lab installer dashboard and integrate with app delivery | 15 | Complete | `installer/app`; successful build and upload in Actions run #52661088165; artifact #18204115618 |
 | Implement update discovery, download, manifest verification, APK validation and Android hand-off | 10 | Complete as code and unit tests | `WorldLabUpdateConfig`, `WorldLabUpdateManifest`, `WorldLabUpdateService`, `WorldLabSignerVerifier`; Actions run #52660762397 passed `testDebugUnitTest` and `assembleDebug` |
-| Configure publisher key and APK signer pin, publish a signed release, and verify in-place update/save preservation on Android | 10 | Blocked / not started | Both trust pins remain unset; no signed release or physical-device update evidence yet |
+| Configure publisher key and APK signer pin, publish a signed release, and verify in-place update/save preservation on Android | 10 | Blocked pending owner approval | Approval requested to create dedicated World Lab APK-signing and update-manifest signing identities; secrets must be stored securely; no signed release or physical-device update evidence yet |
 | Record evidence, read back branch and close sprint checkpoint | 5 | Checkpoint records maintained and read back; final closeout pending | This sprint record and branch evidence are being updated at each verified milestone |
 | **Total** | **100** |  |  |
 
@@ -47,7 +47,7 @@ The Generation One Android debug APK and CI are verified. The previous World Lab
 **85/100 points (85%).** The isolated branch/baseline verification (5), installer-source audit (10), reusable interaction controller/prompt implementation (20), chair sit/stand implementation (15), automated interaction/scope regression checks (10), native installer build (15), and core signed-update implementation/unit tests (10) are complete. Generation Two GitHub Actions run #52659969110 passed Godot import, one-chair/prompt/sit-stand tests and main-scene smoke test. Native installer build and upload passed; Generation Two game APK export and artifact upload also passed in run #52661293761. Publisher key and APK signer fingerprint configuration, signed release publication, in-place update/save-preservation device testing, and final closeout remain outstanding.
 
 ## Next action
-Prepare the owner-approved World Lab signing identity configuration, then perform a signed in-place update and save-preservation test on Android before final sprint closeout.
+Await owner approval for dedicated World Lab signing identities. After approval, configure private keys securely, pin public trust values, prepare a signed release, then perform a signed in-place update and save-preservation test on Android before final sprint closeout.
 
 
 ## Latest checkpoint evidence — 2026-12-30
@@ -57,6 +57,6 @@ Prepare the owner-approved World Lab signing identity configuration, then perfor
 - First native installer compile attempt failed in run #52659969110 because a signer-comparison block contained literal escaped newline characters. Corrected in commit `4c5d2ab76e7b0f58f1c93b3c41a9ad477ec91318`.
 - Post-install result reporting checks the installed World Lab package/version and restores status after Activity recreation. GitHub release-asset redirects are restricted to trusted HTTPS hosts.
 - The dedicated publisher public key and APK signing-certificate SHA-256 pin are both deliberately blank.
-- The Generation Two APK is a CI debug build signed with a temporary runner-generated debug keystore. It is not guaranteed to update a Generation One debug installation in place. Do not uninstall an existing build if its data must be preserved; wait for the stable World Lab signing identity and signed update path. Update/install checks fail closed until the owner-approved World Lab signing identities are configured. No signed release or real in-place update/save-preservation device test has been performed.
+- The Generation Two APK is a CI debug build signed with a temporary runner-generated debug keystore. It is not guaranteed to update a Generation One debug installation in place. Do not uninstall an existing build if its data must be preserved; wait for the stable World Lab signing identity and signed update path. Update/install checks fail closed until the owner-approved World Lab signing identities are configured. No signed release or real in-place update/save-preservation device test has been performed. Owner approval to generate dedicated signing identities has been requested and is pending.
 - Latest code head before this sprint-record update: `ce59c76b4db2a7f485d2e7499c02f57f12d383ee`.
 - **Progress remains 85/100**. The remaining work is signing identity configuration, signed release creation, physical Android in-place update/save-preservation testing and final sprint closeout.
