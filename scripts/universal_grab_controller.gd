@@ -114,7 +114,10 @@ func place_on_surface(surface: Node3D) -> bool:
 		return false
 	if not surface.is_in_group("world_lab_support_surface") or not surface.has_method("get_placement_position"):
 		return false
-	var placement: Vector3 = surface.get_placement_position(ray.get_collision_point(), held_object)
+	var hit_position := surface.global_position
+	if ray.is_colliding() and ray.get_collider() == surface:
+		hit_position = ray.get_collision_point()
+	var placement: Vector3 = surface.get_placement_position(hit_position, held_object)
 	return release_object(placement)
 
 func release_object(at_position: Variant = null) -> bool:
