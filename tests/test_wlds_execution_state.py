@@ -75,7 +75,7 @@ class ExecutionStateTests(unittest.TestCase):
 
     def test_blocked_task_reports_exact_unmet_dependency(self):
         self.state["tasks"] = [
-            {"task_id": "A", "title": "Predecessor", "status": "In Progress",
+            {"task_id": "A", "title": "Predecessor", "status": "Ready",
              "dependencies": [], "approval_required": False},
             {"task_id": "B", "title": "Successor", "status": "Ready",
              "dependencies": ["A"], "approval_required": False},
