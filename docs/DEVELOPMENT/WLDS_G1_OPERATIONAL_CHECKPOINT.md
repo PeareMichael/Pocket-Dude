@@ -120,3 +120,17 @@ Run a focused menu workflow consistency check: verify the three displayed contro
 - **WLCC:** Green, Amber and Red continue to preflight the same `worldlab/execution_state.json` through the same state engine. The menu specification now explicitly records full-graph validation and cycle rejection.
 - **Limitations:** cycle detection is recursive depth-first traversal; no scheduling optimisation, parallel execution, persistent graph cache or multi-writer coordination is claimed.
 - **Protected actions:** no merge, release, publication or deployment performed.
+
+
+## Minimal WLDS-G1 persistence hardening — 2026-12-30
+
+- **Session objective:** complete the minimum working WLDS-G1 shared state and dependency foundation.
+- **Implementation:** `load_state()` and `save_state()` now validate the complete dependency graph, not only task fields. Invalid references and cycles therefore fail at read/write boundaries before the state is used or persisted.
+- **Regression tests:** added tests proving cyclic state is rejected on load and unknown references are rejected on save without overwriting the last known-good state.
+- **CI evidence:** PR workflow run [#52757749511](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52757749511) completed successfully on commit `4c704137cbf83b4a2fb8c2a22e8ad6fabe847c06`; the full `test_wlds_*.py` suite passed.
+- **Canonical state:** task `WLDS-OPS-PERSIST-GRAPH-001` recorded as Tested in `worldlab/execution_state.json`, with the CI run linked as evidence.
+- **Verified minimum capability:** three documented WLCC workflows share one JSON state engine; lifecycle transitions, approval/evidence guards, dependency readiness, deterministic task selection, graph integrity, cycle detection and atomic persistence/recovery are covered by tests.
+- **Remaining boundary:** this is a session-driven WLDS-G1 with repository-backed state and conversational controls. It is not a persistent Android menu, unattended agent or concurrent multi-writer service. The three controls still require real-session invocation evidence; this checkpoint does not claim owner acceptance.
+- **Protected actions:** no PR merge, release, publication, deployment or credential change performed.
+
+**Next authorised action:** perform a final read-back of the state engine, canonical state, menu and checkpoint; confirm the latest PR CI remains green. Keep PR #4 open and unmerged.
