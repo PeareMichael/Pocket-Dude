@@ -42,7 +42,7 @@ func _build_button() -> void:
 	grab_button.visible = false
 	grab_button.custom_minimum_size = Vector2(150.0, 56.0)
 	grab_button.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	grab_button.position = Vector2(-75.0, -112.0)
+	grab_button.position = Vector2(-148.0, -112.0)
 	grab_button.add_theme_font_size_override("font_size", 20)
 	grab_button.pressed.connect(_on_grab_button_pressed)
 	root.add_child(grab_button)
@@ -53,7 +53,7 @@ func _build_button() -> void:
 	throw_button.visible = false
 	throw_button.custom_minimum_size = Vector2(132.0, 56.0)
 	throw_button.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	throw_button.position = Vector2(84.0, -112.0)
+	throw_button.position = Vector2(8.0, -112.0)
 	throw_button.add_theme_font_size_override("font_size", 19)
 	throw_button.pressed.connect(_on_throw_button_pressed)
 	root.add_child(throw_button)
