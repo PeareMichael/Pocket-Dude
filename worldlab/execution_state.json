@@ -3,7 +3,7 @@
   "project_id": "WORLD-LAB-AI-SIM",
   "repository": "PeareMichael/Pocket-Dude",
   "active_branch": "wlds-g1-minimal-operational-menu",
-  "baseline_commit": "161fd45ca61175fb46ce770704f60bbb9e1373a5",
+  "baseline_commit": "ec8eb29e4df486b1a33c71cdc29d41220532aee4",
   "tasks": [
     {
       "task_id": "WLDS-OPS-STATE-001",
