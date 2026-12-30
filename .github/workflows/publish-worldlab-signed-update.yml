@@ -71,6 +71,7 @@ jobs:
           set -euo pipefail
           sdkmanager "build-tools;35.0.0"
           echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
+          export PATH="$ANDROID_HOME/build-tools/35.0.0:$PATH"
           WLS="$(find incoming -type f -name 'world-lab-generation-two.apk' -print -quit)"
           WLI="$(find incoming -type f -name 'world-lab-generation-two-installer.apk' -print -quit)"
           test -n "$WLS" && test -n "$WLI"
