@@ -47,7 +47,9 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
       - name: Install Android build tools
-        run: sdkmanager "build-tools;35.0.0"
+        run: |
+          sdkmanager "build-tools;35.0.0"
+          echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
       - name: Sign and verify APK, then create signed update manifest
         env:
           KEYSTORE_B64: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_B64 }}
@@ -60,8 +62,16 @@ jobs:
           VERSION_NAME: ${{ inputs.version_name }}
         run: |
           set -euo pipefail
-          test -n "$KEYSTORE_B64" && test -n "$KEYSTORE_PASSWORD" && test -n "$KEY_ALIAS"
-          test -n "$KEY_PASSWORD" && test -n "$UPDATE_PRIVATE_KEY_B64"
+          missing=()
+          [[ -n "$KEYSTORE_B64" ]] || missing+=("WORLDLAB_ANDROID_KEYSTORE_B64")
+          [[ -n "$KEYSTORE_PASSWORD" ]] || missing+=("WORLDLAB_ANDROID_KEYSTORE_PASSWORD")
+          [[ -n "$KEY_ALIAS" ]] || missing+=("WORLDLAB_ANDROID_KEY_ALIAS")
+          [[ -n "$KEY_PASSWORD" ]] || missing+=("WORLDLAB_ANDROID_KEY_PASSWORD")
+          [[ -n "$UPDATE_PRIVATE_KEY_B64" ]] || missing+=("WORLDLAB_UPDATE_PRIVATE_KEY_B64")
+          if (( ${#missing[@]} )); then
+            printf "Missing required repository Actions secrets: %s\\n" "${missing[@]}"
+            exit 1
+          fi
           mkdir -p release
           APK="$(find incoming -type f -name '*.apk' -print -quit)"
           test -n "$APK"
