@@ -67,3 +67,42 @@ This log records material technical and architectural decisions. Keep entries co
 - **Consequences:** Existing ten delivery stages and S0.x records remain intact and traceable; WL-0 expands Stage 0 preparation rather than renumbering product stages. Bounded feasibility experiments remain allowed.
 - **Owner approval:** Granted for the framework and WL-0 prerequisite.
 - **Related records:** `docs/WORLD_LAB_DEVELOPMENT_FRAMEWORK.md`, `docs/MASTER_ROADMAP_DRAFT.md`, `docs/PROJECT_PROGRESS_AND_RISK_REGISTER.md`.
+
+
+## Current owner decisions — 2026-12-30
+
+### TDR-006 — Godot 4.8 accepted as initial engine direction
+- **Status:** Accepted by project owner.
+- **Date:** 2026-12-30
+- **Context:** Select the initial engine direction for the mobile-first genuine 3D simulation.
+- **Options considered:** Godot 4.8, Unity 6 and Unreal Engine 5.9 were compared in the Stage 0 feasibility review.
+- **Decision:** Use Godot 4.8 as the initial engine. Keep core simulation, world, persistence and future AI logic independent of Godot behind adapters so the engine can be replaced without rewriting domain logic.
+- **Consequences:** The old “no engine selected / Godot only a prototype candidate” status is superseded. This decision does not establish that every Godot renderer, device or performance target is supported. Physical-device compatibility and performance remain to be measured.
+- **Owner approval:** Granted.
+- **Related records:** Master Product Specification; Master Roadmap; Stage 0 Engine and Android Feasibility Review; Project Master Record.
+
+### TDR-007 — Generation One one-chair first-person scope
+- **Status:** Accepted by project owner.
+- **Date:** 2026-12-30
+- **Context:** Narrow the first playable generation to the smallest complete user experience.
+- **Decision:** Generation One contains one chair only, uses a first-person viewpoint, has no visible player body, provides Android touch movement and allows the user to sit on the chair.
+- **Supersedes:** Earlier top-down presentation and house/bed/sofa/garden content assumptions for Generation One.
+- **Consequences:** Do not add unrelated content or restore the former scope. Keep the genuine 3D simulation and engine-independent domain boundaries.
+- **Owner approval:** Granted.
+- **Related records:** Master Product Specification; First Playable Vertical Slice; First Enterable World Acceptance; Master Roadmap.
+
+### TDR-008 — Essential, incremental Generation One prerequisites
+- **Status:** Accepted by project owner.
+- **Date:** 2026-12-30
+- **Context:** Prevent broad development-system readiness work from unnecessarily delaying the first playable generation.
+- **Decision:** Do not require every WL-0 work package, the full WL-0.15 capability set or the WL-0.14 final review as a blanket prerequisite to Generation One. Resolve essential foundations as needed for each increment: scope, stable interfaces, build/install, signing/update integrity, data safety, relevant tests, recovery and evidence.
+- **Consequences:** WL-0/WL-0.15 continue progressively alongside playable work. An essential safety/correctness dependency still blocks the affected operation. WL-0 must not be falsely marked complete.
+- **Owner approval:** Granted.
+- **Related records:** Master Roadmap; World Lab Development Framework; First Playable Vertical Slice; Project Progress and Risk Register.
+
+### TDR-009 — Generation One mobile movement input
+- **Status:** Accepted by owner testing and product direction.
+- **Date:** 2026-12-30
+- **Decision:** Android uses touch-appropriate movement controls. Do not display desktop keyboard/mouse movement instructions as the phone control scheme. Desktop input may remain separate where supported.
+- **Evidence:** Owner confirmed movement works on the physical phone after WLU-001.
+- **Related records:** First Playable Vertical Slice; First Enterable World Acceptance; Project Master Record.
