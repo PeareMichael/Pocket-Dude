@@ -184,13 +184,15 @@ public final class MainActivity extends Activity {
                         PackageInstaller.SessionParams.MODE_FULL_INSTALL);
                 params.setAppPackageName(GAME_PACKAGE);
                 int sessionId = installer.createSession(params);
-                try (PackageInstaller.Session session = installer.openSession(sessionId);
-                     InputStream input = new FileInputStream(apk);
-                     OutputStream output = session.openWrite("world-lab.apk", 0L, apk.length())) {
-                    byte[] buffer = new byte[64 * 1024];
-                    int count;
-                    while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
-                    session.fsync(output);
+                try (PackageInstaller.Session session = installer.openSession(sessionId)) {
+                    // Android requires every write stream to be closed before Session.commit().
+                    try (InputStream input = new FileInputStream(apk);
+                         OutputStream output = session.openWrite("world-lab.apk", 0L, apk.length())) {
+                        byte[] buffer = new byte[64 * 1024];
+                        int count;
+                        while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
+                        session.fsync(output);
+                    }
                     Intent callback = new Intent(this, InstallStatusReceiver.class);
                     callback.putExtra("expected_version_code", version);
                     callback.putExtra("expected_version_name", info.versionName);
