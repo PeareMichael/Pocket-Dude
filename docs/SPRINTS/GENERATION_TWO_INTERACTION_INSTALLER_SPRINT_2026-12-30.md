@@ -16,7 +16,7 @@ Keep the Generation One world footprint and exactly one chair. Preserve the exis
 | Audit existing installer prototype and identify real update gaps | 10 | Complete | Prior installer branch source inspected; it is a bundled-APK installer prototype, not a genuine update service |
 | Implement reusable interaction targeting and on-screen prompt/icon | 20 | Implemented; validation pending | `scripts/interaction_controller.gd`, `scripts/chair_interactable.gd` |
 | Implement chair sit/stand state, player pose/camera handling and safe return to movement | 15 | Implemented; validation pending | `scripts/player_controller.gd`; movement constants retained |
-| Add automated interaction/scope regression tests and run Godot CI | 10 | Tests and CI started; result pending | `tests/test_first_world.gd`, `.github/workflows/generation-two-interaction.yml`; run #52659568556 |
+| Add automated interaction/scope regression tests and run Godot CI | 10 | Passed | `tests/test_first_world.gd`; GitHub Actions run #52659568556 passed import, sit/stand/scope test and scene smoke test; Android export continues |
 | Adapt/build native World Lab installer dashboard and integrate with app delivery | 15 | Not started | Pending |
 | Implement genuine update discovery, download, verification, Android hand-off and recovery | 20 | Not started | Pending; previous prototype lacks update service |
 | Record evidence, read back branch and close sprint checkpoint | 5 | Not started | Pending |
@@ -40,7 +40,7 @@ Keep the Generation One world footprint and exactly one chair. Preserve the exis
 The Generation One Android debug APK and CI are verified. The previous World Lab installer branch contains an early standalone installer prototype that bundles a fixed APK and checksum; this does not establish genuine update discovery, signed-manifest validation, update download, signer continuity or save-preserving in-place update acceptance. Those gaps must be closed before claiming a working update installer.
 
 ## Progress
-**50/100 points (50%).** The isolated branch/baseline verification (5), installer-source audit (10), reusable interaction controller/prompt implementation (20), and chair sit/stand implementation (15) are complete as code changes. Automated validation is running and has not yet passed. Installer/update implementation remains outstanding.
+**60/100 points (60%).** The isolated branch/baseline verification (5), installer-source audit (10), reusable interaction controller/prompt implementation (20), chair sit/stand implementation (15), and automated interaction/scope regression checks (10) are complete. GitHub Actions run #52659568556 passed Godot import, interaction/sit-stand/scope tests and main-scene smoke test. Android APK export is still in progress. Installer/update implementation remains outstanding. Installer/update implementation remains outstanding.
 
 ## Next action
 Implement the reusable interaction target/prompt layer and chair sit/stand behaviour without changing the existing movement tuning.
