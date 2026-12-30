@@ -50,6 +50,7 @@ func _run() -> void:
 
 	# The pebble uses the same universal grab path and the held state exposes aiming + THROW.
 	assert(grab.grab_object(pebble), "Universal grab must also acquire the pebble")
+	await physics_frame
 	assert(grab.get("held_object") == pebble, "Controller must retain pebble held-object state")
 	assert(grab.throw_button.visible, "THROW control must appear only while holding an object")
 	assert(grab.aiming_dot_outer.visible, "Centre aiming dot must appear while aiming a held object")
