@@ -181,7 +181,7 @@ jobs:
                   current = base64.b64decode(current + "=" * ((-len(current)) % 4), altchars=b"-_", validate=True)
               except Exception:
                   break
-              if current.startswith(b"\\xfe\\xed\\xfe\\xed"):
+              if current.startswith(b"\xfe\xed\xfe\xed"):
                   with open(os.environ["KEYSTORE_PATH"], "wb") as output:
                       output.write(current)
                   break
