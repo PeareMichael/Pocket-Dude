@@ -28,6 +28,13 @@ public final class WorldLabArtifactVerifier {
             throw new GeneralSecurityException("Installed version name conflicts with the signed release at the same version code.");
     }
 
+    /** Returns false for an exact-version companion so it is verified but never reinstalled. */
+    public static boolean shouldInstall(long installedVersionCode, String installedVersionName,
+            WorldLabUpdateManifest.Artifact expected) throws GeneralSecurityException {
+        verifyVersionProgression(installedVersionCode, installedVersionName, expected);
+        return expected.versionCode > installedVersionCode;
+    }
+
     public static void verifyChecksum(String actualSha256, WorldLabUpdateManifest.Artifact expected)
             throws GeneralSecurityException {
         if (expected == null || actualSha256 == null || !expected.sha256.matches("[0-9a-f]{64}")
