@@ -11,6 +11,7 @@ func _ready() -> void:
 	_build_chair()
 	_build_table()
 	_build_can()
+	_build_pebble()
 	_build_player()
 	_build_hint()
 	_build_settings_menu()
@@ -158,6 +159,35 @@ func _build_can() -> void:
 	collision.shape = shape
 	can.add_child(collision)
 
+func _build_pebble() -> void:
+	var pebble := RigidBody3D.new()
+	pebble.name = "Pebble"
+	pebble.set_script(GrabbableObject)
+	pebble.position = Vector3(0.48, 0.09, 0.38)
+	pebble.mass = 0.08
+	pebble.linear_damp = 0.25
+	pebble.angular_damp = 0.45
+	add_child(pebble)
+
+	var mesh_instance := MeshInstance3D.new()
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.075
+	mesh.height = 0.15
+	mesh.radial_segments = 16
+	mesh.rings = 8
+	mesh_instance.mesh = mesh
+	var stone := StandardMaterial3D.new()
+	stone.albedo_color = Color(0.38, 0.36, 0.32)
+	stone.roughness = 0.96
+	mesh_instance.material_override = stone
+	pebble.add_child(mesh_instance)
+
+	var collision := CollisionShape3D.new()
+	var shape := SphereShape3D.new()
+	shape.radius = 0.075
+	collision.shape = shape
+	pebble.add_child(collision)
+
 func _build_player() -> void:
 	var player := CharacterBody3D.new()
 	player.name = "Player"
@@ -167,8 +197,8 @@ func _build_player() -> void:
 
 func _movement_instructions(is_mobile: bool) -> String:
 	if is_mobile:
-		return "Move: drag left    Look: drag right    GRAB: on-screen button"
-	return "Move: WASD    Look: mouse    GRAB: G"
+		return "Move: drag left    Look: drag right    GRAB: on-screen button    THROW: while holding"
+	return "Move: WASD    Look: mouse    GRAB: G    THROW: T"
 
 func _build_hint() -> void:
 	var layer := CanvasLayer.new()

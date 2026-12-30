@@ -1,0 +1,132 @@
+name: World Lab pebble and throw aiming update unsigned candidate
+
+on:
+  push:
+    branches:
+      - feature/worldlab-pebble-throw-aiming-update
+
+permissions:
+  contents: read
+
+concurrency:
+  group: worldlab-pebble-throw-aiming-update-${{ github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out exact candidate source
+        uses: actions/checkout@v4
+
+      - name: Download Godot 4.8
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip --output /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          chmod +x /tmp/godot/Godot_v4.8-stable_linux.x86_64
+
+      - name: Import project and run interaction regression tests
+        run: |
+          set -euo pipefail
+          GODOT=/tmp/godot/Godot_v4.8-stable_linux.x86_64
+          "$GODOT" --headless --editor --path . --quit
+          "$GODOT" --headless --path . --script res://tests/test_first_world.gd
+          "$GODOT" --headless --path . --quit-after 5
+
+      - name: Set up Java 17 and Android SDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android SDK packages and Godot export templates
+        uses: android-actions/setup-android@v4
+        with:
+          packages: ''
+
+      - name: Configure Android export environment
+        run: |
+          set -euo pipefail
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;29.0.14206865" "cmake;3.22.1"
+          curl --fail --location --retry 3 https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz --output /tmp/godot-templates.tpz
+          mkdir -p /tmp/godot-templates
+          unzip -q /tmp/godot-templates.tpz -d /tmp/godot-templates
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.8.stable"
+          cp -R /tmp/godot-templates/templates/. "$HOME/.local/share/godot/export_templates/4.8.stable/"
+          printf "4.8.stable" > "$HOME/.local/share/godot/export_templates/4.8.stable/version.txt"
+          mkdir -p "$HOME/.config/godot"
+          cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
+          [gd_resource type="EditorSettings" format=3]
+          [resource]
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/java_sdk_path = "$JAVA_HOME"
+          EOF
+
+      - name: Export unsigned WLS update APK without release signing
+        run: |
+          set -euo pipefail
+          mkdir -p builds
+          # WLS advances from the installed 0.2.3/code 5 to 0.2.4/code 6.
+          # WLI remains the installed 0.2.4/code 6 no-op companion.
+          sed -i 's/version\/code=5/version\/code=6/' export_presets.cfg
+          sed -i 's/version\/name="0.2.3"/version\/name="0.2.4"/' export_presets.cfg
+          sed -i 's/package\/signed=true/package\/signed=false/' export_presets.cfg
+          /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --export-release "Android" builds/world-lab-pebble-throw-aiming-unsigned.apk
+          test -s builds/world-lab-pebble-throw-aiming-unsigned.apk
+          unzip -t builds/world-lab-pebble-throw-aiming-unsigned.apk
+
+      - name: Validate WLS package identity and version progression
+        run: |
+          set -euo pipefail
+          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
+          test -x "$AAPT"
+          "$AAPT" dump badging builds/world-lab-pebble-throw-aiming-unsigned.apk > builds/wls-metadata.txt
+          grep -F "name='org.worldlab.aisim' versionCode='6' versionName='0.2.4'" builds/wls-metadata.txt
+
+      - name: Set up Gradle and build the unchanged WLI companion
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Assemble installer, run unit tests and verify embedded WLS payload
+        run: |
+          set -euo pipefail
+          mkdir -p installer/app/src/main/assets
+          cp builds/world-lab-pebble-throw-aiming-unsigned.apk installer/app/src/main/assets/world-lab-generation-two.apk
+          sha256sum installer/app/src/main/assets/world-lab-generation-two.apk | awk '{print $1}' > installer/app/src/main/assets/world-lab-generation-two.apk.sha256
+          gradle -p installer --no-daemon testDebugUnitTest assembleRelease
+          cp installer/app/build/outputs/apk/release/app-release-unsigned.apk builds/world-lab-installer-unsigned.apk
+          test -s builds/world-lab-installer-unsigned.apk
+          unzip -t builds/world-lab-installer-unsigned.apk
+          unzip -p builds/world-lab-installer-unsigned.apk assets/world-lab-generation-two.apk > builds/embedded-wls.apk
+          cmp builds/world-lab-pebble-throw-aiming-unsigned.apk builds/embedded-wls.apk
+          unzip -p builds/world-lab-installer-unsigned.apk assets/world-lab-generation-two.apk.sha256 > builds/embedded-wls.sha256
+          test "$(cat builds/embedded-wls.sha256)" = "$(sha256sum builds/world-lab-pebble-throw-aiming-unsigned.apk | awk '{print $1}')"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging builds/world-lab-installer-unsigned.apk > builds/wli-metadata.txt
+          grep -F "name='org.worldlab.aisim.installer' versionCode='6' versionName='0.2.4'" builds/wli-metadata.txt
+          (cd builds && sha256sum world-lab-pebble-throw-aiming-unsigned.apk world-lab-installer-unsigned.apk > SHA256SUMS)
+
+      - name: Package unsigned pre-signing handoff bundle
+        run: |
+          set -euo pipefail
+          mkdir -p handoff
+          cp builds/world-lab-pebble-throw-aiming-unsigned.apk builds/world-lab-installer-unsigned.apk builds/wls-metadata.txt builds/wli-metadata.txt builds/SHA256SUMS handoff/
+          cat > handoff/STATUS.txt <<'EOF'
+          UNSIGNED PRE-SIGNING CANDIDATE ONLY.
+          Not installable as an update over the existing signed World Lab applications.
+          No release signing, publication, merge, deployment or device installation was performed.
+          WLS target: org.worldlab.aisim, version 0.2.4, versionCode 6 (pebble, universal held-object throw and aiming UI).
+          WLI companion: org.worldlab.aisim.installer, version 0.2.4, versionCode 6 (unchanged companion; verify and skip reinstall when already current).
+          Before any device update, the APKs must be signed with the existing pinned World Lab release identity, the combined schema-v2 manifest must be generated and verified, and the final bundle must pass update/install safety checks.
+          EOF
+          (cd handoff && zip -qr ../builds/world-lab-pebble-throw-aiming-unsigned-handoff.zip .)
+          test -s builds/world-lab-pebble-throw-aiming-unsigned-handoff.zip
+
+      - name: Upload unsigned pre-signing candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: world-lab-pebble-throw-aiming-unsigned-pre-signing-candidate
+          path: builds/world-lab-pebble-throw-aiming-unsigned-handoff.zip
+          if-no-files-found: error
+          retention-days: 7
