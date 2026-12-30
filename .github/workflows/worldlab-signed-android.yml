@@ -58,10 +58,10 @@ jobs:
       - name: Restore and validate the permanent WorldLab Android signing identity
         shell: bash
         env:
-          KEYSTORE_B64: \${{ secrets.WORLDLAB_ANDROID_KEYSTORE_BASE64 }}
-          KEYSTORE_FILENAME: \${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
-          KEYSTORE_PASSWORD: \${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: \${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
+          KEYSTORE_B64: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
+          KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
         run: |
           set -euo pipefail
           for name in KEYSTORE_B64 KEYSTORE_FILENAME KEYSTORE_PASSWORD KEY_ALIAS; do
@@ -81,7 +81,7 @@ jobs:
       - name: Restore and verify the independent WorldLab update-signing key
         shell: bash
         env:
-          UPDATE_PRIVATE_KEY_B64: \${{ secrets.WORLDLAB_UPDATE_SIGNING_PRIVATE_KEY_PKCS8_BASE64 }}
+          UPDATE_PRIVATE_KEY_B64: ${{ secrets.WORLDLAB_UPDATE_SIGNING_PRIVATE_KEY_PKCS8_BASE64 }}
         run: |
           set -euo pipefail
           test -n "$UPDATE_PRIVATE_KEY_B64"
@@ -100,11 +100,11 @@ jobs:
       - name: Export signed Android APKs
         shell: bash
         env:
-          GODOT_ANDROID_KEYSTORE_RELEASE_PATH: \${{ env.WORLDLAB_ANDROID_KEYSTORE_PATH }}
-          GODOT_ANDROID_KEYSTORE_RELEASE_USER: \${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
-          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: \${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_USER: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$WORLDLAB_ANDROID_KEYSTORE_PATH"
           mkdir -p builds
           cp project.godot "$RUNNER_TEMP/project.godot.original"
           trap 'cp "$RUNNER_TEMP/project.godot.original" project.godot' EXIT
