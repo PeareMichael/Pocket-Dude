@@ -116,6 +116,24 @@ jobs:
                       output.write(decoded)
                   restored = True
                   break
+              # The saved owner-held JKS Base64 is known to start with the
+              # standard JKS magic. Recover only the single leading Base64
+              # character if that exact correction restores the JKS header;
+              # keytool, alias, APK signer and manifest checks still follow.
+              if layer == 0 and len(current) % 4 == 3:
+                  jks_prefix = base64.b64encode(b"\xfe\xed\xfe").decode("ascii")[0]
+                  try:
+                      repaired = base64.b64decode(jks_prefix + current
+                          + "=" * ((-(len(current) + 1)) % 4),
+                          altchars=b"-_", validate=True)
+                  except Exception:
+                      repaired = b""
+                  if repaired.startswith(b"\xfe\xed\xfe\xed"):
+                      print("Recovered one missing leading Base64 character from the standard JKS header; validating the existing key identity.")
+                      with open(os.environ["KEYSTORE_PATH"], "wb") as output:
+                          output.write(repaired)
+                      restored = True
+                      break
               try:
                   current = decoded.decode("ascii").strip()
               except UnicodeDecodeError:
