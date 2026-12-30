@@ -122,10 +122,17 @@ jobs:
           set -euo pipefail
           mkdir -p "$SIGNER_CLASSES"
           javac -d "$SIGNER_CLASSES" scripts/WorldLabManifestSigner.java
+          # The previous signing step removes its temporary keystore. Re-decode it
+          # here deliberately so manifest signing never relies on a deleted file.
+          printf '%s' "$KEYSTORE_B64" | tr -cd 'A-Za-z0-9+/=' | base64 --decode > "$RUNNER_TEMP/worldlab-release.keystore"
+          chmod 600 "$RUNNER_TEMP/worldlab-release.keystore"
+          keytool -list -keystore "$RUNNER_TEMP/worldlab-release.keystore" -storetype JKS -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
           RELEASE_TAG="${{ inputs.release_tag }}"
           if [ -z "$RELEASE_TAG" ]; then RELEASE_TAG="wls-v0.2.2"; fi
           bash scripts/create_world_lab_update_manifest.sh builds/world-lab-generation-two.apk "$RELEASE_TAG" 4 0.2.2 "$RUNNER_TEMP/worldlab-release.keystore" builds/world-lab-update.json
           test -s builds/world-lab-update.json
+          # Validate exact manifest identity and version before uploading the candidate.
+          jq -e '.schemaVersion == 1 and .keyId == "worldlab-android-keystore-v1" and .channel == "stable" and .packageName == "org.worldlab.aisim" and .versionCode == 4 and .versionName == "0.2.2" and (.sha256 | test("^[0-9a-f]{64}$")) and (.signature | length > 0)' builds/world-lab-update.json >/dev/null
           rm -f "$RUNNER_TEMP/worldlab-release.keystore"
 
       - name: Upload signed WLS update candidate (not published)
