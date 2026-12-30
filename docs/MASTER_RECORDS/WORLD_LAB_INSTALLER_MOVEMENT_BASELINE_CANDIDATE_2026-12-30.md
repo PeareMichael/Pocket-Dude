@@ -47,6 +47,10 @@ Secrets and keystore material must remain in GitHub Secrets/secure build environ
 
 The workflow is candidate-only. It builds and signs WLS and WLI, embeds the WLS APK in WLI, creates a schema-v2 signed manifest, runs regression/unit checks, and uploads a seven-day CI artifact. It does not publish a GitHub release, create a tag, merge, deploy, or install on an owner's device.
 
+## Required bootstrap when upgrading from the previous installer
+
+This candidate implements strict combined-manifest schema v2. It does not accept the earlier schema-v1 manifest format. Therefore, if the currently installed WLI predates schema-v2 support, it cannot use the combined updater to install this candidate: install the bundled `world-lab-generation-two-installer.apk` once through Android's normal APK installation confirmation first. This is an in-place update of package `org.worldlab.aisim.installer`, signed with the same pinned World Lab certificate; do not uninstall the existing installer or clear its data. After that bootstrap update is installed, the schema-v2 combined updater can handle subsequent WLI + WLS updates. The currently installed WLI version on the owner's phone has not yet been confirmed, so this bootstrap requirement must be checked during owner-device acceptance.
+
 ## Acceptance gates before promotion
 
 - [ ] CI build succeeds.
