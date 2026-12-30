@@ -139,6 +139,10 @@ Purpose: establish the complete product, engineering and delivery foundations be
 
 Bounded feasibility prototypes are permitted to answer material technical questions. They do not bypass owner approval or automatically count as production simulation implementation.
 
+### WL-0.15 ordering clarification
+
+WL-0.15 is a P0 prerequisite to the WL-0.14 final readiness review. The identifiers remain unchanged for traceability, but execution order is WL-0.15 before WL-0.14. Do not run or pass the final readiness review until WL-0.15 and all other required WL-0 packages have their exit evidence.
+
 ### WL-0 exit gate
 
 WL-0 is ready only when:
