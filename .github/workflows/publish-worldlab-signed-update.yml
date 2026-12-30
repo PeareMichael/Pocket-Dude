@@ -108,7 +108,7 @@ jobs:
           echo "RELEASE_TAG=$RELEASE_TAG" >> "$GITHUB_ENV"
           printf '%s' "$KEYSTORE_B64" | base64 -d > release/worldlab-release.keystore
           chmod 600 release/worldlab-release.keystore
-          KEYSTORE_TYPE="BKS"
+          KEYSTORE_TYPE="BKS-V2"
           BC_VERSION="1.80"
           BC_JAR="$RUNNER_TEMP/bcprov-jdk18on-$BC_VERSION.jar"
           curl --fail --location --retry 3 "https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/$BC_VERSION/bcprov-jdk18on-$BC_VERSION.jar" --output "$BC_JAR"
