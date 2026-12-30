@@ -1,4 +1,4 @@
-name: Build and publish corrected standalone World Lab installer
+name: Build and verify World Lab Installer APK
 
 on:
   push:
@@ -10,14 +10,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: worldlab-standalone-installer
   cancel-in-progress: false
 
 jobs:
-  build-sign-publish:
+  build-sign-verify:
     runs-on: ubuntu-latest
     steps:
       - name: Check out installer source
@@ -66,42 +66,39 @@ jobs:
             -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
 
           "$ANDROID_HOME/build-tools/35.0.0/zipalign" -f 4 installer/app/build/outputs/apk/debug/app-debug.apk release/installer-aligned.apk
-
-          # Separate protected files prevent apksigner's first password read consuming the second.
           printf '%s' "$KEYSTORE_PASSWORD" > release/store-pass.txt
           printf '%s' "$KEYSTORE_PASSWORD" > release/key-pass.txt
           chmod 600 release/store-pass.txt release/key-pass.txt
 
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "release/$KEYSTORE_FILENAME" --ks-type JKS \
             --ks-pass file:release/store-pass.txt --ks-key-alias "$KEY_ALIAS" \
-            --key-pass file:release/key-pass.txt --out release/world-lab-installer-v0.2.2.apk \
+            --key-pass file:release/key-pass.txt --out release/world-lab-installer-v0.2.3.apk \
             release/installer-aligned.apk
 
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs release/world-lab-installer-v0.2.2.apk > release/signature.txt
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs release/world-lab-installer-v0.2.3.apk > release/signature.txt
           EXPECTED_CERT="fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
           ACTUAL_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' release/signature.txt | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
           test "$ACTUAL_CERT" = "$EXPECTED_CERT"
 
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging release/world-lab-installer-v0.2.2.apk > release/badging.txt
-          grep -F "name='org.worldlab.aisim.installer' versionCode='4' versionName='0.2.2'" release/badging.txt
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging release/world-lab-installer-v0.2.3.apk > release/badging.txt
+          grep -F "name='org.worldlab.aisim.installer' versionCode='5' versionName='0.2.3'" release/badging.txt
 
           rm -f "release/$KEYSTORE_FILENAME" release/store-pass.txt release/key-pass.txt release/installer-aligned.apk
+
+      - name: Install and launch on Android 8.0 (API 26)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 26
+          arch: x86_64
+          target: default
+          script: |
+            adb install release/world-lab-installer-v0.2.3.apk
+            adb shell monkey -p org.worldlab.aisim.installer 1
 
       - name: Upload verified installer APK
         uses: actions/upload-artifact@v4
         with:
-          name: world-lab-installer-v0.2.2
-          path: release/world-lab-installer-v0.2.2.apk
+          name: world-lab-installer-v0.2.3
+          path: release/world-lab-installer-v0.2.3.apk
           if-no-files-found: error
           retention-days: 30
-
-      - name: Publish installer release
-        if: github.event_name == 'push'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          gh release create v0.2.2 release/world-lab-installer-v0.2.2.apk \
-            --title "World Lab Installer v0.2.2" \
-            --target "$GITHUB_SHA" \
-            --notes "Corrected standalone installer for the first complete WLU-001 update. Preserves the existing World Lab signing identity and fail-closed manifest, APK digest, package, and signer verification."
