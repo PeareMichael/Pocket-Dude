@@ -32,7 +32,11 @@ jobs:
           set -euo pipefail
           RUN_JSON="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID")"
           test "$(jq -r .conclusion <<<"$RUN_JSON")" = "success"
-          test "$(jq -r .head_branch <<<"$RUN_JSON")" = "generation-two/interaction-installer-sprint"
+          SOURCE_BRANCH="$(jq -r .head_branch <<<"$RUN_JSON")"
+          case "$SOURCE_BRANCH" in
+            generation-two/interaction-installer-sprint|feature/wlu-001-combined-wls-wli-update) ;;
+            *) echo "Source build branch is not an approved WLU-001 build branch."; exit 1 ;;
+          esac
           SOURCE_SHA="$(jq -r .head_sha <<<"$RUN_JSON")"
           test -n "$SOURCE_SHA" && test "$SOURCE_SHA" != "null"
           ARTIFACTS_JSON="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/artifacts")"
