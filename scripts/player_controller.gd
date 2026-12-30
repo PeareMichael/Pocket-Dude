@@ -5,6 +5,7 @@ const LOOK_SENSITIVITY := 0.0025
 const GRAVITY := 18.0
 const TOUCH_RADIUS := 90.0
 const InteractionController = preload("res://scripts/interaction_controller.gd")
+const UniversalGrabController = preload("res://scripts/universal_grab_controller.gd")
 
 var camera: Camera3D
 var move_touch_id := -1
@@ -38,6 +39,12 @@ func _ready() -> void:
 	add_child(interaction)
 	interaction.configure(self, camera)
 
+	var grab = Node.new()
+	grab.name = "UniversalGrabController"
+	grab.set_script(UniversalGrabController)
+	add_child(grab)
+	grab.configure(self, camera)
+
 	_add_key_action("move_forward", KEY_W)
 	_add_key_action("move_back", KEY_S)
 	_add_key_action("move_left", KEY_A)
@@ -47,6 +54,11 @@ func _ready() -> void:
 	var interact_key := InputEventKey.new()
 	interact_key.physical_keycode = KEY_E
 	InputMap.action_add_event("interact", interact_key)
+	if not InputMap.has_action("grab"):
+		InputMap.add_action("grab")
+	var grab_key := InputEventKey.new()
+	grab_key.physical_keycode = KEY_G
+	InputMap.action_add_event("grab", grab_key)
 	if not OS.has_feature("mobile"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
