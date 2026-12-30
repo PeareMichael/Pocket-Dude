@@ -92,8 +92,9 @@ public final class WorldLabUpdateService {
             }
         }
         if (queue.length() == 0) return "Both WLS and WLI are already at the versions in this signed release.";
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-                .putString(QUEUE_KEY, queue.toString()).putInt(INDEX_KEY, 0).apply();
+        boolean persisted = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                .putString(QUEUE_KEY, queue.toString()).putInt(INDEX_KEY, 0).commit();
+        if (!persisted) throw new java.io.IOException("Could not durably save the verified WLU-001 install queue.");
         commitNextStaged(context);
         return "Both APKs passed package, version, checksum and World Lab signer verification. Android will request confirmation for each app update.";
     }
@@ -140,15 +141,26 @@ public final class WorldLabUpdateService {
         }
     }
 
-    static void onArtifactInstalled(Context context, String packageName, long expectedVersion, String expectedName)
-            throws Exception {
+    static void onArtifactInstalled(Context context, String packageName, long expectedVersion,
+            String expectedName, int expectedIndex) throws Exception {
+        android.content.SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        String raw = prefs.getString(QUEUE_KEY, null);
+        if (raw == null) throw new SecurityException("Install callback has no active WLU-001 queue.");
+        JSONArray queue = new JSONArray(raw);
+        int index = prefs.getInt(INDEX_KEY, 0);
+        if (expectedIndex != index || index < 0 || index >= queue.length())
+            throw new SecurityException("Stale or out-of-order WLU-001 install callback was rejected.");
+        JSONObject expected = queue.getJSONObject(index);
+        if (!packageName.equals(expected.getString("packageName"))
+                || expectedVersion != expected.getLong("versionCode")
+                || !expectedName.equals(expected.getString("versionName")))
+            throw new SecurityException("Install callback does not match the current verified queue entry.");
         long installed = getInstalledVersionCode(context, packageName);
         PackageInfo info = context.getPackageManager().getPackageInfo(packageName, 0);
         if (installed != expectedVersion || !expectedName.equals(info.versionName))
             throw new SecurityException("Android reported success, but installed version verification failed for " + packageName + ".");
-        android.content.SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        int index = prefs.getInt(INDEX_KEY, 0);
-        prefs.edit().putInt(INDEX_KEY, index + 1).apply();
+        if (!prefs.edit().putInt(INDEX_KEY, index + 1).commit())
+            throw new java.io.IOException("Could not durably advance the WLU-001 install queue.");
         commitNextStaged(context);
     }
 
