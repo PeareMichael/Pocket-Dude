@@ -36,7 +36,16 @@ public final class WorldLabManifestSigner {
     Signature signer = Signature.getInstance(algorithm);
     signer.initSign((PrivateKey) key);
     signer.update(payload);
-    System.out.println(Base64.getEncoder().encodeToString(signer.sign()));
+    byte[] signed = signer.sign();
+
+    // Verify the produced signature against the public certificate that the
+    // installed WLS/WLI apps use as their trust anchor before emitting it.
+    Signature verifier = Signature.getInstance(algorithm);
+    verifier.initVerify(((X509Certificate) certificate).getPublicKey());
+    verifier.update(payload);
+    if (!verifier.verify(signed))
+      throw new GeneralSecurityException("Generated manifest signature did not verify against the pinned World Lab certificate.");
+    System.out.println(Base64.getEncoder().encodeToString(signed));
   }
   private static String requiredEnv(String name) {
     String value = System.getenv(name);
