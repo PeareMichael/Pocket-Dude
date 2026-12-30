@@ -134,3 +134,19 @@ Run a focused menu workflow consistency check: verify the three displayed contro
 - **Protected actions:** no PR merge, release, publication, deployment or credential change performed.
 
 **Next authorised action:** perform a final read-back of the state engine, canonical state, menu and checkpoint; confirm the latest PR CI remains green. Keep PR #4 open and unmerged.
+
+
+## Final minimal WLDS-G1 operational verification — 2026-12-30
+
+- **Verified source:** `ec8eb29e4df486b1a33c71cdc29d41220532aee4`; branch `wlds-g1-minimal-operational-menu`.
+- **Final CI:** push run [#52757825147](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52757825147) and pull-request run [#52757833636](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52757833636) both completed successfully. In both runs, checkout, Python setup, the complete `test_wlds_*.py` validation step and job completion succeeded.
+- **Canonical state read-back:** fetched and parsed `worldlab/execution_state.json`; all four recorded WLDS foundation tasks are Tested and their dependency chain is valid.
+- **Shared-control contract:** re-read the WLCC menu and confirmed Green, Amber and Red each preflight the same canonical JSON state and shared state engine. The menu contract test passed in both final CI runs.
+- **Green / Auto Continue:** exercised during this continuation: resumed from the stated commit, inspected the canonical state, made bounded repository changes, ran CI, and recorded evidence without crossing protected-action boundaries.
+- **Amber / Approval Sequence:** read-only decision review performed. PR #4 remains open and unmerged; no merge, release, publication, deployment or credential action was taken. No protected action was attempted or treated as implicitly approved. Owner acceptance remains a separate explicit decision.
+- **Red / Possible Future Problems & Fixes:** reviewed the active implementation and risk register. Confirmed residual constraints are recursive depth-first cycle detection, insertion-order task selection, no cross-process/multi-writer coordination, and session-driven rather than persistent/background controls. These are documented scope limits, not defects blocking the minimum single-session baseline; no speculative or scope-expanding fix was applied.
+- **Checkpoint/resumption:** this record and the canonical JSON state were fetched again from the verified source; the branch, commit, task statuses, evidence and next action are recorded in version control.
+- **Acceptance result:** the minimum repository-backed, session-driven WLDS-G1 capability is implemented and its automated contract is green. Full owner acceptance is **not** self-assigned: tasks remain Tested, not Accepted. Persistent Android UI, unattended execution and multi-writer operation are explicitly outside this minimum baseline.
+- **Protected boundary:** PR #4 remains open and unmerged. No release, publication, deployment or credential change was performed.
+
+**Next authorised action:** owner may review the verified minimal WLDS-G1 baseline and explicitly accept it if satisfied; otherwise continue only with bounded fixes supported by new evidence.
