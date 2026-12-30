@@ -428,3 +428,23 @@ The purpose is to establish a solid, dependable base in the first four generatio
 **Remaining readiness boundary:** WL-0 is not accepted. WL-0.15 remains P0 and must be operationally integrated and evidenced before WL-0.14 final review. WL-0.9 engine selection is decided, but WL-0.10 physical-device validation and WL-0.11 reproducible local build/test/export and save-data infrastructure remain open. WL-0.13 scope is prepared but implementation waits for WL-0 readiness. No production build, physical installation, or playable generation is claimed.
 
 **Next actions:** finish the remaining Master Roadmap cross-document review; complete WL-0.15 minimum operational development-system core; close the remaining WL-0 packages with evidence; perform WL-0.14 review; then begin Generation One and installer implementation in parallel.
+
+
+## WL-0.15 exact committed-blob validator rerun — 2026-12-30
+
+**Proof branch:** `wl-ade/proof-repository-write-readback-2026-12-29` (remains isolated and unmerged).
+
+The committed proof validator, its 12-test suite and sample fixture were fetched from GitHub. Their exact local Git blob SHA-1 values were calculated before execution and matched the committed blob SHAs exactly:
+- Validator: `7934901a66ac7a58462fb2ca5caeb50456988c77`.
+- Tests: `27bc6e9d372b020661f4327761620e19bb381747`.
+- Fixture: `eba84f21c4efac85c77aab77036a11f6ab257365`.
+
+Python 3.13.5 execution in an isolated temporary workspace returned **12 passed, 0 failed**. The sample CLI returned **PASS**. This is exact committed-blob execution, not a fresh Git checkout or repository-native CI run. The evidence record was updated separately on the proof branch and must be read back before this progress note is considered fully persisted.
+
+**ADE-G02:** Design remains established; this validates only a subset of the handoff schema, not all 13 lifecycle handoffs operationally.
+**ADE-G03:** Connected GitHub repository read/write/read-back is verified; project-specific fresh checkout/runner and CI execution remain unestablished.
+**ADE-G04:** Canonical execution-state model remains designed; no live canonical task/dependency state engine or automatic synchronisation is implemented.
+**ADE-G06:** Proof remains partial. Exact committed validator execution and schema/graph checks are now evidenced; real dependency-state transitions, failed-check orchestration, checkpoint restore and live protected-action pause remain outstanding.
+**WL-0.15:** In progress — not ready. No WL-0 readiness or production implementation gate is passed.
+
+**Next action:** continue with a bounded repository-native checkout/runner route if available; otherwise record the exact tool/permission blocker and use an explicitly owner-operated local checkout procedure. Then extend the proof to cover live state transitions, failure/recovery and approval pause without touching production code, CI workflows, secrets, release or deployment.
