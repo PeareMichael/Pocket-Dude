@@ -50,14 +50,13 @@ public final class WorldLabUpdateService {
         boolean newer = false;
         for (WorldLabUpdateManifest.Artifact artifact : manifest.artifacts) {
             long installed = getInstalledVersionCode(context, artifact.packageName);
-            WorldLabArtifactVerifier.verifyVersionProgression(installed,
-                    getInstalledVersionName(context, artifact.packageName), artifact);
-            if (artifact.versionCode > installed) newer = true;
+            if (WorldLabArtifactVerifier.shouldInstall(installed,
+                    getInstalledVersionName(context, artifact.packageName), artifact)) newer = true;
         }
         return newer ? manifest : null;
     }
 
-    public static String downloadVerifyAndInstall(Context context, WorldLabUpdateManifest manifest)
+    public static synchronized String downloadVerifyAndInstall(Context context, WorldLabUpdateManifest manifest)
             throws Exception {
         if (manifest == null || manifest.artifacts.size() != 2)
             throw new SecurityException("A verified WLS + WLI combined update manifest is required.");
@@ -75,9 +74,8 @@ public final class WorldLabUpdateService {
             WorldLabArtifactVerifier.verifyChecksum(sha256(apk), artifact);
             verifyPackageAndSigner(context, apk, artifact);
             long installed = getInstalledVersionCode(context, packageName);
-            WorldLabArtifactVerifier.verifyVersionProgression(installed,
-                    getInstalledVersionName(context, packageName), artifact);
-            if (artifact.versionCode > installed) {
+            if (WorldLabArtifactVerifier.shouldInstall(installed,
+                    getInstalledVersionName(context, packageName), artifact)) {
                 JSONObject entry = new JSONObject();
                 entry.put("packageName", packageName);
                 entry.put("versionCode", artifact.versionCode);
@@ -100,7 +98,7 @@ public final class WorldLabUpdateService {
     }
 
     /** Called by the install-status receiver after each package has been confirmed by Android. */
-    static void commitNextStaged(Context context) throws Exception {
+    static synchronized void commitNextStaged(Context context) throws Exception {
         android.content.SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         String raw = prefs.getString(QUEUE_KEY, null);
         if (raw == null) return;
