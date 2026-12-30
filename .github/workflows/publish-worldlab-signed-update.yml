@@ -34,7 +34,7 @@ jobs:
           test "$(jq -r .conclusion <<<"$RUN_JSON")" = "success"
           SOURCE_BRANCH="$(jq -r .head_branch <<<"$RUN_JSON")"
           case "$SOURCE_BRANCH" in
-            generation-two/interaction-installer-sprint|feature/wlu-001-combined-wls-wli-update) ;;
+            generation-two/interaction-installer-sprint|feature/wlu-001-combined-wls-wli-update|feature/universal-grab-table-can-update) ;;
             *) echo "Source build branch is not an approved WLU-001 build branch."; exit 1 ;;
           esac
           SOURCE_SHA="$(jq -r .head_sha <<<"$RUN_JSON")"
@@ -118,8 +118,8 @@ jobs:
           "$AAPT" dump badging "$WLI_SOURCE" > release/wli-source.txt
           grep -F "name='org.worldlab.aisim'" release/wls-source.txt
           grep -F "name='org.worldlab.aisim.installer'" release/wli-source.txt
-          grep -F "versionCode='4' versionName='0.2.2'" release/wls-source.txt
-          grep -F "versionCode='4' versionName='0.2.2'" release/wli-source.txt
+          grep -F "versionCode='5' versionName='0.2.3'" release/wls-source.txt
+          grep -F "versionCode='6' versionName='0.2.4'" release/wli-source.txt
           EXPECTED_CERT="fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
           # WLS is signed in the build workflow before being embedded in WLI.
           "$APKSIGNER" verify --verbose --print-certs "$WLS_SOURCE" > release/wls-signature.txt
@@ -140,7 +140,7 @@ jobs:
           javac -d release scripts/WorldLabManifestSigner.java
           export SIGNER_CLASSES="release"
           export KEYSTORE_TYPE
-          RELEASE_TAG="${RELEASE_TAG_INPUT:-v0.2.2}"
+          RELEASE_TAG="${RELEASE_TAG_INPUT:-v0.2.4}"
           bash scripts/create_world_lab_update_manifest.sh \
             release/world-lab-generation-two.apk release/world-lab-generation-two-installer.apk \
             "$RELEASE_TAG" release/worldlab-release.keystore release/world-lab-update.json
@@ -160,4 +160,4 @@ jobs:
             release/world-lab-update.json \
             --title "World Lab $RELEASE_TAG" \
             --target "$SOURCE_SHA" \
-            --notes "WLU-001 signed combined update for World Lab Simulation (WLS) and World Lab Installer (WLI). Install through the World Lab Installer."
+            --notes "Universal GRAB, carrying and tabletop placement test update for World Lab Simulation (WLS 0.2.3) and World Lab Installer (WLI 0.2.4). Install through the World Lab Installer. Existing app data and signing identity are preserved."
