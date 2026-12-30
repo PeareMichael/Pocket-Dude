@@ -5,8 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       source_run_id:
-        description: Successful combined installer and movement candidate run ID
+        description: Successful combined installer and movement candidate run ID (preselected)
         required: true
+        default: "52820180799"
         type: string
       release_tag:
         description: Release tag (defaults to v0.2.3)
