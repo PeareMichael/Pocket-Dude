@@ -94,6 +94,23 @@ jobs:
           test -s builds/world-lab-compatibility.apk
           test -s builds/world-lab-mobile.apk
 
+      - name: Bundle verified World Lab APK into the native installer
+        run: |
+          mkdir -p installer/app/src/main/assets
+          cp builds/world-lab-compatibility.apk installer/app/src/main/assets/world-lab.apk
+          sha256sum installer/app/src/main/assets/world-lab.apk | awk '{print $1}' > installer/app/src/main/assets/world-lab.apk.sha256
+
+      - name: Set up Gradle for the native installer
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build native World Lab installer APK
+        run: |
+          gradle -p installer --no-daemon assembleDebug
+          cp installer/app/build/outputs/apk/debug/app-debug.apk builds/world-lab-installer.apk
+          test -s builds/world-lab-installer.apk
+
       - name: Upload Android feasibility APKs
         uses: actions/upload-artifact@v4
         with:
