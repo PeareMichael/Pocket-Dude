@@ -201,8 +201,8 @@ jobs:
           set -euo pipefail
           javac -d release scripts/WorldLabManifestSigner.java
           export SIGNER_CLASSES=release
-          bash scripts/create_world_lab_update_manifest.sh \\
-            release/world-lab-generation-two.apk "$RELEASE_TAG" 3 0.2.1 \\
+          bash scripts/create_world_lab_update_manifest.sh \
+            release/world-lab-generation-two.apk "$RELEASE_TAG" 3 0.2.1 \
             "$RUNNER_TEMP/$KEYSTORE_FILENAME" release/world-lab-update.json
           test -s release/world-lab-update.json
       - name: Publish WLS, WLI and the signed update manifest as one release
@@ -210,12 +210,12 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          gh release create "$RELEASE_TAG" \\
-            release/world-lab-generation-two.apk \\
-            release/world-lab-generation-two-installer.apk \\
-            release/world-lab-update.json \\
-            --title "World Lab $RELEASE_TAG" \\
-            --target "$SOURCE_SHA" \\
+          gh release create "$RELEASE_TAG" \
+            release/world-lab-generation-two.apk \
+            release/world-lab-generation-two-installer.apk \
+            release/world-lab-update.json \
+            --title "World Lab $RELEASE_TAG" \
+            --target "$SOURCE_SHA" \
             --notes "WLU-001 combined update. WLS and WLI are both signed with the original World Lab release identity. The signed manifest targets WLS; WLI includes the exact same signed WLS APK and checksum. WLDS is separate and unchanged."
 
       - name: Verify the published release contains all three non-empty WLU-001 assets
