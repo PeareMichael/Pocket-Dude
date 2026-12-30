@@ -2,8 +2,8 @@
 
 **Repository:** `World Lab: AI Sim` (repository slug temporarily `Pocket-Dude`)  
 **Branch:** `main`  
-**Document status:** Planning baseline recorded; implementation has not started or been verified by this document.  
-**Product direction:** Genuine top-down 3D simulation from the beginning.  
+**Document status:** Living roadmap; reconciled with owner-approved Generation One scope, Godot 4.8 direction and narrowed prerequisite policy on 2026-12-30.  
+**Product direction:** Genuine 3D simulation from the beginning; current Generation One presentation is first-person with no visible player body.  
 **Timeline basis:** Dependency-ordered delivery sequence. Calendar dates and duration estimates remain provisional until Stage 0 evaluates the engine, target devices, team capacity and technical risks.
 
 ## 1. Purpose and guiding principle
@@ -28,17 +28,17 @@ This is not a commitment to implement every advanced scientific capability in th
 
 ### 2.1 Initial visual direction — top-down 3D
 
-**Accepted direction:** Build a genuine 3D simulation viewed initially through a top-down camera. Do not build the simulation as a 2D world with 3D-looking artwork, and do not plan a later 2D-to-3D conversion.
+**Historical baseline:** Genuine 3D from project inception remains accepted. The earlier top-down presentation is superseded for Generation One by the owner-approved first-person, no-visible-player-body experience. Do not build a 2D world with 3D-looking artwork or plan a later 2D-to-3D conversion.
 
 The initial 3D experience is expected to include:
 - 3D terrain and environment geometry.
 - 3D buildings, objects and world elements.
 - Spatial positions, movement, collision/interaction rules and agent perception appropriate to the chosen simulation model.
 - A mobile-friendly top-down camera, with practical zoom and rotation controls.
-- A user-controlled presence/avatar if confirmed by the interaction design.
+- A first-person viewpoint with no visible player body for Generation One.
 - Autonomous agents that act within the same authoritative simulation world.
 
-The specific engine, renderer, physics approach and device-performance strategy are **Stage 0 decisions**, not assumed here.
+Godot 4.8 is the accepted initial engine direction. Renderer, physics and device-performance choices remain evidence-led; keep the simulation core engine-independent.
 
 ### 2.2 Separation of simulation and presentation
 
@@ -69,7 +69,7 @@ The project retains ten dependency-oriented product stages, but delivery inside 
 | 0 | Specification, architecture and baseline | Agreed scope, 3D technical direction, architecture, test strategy and repository baseline |
 | 1 | Core simulation foundation | A real 3D-capable world state that advances, saves, loads and can be tested without the renderer |
 | 2 | Living world and autonomous agents | Multiple agents perceive, decide and act in the world |
-| 3 | Interactive simulator experience | **First enterable, navigable and testable top-down 3D simulation world** |
+| 3 | Interactive simulator experience | **First enterable, navigable and testable first-person 3D simulation world** |
 | 4 | World creation and customisation | Users create, edit, configure, save and import/export worlds |
 | 5 | Advanced artificial life and intelligence | Pluggable and comparable agent approaches; expanded behaviours and populations |
 | 6 | Experimentation laboratory | Defined, repeatable and inspectable experiment runs |
@@ -121,7 +121,7 @@ Build and verify only the minimum core needed for reliable project execution bef
 
 The existing technical stages remain capability workstreams, but they must be sequenced around the earliest playable outcomes rather than treated as large blocks that all need to finish first:
 - Complete minimum WL-0 readiness, including the minimum development-system core, technical decisions, build/test path and required safety/evidence controls.
-- Start normal production implementation only after the existing WL-0 readiness gate is passed.
+- Start each approved playable increment when its essential dependencies and safeguards are ready; do not require blanket completion of every WL-0 work package first.
 - Build a thin vertical slice joining world state, simulation stepping, 3D presentation, touch navigation, basic interaction and persistence. Deliver First Steps as soon as its acceptance checks pass.
 - Develop the autonomous-agent foundation as a parallel workstream only where stable interfaces permit; integrate it after First Steps to deliver Living World.
 - Continue world creation, intelligence, ecosystems, experiments, research, scaling and extensibility as upgrades to the same playable simulator.
@@ -158,7 +158,7 @@ Each milestone is a deliverable checkpoint, not simply a time period. Split larg
 **Work phases and milestones**
 - **S0.1 — Repository and decision recovery:** inspect the repository, identify existing files and branches, recover project decisions, identify gaps and contradictions.
 - **S0.2 — Product scope and first-world definition:** document initial user journey, mobile-first constraints, initial release scope, non-goals and the Stage 3 enterable-world acceptance target.
-- **S0.3 — 3D feasibility and technology evaluation:** compare suitable 3D engine/rendering options against mobile support, performance, licensing, export/build workflow, development environment and long-term portability. The [Stage 0 Engine and Android Feasibility Review](STAGE_0_ENGINE_AND_ANDROID_FEASIBILITY.md) records the initial Godot/Unity/Unreal comparison and bounded prototype plan. No engine is selected; final selection requires prototype/device evidence and owner approval where material.
+- **S0.3 — 3D feasibility and technology evaluation:** compare suitable 3D engine/rendering options against mobile support, performance, licensing, export/build workflow, development environment and long-term portability. The [Stage 0 Engine and Android Feasibility Review](STAGE_0_ENGINE_AND_ANDROID_FEASIBILITY.md) records the initial Godot/Unity/Unreal comparison and bounded prototype plan. Godot 4.8 is the accepted initial engine direction. Existing prototype and CI evidence remains limited; renderer choice, device compatibility and performance require physical-device validation.
 - **S0.4 — Architecture baseline:** document simulation core, spatial/world model, agent runtime, persistence, rendering, camera, input, UI and diagnostics boundaries and interfaces.
 - **S0.5 — Data and future-proofing baseline:** define versioned world/entity/agent formats, migrations, save/load, portability and extension boundaries.
 - **S0.6 — Test and delivery strategy:** define component, integration, acceptance, regression, performance, compatibility, security and manual device test methods.
@@ -188,7 +188,7 @@ WL-0 is the expanded preparation milestone that completes the foundations before
 | WL-0.15 | Minimum Complete End-to-End Development System (P0 prerequisite) | A usable, verified core operating loop with shared task/dependency state, the three WLCC controls, approval safeguards, recovery, evidence and one bounded end-to-end workflow; advanced capabilities are staged later |
 | WL-0.14 | Final readiness review (final WL-0 gate) | Review all WL-0 exit evidence after WL-0.15A–C and all other required work packages; disposition critical blockers before authorising normal Stage 1 implementation |
 
-WL-0 work runs in dependency order, with parallel work only where inputs and interfaces are stable. Numeric identifiers are permanent references, not instructions to execute tasks strictly by number: prerequisites govern the actual sequence. WL-0.15 is intentionally listed before WL-0.14 because it is a prerequisite to the final readiness review. Bounded feasibility prototypes are permitted to answer material technical questions; they are not production simulation implementation. **WL-0.15 is a P0 critical-path prerequisite, but its WL-0 scope is deliberately the minimum complete operational core—not every advanced capability in the long-term WL-ADE specification.** Its required first increment is a coherent loop that can recover project state, select dependency-ready authorised work, track shared tasks/dependencies/approvals/evidence, operate the three WLCC workflows against that shared state, pause at protected decisions, recover from interruption, verify results and complete one bounded end-to-end workflow. This core must be integrated and validated before WL-0.14 can pass. Advanced parallel execution, broad integrations, sophisticated predictive planning, analytics and other capabilities are added progressively in the stages where evidence shows they are needed. Keep the existing WL-0.13 and WL-0.14 identifiers unchanged; WL-0.15 remains appended for traceability. Normal simulation implementation begins only after the complete WL-0 exit gate is passed. WL-0 status and evidence are tracked in [Project Progress and Risk Register](PROJECT_PROGRESS_AND_RISK_REGISTER.md).
+WL-0 work runs in dependency order, with parallel work only where inputs and interfaces are stable. Numeric identifiers are permanent references, not instructions to execute tasks strictly by number: prerequisites govern the actual sequence. WL-0.15 is intentionally listed before WL-0.14 because it is a prerequisite to the final readiness review. Bounded feasibility prototypes are permitted to answer material technical questions; they are not production simulation implementation. **WL-0.15 is a P0 critical-path prerequisite, but its WL-0 scope is deliberately the minimum complete operational core—not every advanced capability in the long-term WL-ADE specification.** Its required first increment is a coherent loop that can recover project state, select dependency-ready authorised work, track shared tasks/dependencies/approvals/evidence, operate the three WLCC workflows against that shared state, pause at protected decisions, recover from interruption, verify results and complete one bounded end-to-end workflow. This core remains an important development-system workstream, but the owner has narrowed the Generation One prerequisite policy: only essential development-system capabilities needed for the next safe increment block that increment. Do not hold Generation One behind completion of the entire WL-0.15 design or full WL-0.14 review. Advanced parallel execution, broad integrations, sophisticated predictive planning and analytics are progressive enhancements. Keep the existing WL-0.13 and WL-0.14 identifiers unchanged; WL-0.15 remains appended for traceability. Generation One implementation may proceed incrementally once the essential foundations for the specific work are ready; the full WL-0.14 gate is not a blanket prerequisite. WL-0 status and evidence are tracked in [Project Progress and Risk Register](PROJECT_PROGRESS_AND_RISK_REGISTER.md).
 
 
 
@@ -208,7 +208,7 @@ Execution order follows explicit dependencies and acceptance criteria, not ident
 
 - **WL-0.15A — Shared operating foundation:** canonical work-item/status/dependency/approval/evidence records, recovery checkpoint and explicit authority boundaries.
 - **WL-0.15B — Usable WLCC workflows:** Green Auto Continue, Amber Approval Sequence and Red Possible Future Problems & Fixes operating against the same verified state; conversational workflows must not be misrepresented as a persistent app UI.
-- **WL-0.15C — Verified development loop:** select an authorised ready task, execute a bounded change, test it, handle a failure safely, update evidence/state, recover from checkpoint and demonstrate a protected-action pause. This is the minimum complete WL-0.15 deliverable and must pass before WL-0.14.
+- **WL-0.15C — Verified development loop:** select an authorised ready task, execute a bounded change, test it, handle a failure safely, update evidence/state, recover from checkpoint and demonstrate a protected-action pause. This is the intended minimum complete WL-0.15 deliverable; it is not a blanket prerequisite to begin bounded Generation One implementation. Apply the essential-capability rule recorded in the 2026-12-30 owner decision.
 - **WL-0.15D — Progressive enhancements:** add tool integrations, broader lifecycle automation, parallel execution, advanced planning, metrics and predictive capabilities only when required by later work. These are not blanket prerequisites for WL-0 or Stage 1.
 
 Each checkpoint has its own acceptance evidence. If an essential capability is unavailable in the current connected environment, record the limitation and safe manual fallback; do not claim automation that has not been exercised.
@@ -577,38 +577,52 @@ Where feasible, provide scalable quality and workload controls, including lower 
 The architectural requirement is to scale rendering fidelity and simulation workload independently where technically appropriate. Lowering graphics settings must not fundamentally change the intelligence or correctness of the simulation; reducing agent counts may reduce the scale of the experiment, and must be made visible to the user.
 
 
-## Owner-approved Generation One scope and first-four-generation foundation cycle — 2026-12-29
+## Current owner-approved Generation One scope and first-four-generation foundation cycle — 2026-12-30
 
-This section is the current, more specific owner-approved scope for the playable generations. Where earlier descriptions of First Steps, a small world, terrain/entity catalogues, or a broad enterable environment imply more than the scope below, this section takes precedence for Generation One. Preserve the existing technical stage and WL-0 identifiers and gates; this is a product-scope refinement, not a claim that implementation has begun.
+This dated section is the controlling scope for playable generations and supersedes every earlier conflicting description in this roadmap, including top-down camera, avatar, house-and-garden and bed/sofa assumptions. See the [Master Product Specification](MASTER_PRODUCT_SPECIFICATION.md), [First Playable Vertical Slice](FIRST_PLAYABLE_VERTICAL_SLICE.md), [First Enterable World Acceptance](FIRST_ENTERABLE_WORLD_ACCEPTANCE.md) and [Project Master Record](PROJECT_MASTER_RECORD.md).
 
-### Generation One — one basic house and garden
+### Generation One — one-chair first-person world
 
-Generation One is deliberately tiny and must be a complete, genuinely usable first property rather than a general world. Its entire content scope is:
-- One basic 3D house.
-- A simple interior containing a bed and a sofa.
-- A basic garden outside the house.
+Generation One is deliberately tiny:
+- One genuine 3D world containing **one chair only**.
+- First-person viewpoint.
+- No visible player body.
+- Working Android touch movement.
+- Approach and sit on the chair.
 
-The garden is the only outside environment in this generation. Do not expand it into a neighbourhood, wider world, ecosystem or large environment. Do not add autonomous agents, complex behaviours, world-building tools, extensive furniture/content, advanced simulation systems or decorative scope merely to make the first build look larger. Include only the minimum controls, interaction, persistence, diagnostics and technical foundations required to make this small property work reliably and to test it. Keep the genuine top-down 3D direction and the separation between simulation state and presentation.
+Do not add a house, garden, bed, sofa, extra furniture, agents, world editor, multiplayer, cloud dependency or unrelated decorative content. The same underlying world/simulation/save foundations must remain extensible without implementing future systems prematurely. Godot 4.8 is the accepted initial engine direction; keep simulation/world/save/AI logic engine-independent behind adapters.
 
-### Generation Two — debug and improve the first property
+### Generation Two — debug and improve from owner feedback
 
-Generation Two is primarily a quality and refinement generation. The user will test Generation One and identify issues and desired general improvements. Use that real feedback to debug defects, fix usability problems, improve existing house/garden features and strengthen reliability. Do not assume a predetermined feature list or add unrelated new systems. Preserve the Generation One experience and data compatibility while correcting and improving it.
+Generation Two uses actual owner testing findings to debug defects, improve usability and reliability, and fix general issues. Preserve working movement, sitting, first-person presentation, the single-chair scope and compatible data. Do not assume a predetermined feature list or add unrelated systems.
 
-### Generations Three and Four — consolidate the foundation through testing
+### Generations Three and Four — consolidate through testing
 
-The first four generations form a deliberate foundation-building cycle. After each usable build, the user tests it; findings are recorded, prioritised and addressed in the next generation. Generations Three and Four continue this feedback-led process: improve, stabilise, simplify where needed, and expand only when testing shows that the existing foundation is dependable and a specific addition is worthwhile. Their detailed scope is intentionally determined by the evidence and user findings from the earlier generations, rather than invented in advance.
+Continue the user-test → findings → prioritised fixes/improvements → regression-test cycle. Determine detailed scope from evidence and owner feedback rather than inventing it in advance. Expand only when the foundation is dependable and a specific addition is worthwhile.
 
-### Required development loop for the first four generations
+### Required development loop
 
-- Deliver a small, complete, usable generation.
-- Let the user test the actual build.
-- Record observed defects, friction, requested improvements and evidence.
-- Prioritise fixes and general improvements before adding scope.
+- Deliver a small, complete, usable build.
+- Let the owner test the actual build.
+- Record defects, friction, requested improvements and evidence.
+- Prioritise reliability and existing-feature fixes before adding scope.
 - Implement the next bounded improvement set.
-- Run regression tests across both new and existing behaviour; fix failures before continuing.
-- Preserve compatible architecture, save data and working features.
-- Expand only when the current foundation is sufficiently stable and the user-tested need is clear.
+- Regression-test both changed and inherited behaviour.
+- Preserve compatible architecture, data and working features.
+- Expand only when testing demonstrates a worthwhile need.
 
-This approach is intended to establish a solid base early and reduce total development time by preventing defects and weak design decisions from compounding across later generations. It does not waive WL-0 readiness, technical validation, physical-device testing, acceptance evidence or existing approval boundaries.
+**Status and evidence boundary:** The owner has confirmed movement and sitting work perfectly in the phone-installed build and WLU-001 component/version verification passed. This is functional evidence, not formal acceptance of every Generation One criterion. See the Project Master Record for release and CI evidence.
 
-**Status and evidence boundary:** This is an approved roadmap/scope change only. It does not mean Generation One has been implemented, built, installed, tested or accepted. Existing WL-0 and production-readiness statuses remain unchanged.
+
+## 2026-12-30 owner decision reconciliation — controlling amendments
+
+This section is the latest authority where any earlier roadmap paragraph, table, stage description, work package or acceptance note conflicts with it.
+
+1. **Generation One:** one chair only; first-person; no visible player body; Android touch movement; user can sit on the chair. The older top-down, house, bed, sofa and garden descriptions are historical and must not be used as current requirements.
+2. **Engine:** Godot 4.8 is the accepted initial engine direction. This does not certify renderer compatibility or measured performance on every target. Keep simulation/world/save/AI logic engine-independent behind adapters.
+3. **Prerequisites:** the owner narrowed the former broad WL-0 prerequisite. Do not require completion of every WL-0 package, all WL-0.15 capabilities or the WL-0.14 final gate before useful Generation One work. Resolve essential foundations as needed: approved scope, stable interfaces, build/install path, signing/update integrity, data safety, relevant tests and recovery. A missing essential safety/correctness dependency blocks the affected operation, not all unrelated work.
+4. **Generation Two:** owner-feedback-led debugging and general improvements; preserve working Generation One behaviour and compatible data.
+5. **Evidence:** WLU-001 is separately verified as installed and component/version checked on the owner's phone; owner-confirmed movement and sitting work perfectly. This does not equal formal Generation One acceptance or prove untested performance, data-preservation or recovery criteria.
+6. **WL-0 tracking:** retain historical WL-0 identifiers and progress evidence, but mark the broad all-packages-before-Generation-One gate as superseded by this narrower, incremental prerequisite policy. Do not falsely mark WL-0 complete.
+
+The older roadmap content remains useful as long-term architectural context only where it does not conflict with these amendments.
