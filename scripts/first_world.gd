@@ -1,6 +1,7 @@
 extends Node3D
 
 const PlayerController = preload("res://scripts/player_controller.gd")
+const ChairInteractable = preload("res://scripts/chair_interactable.gd")
 
 func _ready() -> void:
 	add_to_group("world_lab_world")
@@ -58,8 +59,8 @@ func _build_ground() -> void:
 func _build_chair() -> void:
 	var chair := StaticBody3D.new()
 	chair.name = "Chair"
+	chair.set_script(ChairInteractable)
 	chair.position = Vector3(0.0, 0.0, -2.2)
-	chair.add_to_group("world_lab_chair")
 	add_child(chair)
 
 	var wood := StandardMaterial3D.new()
