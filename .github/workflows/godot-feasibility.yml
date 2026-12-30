@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - stage0/godot-feasibility-prototype
+      - generation-one/installer-playable-sprint
   pull_request:
     branches:
       - main
