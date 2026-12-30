@@ -542,3 +542,12 @@ This entry supersedes earlier status statements where they conflict with the lat
 - Added tests for allowed lifecycle transitions, blocked recovery, rejected transitions, evidence and approval guards, and known-good snapshot recovery.
 - Combined CI suite passed on both push run [#52756046208](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756046208) and PR run [#52756053209](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756053209).
 - Task `WLDS-OPS-STATE-001`: Tested; not Accepted. Remaining limitations include no concurrent multi-writer service, autonomous scheduler or live UI callback integration.
+
+
+## WLDS-G1 dependency-aware readiness — 2026-12-30
+
+- Added dependency validation, readiness reporting and deterministic next-task selection to the existing state engine.
+- All three WLCC workflows consume the same canonical JSON state and shared readiness functions.
+- Automated coverage: ready task selection, blocked successor with exact predecessor ID, dependency-resolved successor unlock, unknown dependency rejection and missing-approval blocking.
+- Push CI run [#52756516731](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756516731) passed all 11 tests on the implementation commit.
+- Remaining limitations are explicit: no priority/critical-path scheduler, parallel execution, graph-wide cycle detection or multi-writer coordination.
