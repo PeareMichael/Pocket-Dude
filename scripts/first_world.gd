@@ -10,6 +10,7 @@ func _ready() -> void:
 	_build_chair()
 	_build_player()
 	_build_hint()
+	_build_settings_menu()
 
 func _build_environment() -> void:
 	var environment := Environment.new()
@@ -110,3 +111,65 @@ func _build_hint() -> void:
 	label.add_theme_color_override("font_color", Color(0.94, 0.96, 0.93))
 	layer.add_child(label)
 	add_child(layer)
+
+func _build_settings_menu() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "WorldLabSettings"
+	layer.layer = 10
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(root)
+
+	var gear := Button.new()
+	gear.name = "SettingsButton"
+	gear.text = "⚙"
+	gear.tooltip_text = "World Lab settings"
+	gear.custom_minimum_size = Vector2(54.0, 54.0)
+	gear.anchor_left = 1.0
+	gear.anchor_right = 1.0
+	gear.offset_left = -72.0
+	gear.offset_right = -18.0
+	gear.offset_top = 18.0
+	gear.offset_bottom = 72.0
+	gear.add_theme_font_size_override("font_size", 27)
+	gear.pressed.connect(func() -> void: panel.visible = not panel.visible)
+	root.add_child(gear)
+
+	var panel := PanelContainer.new()
+	panel.name = "SettingsPanel"
+	panel.visible = false
+	panel.anchor_left = 1.0
+	panel.anchor_right = 1.0
+	panel.offset_left = -300.0
+	panel.offset_right = -18.0
+	panel.offset_top = 82.0
+	panel.offset_bottom = 248.0
+	root.add_child(panel)
+
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 10)
+	panel.add_child(content)
+
+	var heading := Label.new()
+	heading.text = "WORLD LAB"
+	heading.add_theme_font_size_override("font_size", 18)
+	content.add_child(heading)
+
+	var installer_button := Button.new()
+	installer_button.text = "Open Installer"
+	installer_button.custom_minimum_size.y = 48.0
+	installer_button.pressed.connect(_open_installer)
+	content.add_child(installer_button)
+
+	var back_button := Button.new()
+	back_button.text = "Back to game"
+	back_button.custom_minimum_size.y = 48.0
+	back_button.pressed.connect(func() -> void: panel.visible = false)
+	content.add_child(back_button)
+
+	add_child(layer)
+
+func _open_installer() -> void:
+	var error := OS.shell_open("worldlab-installer://open")
+	if error != OK:
+		push_warning("Could not open World Lab Installer. Error: %s" % error)
