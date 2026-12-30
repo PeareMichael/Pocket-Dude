@@ -1,8 +1,8 @@
 # World Lab: AI Sim — 3D Engine and Android Feasibility Review
 
-**Status:** Stage 0 research snapshot; no engine selected.  
+**Status:** Historical Stage 0 comparison; superseded by owner decision dated 2026-12-30 accepting Godot 4.8 as the initial engine direction. Physical-device renderer/performance validation remains outstanding.  
 **Research date:** 2026-12-29  
-**Decision authority:** This review informs a bounded prototype and owner decision. It does not approve a production engine.
+**Decision authority:** This review records the evidence that informed the owner's subsequent Godot 4.8 decision. It is not itself the approval record.
 
 ## 1. Evaluation context
 
@@ -102,3 +102,10 @@ Official/current documentation consulted:
 - Xperia L3 independent hardware/OS review: https://www.notebookcheck.net/Sony-Xperia-L3-Smartphone-Review.416049.0.html
 
 Specifications and licensing can change. Re-check the selected engine version's current documentation and legal terms before production adoption.
+
+
+## 8. Owner decision update — 2026-12-30
+
+The owner has since accepted **Godot 4.8 as the initial engine direction**. The earlier statements in this review that Godot was only a prototype candidate and that no engine had been selected are historical and superseded. Keep the simulation/world/save/AI core engine-independent behind adapters.
+
+This acceptance does not prove device compatibility or performance. Renderer selection, Android export reliability on the actual target, physical-device visual/input checks, memory/thermal behaviour and sustained performance remain evidence tasks. The initial first-person one-chair Generation One scope is defined in the Master Product Specification and First Playable Vertical Slice; the earlier top-down prototype scene in this review is historical feasibility context, not the current product scope.
