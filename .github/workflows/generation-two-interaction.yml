@@ -79,7 +79,7 @@ jobs:
           git worktree add "$RUNNER_TEMP/worldlab-baseline-source" a7f932b32f45705aad76917a4cccd04827ff1a8c
           sed -i 's/package\/signed=true/package\/signed=false/' "$RUNNER_TEMP/worldlab-baseline-source/export_presets.cfg"
           /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --editor --path "$RUNNER_TEMP/worldlab-baseline-source" --quit
-          mkdir -p "$RUNNER_TEMP/worldlab-baseline"
+          mkdir -p builds "$RUNNER_TEMP/worldlab-baseline"
           /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path "$RUNNER_TEMP/worldlab-baseline-source" --export-debug "Android" "$RUNNER_TEMP/worldlab-baseline/world-lab-generation-two-v0.2.0-unsigned.apk"
           test -s "$RUNNER_TEMP/worldlab-baseline/world-lab-generation-two-v0.2.0-unsigned.apk"
           printf '%s' "$WORLDLAB_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
