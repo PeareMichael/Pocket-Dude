@@ -37,7 +37,7 @@
 - World Lab manifest publisher key ID: [key ID]
 - Manifest schema version: [version]
 
-Do not use Syntax's application ID, release URL, manifest key or signing identity. Do not use temporary feasibility package IDs as production identity.
+Owner-approved signing decision (2026-12-30): reuse the existing Syntax Android APK signing identity and Syntax update-manifest publisher key for World Lab, after CI verifies that the exact existing key material is accessible and matches the pinned certificate/public-key fingerprints. Never expose private key material. Do not use Syntax's application ID, release URL, or package identity; World Lab package identity, manifest endpoints and release assets remain World Lab-specific. Do not use temporary feasibility package IDs as production identity.
 
 ## Compatibility and data impact
 
