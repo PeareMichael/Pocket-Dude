@@ -115,3 +115,19 @@ The three executable proof inputs were reconstructed in a fresh isolated tempora
 **Classification:** Exact committed-blob execution — PASS. Fresh Git checkout execution — NOT RUN. Repository-native CI — NOT RUN. This does not prove production WLDM execution state, automatic task selection/synchronisation, live approval enforcement, checkpoint restoration, CI dispatch, Godot/Android builds, device validation or background autonomy.
 
 **Next action:** establish a safe reproducible checkout/runner route for this proof-only validator, then extend the bounded end-to-end scenario to exercise real dependency state transitions, a failed check, checkpoint recovery and a genuine protected-action pause. Keep the proof branch isolated and unmerged.
+
+
+## 7. Injected invalid dependency and temporary fixture recovery — 2026-12-30
+
+Using the exact-blob-verified validator in the same isolated Python workspace:
+
+1. Saved a copy of the valid committed sample fixture as a temporary recovery checkpoint.
+2. Injected a blocking dependency whose predecessor task ID did not exist.
+3. Ran the committed validator against the modified fixture.
+4. Observed exit code `1` and the expected diagnostic: `unknown predecessor task 'TASK-NOT-IN-RECORD'`.
+5. Restored the fixture from the saved valid checkpoint.
+6. Re-ran the validator and observed exit code `0` with `PASS: WL-ADE handoff schema and dependency graph are valid`.
+
+**Result:** injected invalid dependency detected; temporary fixture restored; validator returned to PASS.
+
+**Limit:** this proves failure detection and recovery of a temporary proof fixture only. It does not prove restoration of a Git repository checkpoint, live WLDM task state, application data, or automated recovery orchestration. The test remains isolated from production files and the proof branch remains unmerged.
