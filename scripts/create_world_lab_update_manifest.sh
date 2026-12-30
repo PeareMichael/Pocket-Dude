@@ -2,60 +2,89 @@
 set -euo pipefail
 
 usage() {
-  echo "Usage: $0 APK_PATH RELEASE_TAG VERSION_CODE VERSION_NAME KEYSTORE_PATH OUTPUT_JSON" >&2
+  echo "Usage: $0 WLS_APK WLI_APK RELEASE_TAG KEYSTORE_PATH OUTPUT_JSON" >&2
   exit 2
 }
-[[ $# -eq 6 ]] || usage
-APK_PATH="$1"
-RELEASE_TAG="$2"
-VERSION_CODE="$3"
-VERSION_NAME="$4"
-KEYSTORE_PATH="$5"
-OUTPUT_JSON="$6"
-
+[[ $# -eq 5 ]] || usage
+WLS_APK="$1"
+WLI_APK="$2"
+RELEASE_TAG="$3"
+KEYSTORE_PATH="$4"
+OUTPUT_JSON="$5"
 REPO="PeareMichael/Pocket-Dude"
-PACKAGE_NAME="org.worldlab.aisim"
 KEY_ID="worldlab-android-keystore-v1"
 CHANNEL="stable"
-SCHEMA_VERSION="1"
-APK_ASSET_NAME="world-lab-generation-two.apk"
+SCHEMA_VERSION=2
+EXPECTED_CERT="fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
+WLS_PACKAGE="org.worldlab.aisim"
+WLI_PACKAGE="org.worldlab.aisim.installer"
 
-[[ -s "$APK_PATH" ]] || { echo "APK file is missing or empty." >&2; exit 1; }
-[[ -s "$KEYSTORE_PATH" ]] || { echo "World Lab Android keystore is missing or empty." >&2; exit 1; }
+for file in "$WLS_APK" "$WLI_APK" "$KEYSTORE_PATH"; do
+  [[ -s "$file" ]] || { echo "Required APK or World Lab keystore is missing or empty: $file" >&2; exit 1; }
+done
 [[ "$RELEASE_TAG" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || { echo "Release tag contains unsupported characters." >&2; exit 1; }
-[[ "$VERSION_CODE" =~ ^[1-9][0-9]{0,9}$ ]] && (( VERSION_CODE <= 2100000000 )) || { echo "Version code must be between 1 and 2100000000." >&2; exit 1; }
-[[ "$VERSION_NAME" =~ ^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$ ]] || { echo "Version name contains unsupported characters." >&2; exit 1; }
 command -v sha256sum >/dev/null
 command -v jq >/dev/null
 command -v java >/dev/null
+command -v aapt >/dev/null
+command -v apksigner >/dev/null
+: "${SIGNER_CLASSES:?SIGNER_CLASSES must point to compiled WorldLabManifestSigner classes}"
+: "${KEYSTORE_PASSWORD:?KEYSTORE_PASSWORD is required}"
+: "${KEY_PASSWORD:?KEY_PASSWORD is required}"
+: "${KEY_ALIAS:?KEY_ALIAS is required}"
+: "${KEYSTORE_TYPE:?KEYSTORE_TYPE is required}"
 
-APK_URL="https://github.com/$REPO/releases/download/$RELEASE_TAG/$APK_ASSET_NAME"
-SHA256="$(sha256sum "$APK_PATH" | awk '{print $1}')"
-[[ "$SHA256" =~ ^[0-9a-f]{64}$ ]] || { echo "Could not calculate APK SHA-256." >&2; exit 1; }
+metadata() {
+  local apk="$1" expected="$2" name="$3"
+  local line package code version
+  aapt dump badging "$apk" > "$TEMP_DIR/$name.badging"
+  line="$(grep -m1 '^package:' "$TEMP_DIR/$name.badging")"
+  package="$(sed -n "s/.*name='\\([^']*\\)'.*/\\1/p" <<<"$line")"
+  code="$(sed -n "s/.*versionCode='\\([^']*\\)'.*/\\1/p" <<<"$line")"
+  version="$(sed -n "s/.*versionName='\\([^']*\\)'.*/\\1/p" <<<"$line")"
+  [[ "$package" == "$expected" ]] || { echo "$name package ID mismatch: expected $expected, got $package" >&2; exit 1; }
+  [[ "$code" =~ ^[1-9][0-9]{0,9}$ ]] || { echo "$name version code is invalid." >&2; exit 1; }
+  [[ "$version" =~ ^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$ ]] || { echo "$name version name is invalid." >&2; exit 1; }
+  printf '%s\n%s\n' "$code" "$version"
+}
 
 TEMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TEMP_DIR"' EXIT
+mapfile -t WLS_META < <(metadata "$WLS_APK" "$WLS_PACKAGE" wls)
+mapfile -t WLI_META < <(metadata "$WLI_APK" "$WLI_PACKAGE" wli)
+WLS_CODE="${WLS_META[0]}"; WLS_VERSION="${WLS_META[1]}"
+WLI_CODE="${WLI_META[0]}"; WLI_VERSION="${WLI_META[1]}"
+WLS_URL="https://github.com/$REPO/releases/download/$RELEASE_TAG/world-lab-generation-two.apk"
+WLI_URL="https://github.com/$REPO/releases/download/$RELEASE_TAG/world-lab-generation-two-installer.apk"
+WLS_SHA="$(sha256sum "$WLS_APK" | awk '{print $1}')"
+WLI_SHA="$(sha256sum "$WLI_APK" | awk '{print $1}')"
+
+verify_signer() {
+  local apk="$1" label="$2" report="$TEMP_DIR/$label.signature"
+  apksigner verify --verbose --print-certs "$apk" > "$report"
+  local cert
+  cert="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' "$report" | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
+  [[ "$cert" == "$EXPECTED_CERT" ]] || { echo "$label signer fingerprint does not match the pinned World Lab certificate." >&2; exit 1; }
+  printf '%s' "$cert"
+}
+WLS_CERT="$(verify_signer "$WLS_APK" wls)"
+WLI_CERT="$(verify_signer "$WLI_APK" wli)"
+[[ "$WLS_CERT" == "$WLI_CERT" ]] || { echo "WLS and WLI are not signed by the same World Lab identity." >&2; exit 1; }
+
 PAYLOAD="$TEMP_DIR/payload.txt"
-SIGNATURE="$TEMP_DIR/signature.b64"
-printf '%s\n' "$SCHEMA_VERSION" "worldlab-android-keystore-v1" "$CHANNEL" "$PACKAGE_NAME" \
-  "$VERSION_CODE" "$VERSION_NAME" "$APK_URL" "$SHA256" > "$PAYLOAD"
-truncate -s -1 "$PAYLOAD"
+printf '%s\n%s\n%s\n' "$SCHEMA_VERSION" "$KEY_ID" "$CHANNEL" > "$PAYLOAD"
+printf '%s\n%s\n%s\n%s\n%s\n%s\n' "$WLS_PACKAGE" "$WLS_CODE" "$WLS_VERSION" "$WLS_URL" "$WLS_SHA" "$WLS_CERT" >> "$PAYLOAD"
+printf '%s\n%s\n%s\n%s\n%s\n%s' "$WLI_PACKAGE" "$WLI_CODE" "$WLI_VERSION" "$WLI_URL" "$WLI_SHA" "$WLI_CERT" >> "$PAYLOAD"
+java -cp "$SIGNER_CLASSES" WorldLabManifestSigner "$KEYSTORE_PATH" "$PAYLOAD" > "$TEMP_DIR/signature.b64"
+SIGNATURE="$(cat "$TEMP_DIR/signature.b64")"
+[[ "$SIGNATURE" =~ ^[A-Za-z0-9+/]+=*$ ]] || { echo "Combined manifest signing failed." >&2; exit 1; }
 
-java -cp "$SIGNER_CLASSES" WorldLabManifestSigner "$KEYSTORE_PATH" "$PAYLOAD" > "$SIGNATURE"
-SIGNATURE_B64="$(cat "$SIGNATURE")"
-[[ "$SIGNATURE_B64" =~ ^[A-Za-z0-9+/]+=*$ ]] || { echo "Manifest signing failed." >&2; exit 1; }
-
+ARTIFACTS="$(jq -n \
+  --arg wlsPackage "$WLS_PACKAGE" --argjson wlsCode "$WLS_CODE" --arg wlsVersion "$WLS_VERSION" --arg wlsUrl "$WLS_URL" --arg wlsSha "$WLS_SHA" --arg wlsCert "$WLS_CERT" \
+  --arg wliPackage "$WLI_PACKAGE" --argjson wliCode "$WLI_CODE" --arg wliVersion "$WLI_VERSION" --arg wliUrl "$WLI_URL" --arg wliSha "$WLI_SHA" --arg wliCert "$WLI_CERT" \
+  '[{packageName:$wlsPackage,versionCode:$wlsCode,versionName:$wlsVersion,apkUrl:$wlsUrl,sha256:$wlsSha,signerSha256:$wlsCert},{packageName:$wliPackage,versionCode:$wliCode,versionName:$wliVersion,apkUrl:$wliUrl,sha256:$wliSha,signerSha256:$wliCert}]')"
 mkdir -p "$(dirname "$OUTPUT_JSON")"
-jq -n \
-  --argjson schemaVersion "$SCHEMA_VERSION" \
-  --arg keyId "worldlab-android-keystore-v1" \
-  --arg channel "$CHANNEL" \
-  --arg packageName "$PACKAGE_NAME" \
-  --argjson versionCode "$VERSION_CODE" \
-  --arg versionName "$VERSION_NAME" \
-  --arg apkUrl "$APK_URL" \
-  --arg sha256 "$SHA256" \
-  --arg signature "$SIGNATURE_B64" \
-  '{schemaVersion:$schemaVersion,keyId:$keyId,channel:$channel,packageName:$packageName,versionCode:$versionCode,versionName:$versionName,apkUrl:$apkUrl,sha256:$sha256,signature:$signature}' \
-  > "$OUTPUT_JSON"
-echo "Signed World Lab update manifest created at: $OUTPUT_JSON"
+jq -n --argjson schemaVersion "$SCHEMA_VERSION" --arg keyId "$KEY_ID" --arg channel "$CHANNEL" \
+  --argjson artifacts "$ARTIFACTS" --arg signature "$SIGNATURE" \
+  '{schemaVersion:$schemaVersion,keyId:$keyId,channel:$channel,artifacts:$artifacts,signature:$signature}' > "$OUTPUT_JSON"
+echo "Signed WLU-001 manifest created with WLS $WLS_VERSION (code $WLS_CODE) and WLI $WLI_VERSION (code $WLI_CODE)."
