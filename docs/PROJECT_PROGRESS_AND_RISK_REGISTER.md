@@ -497,3 +497,19 @@ Python 3.13.5 execution in an isolated temporary workspace returned **12 passed,
 **Gate:** WL-0.14 has not started and must not pass until all required WL-0 work packages, including the minimum WL-0.15 operational core, have sufficient evidence. Normal Generation One implementation remains gated. No build, APK installation, physical-device validation, installer implementation, release or deployment is claimed.
 
 **Next action:** establish a safe fresh-checkout/repository-native execution path for the proof validator, then implement and verify the smallest canonical task/dependency state transition and repository-backed checkpoint-recovery increment. Keep approval enforcement explicit and do not imply automation where it remains manual.
+
+
+## WL-ADE task transition and approval-binding proof — 2026-12-30
+
+**Proof branch:** `wl-ade/proof-repository-write-readback-2026-12-29` (isolated and unmerged).
+
+A proof-only state-transition validator and eight tests were added:
+- Helper blob: `38929b1c9005a0fa68a85b123c01ecd7903a089c`.
+- Test blob: `cf1b4ba02ffdcf5b3fc9a6c348857187ff483ad3`.
+- Python 3.13.5 isolated execution: **8 passed, 0 failed**, after exact committed-blob hash checks.
+
+The tests cover valid/invalid transitions, blocked-task resumption, exact action/target approval binding, pending/missing/mismatched approval rejection and terminal Accepted state. Initial import/fixture/validation defects were found and corrected before the passing run; details are recorded in the proof evidence document.
+
+**Boundary:** the helper is a pure validator only. It does not persist canonical state, authenticate an approver, check approval expiry or branch/version limits, or execute actions. This is not live approval enforcement or an operational task engine.
+
+**Updated ADE-G06 assessment:** proof now includes a bounded status-transition and approval-binding validation helper with eight passing tests. Canonical task state, persisted event history, actual dependency-driven transitions, automatic checkpoint restore and live approval integration remain outstanding. WL-0.15 remains In progress — not ready.
