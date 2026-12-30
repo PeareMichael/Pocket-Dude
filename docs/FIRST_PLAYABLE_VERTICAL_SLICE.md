@@ -51,3 +51,29 @@ For every generation, preserve working behaviour and compatible data, test chang
 ## Gate and status
 
 The scope definition does not bypass WL-0 readiness. Normal production implementation begins only when the applicable readiness gate passes. The Godot 4.8 engine decision is approved, but this does not itself prove WL-0 readiness, Android device compatibility, or release readiness. No implementation, build, device test or generation acceptance is claimed by this document update.
+
+
+## Owner-approved scope correction — 2026-12-30
+
+**This section supersedes the earlier house-and-garden scope above.** Generation One is now a tiny world containing exactly one required object: **one chair**.
+
+- Genuine 3D tiny world.
+- One chair; no house, bed, sofa or garden.
+- First-person walking and looking.
+- No visible player body, avatar or hands.
+- No AI people or agents.
+- No additional content or interaction unless separately approved.
+
+### Mandatory actual Android installer
+
+The Generation One deliverable must include the actual working World Lab Android installer. An update system, update template, design specification or nonfunctional dashboard does not satisfy this requirement. The installer must provide a working first-install path for the World Lab APK through Android's normal user-confirmed package installer. Do not claim success without build and installation evidence.
+
+### Acceptance requires both parts
+
+- [ ] Playable first-person tiny 3D world with the single chair.
+- [ ] Actual World Lab Android installer integrated and working for first installation.
+- [ ] Android build/package checks pass and evidence is recorded.
+- [ ] Physical-device installation is tested before claiming device acceptance.
+- [ ] No visible body/avatar/hands, no AI agents, and no excluded house/bed/sofa/garden content.
+
+WL-0 readiness remains a prerequisite for normal production implementation. This amendment changes scope; it does not waive the readiness gate or claim implementation/testing has occurred.
