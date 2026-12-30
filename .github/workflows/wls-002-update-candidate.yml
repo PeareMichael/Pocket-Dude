@@ -63,6 +63,12 @@ jobs:
           export/android/java_sdk_path = "$JAVA_HOME"
           EOF
 
+      - name: Start Android Debug Bridge for Godot Android export
+        run: |
+          set -euo pipefail
+          adb start-server
+          adb devices
+
       - name: Import, run interaction regression tests and smoke-test the world
         run: |
           set -euo pipefail
