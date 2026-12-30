@@ -78,13 +78,9 @@ jobs:
           WORLDLAB_KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
         run: |
           set -euo pipefail
-          echo "Checking signing password length."
-          test "${#WORLDLAB_KEYSTORE_PASSWORD}" -eq 32 || { echo "::error::Signing password length check failed."; exit 1; }
-          echo "Checking signing alias."
-          test "$WORLDLAB_KEY_ALIAS" = "worldlabrelease" || { echo "::error::Signing alias check failed."; exit 1; }
-          echo "Checking keystore filename."
-          test "$WORLDLAB_KEYSTORE_FILENAME" = "worldlab-release.keystore" || { echo "::error::Keystore filename check failed."; exit 1; }
-          echo "Checking keystore secret is present."
+          test -n "$WORLDLAB_KEYSTORE_PASSWORD" || { echo "::error::Signing password secret is missing."; exit 1; }
+          test "$WORLDLAB_KEY_ALIAS" = "worldlabrelease" || { echo "::error::Signing alias does not match the established World Lab release identity."; exit 1; }
+          test -n "$WORLDLAB_KEYSTORE_FILENAME" || { echo "::error::Keystore filename secret is missing."; exit 1; }
           test -n "$WORLDLAB_KEYSTORE_B64" || { echo "::error::Keystore data secret is missing."; exit 1; }
           sed -i 's/package\/signed=true/package\/signed=false/' export_presets.cfg
           mkdir -p builds
@@ -92,15 +88,15 @@ jobs:
           /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --export-release "Android" builds/world-lab-generation-two-0.2.2-unsigned.apk
           test -s builds/world-lab-generation-two-0.2.2-unsigned.apk || { echo "::error::Unsigned APK export did not produce an artifact."; exit 1; }
           echo "Decoding temporary keystore."
-          printf '%s' "$WORLDLAB_KEYSTORE_B64" | tr -cd 'A-Za-z0-9+/=' | base64 --decode > "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
+          printf '%s' "$WORLDLAB_KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
           chmod 600 "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
-          echo "Validating JKS file header."
-          JKS_HEADER="$(od -An -tx1 -N8 "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME" | tr -d ' \\n')"
-          test "$JKS_HEADER" = "feedfeed00000002" || { echo "::error::Decoded keystore is not the expected JKS format/version."; exit 1; }
-          echo "Validating keystore alias and password."
-          keytool -list -keystore "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME" -storetype JKS -storepass "$WORLDLAB_KEYSTORE_PASSWORD" -alias "$WORLDLAB_KEY_ALIAS" >/dev/null
-          echo "Signing configuration validated."
-
+          echo "Validating existing World Lab signing identity without assuming a password length or keystore encoding."
+          KEYSTORE_INFO="$(keytool -list -keystore "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME" -storepass "$WORLDLAB_KEYSTORE_PASSWORD" -alias "$WORLDLAB_KEY_ALIAS" 2>&1)" || { echo "::error::Existing World Lab keystore could not be opened with the configured credentials."; printf '%s\\n' "$KEYSTORE_INFO"; exit 1; }
+          KEYSTORE_TYPE="$(sed -n 's/^Keystore type: //p' <<<"$KEYSTORE_INFO" | head -n 1)"
+          test "$KEYSTORE_TYPE" = "JKS" || test "$KEYSTORE_TYPE" = "PKCS12" || { echo "::error::Unsupported keystore type."; exit 1; }
+          echo "WORLDLAB_KEYSTORE_TYPE=$KEYSTORE_TYPE" >> "$GITHUB_ENV"
+          echo "Signing identity preflight passed."
+          
       - name: Align, sign and verify WLS package, version and existing certificate
         env:
           WORLDLAB_KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
@@ -111,7 +107,7 @@ jobs:
           BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
           KEYSTORE="$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
           "$BUILD_TOOLS/zipalign" -f 4 builds/world-lab-generation-two-0.2.2-unsigned.apk builds/world-lab-generation-two-0.2.2-aligned.apk
-          "$BUILD_TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-type JKS --ks-pass env:WORLDLAB_KEYSTORE_PASSWORD --ks-key-alias "$WORLDLAB_KEY_ALIAS" --key-pass env:WORLDLAB_KEYSTORE_PASSWORD --out builds/world-lab-generation-two.apk builds/world-lab-generation-two-0.2.2-aligned.apk
+          "$BUILD_TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-type "$WORLDLAB_KEYSTORE_TYPE" --ks-pass env:WORLDLAB_KEYSTORE_PASSWORD --ks-key-alias "$WORLDLAB_KEY_ALIAS" --key-pass env:WORLDLAB_KEYSTORE_PASSWORD --out builds/world-lab-generation-two.apk builds/world-lab-generation-two-0.2.2-aligned.apk
           "$BUILD_TOOLS/apksigner" verify --verbose --print-certs builds/world-lab-generation-two.apk > builds/apk-signature.txt
           ACTUAL_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' builds/apk-signature.txt | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
           test "$ACTUAL_CERT" = "fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
@@ -126,7 +122,6 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
-          KEYSTORE_TYPE: JKS
           SIGNER_CLASSES: builds/manifest-signer
         run: |
           set -euo pipefail
@@ -137,6 +132,8 @@ jobs:
           keytool -list -keystore "$RUNNER_TEMP/worldlab-release.keystore" -storetype JKS -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
           RELEASE_TAG="${{ inputs.release_tag }}"
           if [ -z "$RELEASE_TAG" ]; then RELEASE_TAG="wls-v0.2.2"; fi
+          KEYSTORE_TYPE="$WORLDLAB_KEYSTORE_TYPE"
+          export KEYSTORE_TYPE
           bash scripts/create_world_lab_update_manifest.sh builds/world-lab-generation-two.apk "$RELEASE_TAG" 4 0.2.2 "$RUNNER_TEMP/worldlab-release.keystore" builds/world-lab-update.json
           test -s builds/world-lab-update.json
           jq -e '.schemaVersion == 1 and .keyId == "worldlab-android-keystore-v1" and .channel == "stable" and .packageName == "org.worldlab.aisim" and .versionCode == 4 and .versionName == "0.2.2" and (.sha256 | test("^[0-9a-f]{64}$")) and (.signature | length > 0)' builds/world-lab-update.json >/dev/null
