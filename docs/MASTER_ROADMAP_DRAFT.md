@@ -73,7 +73,7 @@ The project retains ten dependency-oriented product stages, but delivery inside 
 
 ### Playable world generations — progressive product delivery
 
-World Lab is delivered as a succession of genuine playable generations. Each generation improves the same continuing simulator, is independently usable and tested, and becomes the foundation for the next. The first two generations are the immediate priority and must reach the user's physical Android device as soon as sound engineering and verified quality permit.
+World Lab is delivered as a succession of genuine playable generations. Each generation improves the same continuing simulator, is independently usable and tested, and becomes the foundation for the next. The first playable generation and its first three user-test-and-improve successors are the immediate priority and must reach the user's physical Android device as soon as sound engineering and verified quality permit.
 
 A generation is a real playable build, not a mock-up, isolated demo or a promise that a large stage is complete. Each named generation may contain several small releases. Deliver coherent improvements as soon as they are ready; do not wait for every feature in a generation before delivering a useful increment.
 
@@ -226,9 +226,9 @@ Each checkpoint has its own acceptance evidence. If an essential capability is u
 
 **Testing and gate:** test each model and state transition as soon as implemented; test spatial calculations and movement independently of rendering; test simulation pause/step/time behaviour; test save/load round trips, invalid data and recovery; run integration tests across world, spatial and persistence systems; capture device performance baseline. Stage 1 acceptance requires a world that can be created, advanced, saved, loaded and inspected with core logic running without the renderer.
 
-### Stage 2 — Living world and autonomous agents (Second-generation capability foundation)
+### Stage 2 — Autonomous-agent capability foundation (later-generation workstream)
 
-**Purpose:** Build the autonomous-agent capability for the Later agent-enabled generation, the second playable generation. This stage is not a prerequisite for Generation One. After Stage 1 world-state interfaces are stable, agent foundations may be developed alongside the Generation One presentation work where dependencies permit; integrate them into the accepted playable baseline afterwards.
+**Purpose:** Build reusable autonomous-agent capabilities for a later generation, after the first four owner-test-and-improve generations. This technical workstream is not the same as playable Generation Two and must not delay Generation One. This stage is not a prerequisite for Generation One. After Stage 1 world-state interfaces are stable, agent foundations may be developed alongside the Generation One presentation work where dependencies permit; integrate them into the accepted playable baseline afterwards.
 
 **Incremental usable deliverables**
 - **D2-A — First autonomous agent:** one agent has identity, lifecycle, perception and a validated action loop in the real simulation.
