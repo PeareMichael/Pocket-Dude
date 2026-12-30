@@ -30,13 +30,13 @@ func _run() -> void:
 	assert(prompt.visible, "Interaction icon should appear when the chair is targeted")
 	assert(prompt.text == "◉  SIT", "Chair prompt should offer sitting")
 
-	chair.interact(player)
-	assert(player.get("seated_chair") == chair, "Interaction should seat the player")
+	prompt.emit_signal("pressed")
+	assert(player.get("seated_chair") == chair, "On-screen interaction control should seat the player")
 	controller._physics_process(0.0)
 	assert(prompt.visible and prompt.text == "◉  STAND UP", "Seated prompt should offer standing")
 
-	chair.interact(player)
-	assert(player.get("seated_chair") == null, "Second interaction should stand the player up")
+	prompt.emit_signal("pressed")
+	assert(player.get("seated_chair") == null, "Second on-screen interaction should stand the player up")
 
 	print("PASS: one-chair scope, visible interaction icon, sit/stand and unchanged movement speed")
 	quit()
