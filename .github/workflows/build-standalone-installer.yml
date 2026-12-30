@@ -4,8 +4,9 @@ on:
   push:
     branches:
       - fix/standalone-installer-wlu001-compatibility
+      - generation-two/interaction-installer-sprint
   pull_request:
-    branches: [main]
+    branches: [generation-two/interaction-installer-sprint]
   workflow_dispatch:
 
 permissions:
