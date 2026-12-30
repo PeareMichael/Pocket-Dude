@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SOURCE_RUN_ID: ${{ github.event.workflow_run.id }}
-      RELEASE_TAG: v0.2.5
+      RELEASE_TAG: v0.2.6
       KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
       KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
       KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
@@ -40,6 +40,14 @@ jobs:
             echo "Release/tag $RELEASE_TAG already exists; refusing to overwrite it."
             exit 1
           fi
+          # Compare with the previous published signed manifest, not a guessed installed baseline.
+          PREVIOUS_TAG="$(gh release view --json tagName --jq .tagName)"
+          test "$PREVIOUS_TAG" = "v0.2.5"
+          PREVIOUS_DIR="$RUNNER_TEMP/worldlab-previous-release"
+          mkdir -p "$PREVIOUS_DIR"
+          gh release download "$PREVIOUS_TAG" --pattern world-lab-update.json --dir "$PREVIOUS_DIR"
+          test -s "$PREVIOUS_DIR/world-lab-update.json"
+          echo "PREVIOUS_MANIFEST=$PREVIOUS_DIR/world-lab-update.json" >> "$GITHUB_ENV"
           echo "SOURCE_SHA=$SOURCE_SHA" >> "$GITHUB_ENV"
 
       - name: Check out exact tested source
@@ -78,8 +86,20 @@ jobs:
           export PATH="$ANDROID_HOME/build-tools/35.0.0:$PATH"
           aapt dump badging "$WLS" > /tmp/wls-unsigned.txt
           aapt dump badging "$WLI" > /tmp/wli-unsigned.txt
-          grep -F "name='org.worldlab.aisim' versionCode='6' versionName='0.2.4'" /tmp/wls-unsigned.txt
+          grep -F "name='org.worldlab.aisim' versionCode='7' versionName='0.2.5'" /tmp/wls-unsigned.txt
           grep -F "name='org.worldlab.aisim.installer' versionCode='6' versionName='0.2.4'" /tmp/wli-unsigned.txt
+          OLD_WLS_CODE="$(jq -er '.artifacts[] | select(.packageName == "org.worldlab.aisim") | .versionCode' "$PREVIOUS_MANIFEST")"
+          OLD_WLI_CODE="$(jq -er '.artifacts[] | select(.packageName == "org.worldlab.aisim.installer") | .versionCode' "$PREVIOUS_MANIFEST")"
+          NEW_WLS_CODE="$(grep -o "versionCode='[0-9]*'" /tmp/wls-unsigned.txt | head -1 | tr -cd '0-9')"
+          NEW_WLI_CODE="$(grep -o "versionCode='[0-9]*'" /tmp/wli-unsigned.txt | head -1 | tr -cd '0-9')"
+          test -n "$OLD_WLS_CODE" && test -n "$OLD_WLI_CODE" && test -n "$NEW_WLS_CODE" && test -n "$NEW_WLI_CODE"
+          test "$NEW_WLS_CODE" -ge "$OLD_WLS_CODE"
+          test "$NEW_WLI_CODE" -ge "$OLD_WLI_CODE"
+          if (( NEW_WLS_CODE <= OLD_WLS_CODE && NEW_WLI_CODE <= OLD_WLI_CODE )); then
+            echo "Refusing publication: neither WLS nor WLI advances beyond the previous signed release."
+            exit 1
+          fi
+          echo "Version progression verified: WLS $OLD_WLS_CODE -> $NEW_WLS_CODE; WLI $OLD_WLI_CODE -> $NEW_WLI_CODE."
           mkdir -p release
           echo "$WLS" > /tmp/wls-candidate-path
           echo "$WLI" > /tmp/wli-candidate-path
@@ -177,4 +197,4 @@ jobs:
             release/SHA256SUMS \
             --title "World Lab $RELEASE_TAG" \
             --target "$SOURCE_SHA" \
-            --notes "Signed combined World Lab update: WLS 0.2.4 and WLI 0.2.4. Includes pebble, universal GRAB/carry, held-object THROW and centre aiming dot. Existing app data and signing identity are preserved."
+            --notes "Signed combined World Lab update: WLS 0.2.5 (versionCode 7) and WLI 0.2.4 (unchanged companion). Includes pebble, universal GRAB/carry, held-object THROW and centre aiming dot. Version progression is gated against the previous signed manifest; app data and signing identity are preserved."
