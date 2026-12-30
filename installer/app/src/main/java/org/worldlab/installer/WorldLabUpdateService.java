@@ -26,22 +26,31 @@ import java.util.Locale;
 
 public final class WorldLabUpdateService {
     private static final int MAX_MANIFEST_BYTES = 64 * 1024;
+    private static final int MAX_RELEASES_BYTES = 256 * 1024;
     private static final long MAX_APK_BYTES = 250L * 1024L * 1024L;
 
     private WorldLabUpdateService() { }
 
     public static WorldLabUpdateManifest checkForUpdate(Context context) throws Exception {
-        JSONObject release = new JSONObject(readUrl(WorldLabUpdateConfig.RELEASE_API, MAX_MANIFEST_BYTES, true));
-        JSONArray assets = release.getJSONArray("assets");
+        // Installer-only releases must not hide the latest game update. Search published
+        // releases newest-first and select the first one that actually carries a signed manifest.
+        JSONArray releases = new JSONArray(readUrl(
+                WorldLabUpdateConfig.RELEASE_API, MAX_RELEASES_BYTES, true));
         String manifestUrl = null;
-        for (int i = 0; i < assets.length(); i++) {
-            JSONObject asset = assets.getJSONObject(i);
-            if (WorldLabUpdateConfig.MANIFEST_ASSET.equals(asset.optString("name"))) {
-                manifestUrl = asset.getString("browser_download_url");
-                break;
+        for (int releaseIndex = 0; releaseIndex < releases.length() && manifestUrl == null; releaseIndex++) {
+            JSONObject release = releases.getJSONObject(releaseIndex);
+            if (release.optBoolean("draft", false) || release.optBoolean("prerelease", false)) continue;
+            JSONArray assets = release.optJSONArray("assets");
+            if (assets == null) continue;
+            for (int assetIndex = 0; assetIndex < assets.length(); assetIndex++) {
+                JSONObject asset = assets.getJSONObject(assetIndex);
+                if (WorldLabUpdateConfig.MANIFEST_ASSET.equals(asset.optString("name"))) {
+                    manifestUrl = asset.getString("browser_download_url");
+                    break;
+                }
             }
         }
-        if (manifestUrl == null) throw new java.io.IOException("Latest World Lab release has no signed update manifest.");
+        if (manifestUrl == null) throw new java.io.IOException("No published World Lab release contains a signed update manifest.");
         validateManifestUrl(manifestUrl);
         java.security.PublicKey installedSigner = getInstalledWorldLabPublicKey(context);
         WorldLabUpdateManifest manifest = WorldLabUpdateManifest.parseAndVerify(
