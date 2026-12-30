@@ -104,8 +104,12 @@ jobs:
           echo "RELEASE_TAG=$RELEASE_TAG" >> "$GITHUB_ENV"
           printf '%s' "$KEYSTORE_B64" | base64 -d > release/worldlab-release.keystore
           chmod 600 release/worldlab-release.keystore
+          KEYSTORE_INFO="$(keytool -list -keystore release/worldlab-release.keystore -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" 2>&1)" || { echo "Existing World Lab keystore could not be opened; refusing to replace it."; printf '%s\\n' "$KEYSTORE_INFO"; exit 1; }
+          KEYSTORE_TYPE="$(sed -n 's/^Keystore type: //p' <<<"$KEYSTORE_INFO" | head -n 1)"
+          test "$KEYSTORE_TYPE" = "JKS" || test "$KEYSTORE_TYPE" = "PKCS12"
+          export KEYSTORE_TYPE
           cp "$APK" release/unsigned.apk
-          "$APKSIGNER" sign --ks release/worldlab-release.keystore --ks-type JKS \
+          "$APKSIGNER" sign --ks release/worldlab-release.keystore --ks-type "$KEYSTORE_TYPE" \
             --ks-pass env:KEYSTORE_PASSWORD --ks-key-alias "$KEY_ALIAS" \
             --key-pass env:KEY_PASSWORD --out release/world-lab-generation-two.apk release/unsigned.apk
           "$APKSIGNER" verify --verbose --print-certs release/world-lab-generation-two.apk > release/apk-signature.txt
