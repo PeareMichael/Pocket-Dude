@@ -71,7 +71,7 @@ public final class MainActivity extends Activity {
         root.addView(title);
 
         TextView description = new TextView(this);
-        description.setText("Install World Lab Generation Two from the game bundled inside this installer, or check for a verified signed update. Android will ask you to confirm installation.");
+        description.setText("Install World Lab from the bundled game, or check for a signed combined WLS + WLI update. Android will ask you to confirm installation.");
         description.setTextColor(0xFFB8C3CC);
         description.setTextSize(16);
         description.setPadding(0, 0, 0, dp(24));
@@ -121,7 +121,7 @@ public final class MainActivity extends Activity {
         root.addView(checkButton, params);
 
         Button updateButton = new Button(this);
-        updateButton.setText("Install verified update");
+        updateButton.setText("Install verified WLS + WLI update");
         updateButton.setAllCaps(false);
         updateButton.setEnabled(false);
         updateButton.setOnClickListener(v -> installCandidate());
@@ -131,7 +131,7 @@ public final class MainActivity extends Activity {
         updateInstallButton = updateButton;
 
         TextView note = new TextView(this);
-        note.setText("The bundled APK is checksum-checked and its package identity is verified before Android Package Installer is opened. Updates use a signed manifest and signer checks. Nothing is installed silently.");
+        note.setText("Both update APKs are checked against one signed manifest, including package IDs, versions, SHA-256 checksums and the pinned World Lab signer. Android asks you to confirm each package update.");
         note.setTextColor(0xFF9BA8B4);
         note.setTextSize(12);
         note.setPadding(0, dp(18), 0, 0);
