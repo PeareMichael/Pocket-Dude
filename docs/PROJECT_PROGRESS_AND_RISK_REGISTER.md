@@ -120,7 +120,7 @@ Never convert Not Run to Passed without executing and recording the check. Retai
 - WLEAS remains the cross-stage engineering assurance and risk process.
 - WLDM remains the coordination, task, dependency, milestone and checkpoint-management layer.
 - The ten delivery stages and legacy S0.1–S0.7 records remain intact and traceable.
-- The accepted genuine top-down 3D direction and Stage 3 first-enterable-world target remain in force.
+- The current approved Generation One direction is first-person house and garden, not the older top-down direction. Godot 4.8 is approved; physical-device validation remains open.
 - Godot 4.8 remains a feasibility prototype candidate only. CI export/test evidence is not physical-device validation or production engine approval.
 
 ### Readiness inventory at checkpoint
@@ -327,7 +327,7 @@ The proof branch remains unmerged. Protected actions remain unauthorised.
 - Stage 2 now has incremental checkpoints for a first autonomous agent, observable behaviour, a small living population and integrated living-world foundation.
 - Stage 3 now has incremental checkpoints for a visible 3D preview, navigable world, interactive living world, enterable-world candidate and fully accepted first enterable-world release checkpoint.
 - Stages 4–9 now also have explicit incremental checkpoints covering world editing/portability, pluggable intelligence, experiment runs, validated research outputs, measured scalability improvements and a governed extension ecosystem.
-- Existing ten stage identities, WL-0.13/WL-0.14 identifiers, genuine top-down 3D direction and Stage 3 first-enterable-world acceptance boundary are preserved.
+- Existing ten technical stage identities and WL-0.13/WL-0.14 identifiers are preserved. The playable-generation direction is first-person Generation One and the first-four-generation owner-test-and-improve cycle.
 
 **Important distinction:** Intermediate deliverables can be implemented, tested, verified and demonstrated independently. They do not automatically mean the parent milestone or stage is accepted. Stage gates, security/quality checks, owner approvals and evidence requirements remain in force.
 
@@ -367,7 +367,7 @@ Stages 4–9 are progressive upgrades after the first playable generation, not p
 
 **Owner direction recorded:** Organise user-facing delivery around ten successive playable generations of the same continuing simulator. The first two are the immediate delivery priority, with the earliest genuine playable build reaching a physical Android device as soon as technically practical.
 
-**Generation progression:** First Steps (small genuine top-down 3D playable world); Living World (small autonomous-agent population); World Builder; Richer Environment; Smarter Agents; Social Living World; Dynamic Ecosystem; Experiment World; Expanded World; Open World Lab.
+**Generation progression:** Generation One (first-person house and garden); Generation Two (owner-led debugging and improvements); Generations Three and Four (continued user-test-and-improve cycles). Later capability generations are defined from evidence after this foundation cycle.
 
 **First Steps scope:** Real top-down 3D world; physical Android install and use; touch navigation; real terrain and a few inspectable entities; one meaningful interaction that changes authoritative state; essential simulation controls; save/reopen; clear status/error feedback; measured device stability/performance. Autonomous agents are explicitly not a prerequisite.
 
@@ -407,3 +407,24 @@ The purpose is to establish a solid, dependable base in the first four generatio
 **Repository records updated:** `docs/MASTER_ROADMAP_DRAFT.md` and `docs/FIRST_PLAYABLE_VERTICAL_SLICE.md`.
 
 **Status:** planning/scope change only. No new implementation, build, installation, physical-device test, or acceptance evidence is claimed. WL-0 readiness and all existing production implementation gates remain unchanged.
+
+
+## Current roadmap reconciliation checkpoint — 2026-12-30
+
+**Active branch:** `prereq/worldlab-installer-update-foundation` (isolated; no merge to `main`).
+
+**Read-back verified updates on this branch:**
+- `README.md` — current product direction and engine decision.
+- `docs/MASTER_PRODUCT_SPECIFICATION.md` — Generation One scope and first-four-generation feedback cycle.
+- `docs/MASTER_TECHNICAL_ARCHITECTURE.md` — Godot 4.8 and portable architecture boundaries.
+- `docs/FIRST_PLAYABLE_VERTICAL_SLICE.md` — first-person house/garden slice.
+- `docs/FIRST_ENTERABLE_WORLD_ACCEPTANCE.md` — first-person acceptance and evidence.
+- `docs/MASTER_ROADMAP_DRAFT.md` — technical stages reconciled with playable-generation sequencing.
+- `docs/DELIVERY/MASTER_ROADMAP_RECONCILIATION_REVIEW.md` — conflict analysis and decisions.
+- `docs/DELIVERY/WORLD_LAB_INSTALLER_UPDATE_FOUNDATION.md` — installer implementation proceeds alongside the app.
+
+**Current decision state:** Godot 4.8 approved; first-person Generation One approved; house/bed/sofa/garden scope approved; no visible body/avatar/hands; no AI people/agents in Generation One; installer/update system developed alongside the application.
+
+**Remaining readiness boundary:** WL-0 is not accepted. WL-0.15 remains P0 and must be operationally integrated and evidenced before WL-0.14 final review. WL-0.9 engine selection is decided, but WL-0.10 physical-device validation and WL-0.11 reproducible local build/test/export and save-data infrastructure remain open. WL-0.13 scope is prepared but implementation waits for WL-0 readiness. No production build, physical installation, or playable generation is claimed.
+
+**Next actions:** finish the remaining Master Roadmap cross-document review; complete WL-0.15 minimum operational development-system core; close the remaining WL-0 packages with evidence; perform WL-0.14 review; then begin Generation One and installer implementation in parallel.
