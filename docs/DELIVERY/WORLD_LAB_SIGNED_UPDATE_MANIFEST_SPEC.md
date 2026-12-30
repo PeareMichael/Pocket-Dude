@@ -40,7 +40,7 @@ apkUrl
 sha256
 ```
 
-Each line contains the corresponding validated value in the order shown. The digest is lowercase hexadecimal. The signature algorithm is `SHA256withRSA`; require an RSA public key of at least 2048 bits. The publisher public key is pinned in the installed client or a separately authenticated trust store. A public key delivered only by the same unsigned manifest is not trusted.
+Each line contains the corresponding validated value in the order shown. The digest is lowercase hexadecimal. The signature algorithm is `Ed25519`; pin the owner's existing World Lab Ed25519 public key in the installed client. The Android APK certificate is independently pinned using its SHA-256 fingerprint. The publisher public key is pinned in the installed client or a separately authenticated trust store. A public key delivered only by the same unsigned manifest is not trusted.
 
 The Android APK signing certificate is a separate trust role. It must never be substituted for the manifest publisher key. Both must be checked independently.
 
@@ -67,7 +67,7 @@ Any validation failure must fail closed, retain the current installed applicatio
 
 - Build from an exact recorded source commit and approved release workflow.
 - Run unit tests and package/build verification before signing.
-- Use the owner-approved existing Syntax Android APK signing identity; verify its exact expected certificate fingerprint before signing. Do not generate or silently substitute another key.
+- Use the owner's existing World Lab Android APK signing identity; verify its exact expected certificate fingerprint before signing. Do not use Syntax keys, generate or silently substitute another key.
 - Compute the APK SHA-256 from the final signed APK bytes.
 - Generate the manifest only after the APK is final.
 - Sign the canonical payload with the owner-approved existing Syntax update-manifest publisher key; identify the pinned public key through a stable World Lab configuration key ID.
