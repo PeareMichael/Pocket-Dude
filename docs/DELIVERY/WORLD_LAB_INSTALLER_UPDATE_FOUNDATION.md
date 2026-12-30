@@ -88,3 +88,12 @@ No key generation, export, copying, custody change, signing, build, release publ
 - No production application ID or signing identity has been approved.
 - No signing secret or private key has been accessed.
 - No APK build, signing, release publication, installation or physical-device update test has been run as part of this work.
+
+
+## Owner-approved Syntax UI and update-template reuse — 2026-12-30
+
+The owner explicitly approved adapting the Syntax installer dashboard UI and update template for World Lab, in addition to reusing the installer/update implementation. The source UI audit and target integration design are recorded in `docs/DELIVERY/WORLD_LAB_INSTALLER_UI_ADAPTATION.md`; the World Lab-specific per-release template is `docs/templates/WORLD_LAB_UPDATE_TEMPLATE.md`.
+
+The Syntax dashboard is a native Android Activity. World Lab's approved initial production engine is Godot 4.8, so the intended first integration is a native World Lab installer Activity behind a narrow Android/Godot bridge, not a GDScript reimplementation of APK trust or PackageInstaller logic. The dashboard can be opened independently of the running 3D scene.
+
+This checkpoint records source inspection and design/template preparation only. It does not claim that World Lab installer code has been ported, compiled, connected to Godot, built, signed, installed or device-tested. Syntax remains unchanged. See the progress tracker for exact commits and verification boundary.
