@@ -13,13 +13,13 @@ Adapt the Syntax installer dashboard, update services and update/release templat
 
 ## Explicit exclusion from this sprint's percentage
 
-Do not count any work completed before this sprint, including:
-- Initial Syntax source inspection and the existing World Lab UI/installer design, release blueprint, validation matrix and update template.
+Do not count work completed before this sprint, including:
+- Initial Syntax source inspection and the existing World Lab installer/UI design, release blueprint, validation matrix and update template.
 - The existing Generation One chair-world implementation.
 - The earlier Generation One branch's native installer skeleton, successful CI build, APK bundling and artifact upload.
 - The earlier Generation One sprint's 85/100 score.
 
-The existing Generation One CI run is prior evidence, not work completed in this 20-minute installer-adaptation sprint. Its installer is a basic bundled-APK installer, not the complete Syntax-style signed remote-update system.
+The existing Generation One CI run is prior evidence, not work completed in this 20-minute installer-adaptation sprint. Its installer was a basic bundled-APK installer, not the complete Syntax-style signed remote-update system.
 
 ## Weighted work plan
 
@@ -40,68 +40,90 @@ The existing Generation One CI run is prior evidence, not work completed in this
 
 Located the actual Godot 4.8 project on `generation-one/installer-playable-sprint`. Read its Android export preset and the native installer module under `installer/`.
 
-The existing installer has a real Android Activity and PackageInstaller session hand-off. Its CI run `52652646750` passed on source commit `99239f494d1d8dae07d8e8383bc1ac349bae9ab6` and uploaded artifact `18199018361`. This prior work is excluded from the sprint score.
+The existing installer has a real Android Activity and PackageInstaller session hand-off. Its CI run `52652646750` passed on source commit `99239f494d1d8dae07d8e8383bc1ac349bae9ab6` and uploaded artifact `18199018361`. This prior work is excluded from this sprint score.
 
-The new audit found the current installer verifies a SHA-256 file bundled beside the APK, checks the target package name and that a signing certificate exists, then submits the package to Android. It does not yet establish authenticated remote update discovery, a pinned manifest publisher signature, an authenticated release channel/version policy, comparison against the installed game's signer, or the full retry/update/recovery model. A checksum shipped beside the APK is not by itself an authenticated publisher trust mechanism.
+The audit found that the earlier installer only verified a checksum file bundled beside the APK, checked the target package name and checked that a signing certificate existed. It did not provide authenticated remote update discovery, a pinned manifest publisher signature, a channel/version policy, comparison against the installed game's signer, or the complete retry/update/recovery model. A checksum shipped beside an APK is not by itself an authenticated publisher trust mechanism.
 
 Created the isolated adaptation branch from the existing Generation One branch. The Generation One branch itself was not modified.
 
-### 2. Port the strict signed-manifest verifier — 15/20
+### 2. Port the strict signed-manifest verifier — 20/20
 
 Added `installer/app/src/main/java/org/worldlab/installer/WorldLabUpdateManifest.java`.
 
-The new World Lab verifier implements the existing World Lab manifest contract:
+It implements the World Lab manifest contract:
 - Exact schema fields: schema version, key ID, channel, package name, version code/name, APK URL, SHA-256 and signature.
-- Caller-supplied expected key ID, channel, package ID and allowed release path. The implementation does not select or freeze a production application ID or publisher key.
-- Fail-closed checks for unsupported/missing fields, malformed values, invalid package/channel/key identity, unsupported schema, non-positive/non-integer version codes, unsafe HTTPS release paths, invalid digest and weak/invalid RSA keys.
+- Caller-supplied expected key ID, channel, package ID and allowed release path. It does not select or freeze a production application ID or publisher key.
+- Fail-closed checks for unsupported/missing fields, malformed values, wrong package/channel/key identity, unsupported schema, non-positive/non-integer version codes, unsafe HTTPS release paths, invalid digest and weak/invalid RSA keys.
 - RSA/SHA-256 verification over the documented canonical payload.
 - Bounded APK digest verification using SHA-256.
 
-The source is committed but has not yet been compiled or executed; the remaining 5 points for this work item are withheld until build/test evidence exists.
+Manifest parser tests and debug build passed in GitHub Actions run `52654741250` (source commit `a0dd5cf37dfa7a20d66577feb73a61d81d70be0e`).
 
-### 3. Add tests and an isolated CI test workflow — 5/10
+### 3. Add authenticated update discovery and APK staging — 12/20
 
-Added `WorldLabUpdateManifestTest.java` with positive and negative test cases for valid signatures, missing trust configuration, missing/unknown fields, wrong package/channel/key ID, tampering, untrusted URL, fractional version codes, weak RSA keys and APK digest verification.
+Added:
+- `WorldLabUpdateChecker.java`: official GitHub latest-release discovery, bounded manifest fetch, strict HTTPS/redirect host policy, exact manifest asset validation, repository/path consistency and signed manifest verification.
+- `WorldLabUpdateInstaller.java`: bounded private APK download, cancellation/progress callback contract, SHA-256 verification, APK package/version checks, pinned signer fingerprint check and comparison with the installed game's signer. It re-verifies the staged APK immediately before PackageInstaller hand-off.
+- Signer fingerprint normalization and first-install APK signer verification.
 
-Added `.github/workflows/worldlab-installer-adaptation-tests.yml` to run `gradle -p installer --no-daemon testDebugUnitTest assembleDebug` on changes to the isolated adaptation branch.
+URL policy and manifest tests passed in CI run `52655370623` (source commit `59f38f6e03f5bc68c70a1241a351592dcd41f5a2`). The downloader and full UI integration have since been added; the latest end-to-end compile/test run is still pending, so the remaining points are withheld.
 
-The test source and workflow are committed, but no run has yet been returned for this branch. These points cover authored test coverage/workflow only, not passing tests.
+### 4. Adapt the dashboard and Android installation flow — 8/15
 
-### Existing documents included in the working branch — not newly credited
+Updated `MainActivity.java` with a World Lab installer dashboard, installed-version status, bundled first-install action, signed-update check action, verified update download/install action and safe user-facing status.
 
-The already-prepared `WORLD_LAB_SIGNED_UPDATE_MANIFEST_SPEC.md` and `WORLD_LAB_UPDATE_TEMPLATE.md` have been included in this isolated working branch. Their earlier preparation is not counted as new sprint progress.
+Added post-install verification in `InstallStatusReceiver.java`. Android's PackageInstaller callback now carries the expected package, version and signer; the receiver distinguishes the user-confirmation stage from success and checks the actually installed package/version/signer before reporting post-install verification.
+
+Added non-secret update configuration in `installer/app/src/main/res/values/world_lab_update_config.xml` and the Android `INTERNET` permission with cleartext traffic disabled.
+
+Not yet complete: cancellation is not wired to a dashboard control; retained-update recovery/process-death handling and full diagnostic export remain outstanding. The bundled APK path now fails closed unless its signer matches the owner-authorised Syntax APK-signing certificate.
+
+### 5. Update template and trust documentation — 5/15
+
+Included the already-prepared World Lab manifest specification and release/update template in the isolated working branch. Updated both to reflect the owner's prior explicit authorisation to reuse the existing Syntax APK-signing key and separate Syntax manifest-publisher key for World Lab. The two keys remain separate trust roles; no private key or secret value was accessed or copied.
+
+The actual World Lab production release workflow has not yet been adapted. It still needs to build/sign the game APK with the owner-authorised APK signer, generate/sign the World Lab manifest, verify the matched artifact pair and remain approval-gated.
+
+### 6. Tests and build evidence — 5/10
+
+Added `WorldLabUpdateManifestTest.java` and `WorldLabUpdateCheckerTest.java` covering valid and invalid manifests, signature/tampering, package/channel/key identity, unsafe URLs/redirect hosts, mismatched API/release repository paths, weak keys, fractional version codes, APK digest and signer fingerprint normalization.
+
+- CI run `52654741250`: passed `testDebugUnitTest` and `assembleDebug` for the manifest verifier.
+- CI run `52655370623`: passed `testDebugUnitTest` and `assembleDebug` for manifest and update-checker policy tests.
+- A later full integration run is queued; it must pass against the final source commit before the remaining points are awarded.
+
+### 7. Read-back and record — 5/10
+
+The new adaptation branch, core source files, test files, Gradle configuration, workflow and documentation have been read back. Final branch-head read-back and the queued integration run remain to be completed.
 
 ## Current progress
 
-**35/100 = 35%**
+**65/100 = 65%**
 
 | Work item | Completed |
 |---|---:|
 | Project/installer discovery and gap audit | 10/10 |
-| Signed-manifest verifier | 15/20 |
-| Release discovery/download/APK signer continuity | 0/20 |
-| Dashboard, installation lifecycle and recovery | 0/15 |
-| Release workflow/template integration | 0/15 |
+| Signed-manifest verifier | 20/20 |
+| Release discovery/download/APK signer continuity | 12/20 |
+| Dashboard, PackageInstaller hand-off and recovery | 8/15 |
+| Release workflow/template integration | 5/15 |
 | Regression tests/build verification | 5/10 |
 | Read-back evidence and final record | 5/10 |
-| **Total** | **35/100** |
+| **Total** | **65/100** |
 
 Only newly completed work is counted. Previously finished planning, source inspection, template preparation, chair-world implementation and the prior CI installer build are excluded.
 
-## Remaining blockers and next actions
+## Current blockers
 
-1. Read back all newly added files and confirm the exact branch head.
-2. Obtain a CI run for the new JVM tests and debug build. The workflow file is committed, but a run has not yet been observed.
-3. Adapt the Syntax update checker to World Lab's configured release endpoint, pinned publisher key, key ID, channel and package identity.
-4. Adapt bounded download/staging, APK metadata checks, installed-game signer continuity and final re-verification before PackageInstaller hand-off.
-5. Adapt the native dashboard and state handling so it offers update check/download/cancel/retry and accurately distinguishes verified, handed-off, installed and post-install-verified.
-6. Integrate the approved update template and manual release pipeline without publishing anything.
-
-The Generation One branch currently uses `org.worldlab.aisim` in its export preset and installer test fixture. This has not been treated as a separately approved/frozen production identity. The verifier accepts the expected package as configuration and fails closed when configuration is absent.
+1. **Production game package identity:** the existing Generation One export preset uses `org.worldlab.aisim`, but it has not been frozen as the production identity. Remote update checking is intentionally disabled by leaving `world_lab_update_game_package` empty until that identity is approved.
+2. **Release signing:** the current Generation One CI game APK is a debug build. The new installer pins the owner-authorised Syntax APK-signing certificate and will reject an APK signed with a different/debug certificate. The World Lab release workflow must build the game APK with the authorised signing identity before the first-install installer can accept it.
+3. **Release workflow:** no World Lab signed APK/manifest release pipeline has been implemented or run yet. The existing Syntax private keys/secrets were not accessed or copied. The owner-authorised keys must be supplied through secure World Lab repository secret configuration, never source or chat.
+4. **Full update lifecycle:** cancellation UI, retained-update recovery after process death, save-preservation regression tests and physical-device install/update tests remain outstanding.
 
 ## Security and approval boundaries
 
-- The owner previously authorised reuse of the existing Syntax signing keys for this World Lab purpose. No key material, private key, password or Actions secret was accessed, copied, printed or changed in this sprint.
+- The owner previously authorised reuse of the existing Syntax signing keys for this World Lab purpose. No key material, private key, password or Actions secret was accessed, copied, printed or changed.
+- The Android APK signing key and manifest-publisher key remain separate trust roles.
 - Do not embed secrets in source, logs, templates or artifacts.
 - Do not generate or rotate keys, sign production APKs/manifests, publish a release, deploy or install on the owner's device without the applicable approval.
 - Android's normal user confirmation remains mandatory.
@@ -109,14 +131,15 @@ The Generation One branch currently uses `org.worldlab.aisim` in its export pres
 
 ## Evidence and non-claims
 
-- Existing World Lab CI run: `52652646750`, success, prior source commit `99239f494d1d8dae07d8e8383bc1ac349bae9ab6`.
-- Existing artifact: `18199018361`, prior work, not created by this sprint.
-- New adaptation branch: `prereq/worldlab-syntax-installer-adaptation`.
-- New verifier, test source, Gradle test dependencies, isolated CI workflow, manifest spec and update template have been added on the adaptation branch.
-- No new test/build run has been observed for the adaptation branch yet.
+- Existing World Lab CI run: `52652646750`, success, prior source commit `99239f494d1d8dae07d8e8383bc1ac349bae9ab6`; excluded from this sprint score.
+- New manifest CI run: `52654741250`, success.
+- New manifest/checker CI run: `52655370623`, success.
+- Latest integration validation is queued; no pass is claimed for the final UI/receiver changes yet.
+- No production-signed World Lab game APK or signed update manifest has been generated.
+- No release has been published.
 - No physical-device installation or in-place update test has been performed in this sprint.
 - Syntax repository has not been modified.
 
 ## Sprint outcome
 
-**Status: In progress — 35/100.** The real integration project has been located and the first World Lab-specific signed-manifest verifier and tests have been added. The authenticated update/distribution path and dashboard integration remain incomplete. Do not treat the installer prerequisite as complete, and do not start the next Generation One playable-world sprint or Master Roadmap review on this partial result.
+**Status: In progress — 65/100.** The World Lab manifest verifier, update discovery, download/signer validation, installer dashboard and PackageInstaller/post-install verification path have been added. The release signing workflow, final integration build, cancellation/recovery and device acceptance remain. Do not treat the installer prerequisite as complete, and do not start the next Generation One playable-world sprint or Master Roadmap review on this partial result.
