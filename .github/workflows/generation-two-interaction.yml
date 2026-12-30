@@ -11,6 +11,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: generation-two-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   godot-validation:
     runs-on: ubuntu-latest
