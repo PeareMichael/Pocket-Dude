@@ -1,6 +1,6 @@
 # World Lab: AI Sim — Installer and Update Foundation
 
-**Status:** Prerequisite in progress; source audit started. No installer code has been copied into World Lab and no signing key has been accessed or used.
+**Status:** Prerequisite in progress; source audit and compatibility boundary verified. No installer code has been copied into World Lab and no signing key has been accessed or used.
 **Source:** `PeareMichael/Syntax`, installer branch `feature/installer-full-ui-milestone`, observed head `b5a5f990b38d0d30a2abd3d17a523e3fb6159ed2`.
 **Target:** `PeareMichael/Pocket-Dude` (World Lab: AI Sim), isolated branch `prereq/worldlab-installer-update-foundation`.
 
@@ -18,28 +18,45 @@ The Syntax source contains:
 - `docs/UPDATE_MANIFEST_SPEC.md`, `docs/UPDATE_SYSTEM.md` and `docs/SIGNING_AND_KEY_CUSTODY.md`.
 - A GitHub Actions personal-release workflow that validates signing configuration and produces a signed APK plus signed update-manifest artifact without publishing a GitHub release.
 
-Source review confirms the Syntax Android package ID is `com.pearemichael.syntax`; its Android release signing identity and updater-manifest publisher trust key are distinct cryptographic roles.
+The manifest verifier is deliberately strict and fail-closed: it rejects unsupported fields, validates positive version codes, package identity, version-name syntax, SHA-256 format, HTTPS release origin/path, RSA public-key strength and the SHA256withRSA signature; the downloaded APK is separately size-limited and digest-checked. The installer then checks package and signing-certificate continuity before handing the verified APK to Android's user-confirmed package installer.
 
-## Important compatibility finding
+Syntax-specific values and paths must not be carried over unchanged: its package ID is `com.pearemichael.syntax`, and its manifest URL validator is hard-coded to the Syntax release path.
 
-World Lab's current main branch is a Godot project, not a native Android Java application. The Syntax `InstallerActivity` and Android app shell therefore cannot be copied verbatim into the Godot project and assumed to work. Reuse the protocol, verification rules, release-template workflow and relevant platform-independent logic; adapt the Android hand-off as a carefully bounded native integration or a separate companion installer if that proves the cleanest supported design. Do not introduce an unnecessary second app or a large new runtime without evidence.
+## Corrected World Lab platform finding
 
-The current World Lab main branch also records an earlier top-down camera direction, while the owner's later accepted Generation One direction is first-person only with no visible avatar and no AI people. The Master Roadmap preparation must reconcile this newer decision before production implementation.
+The previous draft incorrectly described World Lab `main` as a Godot project. Repository read-back shows:
+- `main` is currently the planning/records baseline; its README says no production engine has been selected.
+- `docs/MASTER_TECHNICAL_ARCHITECTURE.md` explicitly states that no engine is selected.
+- `stage0/godot-feasibility-prototype` is a separate, disposable Godot experiment. Its `project.godot` and `export_presets.cfg` confirm Android export presets, but the branch and README explicitly state that this is feasibility evidence only and does not select Godot for production.
+- The prototype presets use temporary feasibility package IDs `org.worldlab.aisim.feasibility.compat` and `org.worldlab.aisim.feasibility.mobile`. These are not approved production application IDs and must not be reused as release identity without an explicit decision.
+- The production Android build/export integration therefore cannot yet be selected or implemented safely. A Godot-specific Android plugin/bridge, a native Android shell, or another engine-specific adapter would be premature before the engine gate is resolved.
+
+The installer protocol, manifest contract, cryptographic policy, release evidence requirements and generic CI security pattern can be prepared independently of the production engine. The native in-app installer/update UI and engine-specific APK build workflow must wait for the production engine decision and a stable application identity.
+
+## Product-direction reconciliation
+
+The older repository README and feasibility notes describe top-down 3D. The owner's later accepted Generation One direction is first-person only, with no visible body/avatar/hands and no AI people/agents. The Generation One roadmap and implementation documents must be reconciled to the latest accepted direction during the planned Master Roadmap review. This installer prerequisite does not change or override that product decision.
 
 ## Signing and key custody
 
-The owner explicitly authorised investigating reuse of existing Syntax signing keys. This is not evidence that the private key material is accessible to this session: GitHub repository APIs do not expose Actions secret values, and no secret values have been read.
+The owner explicitly authorised investigating/reusing existing Syntax signing keys. This is not evidence that private key material is accessible to this session: GitHub repository APIs do not expose Actions secret values, and no secret values have been read.
 
-Do not copy private keys, passwords, recovery codes or secret values into World Lab, chat, commits, artifacts or logs. Do not assume that the Android APK signing key and update-manifest publisher key are interchangeable; they are separate trust roles.
+The Syntax `docs/SIGNING_AND_KEY_CUSTODY.md` and release workflow document the Syntax development signing identity as project-specific and distinguish Android APK signing from updater-manifest publisher signing. The source policy says the Syntax identity is for Syntax and must not be reused as another project's signing identity. The owner's later explicit authorisation is acknowledged, but the safer engineering recommendation remains to create World Lab-specific identities rather than couple two unrelated apps' release trust or expand the impact of a compromised key.
 
-Technical recommendation for approval at implementation: give World Lab its own stable Android application ID and dedicated APK signing identity, and its own updater publisher trust identity. Reusing one private key across unrelated applications expands compromise impact and couples their release security. Reuse the proven signing workflow and manifest template, not necessarily the same private key bytes. If the owner still prefers cross-project key reuse after reviewing this risk, document the exact scope and safeguards before any signing operation. No key generation, rotation, export, custody change, signing, build, release publication or installation is performed by this prerequisite record.
+Recommended boundary:
+- Give World Lab its own stable production Android application ID.
+- Use a dedicated World Lab APK signing identity and a separate World Lab update-manifest publisher key.
+- Reuse the tested Syntax workflow structure, verification steps and manifest protocol, not the Syntax private-key material.
+- Keep all secrets in GitHub Actions secret storage or another approved secret manager; never put them in chat, source, commits, logs or artifacts.
+
+No key generation, export, copying, custody change, signing, build, release publication or installation is performed by this prerequisite record. Before a production release, the application ID and signing identity must be approved and frozen. No signing operation is inferred from the earlier general authorisation.
 
 ## World Lab adaptation requirements
 
-- Freeze a World Lab application ID distinct from Syntax before the first signed APK.
+- Freeze a World Lab production application ID distinct from Syntax and from the temporary feasibility IDs.
 - Define monotonically increasing version codes and human-readable version names.
 - Define a strict, versioned update manifest with package identity, version, HTTPS asset URL, SHA-256 digest and a pinned publisher signature.
-- Restrict manifest and APK origins; reject malformed metadata, unexpected redirects, wrong package IDs, downgrade candidates, digest/signature failures and signer mismatches.
+- Restrict manifest and APK origins to the official World Lab release location; reject malformed metadata, unexpected redirects, wrong package IDs, downgrade candidates, digest/signature failures and signer mismatches.
 - Preserve Android's normal package-installer confirmation. Never promise silent installation or bypass Android permissions.
 - Stage downloads privately; verify before hand-off; clean temporary files safely.
 - Preserve user/world saves across compatible updates; version and migrate persisted world data separately from the APK package.
@@ -51,19 +68,22 @@ Technical recommendation for approval at implementation: give World Lab its own 
 
 ## Dependency order
 
-1. Complete source and signing-configuration audit.
-2. Agree World Lab app identity and per-project signing/trust boundaries.
-3. Design the engine-compatible delivery integration and update template.
-4. Port/adapt implementation and tests on this isolated branch.
-5. Verify CI build and update-policy tests; do not claim physical-device acceptance without device evidence.
-6. Complete the Master Roadmap review, reconciling first-person Generation One.
-7. Start the bounded Generation One playable sprint only after the delivery foundation is sufficiently ready.
+1. Complete source and signing-configuration audit without accessing secret values.
+2. Prepare the engine-independent manifest contract, trust model, release evidence format and CI security template.
+3. Complete the production engine/platform decision through the existing World Lab readiness gate.
+4. Confirm the stable production application ID and World Lab signing/trust boundary before the first signed release.
+5. Implement the engine-compatible native installer/update hand-off and production APK build workflow.
+6. Run automated policy tests and CI verification; do not claim physical-device acceptance without device evidence.
+7. Complete the Master Roadmap review, reconciling first-person Generation One.
+8. Start the bounded Generation One playable sprint only after the applicable readiness and delivery gates pass.
 
 ## Current evidence and limitations
 
 - Syntax repository and installer branch were located and read.
+- Syntax manifest verifier and release workflow were read; no secret values were accessed.
 - World Lab prerequisite branch was created from `main`.
-- No World Lab files have yet been committed on this branch.
-- No Syntax source files have yet been copied or modified.
+- This file is committed on the prerequisite branch; no production code has been copied.
+- World Lab `main` is not a Godot app project. A separate Godot feasibility branch exists but does not establish the production engine.
+- No production application ID or signing identity has been approved.
 - No signing secret or private key has been accessed.
 - No APK build, signing, release publication, installation or physical-device update test has been run as part of this work.
