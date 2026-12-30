@@ -41,15 +41,17 @@ The older repository README and feasibility notes describe top-down 3D. The owne
 
 The owner explicitly authorised investigating/reusing existing Syntax signing keys. This is not evidence that private key material is accessible to this session: GitHub repository APIs do not expose Actions secret values, and no secret values have been read.
 
-The Syntax `docs/SIGNING_AND_KEY_CUSTODY.md` and release workflow document the Syntax development signing identity as project-specific and distinguish Android APK signing from updater-manifest publisher signing. The source policy says the Syntax identity is for Syntax and must not be reused as another project's signing identity. The owner's later explicit authorisation is acknowledged, but the safer engineering recommendation remains to create World Lab-specific identities rather than couple two unrelated apps' release trust or expand the impact of a compromised key.
+The Syntax `docs/SIGNING_AND_KEY_CUSTODY.md` and release workflow distinguish Android APK signing from updater-manifest publisher signing. The owner subsequently gave an explicit project decision to reuse the existing Syntax Android APK signing identity and Syntax update-manifest publisher key for World Lab. This later owner decision supersedes the earlier source-project recommendation to keep identities separate.
 
-Recommended boundary:
-- Give World Lab its own stable production Android application ID.
-- Use a dedicated World Lab APK signing identity and a separate World Lab update-manifest publisher key.
-- Reuse the tested Syntax workflow structure, verification steps and manifest protocol, not the Syntax private-key material.
-- Keep all secrets in GitHub Actions secret storage or another approved secret manager; never put them in chat, source, commits, logs or artifacts.
+Approved boundary:
+- World Lab keeps its own stable Android application ID, independent of Syntax.
+- World Lab uses the existing Syntax APK signing identity and the existing Syntax update-manifest publisher key, exactly as directed by the owner.
+- The two key roles remain separate and must each be verified independently against their expected public fingerprints/keys before use.
+- Syntax package identity, release URLs, update endpoints and app-specific configuration must not be copied into World Lab.
+- Keep all private key material and passwords in GitHub Actions secrets or another approved secret manager; never put them in chat, source, commits, logs or artifacts.
+- A failed/missing secret or fingerprint mismatch must stop signing. Never generate a replacement key as an automatic fallback.
 
-No key generation, export, copying, custody change, signing, build, release publication or installation is performed by this prerequisite record. Before a production release, the application ID and signing identity must be approved and frozen. No signing operation is inferred from the earlier general authorisation.
+No key values are recorded here. CI must verify that the existing key material is accessible and matches the pinned certificate/public-key fingerprints before any signed build. This documentation change does not itself authorise a signing run, publication, deployment or installation.
 
 ## World Lab adaptation requirements
 
