@@ -37,7 +37,7 @@ class StateTransitionTests(unittest.TestCase):
             "status": "Approved",
         }]
         self.assertEqual(
-            validate_transition(self.task(protected_action=protected), "In Progress", approvals),
+            validate_transition(self.task("Ready", protected_action=protected), "In Progress", approvals),
             [],
         )
 
