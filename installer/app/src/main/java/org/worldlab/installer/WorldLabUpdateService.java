@@ -209,13 +209,11 @@ public final class WorldLabUpdateService {
         PackageManager manager = context.getPackageManager();
         int flags = Build.VERSION.SDK_INT >= 28 ? PackageManager.GET_SIGNING_CERTIFICATES : PackageManager.GET_SIGNATURES;
         PackageInfo candidate = manager.getPackageArchiveInfo(apk.getAbsolutePath(), flags);
-        if (candidate == null || !artifact.packageName.equals(candidate.packageName))
-            throw new SecurityException("Downloaded APK package ID does not match signed manifest for " + artifact.packageName + ".");
+        if (candidate == null) throw new SecurityException("Downloaded APK metadata could not be read.");
         long version = Build.VERSION.SDK_INT >= 28 ? candidate.getLongVersionCode() : candidate.versionCode;
-        if (version != artifact.versionCode || !artifact.versionName.equals(candidate.versionName))
-            throw new SecurityException("Downloaded APK version does not match signed manifest for " + artifact.packageName + ".");
+        WorldLabArtifactVerifier.verifyMetadata(candidate.packageName, version, candidate.versionName, artifact);
         byte[][] candidateSigners = signerBytes(candidate);
-        WorldLabSignerVerifier.verify(candidateSigners, artifact.signerSha256);
+        WorldLabArtifactVerifier.verifySigner(candidateSigners, artifact);
         try {
             PackageInfo installed = manager.getPackageInfo(artifact.packageName, flags);
             byte[][] installedSigners = signerBytes(installed);
