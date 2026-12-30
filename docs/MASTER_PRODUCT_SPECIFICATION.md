@@ -1,90 +1,91 @@
 # World Lab: AI Sim — Master Product Specification
 
-**Status:** Stage 0 baseline; scope is subject to the owner approval policy.  
-**Authority:** This document defines product intent. The Master Roadmap defines staged delivery; supporting technical records may elaborate but must not silently expand this scope.
+**Status:** Current owner-approved product baseline; updated 2026-12-30.  
+**Authority:** This document defines product intent. The Master Roadmap defines delivery sequencing; the Project Master Record preserves verified baselines and evidence. Later dated owner-approved decisions in this document supersede older conflicting planning text.
 
 ## 1. Product purpose
 
-World Lab: AI Sim is a mobile-first, interactive platform for creating, entering, observing and experimenting with living digital worlds populated by autonomous agents. The first product goal is a genuine, usable 3D simulator—not a full scientific research suite and not a conventional game.
+World Lab: AI Sim is a mobile-first interactive simulation platform for creating, entering, observing and experimenting with living digital worlds. The long-term product supports increasingly capable worlds and autonomous agents. The immediate goal is to establish a genuine, usable 3D simulation foundation through small, complete generations—not to deliver a full scientific research suite or conventional game.
 
-## 2. Accepted foundations
+## 2. Accepted product foundations
 
-- Build a genuine spatial 3D simulation from the beginning, initially viewed from a top-down camera.
-- Include 3D terrain, buildings, objects and spatially aware agents.
-- Keep authoritative simulation state and rules independent of rendering, camera, UI and input presentation.
-- Design the first experience mobile-first.
-- **First Steps** is the earliest playable generation, delivered through the minimum compatible Stage 1 and Stage 3 increments after WL-0 readiness; it does not wait for Stage 2 autonomous agents.\n- **Living World** is the immediate second generation, integrating the Stage 2 autonomous-agent foundation into the accepted First Steps world.
-- Preserve local-first operation for the basic simulation; cloud services must not be mandatory for the initial local experience.
-- Keep future viewpoints, disciplines and extension capabilities possible through clean boundaries, without implementing speculative systems early.
+- Build a genuine spatial 3D simulation, not a 2D simulation dressed as 3D.
+- Keep authoritative world/simulation state independent of rendering, camera, UI and input.
+- Design mobile-first and validate on physical Android devices.
+- Keep core simulation, world, save-data and future AI logic behind engine-independent boundaries/adapters so the rendering engine can be replaced without rewriting the simulation core.
+- **Godot 4.8 is the accepted initial engine direction.** Keep engine-specific code at the presentation/platform boundary. Renderer choice and device support remain evidence-led.
+- Preserve local-first operation for the basic simulation; cloud services are not mandatory for the initial experience.
+- Apply end-state-first, progressive implementation: design for the intended long-term capability, but build only the smallest compatible increment needed now.
 
-## 3. Initial user outcomes
+## 3. Generation One — tiny enterable world
 
-**First Steps — earliest playable generation**
+Generation One is deliberately minimal. Its complete world-content scope is **one chair only**. Do not restore the older house, bed, sofa or garden scope.
 
-The first playable build should let a user:
-- Launch the application and enter a functioning genuine top-down 3D world.
-- Navigate the world using practical mobile touch controls.
-- See and inspect real terrain and a small set of world objects.
-- Perform at least one meaningful interaction that changes authoritative world state.
-- Pause, resume, step and adjust simulation speed.
-- Save and reload the essential supported world state.
-- Understand status, errors and any measured device limitations.
+The first-person experience must:
+- Launch on the target Android device and enter the tiny 3D world.
+- Present a first-person viewpoint.
+- Have **no visible player body**.
+- Provide working movement controls appropriate to the active platform (touch controls on Android; keyboard/mouse instructions and controls on desktop where supported).
+- Let the user approach and interact with the single chair and successfully sit.
+- Preserve reliable launch, interaction, clear feedback and the minimum required application/update behaviour.
 
-Keep this first world deliberately small. Autonomous agents, world editing, complex ecosystems and research tools are not prerequisites for First Steps.
+The owner has physically tested the current World Lab build and confirmed that movement and sitting work perfectly. This is valuable functional evidence for those interactions, but it does not by itself certify every Generation One criterion, persistence/recovery scenario, performance target or complete milestone acceptance.
 
-**Living World — immediate second generation**
+Generation One must be a genuine 3D simulation foundation, not a static scene or disconnected visual demo. Add only the minimum simulation, input, interaction, save/data and diagnostic foundations required for this small experience to work reliably.
 
-Build on the same playable world and add a small population of autonomous agents that perceive nearby conditions, make basic decisions and act. Let the user inspect agents and observe their behaviour, including simple interactions with the environment. Preserve the First Steps controls, navigation and persistence.
+## 4. Generation Two and subsequent progression
 
-This is the intended delivery sequence, not a claim that either generation already exists.
+Generation Two begins with the owner's real testing feedback from Generation One. Prioritise debugging, reliability, usability and general improvements that the owner identifies. Do not assume a predetermined feature list or add unrelated scope.
 
-## 4. Initial scope boundaries
+Generations Three and Four continue the same cycle:
+1. Owner tests the current usable generation.
+2. Findings and defects are recorded.
+3. Improvements are prioritised by impact and dependency.
+4. Changes are implemented without breaking working behaviour or compatible data.
+5. Changed and inherited behaviour is regression-tested on device.
 
-### Included in the staged plan
-- 3D world representation, terrain/environment, objects and spatial rules.
-- Autonomous agents with inspectable perception/action outcomes.
-- Interactive top-down mobile presentation and basic controls.
-- Save/load and versioned data.
-- World creation/customisation after the first enterable world.
-- Experimentation, measurement and scientific capabilities in later stages.
+Only after the foundation is dependable should later generations expand content or introduce broader simulation capability. Autonomous agents, world editing, large environments, advanced AI, research tooling, multiplayer and cloud dependency are not Generation One prerequisites.
 
-### Not an initial-release commitment
-- A validated scientific model of every discipline.
-- All future camera modes or platforms.
-- Distributed/server simulation, GPU acceleration or massive populations.
-- Mandatory cloud accounts, external AI providers or paid services.
-- Unbounded natural-language world generation or automatic application of generated changes.
-- Every candidate future capability listed in the roadmap.
+## 5. Long-term capability direction
 
-## 5. Product quality attributes
+The platform is intended to grow toward:
+- Spatial worlds, objects, environmental conditions and physical interactions.
+- Autonomous agents with inspectable perception, memory, decisions and actions.
+- User-created/customised worlds and versioned save data.
+- Experimentation, measurement and responsible scientific capabilities.
+- Future viewpoints and presentation modes.
+- Extensible integrations and larger simulation workloads where evidence justifies them.
 
-- **Correctness:** simulation results do not depend on render frame rate.
-- **Usability:** touch-first navigation, readable inspection and understandable controls.
-- **Performance:** establish budgets from representative-device measurements.
-- **Reliability:** robust save/load, recovery and visible error handling.
-- **Portability:** documented, versioned world data and export paths.
+These are long-term directions, not permission to implement them prematurely or requirements for the one-chair first generation.
+
+## 6. Architecture and quality attributes
+
+- **Correctness:** authoritative simulation results do not depend on render frame rate.
+- **Separation:** world/simulation/save/AI logic is engine-independent; rendering, camera, UI and platform input are adapters.
+- **Usability:** first-person mobile touch controls, clear interaction feedback and no visible player body in Generation One.
+- **Reliability:** predictable launch, interaction, update handling, data integrity and recovery.
+- **Performance:** establish budgets from representative-device measurements; do not invent thresholds.
+- **Portability:** documented, versioned world data and deliberate migration.
 - **Privacy/security:** least privilege, safe import handling and user control of data.
-- **Scientific integrity:** label assumptions, measurements, provenance and limitations; simulated results do not prove real-world claims.
+- **Scientific integrity:** distinguish simulation outputs, assumptions, measurements and real-world claims.
 
-## 6. Device strategy
+## 7. Device strategy
 
-The provisional hardware tiers and Xperia L3 compatibility approach are recorded in Master Roadmap Section 13 and TDR-003. They are Stage 0 test targets, not final support promises. Do not lock minimum RAM, quality presets or population limits before evidence.
+The current owner-device functional verification is recorded in [Project Master Record](PROJECT_MASTER_RECORD.md). Other device tiers and legacy compatibility targets remain test candidates, not final support promises. Do not lock minimum RAM, quality presets or population limits before evidence.
 
-## 7. Product decisions still open in Stage 0
+## 8. Decisions and change control
 
-- First 3D engine/rendering pipeline and Android export workflow.
-- First-world interaction details, including whether a user avatar/presence is needed.
-- Supported Android OS/API range and evidence-based device tiers.
-- Initial world scale, agent count and quality presets.
-- Local persistence format and migration policy.
-- Accessibility and orientation requirements.
+Accepted decisions:
+- Product identity: World Lab: AI Sim.
+- Initial engine direction: Godot 4.8.
+- Generation One world content: one chair only.
+- Generation One viewpoint: first-person, no visible player body.
+- Android movement: touch controls, not desktop keyboard/mouse instructions.
+- Generation Two: user-feedback-led debugging and general improvements.
+- WLDS remains separate from WLS/WLI and is independently versioned.
 
-Resolve routine technical details autonomously where reversible. Escalate material product, cost, platform, privacy or long-term ownership decisions under the Decision and Approval Policy.
+Material changes to product scope, interaction expectations, technology direction, privacy, cost or long-term ownership require owner approval. Routine reversible implementation details may be decided autonomously within the approved scope. Protected operations such as signing, release/publication, deployment, destructive changes and credential handling retain their explicit approval boundaries.
 
-## 8. Authority and change control
+## 9. Completion status and evidence boundary
 
-If this specification conflicts with a supporting technical document, preserve this product intent and resolve the inconsistency explicitly. Material product-scope changes require owner approval and a roadmap impact assessment. Record accepted changes in this specification, roadmap and decision log as appropriate.
-
-## 9. Completion status
-
-This is a Stage 0 product baseline. It does not certify engine feasibility, implementation, a playable world, or acceptance of any stage.
+This specification records accepted product intent; it does not claim Generation One is fully accepted. WLU-001 (combined WLS + WLI) is separately recorded as installed and component/version verified on the owner's phone, with movement and sitting functionally confirmed by the owner. See the [Project Master Record](PROJECT_MASTER_RECORD.md) for exact release, CI and device evidence.
