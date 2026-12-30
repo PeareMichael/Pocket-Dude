@@ -7,11 +7,12 @@ import java.security.GeneralSecurityException;
 import java.security.KeyFactory;
 import java.security.PublicKey;
 import java.security.Signature;
-import java.security.interfaces.RSAPublicKey;
 import java.security.spec.X509EncodedKeySpec;
 import java.util.Base64;
 import java.util.Iterator;
 import java.util.Locale;
+import java.security.Security;
+import org.bouncycastle.jce.provider.BouncyCastleProvider;
 
 public final class WorldLabUpdateManifest {
     public final int schemaVersion;
@@ -99,11 +100,9 @@ public final class WorldLabUpdateManifest {
         } catch (IllegalArgumentException error) {
             throw new GeneralSecurityException("Manifest signature encoding is invalid.", error);
         }
-        PublicKey key = KeyFactory.getInstance("RSA").generatePublic(new X509EncodedKeySpec(keyBytes));
-        if (!(key instanceof RSAPublicKey) || ((RSAPublicKey) key).getModulus().bitLength() < 2048) {
-            throw new GeneralSecurityException("World Lab publisher key must be RSA 2048-bit or stronger.");
-        }
-        Signature verifier = Signature.getInstance("SHA256withRSA");
+        if (Security.getProvider("BC") == null) Security.addProvider(new BouncyCastleProvider());
+        PublicKey key = KeyFactory.getInstance("Ed25519", "BC").generatePublic(new X509EncodedKeySpec(keyBytes));
+        Signature verifier = Signature.getInstance("Ed25519", "BC");
         verifier.initVerify(key);
         verifier.update(canonicalPayload(schemaVersion, keyId, channel, packageName,
                 versionCode, versionName, apkUrl, sha256).getBytes(java.nio.charset.StandardCharsets.UTF_8));
