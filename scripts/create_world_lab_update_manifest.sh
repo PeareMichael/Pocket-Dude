@@ -35,7 +35,10 @@ command -v apksigner >/dev/null
 : "${KEYSTORE_TYPE:?KEYSTORE_TYPE is required}"
 
 metadata() {
-  local apk="$1" expected="$2" name="$3"
+  local apk expected name
+  apk="$1"
+  expected="$2"
+  name="$3"
   python3 - "$apk" "$expected" "$name" <<'PYMETA'
 import re, subprocess, sys
 apk, expected, label = sys.argv[1:]
@@ -73,7 +76,9 @@ WLS_SHA="$(sha256sum "$WLS_APK" | awk '{print $1}')"
 WLI_SHA="$(sha256sum "$WLI_APK" | awk '{print $1}')"
 
 verify_signer() {
-  local apk="$1" label="$2"
+  local apk label
+  apk="$1"
+  label="$2"
   local report="$TEMP_DIR/$label.signature"
   apksigner verify --verbose --print-certs "$apk" > "$report"
   local cert
