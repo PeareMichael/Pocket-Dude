@@ -51,6 +51,14 @@ public final class WorldLabUpdateCheckerTest {
             () -> WorldLabUpdateChecker.validateConfig(null));
     }
 
+    @Test public void normalizesOnlyAValidSha256SignerFingerprint() {
+        assertEquals("0327c16ddfe94a05f8d907cb51522edb02b112efb5480c11eeefeb0817e4d3bc",
+            WorldLabUpdateInstaller.normalizeFingerprint(
+                "03:27:C1:6D:DF:E9:4A:05:F8:D9:07:CB:51:52:2E:DB:02:B1:12:EF:B5:48:0C:11:EE:EF:EB:08:17:E4:D3:BC"));
+        assertNull(WorldLabUpdateInstaller.normalizeFingerprint("not-a-fingerprint"));
+        assertNull(WorldLabUpdateInstaller.normalizeFingerprint(null));
+    }
+
     @Test public void validatesManifestAssetPathAndExactName() throws Exception {
         WorldLabUpdateChecker.validateManifestAssetUrl(
             "https://github.com/PeareMichael/Pocket-Dude/releases/download/v1.0/world-lab-update.json",
