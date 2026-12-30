@@ -187,6 +187,32 @@ class ExecutionStateTests(unittest.TestCase):
         with self.assertRaisesRegex(StateError, "dependency cycle detected"):
             select_next_task(self.state)
 
+    def test_load_rejects_invalid_dependency_graph(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "state.json"
+            invalid = deepcopy(self.state)
+            invalid["tasks"] = [
+                {"task_id": "A", "title": "Task A", "status": "Ready", "dependencies": ["B"]},
+                {"task_id": "B", "title": "Task B", "status": "Ready", "dependencies": ["A"]},
+            ]
+            path.write_text(__import__("json").dumps(invalid), encoding="utf-8")
+            with self.assertRaisesRegex(StateError, "dependency cycle detected"):
+                load_state(path)
+
+    def test_save_rejects_invalid_dependency_graph_without_overwriting_state(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "state.json"
+            save_state(path, self.state)
+            known_good = path.read_bytes()
+            invalid = deepcopy(self.state)
+            invalid["tasks"] = [
+                {"task_id": "A", "title": "Task A", "status": "Ready", "dependencies": ["MISSING"]},
+            ]
+            with self.assertRaisesRegex(StateError, "unknown dependencies"):
+                save_state(path, invalid)
+            self.assertEqual(path.read_bytes(), known_good)
+            self.assertEqual(load_state(path), self.state)
+
     def test_atomic_save_load_recovery_preserves_known_good_state(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "state.json"
