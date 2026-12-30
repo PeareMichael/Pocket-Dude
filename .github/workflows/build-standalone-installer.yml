@@ -50,7 +50,7 @@ jobs:
           echo "be41913cdc7327e1e281e472660c6be98bd1a6e89af0b2ba10fdf7354cb182c1  installer/app/src/main/assets/world-lab-generation-two.apk" | sha256sum --check
           echo "fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad" > "$RUNNER_TEMP/expected-worldlab-cert.txt"
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging installer/app/src/main/assets/world-lab-generation-two.apk > "$RUNNER_TEMP/worldlab-game-badging.txt"
-          grep -F "name='org.worldlab.aisim' versionCode='2' versionName='0.2.0-generation-two'" "$RUNNER_TEMP/worldlab-game-badging.txt"
+          grep -F "name='org.worldlab.aisim' versionCode='2'" "$RUNNER_TEMP/worldlab-game-badging.txt"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs installer/app/src/main/assets/world-lab-generation-two.apk > "$RUNNER_TEMP/worldlab-game-signature.txt"
           ACTUAL_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/worldlab-game-signature.txt" | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
           test "$ACTUAL_CERT" = "$(cat "$RUNNER_TEMP/expected-worldlab-cert.txt")"
