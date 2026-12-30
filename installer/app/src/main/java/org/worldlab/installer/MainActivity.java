@@ -167,7 +167,7 @@ public final class MainActivity extends Activity {
 
     private void copyAsset(String name, File destination) throws Exception {
         try (InputStream input = getAssets().open(name);
-             OutputStream output = new FileOutputStream(destination)) {
+             FileOutputStream output = new FileOutputStream(destination)) {
             byte[] buffer = new byte[64 * 1024];
             int count;
             while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
