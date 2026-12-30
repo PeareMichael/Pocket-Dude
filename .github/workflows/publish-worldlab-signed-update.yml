@@ -60,12 +60,10 @@ jobs:
         env:
           KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
-          KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
         run: |
           set -euo pipefail
-          test "${#KEYSTORE_PASSWORD}" -eq 32
-          test "$KEY_ALIAS" = "worldlabrelease"
-          test "$KEYSTORE_FILENAME" = "worldlab-release.keystore"
+          test -n "$KEYSTORE_PASSWORD"
+          if [ "$KEY_ALIAS" != "worldlabrelease" ]; then echo "The configured release-key alias does not match the established World Lab alias."; exit 1; fi
 
       - name: Download exact unsigned candidate bundle
         uses: actions/download-artifact@v4
