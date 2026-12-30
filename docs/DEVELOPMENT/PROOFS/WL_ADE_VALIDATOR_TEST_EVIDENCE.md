@@ -91,3 +91,27 @@ The three executable proof inputs were reconstructed in a fresh isolated tempora
 **Result:** 12 tests passed, 0 failed. CLI sample returned `PASS: WL-ADE handoff schema and dependency graph are valid`.
 
 **Limits:** This is still proof-only validation of a supplied record. It does not select or execute tasks, synchronise GitHub state, enforce live approvals, restore checkpoints, dispatch CI, build the simulator or provide background autonomy. Fresh Git checkout/repository-native execution and the complete WL-0.15 operating loop remain outstanding. The branch remains unmerged.
+
+
+## 6. Exact committed-blob execution rerun — 2026-12-30
+
+**Purpose:** Repeat the validator test suite using files reconstructed from the exact GitHub committed contents, with local Git blob verification before execution.
+
+**Source branch:** `wl-ade/proof-repository-write-readback-2026-12-29`.
+
+**Exact committed-file checks:**
+- Validator `docs/DEVELOPMENT/PROOFS/tools/wl_ade_validate.py`: expected and calculated blob SHA both `7934901a66ac7a58462fb2ca5caeb50456988c77` — PASS.
+- Tests `docs/DEVELOPMENT/PROOFS/tests/test_wl_ade_validate.py`: expected and calculated blob SHA both `27bc6e9d372b020661f4327761620e19bb381747` — PASS.
+- Fixture `docs/DEVELOPMENT/PROOFS/fixtures/WL_ADE_VALIDATION_SAMPLE.json`: expected and calculated blob SHA both `eba84f21c4efac85c77aab77036a11f6ab257365` — PASS.
+
+**Execution environment:** Python 3.13.5 in an isolated temporary workspace. The exact committed file bytes were reconstructed from GitHub read-back; this was not a fresh Git checkout and not a repository-native runner.
+
+**Commands executed:**
+- `python -m unittest discover -s docs/DEVELOPMENT/PROOFS/tests -p 'test_*.py' -v`
+- `python docs/DEVELOPMENT/PROOFS/tools/wl_ade_validate.py docs/DEVELOPMENT/PROOFS/fixtures/WL_ADE_VALIDATION_SAMPLE.json`
+
+**Observed results:** 12 tests passed, 0 failed. CLI returned `PASS: WL-ADE handoff schema and dependency graph are valid`.
+
+**Classification:** Exact committed-blob execution — PASS. Fresh Git checkout execution — NOT RUN. Repository-native CI — NOT RUN. This does not prove production WLDM execution state, automatic task selection/synchronisation, live approval enforcement, checkpoint restoration, CI dispatch, Godot/Android builds, device validation or background autonomy.
+
+**Next action:** establish a safe reproducible checkout/runner route for this proof-only validator, then extend the bounded end-to-end scenario to exercise real dependency state transitions, a failed check, checkpoint recovery and a genuine protected-action pause. Keep the proof branch isolated and unmerged.
