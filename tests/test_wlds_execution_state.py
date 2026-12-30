@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from worldlab.wlds_execution_state import StateError, load_state, save_state, transition
+from worldlab.wlds_execution_state import (StateError, dependency_readiness, load_state,\n                                           save_state, select_next_task, transition)
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = ROOT / "worldlab" / "execution_state.json"
@@ -13,6 +13,10 @@ SEED = ROOT / "worldlab" / "execution_state.json"
 class ExecutionStateTests(unittest.TestCase):
     def setUp(self):
         self.state = load_state(SEED)
+        # Each test gets a deterministic in-progress task, independent of the
+        # checked-in seed's latest evidence-backed lifecycle status.
+        self.state[\"tasks\"][0][\"status\"] = \"In Progress\"
+        self.state[\"events\"] = []
 
     def test_valid_lifecycle_transitions_are_recorded(self):
         state = transition(self.state, "WLDS-OPS-STATE-001", "Implemented",
@@ -56,6 +60,53 @@ class ExecutionStateTests(unittest.TestCase):
         accepted = transition(verified, "WLDS-OPS-STATE-001", "Accepted",
                               reason="Owner accepted bounded task", approval_id="OWNER-APPROVAL-001")
         self.assertEqual(accepted["tasks"][0]["approval_id"], "OWNER-APPROVAL-001")
+
+    def test_dependency_ready_task_is_selected(self):
+        self.state["tasks"] = [
+            {"task_id": "A", "title": "Independent task", "status": "Ready",
+             "dependencies": [], "approval_required": False},
+            {"task_id": "B", "title": "Dependent task", "status": "Ready",
+             "dependencies": ["A"], "approval_required": False},
+        ]
+        readiness = dependency_readiness(self.state)
+        self.assertTrue(readiness[0]["ready"])
+        self.assertFalse(readiness[1]["ready"])
+        self.assertEqual(select_next_task(self.state)["task_id"], "A")
+
+    def test_blocked_task_reports_exact_unmet_dependency(self):
+        self.state["tasks"] = [
+            {"task_id": "A", "title": "Predecessor", "status": "In Progress",
+             "dependencies": [], "approval_required": False},
+            {"task_id": "B", "title": "Successor", "status": "Ready",
+             "dependencies": ["A"], "approval_required": False},
+        ]
+        readiness = dependency_readiness(self.state)
+        self.assertFalse(readiness[1]["ready"])
+        self.assertEqual(readiness[1]["blockers"], ["A"])
+        self.assertEqual(select_next_task(self.state)["task_id"], "A")
+
+    def test_dependency_resolution_unlocks_task(self):
+        self.state["tasks"] = [
+            {"task_id": "A", "title": "Predecessor", "status": "In Progress",
+             "dependencies": [], "approval_required": False},
+            {"task_id": "B", "title": "Successor", "status": "Ready",
+             "dependencies": ["A"], "approval_required": False},
+        ]
+        self.state = transition(self.state, "A", "Implemented", reason="Predecessor complete")
+        readiness = dependency_readiness(self.state)
+        self.assertTrue(readiness[1]["ready"])
+        self.assertEqual(select_next_task(self.state)["task_id"], "A")
+
+    def test_unknown_dependency_and_missing_approval_block_or_reject(self):
+        self.state["tasks"] = [
+            {"task_id": "A", "title": "Approval-gated task", "status": "Ready",
+             "dependencies": [], "approval_required": True},
+        ]
+        self.assertFalse(dependency_readiness(self.state)[0]["ready"])
+        self.assertEqual(dependency_readiness(self.state)[0]["blockers"], ["approval"])
+        self.state["tasks"][0]["dependencies"] = ["MISSING"]
+        with self.assertRaises(StateError):
+            dependency_readiness(self.state)
 
     def test_atomic_save_load_recovery_preserves_known_good_state(self):
         with tempfile.TemporaryDirectory() as directory:
