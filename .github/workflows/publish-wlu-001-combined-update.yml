@@ -86,19 +86,24 @@ jobs:
           test "${#KEYSTORE_PASSWORD}" -eq 32
           test "$KEY_ALIAS" = "worldlabrelease"
           test "$KEYSTORE_FILENAME" = "worldlab-release.keystore"
-          # Accept standard or URL-safe base64, wrapped lines, and omitted padding.
+          # Accept standard or URL-safe base64, wrapped lines, and any valid padding form.
+          # Strip existing padding, then recalculate canonical padding from payload length.
           NORMALIZED_B64="$(printf '%s' "$KEYSTORE_B64" | tr -d '[:space:]' | tr '_-' '/+')"
-          if ! [[ "$NORMALIZED_B64" =~ ^[A-Za-z0-9+/]*={0,2}$ ]]; then
-            echo "Keystore secret is not valid base64 text (unexpected characters); no secret contents were printed."
+          if [ -z "$NORMALIZED_B64" ] || ! [[ "$NORMALIZED_B64" =~ ^[A-Za-z0-9+/]*={0,2}$ ]]; then
+            echo "Keystore secret is empty or contains invalid Base64 characters; no secret contents were printed."
             exit 1
           fi
-          case $((${#NORMALIZED_B64} % 4)) in
-            0) ;;
-            2) NORMALIZED_B64="${NORMALIZED_B64}==" ;;
-            3) NORMALIZED_B64="${NORMALIZED_B64}=" ;;
-            1) echo "Keystore secret has an invalid base64 length."; exit 1 ;;
+          UNPADDED_B64="${NORMALIZED_B64%%=*}"
+          case $((${#UNPADDED_B64} % 4)) in
+            0) NORMALIZED_B64="$UNPADDED_B64" ;;
+            2) NORMALIZED_B64="${UNPADDED_B64}==" ;;
+            3) NORMALIZED_B64="${UNPADDED_B64}=" ;;
+            1) echo "Keystore secret has a truncated Base64 payload (invalid length)."; exit 1 ;;
           esac
-          printf '%s' "$NORMALIZED_B64" | base64 --decode > "$RUNNER_TEMP/$KEYSTORE_FILENAME"
+          if ! printf '%s' "$NORMALIZED_B64" | base64 --decode > "$RUNNER_TEMP/$KEYSTORE_FILENAME"; then
+            echo "Keystore Base64 decoding failed after canonical padding; check the stored secret value without changing the keystore identity."
+            exit 1
+          fi
           chmod 600 "$RUNNER_TEMP/$KEYSTORE_FILENAME"
           test "$(od -An -tx1 -N8 "$RUNNER_TEMP/$KEYSTORE_FILENAME" | tr -d ' \\n')" = "feedfeed00000002"
           keytool -list -keystore "$RUNNER_TEMP/$KEYSTORE_FILENAME" -storetype JKS -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
