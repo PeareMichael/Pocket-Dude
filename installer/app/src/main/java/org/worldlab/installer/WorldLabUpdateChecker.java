@@ -107,9 +107,9 @@ public final class WorldLabUpdateChecker {
         try {
             URI uri = new URI(config.releaseApiUrl);
             String path = uri.getRawPath();
-            java.util.regex.Matcher repository = path == null ? java.util.regex.Pattern.compile("$").matcher("")
-                : java.util.regex.Pattern.compile("^/repos/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)/releases/latest$")
-                    .matcher(path);
+            java.util.regex.Matcher repository = java.util.regex.Pattern
+                .compile("^/repos/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)/releases/latest$")
+                .matcher(path == null ? "" : path);
             if (!"https".equalsIgnoreCase(uri.getScheme())
                     || !"api.github.com".equalsIgnoreCase(uri.getHost())
                     || uri.getUserInfo() != null || (uri.getPort() != -1 && uri.getPort() != 443)
