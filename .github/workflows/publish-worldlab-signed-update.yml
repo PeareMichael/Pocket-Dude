@@ -82,12 +82,12 @@ jobs:
           echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
       - name: Sign and verify APK, then create signed update manifest
         env:
-          KEYSTORE_B64: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_B64 }}
+          KEYSTORE_B64: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
-          KEYSTORE_FILENAME: worldlab-release.keystore
-          KEY_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEY_PASSWORD }}
-          UPDATE_PRIVATE_KEY_B64: ${{ secrets.WORLDLAB_UPDATE_PRIVATE_KEY_B64 }}
+          KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
+          KEY_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
+          UPDATE_PRIVATE_KEY_B64: ${{ secrets.WORLDLAB_UPDATE_SIGNING_PRIVATE_KEY_PKCS8_BASE64 }}
         run: |
           set -euo pipefail
           test -n "$KEYSTORE_B64" && test -n "$KEYSTORE_PASSWORD" && test -n "$KEY_ALIAS"
