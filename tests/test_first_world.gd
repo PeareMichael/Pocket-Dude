@@ -19,13 +19,24 @@ func _run() -> void:
 
 	var player = world.get_node("Player")
 	var chair = get_nodes_in_group("world_lab_chair")[0]
+	var controller = player.get_node("InteractionController")
 	assert(chair.has_method("interact"), "Chair interaction method missing")
 	assert(player.MOVE_SPEED == 3.8, "Existing movement speed must remain unchanged")
 
+	player.global_position = chair.global_position + Vector3(0.0, 0.05, 1.5)
+	await physics_frame
+	controller._physics_process(0.0)
+	var prompt = controller.get("prompt_button")
+	assert(prompt.visible, "Interaction icon should appear when the chair is targeted")
+	assert(prompt.text == "◉  SIT", "Chair prompt should offer sitting")
+
 	chair.interact(player)
 	assert(player.get("seated_chair") == chair, "Interaction should seat the player")
+	controller._physics_process(0.0)
+	assert(prompt.visible and prompt.text == "◉  STAND UP", "Seated prompt should offer standing")
+
 	chair.interact(player)
 	assert(player.get("seated_chair") == null, "Second interaction should stand the player up")
 
-	print("PASS: one-chair scope, reusable interaction controller, sit/stand and unchanged movement speed")
+	print("PASS: one-chair scope, visible interaction icon, sit/stand and unchanged movement speed")
 	quit()
