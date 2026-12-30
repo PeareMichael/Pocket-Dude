@@ -7,26 +7,18 @@ on:
         description: Successful Generation Two game build run ID
         required: true
         type: string
-        default: "52687781973"
       release_tag:
         description: Optional release tag (defaults to v plus APK version name)
         required: false
         type: string
-        default: ""
       version_code:
-        description: Optional Android version code (defaults to APK metadata)
+        description: Optional version code (defaults to APK metadata)
         required: false
         type: string
-        default: ""
       version_name:
-        description: Optional Android version name (defaults to APK metadata)
+        description: Optional version name (defaults to APK metadata)
         required: false
         type: string
-        default: ""
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/publish-worldlab-signed-update.yml
   workflow_run:
     workflows: ["Generation Two interaction checks and bundled Android installer"]
     types: [completed]
@@ -41,12 +33,12 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     env:
-      SOURCE_RUN_ID: ${{ github.event.workflow_run.id || inputs.source_run_id || '52687781973' }}
+      SOURCE_RUN_ID: ${{ github.event.workflow_run.id || inputs.source_run_id }}
       RELEASE_TAG_INPUT: ${{ inputs.release_tag }}
       VERSION_CODE_INPUT: ${{ inputs.version_code }}
       VERSION_NAME_INPUT: ${{ inputs.version_name }}
     steps:
-      - name: Verify source build and artifact
+      - name: Verify successful Generation Two source build
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -80,23 +72,21 @@ jobs:
           test -x "$ANDROID_HOME/build-tools/35.0.0/apksigner"
           test -x "$ANDROID_HOME/build-tools/35.0.0/aapt"
           echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
-      - name: Sign and verify APK, then create signed update manifest
+      - name: Sign APK and manifest with the existing World Lab keystore
         env:
           KEYSTORE_B64: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
           KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
           KEY_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
-          UPDATE_PRIVATE_KEY_B64: ${{ secrets.WORLDLAB_UPDATE_SIGNING_PRIVATE_KEY_PKCS8_BASE64 }}
         run: |
           set -euo pipefail
-          test -n "$KEYSTORE_B64" && test -n "$KEYSTORE_PASSWORD" && test -n "$KEY_ALIAS"
+          test -n "$KEYSTORE_B64" && test -n "$KEYSTORE_PASSWORD" && test -n "$KEY_ALIAS" && test -n "$KEYSTORE_FILENAME"
           test "$KEY_ALIAS" = "worldlabrelease"
           test "$KEYSTORE_FILENAME" = "worldlab-release.keystore"
-          test -n "$KEY_PASSWORD" && test -n "$UPDATE_PRIVATE_KEY_B64"
+          test -n "$KEY_PASSWORD"
           APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
           AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
-          test -x "$APKSIGNER" && test -x "$AAPT"
           mkdir -p release
           APK="$(find incoming -type f -name '*.apk' -print -quit)"
           test -n "$APK"
@@ -113,9 +103,7 @@ jobs:
           echo "VERSION_NAME=$VERSION_NAME" >> "$GITHUB_ENV"
           echo "RELEASE_TAG=$RELEASE_TAG" >> "$GITHUB_ENV"
           printf '%s' "$KEYSTORE_B64" | base64 -d > release/worldlab-release.keystore
-          printf '%s' "$UPDATE_PRIVATE_KEY_B64" | base64 -d > release/update-private.der
-          openssl pkey -inform DER -in release/update-private.der -out release/update-private.pem
-          chmod 600 release/worldlab-release.keystore release/update-private.pem
+          chmod 600 release/worldlab-release.keystore
           cp "$APK" release/unsigned.apk
           "$APKSIGNER" sign --ks release/worldlab-release.keystore --ks-type JKS \
             --ks-pass env:KEYSTORE_PASSWORD --ks-key-alias "$KEY_ALIAS" \
@@ -124,14 +112,13 @@ jobs:
           EXPECTED_CERT="fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
           ACTUAL_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' release/apk-signature.txt | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
           test "$ACTUAL_CERT" = "$EXPECTED_CERT"
-          openssl pkey -in release/update-private.pem -pubout -outform DER | base64 -w0 > release/publisher-public.b64
-          EXPECTED_PUBLIC="$(sed -n 's/.*PUBLISHER_PUBLIC_KEY_BASE64 = "\\([^"]*\\)".*/\\1/p' installer/app/src/main/java/org/worldlab/installer/WorldLabUpdateConfig.java)"
-          test -n "$EXPECTED_PUBLIC"
-          test "$(cat release/publisher-public.b64)" = "$EXPECTED_PUBLIC"
+          mkdir -p release/signer-classes
+          javac -d release/signer-classes scripts/WorldLabManifestSigner.java
+          export SIGNER_CLASSES="release/signer-classes"
           bash scripts/create_world_lab_update_manifest.sh \
             release/world-lab-generation-two.apk "$RELEASE_TAG" "$VERSION_CODE" "$VERSION_NAME" \
-            release/update-private.pem release/world-lab-update.json
-          rm -f release/unsigned.apk release/worldlab-release.keystore release/update-private.der release/update-private.pem
+            release/worldlab-release.keystore release/world-lab-update.json
+          rm -f release/unsigned.apk release/worldlab-release.keystore
       - name: Publish signed release assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
