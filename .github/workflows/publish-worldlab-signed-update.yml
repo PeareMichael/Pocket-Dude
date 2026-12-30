@@ -108,16 +108,11 @@ jobs:
           echo "RELEASE_TAG=$RELEASE_TAG" >> "$GITHUB_ENV"
           printf '%s' "$KEYSTORE_B64" | base64 -d > release/worldlab-release.keystore
           chmod 600 release/worldlab-release.keystore
-          KEYSTORE_TYPE="BKS"
-          BC_VERSION="1.80"
-          BC_JAR="$RUNNER_TEMP/bcprov-jdk18on-$BC_VERSION.jar"
-          curl --fail --location --retry 3 "https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/$BC_VERSION/bcprov-jdk18on-$BC_VERSION.jar" --output "$BC_JAR"
-          test -s "$BC_JAR"
-          keytool -list -providerName BC -providerclass org.bouncycastle.jce.provider.BouncyCastleProvider -providerpath "$BC_JAR" -keystore release/worldlab-release.keystore -storetype "$KEYSTORE_TYPE" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
-          export KEYSTORE_TYPE BC_JAR
+          KEYSTORE_TYPE="JKS"
+          keytool -list -keystore release/worldlab-release.keystore -storetype "$KEYSTORE_TYPE" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
+          export KEYSTORE_TYPE
           cp "$APK" release/unsigned.apk
           "$APKSIGNER" sign --ks release/worldlab-release.keystore --ks-type "$KEYSTORE_TYPE" \
-            --ks-provider-name BC --ks-provider-class org.bouncycastle.jce.provider.BouncyCastleProvider --ks-provider-arg "$BC_JAR" \
             --ks-pass env:KEYSTORE_PASSWORD --ks-key-alias "$KEY_ALIAS" \
             --key-pass env:KEY_PASSWORD --out release/world-lab-generation-two.apk release/unsigned.apk
           "$APKSIGNER" verify --verbose --print-certs release/world-lab-generation-two.apk > release/apk-signature.txt
