@@ -31,7 +31,7 @@
     {
       "task_id": "WLDS-OPS-GRAPH-001",
       "title": "Add dependency graph integrity and cycle detection",
-      "status": "Planned",
+      "status": "Tested",
       "dependencies": [
         "WLDS-OPS-DEPENDENCY-001"
       ],
@@ -39,7 +39,8 @@
         "WLDS-OPS-DEPENDENCY-001"
       ],
       "approval_required": false,
-      "last_reason": "Graph integrity work follows the tested dependency-aware readiness capability"
+      "last_reason": "Graph integrity, valid-chain, cycle and invalid-reference tests passed in push and PR CI",
+      "last_evidence": "Push run 52756951180 and PR run 52756962646: 15 tests passed in each"
     }
   ],
   "events": [
@@ -95,6 +96,42 @@
       "to": "Tested",
       "reason": "Dependency and menu contract tests passed",
       "evidence": "https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756516731",
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0007",
+      "task_id": "WLDS-OPS-GRAPH-001",
+      "from": "Planned",
+      "to": "Ready",
+      "reason": "Dependency-aware readiness predecessor was Tested",
+      "evidence": "Canonical execution state",
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0008",
+      "task_id": "WLDS-OPS-GRAPH-001",
+      "from": "Ready",
+      "to": "In Progress",
+      "reason": "Dependency graph integrity implementation started",
+      "evidence": null,
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0009",
+      "task_id": "WLDS-OPS-GRAPH-001",
+      "from": "In Progress",
+      "to": "Implemented",
+      "reason": "Added full graph validation and cycle detection to shared state engine",
+      "evidence": "Commit 22f6a3a4cd3465b96a3f1c7960f350bcce5dc66b",
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0010",
+      "task_id": "WLDS-OPS-GRAPH-001",
+      "from": "Implemented",
+      "to": "Tested",
+      "reason": "Valid chain, circular dependency, invalid reference and complete WLDS suite passed",
+      "evidence": "https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756951180; https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756962646",
       "approval_id": null
     }
   ],
