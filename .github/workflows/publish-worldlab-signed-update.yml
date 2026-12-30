@@ -123,9 +123,17 @@ jobs:
               f.write(data)
           PY
           chmod 600 release/worldlab-release.keystore
-          INFO="$(keytool -list -keystore release/worldlab-release.keystore -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" 2>&1)" || { printf '%s\n' "$INFO"; exit 1; }
+          # Validate the alias separately. keytool omits the keystore header
+          # when -alias is supplied, so obtain the type from a full listing.
+          keytool -list -keystore release/worldlab-release.keystore -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
+          INFO="$(keytool -list -keystore release/worldlab-release.keystore -storepass "$KEYSTORE_PASSWORD" 2>&1)" || { printf '%s\n' "$INFO"; exit 1; }
           KEYSTORE_TYPE="$(sed -n 's/^Keystore type: //p' <<<"$INFO" | head -1)"
-          test "$KEYSTORE_TYPE" = "JKS" || test "$KEYSTORE_TYPE" = "PKCS12"
+          if [ "$KEYSTORE_TYPE" != "JKS" ] && [ "$KEYSTORE_TYPE" != "PKCS12" ]; then
+            echo "Unable to determine supported World Lab keystore type."
+            printf '%s\n' "$INFO"
+            exit 1
+          fi
+          echo "Validated original World Lab keystore and alias; detected type: $KEYSTORE_TYPE."
           export KEYSTORE_TYPE
           mkdir -p "$SIGNER_CLASSES"
           javac -d "$SIGNER_CLASSES" scripts/WorldLabManifestSigner.java
