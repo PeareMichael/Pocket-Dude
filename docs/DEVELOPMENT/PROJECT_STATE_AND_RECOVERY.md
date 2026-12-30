@@ -150,3 +150,14 @@ This entry supersedes older branch/current-status descriptions above where they 
 - **Next action:** verify the final checkpoint and recovery record read-back, then confirm the latest branch-triggered workflow is green. Keep PR #4 open and do not merge or publish.
 
 This is a bounded verification result, not full WLDS-G1 acceptance.
+
+
+## 15. WLDS-G1 structured shared execution state — 2026-12-30
+
+- Canonical state: `worldlab/execution_state.json`; shared state engine: `worldlab/wlds_execution_state.py`.
+- All three WLCC workflows preflight this same state source. No separate task queues are created.
+- Automated coverage: valid lifecycle progression; blocked/resume; blocked or invalid transition rejection; mandatory evidence for Tested/Verified; explicit approval ID for Accepted; corrupted-state detection and known-good snapshot recovery; existing three-control/shared-state menu contract.
+- CI: push run [#52756046208](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756046208) and PR run [#52756053209](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756053209) both succeeded on `95a2286bf6ea37c1371d6d26769b07486fbd29e4`.
+- Current task `WLDS-OPS-STATE-001` is recorded as Tested, not Accepted. See checkpoint `WLDS_G1_OPERATIONAL_CHECKPOINT.md`.
+- Limits: checked-in JSON/Git history only; no concurrent multi-writer coordination, remote state service, autonomous scheduler or direct UI callback integration.
+- Next action: add a small read-only state summary to the WLCC workflow preflight and prove malformed/missing state blocks all three controls consistently. Do not merge PRs or publish.
