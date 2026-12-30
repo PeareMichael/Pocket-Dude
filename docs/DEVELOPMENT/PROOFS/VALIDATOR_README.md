@@ -33,3 +33,16 @@ No third-party packages are required. The test suite covers valid/empty collecti
 - No production source, dependency manifest, CI workflow, secret, signing configuration, release or deployment file is changed.
 - The JSON schema is a minimal validation contract for this proof. It does not yet claim complete conformance to every lifecycle stage in the full WL-ADE specification.
 - Passing these checks validates only the supplied record against these implemented invariants. It does not establish automated task orchestration, GitHub synchronization, approval enforcement, checkpoint restoration, local Godot/Android builds or physical-device compatibility.
+
+
+## Task state and approval checks
+
+The companion proof-only module `tools/wl_ade_state.py` validates allowed task-status transitions and checks that a protected task has an approval record whose status is Approved and whose action and target match exactly.
+
+Run its tests from the repository root:
+
+```sh
+python -m unittest discover -s docs/DEVELOPMENT/PROOFS/tests -p 'test_wl_ade_state.py' -v
+```
+
+This helper does not persist state, authenticate approval, enforce expiry, bind branch/version/limits, or execute an action. It is a pure validation function, not an approval service or production task engine.
