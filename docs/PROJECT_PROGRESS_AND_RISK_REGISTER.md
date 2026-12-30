@@ -77,12 +77,12 @@ Ratings are qualitative triage, not measured probabilities. Reassess at each mil
 
 ## 5. Outstanding technical decisions and owner gates
 
-- Production engine and renderer: owner decision pending; Godot 4.8 remains a prototype candidate only.
+- Production engine: Godot 4.8 is owner-approved as the initial production engine. Physical-device compatibility and renderer/device validation remain open.
 - Android minimum OS/API and graphics backend: pending device/engine evidence.
 - Physics/spatial-query approach: pending bounded evaluation.
 - Simulation tick/time/threading model: logical principles documented; implementation decision pending.
 - Data encoding, packaging and migration: design and prototype validation pending.
-- First-world interaction and user-presence/avatar: product detail pending owner confirmation where it changes experience.
+- Generation One is first-person only with no visible player body/avatar/hands; exact house layout and additional interaction details remain out of scope unless separately approved.
 - Evidence-based device tiers and agent/population budgets: provisional only.
 - No spending, paid services, credentials, publication, deployment, release or other protected action is authorised by this tracker.
 
@@ -100,12 +100,12 @@ Never convert Not Run to Passed without executing and recording the check. Retai
 2. Integrate WL-0 into the Master Roadmap and preserve all ten existing delivery stages and S0.x mappings.
 3. Finalise architecture/system catalogue, dependency map and interface/data ownership.
 4. Complete end-state feature catalogue and traceability to stages/tests.
-5. Continue Godot/Android feasibility using physical-device tests; do not make production engine selection without owner review.
+5. Continue Godot/Android feasibility using physical-device tests; the Godot 4.8 production-engine decision is already approved.
 6. Establish reproducible local build/test/export instructions and data schema/migration/recovery tests.
 7. Complete security, licensing, supply-chain, backup/recovery and continuity procedures.
 8. Define the first playable vertical slice and objective acceptance tests.
 9. Remove obsolete companion-app content from the stale branch without merging it into World Lab.
-10. Run WL-0.14 final readiness review only after all required evidence exists.
+10. Complete WL-0.15 minimum operational core and all other WL-0 package evidence, then run WL-0.14 final readiness review.
 
 
 ## 9. Saved readiness-audit checkpoint — 2026-12-29
@@ -121,11 +121,11 @@ Never convert Not Run to Passed without executing and recording the check. Retai
 - WLDM remains the coordination, task, dependency, milestone and checkpoint-management layer.
 - The ten delivery stages and legacy S0.1–S0.7 records remain intact and traceable.
 - The current approved Generation One direction is first-person house and garden, not the older top-down direction. Godot 4.8 is approved; physical-device validation remains open.
-- Godot 4.8 remains a feasibility prototype candidate only. CI export/test evidence is not physical-device validation or production engine approval.
+- Godot 4.8 is the owner-approved initial production engine. CI export/test evidence is not physical-device validation or release readiness.
 
 ### Readiness inventory at checkpoint
 - WL-0.1–WL-0.8: In progress; documentation exists, but the tracker still requires the stated review, integration, interface, ownership and traceability evidence.
-- WL-0.9: In progress; physical-device/comparative evidence and the explicit owner engine decision remain outstanding.
+- WL-0.9: In progress — engine decision approved; remaining device/renderer compatibility evidence is tracked with WL-0.10.
 - WL-0.10: In progress; real-device install, graphics/input validation and performance/thermal/battery evidence remain outstanding.
 - WL-0.11: In progress; reproducible local workflow and versioned data/migration/recovery verification remain outstanding.
 - WL-0.12: In progress; security/content, licensing/supply-chain and tested backup/recovery/continuity evidence remain outstanding.
