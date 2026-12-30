@@ -13,6 +13,8 @@ The repository remains the source of truth. Before work, check the current repos
 
 ## GREEN — AUTO CONTINUE
 
+**Shared-state preflight:** Read the same canonical checkpoint and project-state records described under “One shared operating state” before selecting work.
+
 **Command:** Continue the highest-priority safe, authorised, dependency-ready work toward the current approved goal.
 
 1. Read the latest checkpoint and authoritative project records.
@@ -28,6 +30,8 @@ Never merge, publish, release, deploy, spend money, alter credentials, perform d
 
 ## AMBER — APPROVAL SEQUENCE
 
+**Shared-state preflight:** Read the same canonical checkpoint and project-state records described under “One shared operating state” before inspecting approvals.
+
 **Command:** Prepare and present the next required owner decision in dependency order.
 
 1. Inspect pending decisions and approval dependencies.
@@ -41,6 +45,8 @@ Never merge, publish, release, deploy, spend money, alter credentials, perform d
 Never execute the protected action before explicit approval.
 
 ## RED — POSSIBLE FUTURE PROBLEMS & FIXES
+
+**Shared-state preflight:** Read the same canonical checkpoint and project-state records described under “One shared operating state” before inspecting risks.
 
 **Command:** Inspect active scope for emerging risks, likely failures and preventive fixes.
 
