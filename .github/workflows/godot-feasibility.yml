@@ -90,9 +90,7 @@ jobs:
           sed -i 's/renderer\/rendering_method.mobile="mobile"/renderer\/rendering_method.mobile="gl_compatibility"/' project.godot
           /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --export-debug "Android Compatibility" builds/world-lab-compatibility.apk
           cp /tmp/project.godot.original project.godot
-          /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --export-debug "Android Mobile" builds/world-lab-mobile.apk
           test -s builds/world-lab-compatibility.apk
-          test -s builds/world-lab-mobile.apk
 
       - name: Bundle verified World Lab APK into the native installer
         run: |
@@ -114,7 +112,7 @@ jobs:
       - name: Upload Android feasibility APKs
         uses: actions/upload-artifact@v4
         with:
-          name: world-lab-stage0-android-apks
-          path: builds/*.apk
+          name: world-lab-android
+          path: builds/world-lab-installer.apk
           if-no-files-found: error
           retention-days: 7
