@@ -105,16 +105,13 @@ jobs:
           echo "Loading existing World Lab JKS keystore (no private material printed)"
           KEYSTORE_TYPE="JKS"
           echo "Validating World Lab keystore container and password (no secret values printed)"
-          if ! keytool -J-Duser.language=en -list -keystore "$KEYSTORE_FILE" -storetype "$KEYSTORE_TYPE" -storepass "$WORLDLAB_KEYSTORE_PASSWORD" > "$RUNNER_TEMP/worldlab-keystore-list.txt" 2> "$RUNNER_TEMP/worldlab-keystore-error.txt"; then
-            echo "World Lab JKS load failed. Safe keytool diagnostic follows:"
-            if test -s "$RUNNER_TEMP/worldlab-keystore-error.txt"; then
-              sed -E 's/([Pp]assword|[Pp]assphrase)([^:]*:).*/\\1\\2 [redacted]/' "$RUNNER_TEMP/worldlab-keystore-error.txt"
-            else
-              echo "keytool produced no stderr; exit status was non-zero."
-            fi
+          if ! keytool -J-Duser.language=en -list -keystore "$KEYSTORE_FILE" -storetype "$KEYSTORE_TYPE" -storepass "$WORLDLAB_KEYSTORE_PASSWORD" > "$RUNNER_TEMP/worldlab-keytool-output.txt" 2>&1; then
+            echo "World Lab JKS load failed. Keytool's diagnostic (which contains no supplied secret value) follows:"
+            cat "$RUNNER_TEMP/worldlab-keytool-output.txt"
             echo "Decoded file SHA-256 and byte count above identify the runner-side keystore without exposing its contents."
             exit 1
           fi
+          cp "$RUNNER_TEMP/worldlab-keytool-output.txt" "$RUNNER_TEMP/worldlab-keystore-list.txt"
           echo "Keystore opened. Available alias names:"
           sed -n 's/^Your keystore contains [0-9]* entries//p; /^[[:space:]]*[A-Za-z0-9_.-][A-Za-z0-9_.-]*, [A-Z][a-z][a-z] /s/, .*//p' "$RUNNER_TEMP/worldlab-keystore-list.txt"
           if ! grep -Eq "^[[:space:]]*$WORLDLAB_KEY_ALIAS, " "$RUNNER_TEMP/worldlab-keystore-list.txt"; then
