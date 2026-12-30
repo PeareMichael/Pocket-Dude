@@ -64,13 +64,16 @@ def validate_transition(
         approval_id = protected.get("approval_id")
         action = protected.get("action")
         target = protected.get("target")
+        protected_errors: list[str] = []
         for field, value in (
             ("approval_id", approval_id), ("action", action), ("target", target)
         ):
             if not isinstance(value, str) or not value.strip():
-                errors.append(f"protected_action: '{field}' must be a non-empty string")
-        if errors:
-            return errors
+                protected_errors.append(
+                    f"protected_action: '{field}' must be a non-empty string"
+                )
+        if protected_errors:
+            return errors + protected_errors
 
         approval_list = approvals or []
         matches = [
