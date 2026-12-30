@@ -77,6 +77,24 @@ public final class MainActivity extends Activity {
         description.setPadding(0, 0, 0, dp(24));
         root.addView(description);
 
+        Button backToGameButton = new Button(this);
+        backToGameButton.setText("Back to World Lab");
+        backToGameButton.setAllCaps(false);
+        backToGameButton.setOnClickListener(v -> {
+            Intent launch = getPackageManager().getLaunchIntentForPackage(GAME_PACKAGE);
+            if (launch == null) {
+                status.setText("World Lab is not installed yet. Install it below first.");
+            } else {
+                launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+                startActivity(launch);
+                finish();
+            }
+        });
+        LinearLayout.LayoutParams backParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(48));
+        backParams.bottomMargin = dp(12);
+        root.addView(backToGameButton, backParams);
+
         status = new TextView(this);
         status.setText("Ready. The Generation Two game is included in this installer.");
         status.setTextColor(0xFFE4EAF0);
