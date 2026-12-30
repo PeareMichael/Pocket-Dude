@@ -72,8 +72,7 @@ public final class WorldLabUpdateService {
             downloadToFile(artifact.apkUrl, apk);
             if (apk.length() <= 0L || apk.length() > MAX_APK_BYTES)
                 throw new SecurityException("Downloaded APK size is invalid for " + packageName + ".");
-            if (!constantTimeEquals(artifact.sha256, sha256(apk)))
-                throw new SecurityException("Downloaded APK checksum does not match for " + packageName + ".");
+            WorldLabArtifactVerifier.verifyChecksum(sha256(apk), artifact);
             verifyPackageAndSigner(context, apk, artifact);
             long installed = getInstalledVersionCode(context, packageName);
             if (artifact.versionCode < installed)
