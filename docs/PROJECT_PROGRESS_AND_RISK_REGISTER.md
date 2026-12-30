@@ -533,3 +533,24 @@ The tests cover valid/invalid transitions, blocked-task resumption, exact action
 **Completion boundary:** The source UI audit, adaptation design and update template are prepared. The World Lab native Activity, Godot bridge, update-service code, APK build, signing, installation and physical-device tests are **not** implemented or verified. The UI is implementation-ready as a design/integration specification, not yet a working World Lab installer. No Syntax files were changed; no secrets were accessed; no release action was taken.
 
 **Next implementation path:** Once the Android delivery module is created alongside the playable world, adapt the approved Syntax native dashboard and verification services into the World Lab package, connect the narrow Godot bridge, then run the update/security test matrix and device installation/update checks. Generation Two feedback remains the basis for later product improvements; the installer/update capability is a shared delivery foundation, not a Generation Two-only feature.
+
+
+## Owner-approved Generation One scope change and sprint baseline — 2026-12-30
+
+**Decision:** Generation One is reduced from the house-and-garden environment to a tiny first-person 3D world containing one chair only. No house, bed, sofa or garden. No visible player body/avatar/hands and no AI people/agents. This owner decision supersedes earlier Generation One content descriptions in the roadmap and slice specification.
+
+**Mandatory delivery:** The actual working World Lab Android installer is part of Generation One acceptance. It must install the World Lab APK using Android's normal user-confirmed package installation flow. An updater, template, specification or dashboard alone does not count. Reusable update infrastructure remains a shared foundation.
+
+**Completion requires both:** (1) playable tiny first-person chair world; (2) actual working Android first-install path. Build, installation and device evidence must be recorded separately; no untested claim is permitted.
+
+**69-minute sprint planning allocation (optimistic estimate, not elapsed-time evidence):**
+- 0–5 min: scope/branch/acceptance alignment.
+- 5–20 min: minimal chair world and first-person movement.
+- 20–45 min: native Android installer adaptation and Godot bridge/launch integration.
+- 45–57 min: build/package integration and automated checks.
+- 57–69 min: repository read-back, evidence and blocker report.
+Installer integration/build is the critical risk. Physical-device installation may take longer and must remain Not Run until genuinely tested.
+
+**Readiness and status boundary:** WL-0.15 remains In progress — not ready; WL-0.14 final readiness review has not passed. This scope amendment does not waive either gate. The sprint is not evidence of a readiness approval, playable build, APK, installer implementation, successful installation or device acceptance.
+
+**Repository boundaries:** preserve Syntax unchanged; no main-branch merge, public release, deployment, signing-secret access or credential exposure. Record only verified work and retain exact branch/commit evidence.
