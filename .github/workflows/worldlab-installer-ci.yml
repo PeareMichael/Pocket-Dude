@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - generation-two/interaction-installer-sprint
+      - feature/wlu-001-combined-wls-wli-update
   pull_request:
     branches:
       - main
