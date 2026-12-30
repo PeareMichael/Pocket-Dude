@@ -150,7 +150,7 @@ Still not established by this acceptance checkpoint:
 ## 8. Outstanding work and next actions
 
 1. Reconcile the Master Product Specification, first playable slice, roadmap, progress/risk register and technical decision log with the latest accepted one-chair Generation One scope, first-person/no-player-body direction, Godot 4.8 decision and narrowed WL-0 approach.
-2. Create a formal WLU-001 device acceptance entry containing the owner-reported result and exact release/run/commit references.
+2. Preserve the owner-reported WLU-001 device acceptance evidence in this record and add a more detailed test log only if further device checks are performed.
 3. Independently download the four v0.2.3 release assets and verify SHA-256 values against `SHA256SUMS`; inspect the signed manifest fields and signature without exposing secrets.
 4. Run and record restart/regression and app-data preservation checks; do not claim those passed based only on the release notes.
 5. Preserve WLS 0.2.2 / code 4, WLI 0.2.3 / code 5 and release v0.2.3 as the currently verified combined baseline until a later owner-approved baseline supersedes it.
