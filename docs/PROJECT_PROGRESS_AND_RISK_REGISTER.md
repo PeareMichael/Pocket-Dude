@@ -9,7 +9,7 @@
 
 ## 1. Verified current position
 
-- Product direction: genuine top-down 3D from project inception; simulation logic independent of rendering.
+- Product direction: genuine 3D from project inception; Generation One is owner-approved first-person, one chair, no visible player body; simulation logic independent of rendering.
 - Delivery roadmap: ten stages; first enterable, navigable and testable world remains Stage 3 after Stages 0–2.
 - Main branch contains World Lab planning and governance documents; it does not contain the full app implementation.
 - A separate `stage0/godot-feasibility-prototype` branch exists and is a World Lab feasibility prototype, not a production engine selection.
@@ -77,7 +77,7 @@ Ratings are qualitative triage, not measured probabilities. Reassess at each mil
 
 ## 5. Outstanding technical decisions and owner gates
 
-- Production engine and renderer: owner decision pending; Godot 4.8 remains a prototype candidate only.
+- Initial engine direction: Godot 4.8 accepted by owner on 2026-12-30; renderer/device compatibility and performance remain unverified.
 - Android minimum OS/API and graphics backend: pending device/engine evidence.
 - Physics/spatial-query approach: pending bounded evaluation.
 - Simulation tick/time/threading model: logical principles documented; implementation decision pending.
@@ -121,7 +121,7 @@ Never convert Not Run to Passed without executing and recording the check. Retai
 - WLDM remains the coordination, task, dependency, milestone and checkpoint-management layer.
 - The ten delivery stages and legacy S0.1–S0.7 records remain intact and traceable.
 - The accepted genuine top-down 3D direction and Stage 3 first-enterable-world target remain in force.
-- Godot 4.8 remains a feasibility prototype candidate only. CI export/test evidence is not physical-device validation or production engine approval.
+- Godot 4.8 is the accepted initial engine direction. CI export/test evidence is not physical-device renderer validation or a performance claim.
 
 ### Readiness inventory at checkpoint
 - WL-0.1–WL-0.8: In progress; documentation exists, but the tracker still requires the stated review, integration, interface, ownership and traceability evidence.
@@ -400,9 +400,9 @@ The isolated WL-ADE proof validator now checks typed required fields and arrays,
 
 ## Owner-approved first-four-generation foundation plan — 2026-12-29
 
-The owner narrowed Generation One to one basic 3D house, a bed and sofa inside, and a basic garden outside only. Generation Two is reserved primarily for debugging and general improvements identified by the owner while testing Generation One. Generations Three and Four continue the same user-test → findings → prioritised fixes/improvements → regression-test cycle; their detailed scope is intentionally evidence-led rather than precommitted.
+Historical scope note (superseded 2026-12-30): an earlier owner-approved version described a house, bed, sofa and garden. The current Generation One scope is one chair only, first-person, no visible player body. Generation Two is reserved primarily for debugging and general improvements identified by the owner while testing Generation One. Generations Three and Four continue the same user-test → findings → prioritised fixes/improvements → regression-test cycle; their detailed scope is intentionally evidence-led rather than precommitted.
 
-The purpose is to establish a solid, dependable base in the first four generations and reduce later rework and overall development time. Keep the experience small and complete, preserve working features and compatible data, and expand only when user testing demonstrates a worthwhile need. This scope supersedes broader earlier descriptions of the first playable environment where they imply more than the house, bed, sofa and garden.
+The purpose is to establish a solid, dependable base in the first four generations and reduce later rework and overall development time. Keep the experience small and complete, preserve working features and compatible data, and expand only when user testing demonstrates a worthwhile need. This historical scope statement is superseded by the 2026-12-30 one-chair first-person scope in the Master Product Specification and Project Master Record.
 
 **Repository records updated:** `docs/MASTER_ROADMAP_DRAFT.md` and `docs/FIRST_PLAYABLE_VERTICAL_SLICE.md`.
 
@@ -426,3 +426,36 @@ This later checkpoint supersedes any earlier statement in this register that the
 - This is successful WLU-001 installation and functional verification. It is not Generation One acceptance, WL-0 completion, a multi-device compatibility claim, a performance benchmark, or proof of app-data preservation under every update/recovery scenario.
 
 The consolidated authority and evidence ledger are in [Project Master Record](PROJECT_MASTER_RECORD.md). Older readiness, engine-selection and first-playable-scope statements in this register and related documents require reconciliation with the later owner decisions recorded there, including the one-chair Generation One scope and accepted Godot 4.8 initial engine direction.
+
+
+---
+
+## 2026-12-30 controlling scope, engine and prerequisite reconciliation
+
+This dated update supersedes conflicting earlier status statements in this register. Historical entries are retained as audit history and must not be treated as current instructions.
+
+### Current owner-approved product decisions
+- Generation One: one chair only; genuine 3D; first-person viewpoint; no visible player body; Android touch movement; user can sit on the chair.
+- Generation Two: debug and general improvements driven by actual owner testing feedback; preserve working Generation One behaviour.
+- Godot 4.8 is the accepted initial engine direction. Keep simulation/world/save/AI logic engine-independent behind adapters.
+- The previous house/bed/sofa/garden and top-down Generation One scope is superseded.
+
+### Narrowed prerequisite policy
+The owner has removed the former blanket requirement to complete all WL-0 packages, the full WL-0.15 capability set and WL-0.14 final readiness review before useful Generation One implementation. Resolve essential foundations as needed for each increment: approved scope, stable interfaces, build/install path, signing/update integrity, data safety, relevant tests, recovery and evidence. Continue other WL-0/WL-0.15 work progressively alongside the playable work. Do not mark WL-0 complete without evidence; do not bypass essential safety, signing, build integrity or owner-approval boundaries.
+
+### WLU-001 physical-device evidence
+The owner confirmed the combined WLS + WLI update was found and installed; WLI reported all required WLU-001 components and versions verified; the owner then confirmed movement and sitting work perfectly. Release and CI evidence are recorded in [Project Master Record](PROJECT_MASTER_RECORD.md). This does not establish full Generation One acceptance, multi-device compatibility, performance benchmarks or every data-preservation/recovery scenario.
+
+### Current status interpretation
+- WLU-001: installed and component/version verified on owner's phone; movement and sitting owner-confirmed functional.
+- Generation One: partially functionally verified; remaining acceptance evidence must be collected before formal acceptance.
+- Godot 4.8: accepted initial engine direction; physical-device renderer/performance evidence remains open.
+- WL-0: remains tracked as in progress; the old all-packages-before-Generation-One gate is superseded.
+- WL-0.15: continues as an enabling development-system workstream; full completion is not a blanket Generation One prerequisite.
+
+### Next actions
+1. Preserve the WLU-001 baseline and the verified phone behaviour.
+2. Continue only the remaining essential Generation One acceptance checks and fixes.
+3. Confirm Godot 4.8 build/renderer behaviour on the actual target and record measurements.
+4. Continue the WL-0/WL-0.15 operating-system work in parallel where useful, without delaying independent safe Generation One tasks.
+5. Record new evidence, risks and owner feedback before promoting the generation baseline.
