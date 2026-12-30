@@ -125,3 +125,26 @@ This is a bounded sprint exemption, not a general waiver of project governance o
 - Produce and inspect both installer and game APKs; run automated checks; verify first installation on Android.
 
 **Current sprint status:** chair-world implementation draft present; app identity configured; automated build trigger prepared; installer not implemented; no successful build or install evidence. Do not mark Generation One complete.
+
+
+## Generation One — 60-minute sprint progress protocol and latest report — 2026-12-30
+
+**Owner instruction:** this sprint is budgeted at 60 minutes. Divide progress into exactly 100 weighted points and report the percentage as completed evidenced points / 100. Provide a report immediately on request and every 10 minutes during an active sprint where the chat/platform supports timed reporting. Do not claim unsolicited timed messages if the platform cannot send them. Percentages measure completed evidence, not elapsed time or estimates. This protocol applies to future World Lab sprints unless the owner changes it.
+
+**Current weighted score: 85/100 = 85%.**
+
+| Work package | Weight | Evidence-based status |
+|---|---:|---|
+| Confirm and lock the one-chair first-person scope | 5 | 5/5 complete |
+| Implement the tiny chair world, first-person camera/movement and touch controls | 20 | 20/20 source implementation present; CI main-scene smoke test passed |
+| Godot import, simulation tests and 3D smoke test | 15 | 15/15 passed in GitHub Actions |
+| Export Android game APKs | 15 | 15/15 passed in GitHub Actions; Compatibility and Mobile APKs exported |
+| Implement native Android installer project and PackageInstaller handoff | 20 | 20/20 compiled successfully as debug APK in CI |
+| Bundle the game APK, verify SHA-256, build and publish installer artifact | 10 | 10/10 passed in GitHub Actions; artifact contains builds/*.apk |
+| Physical Android install, launch, interaction and acceptance test | 15 | 0/15 not yet evidenced |
+
+**CI evidence:** GitHub Actions run 52652646750, conclusion success, commit 99239f494d1d8dae07d8e8383bc1ac349bae9ab6. It completed Godot import, simulation tests, 3D scene smoke test, Android Compatibility/Mobile debug exports, APK bundling and checksum file generation, Gradle installer build, and artifact upload. Artifact ID 18199018361, name world-lab-stage0-android-apks (legacy workflow label; it contains builds/*.apk, including game exports and world-lab-installer.apk). This is CI build evidence only, not a physical-device installation or visual/gameplay acceptance.
+
+**Remaining 15 points:** install the actual installer APK on an Android device; use it to invoke Android's user-confirmed installation of the embedded World Lab APK; launch the game; verify first-person movement/look, chair presence, touch controls and absence of extra objects/player body; record test results and fix any defects. Do not mark Generation One complete until these are evidenced.
+
+**Current state:** 85% by weighted completed evidence. Remaining critical acceptance is real-device install and play test. Sprint time budget is 60 minutes; time elapsed is not used to inflate or reduce the evidence-based percentage.
