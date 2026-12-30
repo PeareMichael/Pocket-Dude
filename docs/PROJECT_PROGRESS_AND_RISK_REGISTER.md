@@ -114,17 +114,9 @@ This is a bounded sprint exemption, not a general waiver of project governance o
 - Godot project application name updated to `World Lab: AI Sim`.
 - The existing Godot validation/export workflow now includes this sprint branch in its push trigger.
 
-**Verification status:**
-- Repository source read-back completed after edits.
-- No Actions workflow run is currently visible for this sprint branch; Godot import, headless scene smoke test and APK export remain **Not Run / Not Verified**.
-- No APK artifact, Android installation or device test is claimed.
+**Verification status at this checkpoint:** source read-back was complete, but CI and installer work were still pending at that time. This checkpoint is superseded by the later 85/100 progress report below. Subsequent CI run 52652646750 passed and produced game and installer APK build artifacts. Physical-device installation and play testing remain unverified.
 
-**Critical remaining work:**
-- Implement the actual World Lab Android installer application/flow. The existing Syntax Activity and installer services have been inspected, but they are not copied into World Lab and Syntax remains unchanged.
-- Connect a native installer dashboard/PackageInstaller handoff to a World Lab game APK, preserving Android's explicit user-confirmation step.
-- Produce and inspect both installer and game APKs; run automated checks; verify first installation on Android.
-
-**Current sprint status:** chair-world implementation draft present; app identity configured; automated build trigger prepared; installer not implemented; no successful build or install evidence. Do not mark Generation One complete.
+**Current sprint status at this checkpoint:** chair-world implementation draft present; app identity configured; automated build trigger prepared. See the later 60-minute sprint report below for the current installer, CI and remaining device-test status. Do not mark Generation One complete.
 
 
 ## Generation One — 60-minute sprint progress protocol and latest report — 2026-12-30
