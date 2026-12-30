@@ -39,9 +39,9 @@ metadata() {
   local line package code version
   aapt dump badging "$apk" > "$TEMP_DIR/$name.badging"
   line="$(grep -m1 '^package:' "$TEMP_DIR/$name.badging")"
-  package="$(sed -n "s/.*name='\\([^']*\\)'.*/\\1/p" <<<"$line")"
-  code="$(sed -n "s/.*versionCode='\\([^']*\\)'.*/\\1/p" <<<"$line")"
-  version="$(sed -n "s/.*versionName='\\([^']*\\)'.*/\\1/p" <<<"$line")"
+  package="$(sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p" <<<"$line")"
+  code="$(sed -n "s/^package: name='[^']*' versionCode='\\([^']*\\)'.*/\\1/p" <<<"$line")"
+  version="$(sed -n "s/^package: name='[^']*' versionCode='[^']*' versionName='\\([^']*\\)'.*/\\1/p" <<<"$line")"
   [[ "$package" == "$expected" ]] || { echo "$name package ID mismatch: expected $expected, got $package" >&2; exit 1; }
   [[ "$code" =~ ^[1-9][0-9]{0,9}$ ]] || { echo "$name version code is invalid." >&2; exit 1; }
   [[ "$version" =~ ^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$ ]] || { echo "$name version name is invalid." >&2; exit 1; }
@@ -50,8 +50,10 @@ metadata() {
 
 TEMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TEMP_DIR"' EXIT
-mapfile -t WLS_META < <(metadata "$WLS_APK" "$WLS_PACKAGE" wls)
-mapfile -t WLI_META < <(metadata "$WLI_APK" "$WLI_PACKAGE" wli)
+WLS_META_TEXT="$(metadata "$WLS_APK" "$WLS_PACKAGE" wls)"
+WLI_META_TEXT="$(metadata "$WLI_APK" "$WLI_PACKAGE" wli)"
+mapfile -t WLS_META <<<"$WLS_META_TEXT"
+mapfile -t WLI_META <<<"$WLI_META_TEXT"
 WLS_CODE="${WLS_META[0]}"; WLS_VERSION="${WLS_META[1]}"
 WLI_CODE="${WLI_META[0]}"; WLI_VERSION="${WLI_META[1]}"
 WLS_URL="https://github.com/$REPO/releases/download/$RELEASE_TAG/world-lab-generation-two.apk"
