@@ -15,6 +15,7 @@ An open-ended, mobile-first AI simulation platform for creating, entering, obser
 
 ## Authoritative project records
 
+- [Project Master Record](docs/PROJECT_MASTER_RECORD.md) — consolidated verified baseline, owner decisions, WLU-001 release and phone acceptance evidence.
 - [Master Product Specification](docs/MASTER_PRODUCT_SPECIFICATION.md)
 - [Master Roadmap and Delivery Timeline](docs/MASTER_ROADMAP_DRAFT.md)
 - [Master Technical Architecture](docs/MASTER_TECHNICAL_ARCHITECTURE.md)
