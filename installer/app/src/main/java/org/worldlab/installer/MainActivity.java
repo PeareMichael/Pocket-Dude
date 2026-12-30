@@ -388,8 +388,11 @@ public final class MainActivity extends Activity {
     }
 
     private void showSavedStatus() {
-        if (status != null) status.setText(getSharedPreferences(PREFS, MODE_PRIVATE)
-            .getString("status", "Ready. APK identity and integrity checks run before installation."));
+        if (status == null) return;
+        String fallback = getString(R.string.world_lab_update_game_package).trim().isEmpty()
+            ? "Bundled installer ready. Remote updates remain disabled until the production game package ID is approved and configured."
+            : "Ready. APK identity and integrity checks run before installation.";
+        status.setText(getSharedPreferences(PREFS, MODE_PRIVATE).getString("status", fallback));
     }
 
     private String safeMessage(Exception error) {
