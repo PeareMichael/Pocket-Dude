@@ -226,8 +226,9 @@ public final class MainActivity extends Activity {
         if (downloadButton != null) downloadButton.setEnabled(false);
         setStatus("Downloading the signed World Lab update…");
         new Thread(() -> {
+            File staged = null;
             try {
-                File staged = WorldLabUpdateInstaller.downloadAndVerify(getApplicationContext(), update,
+                staged = WorldLabUpdateInstaller.downloadAndVerify(getApplicationContext(), update,
                     getString(R.string.world_lab_apk_signer_sha256),
                     new WorldLabUpdateInstaller.ProgressListener() {
                         @Override public void onProgress(String stage, int percent, long completed, long total) {
@@ -242,6 +243,10 @@ public final class MainActivity extends Activity {
             } catch (Exception error) {
                 runOnUiThread(() -> setStatus("Update download or installation failed: " + safeMessage(error)));
             } finally {
+                if (staged != null && staged.exists()) {
+                    //noinspection ResultOfMethodCallIgnored
+                    staged.delete();
+                }
                 runOnUiThread(() -> {
                     busy = false;
                     if (downloadButton != null) downloadButton.setEnabled(availableUpdate != null);
