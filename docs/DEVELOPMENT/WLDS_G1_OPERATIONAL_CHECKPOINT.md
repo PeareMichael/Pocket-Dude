@@ -82,3 +82,15 @@ Run a focused menu workflow consistency check: verify the three displayed contro
 - **Test output:** 2 tests ran; both passed. The failure-injection and recovery test passed, and the three-control/shared-state contract test passed.
 - **Scope limitation:** this proves static menu-contract validation and isolated snapshot recovery only. It does not test actual ChatGPT button event routing, persistent live task-state restoration, background execution or autonomous approval enforcement.
 - **Protected actions:** no PR merge, release, publication or deployment was performed.
+
+
+## Structured shared execution-state capability — 2026-12-30
+
+- **Canonical source:** `worldlab/execution_state.json`.
+- **Shared engine:** `worldlab/wlds_execution_state.py` (schema validation, transition allowlist, reason/evidence/approval guards, append-only transition events, atomic file save/load).
+- **WLCC integration:** Green Auto Continue, Amber Approval Sequence and Red Risk Review each preflight the same JSON state using the same module; no separate task queues.
+- **Automated tests:** `tests/test_wlds_execution_state.py` covers valid lifecycle transitions, blocked → In Progress recovery, forbidden transitions, evidence requirements, explicit approval for Accepted, and corrupted state detection / known-good snapshot recovery. Existing three-control menu contract tests remain in the same CI job.
+- **Final CI evidence:** push [run #52756046208](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756046208) and pull request [run #52756053209](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756053209), both **success** on commit `95a2286bf6ea37c1371d6d26769b07486fbd29e4`. The workflow ran the combined `test_wlds_*.py` suite; validation step completed successfully in both runs.
+- **State record:** `worldlab/execution_state.json` now records task `WLDS-OPS-STATE-001` as Tested with both CI run references and two transition events.
+- **Earlier red run:** push run [#52756021727](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756021727) failed because the static menu test still expected the old preflight wording after the menu was upgraded to reference the JSON source. The test was corrected; the subsequent PR run #52756036942 passed, and latest push/PR runs #18/#19 both passed. No application/runtime defect was identified by that earlier failure.
+- **Limitations:** no concurrency control across independent writers, remote database/service, autonomous scheduling or direct ChatGPT callback execution is claimed. The checked-in JSON plus Git history is the minimal shared state implementation. Task remains Tested, not Accepted.
