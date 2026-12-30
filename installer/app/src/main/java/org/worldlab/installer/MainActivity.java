@@ -153,8 +153,20 @@ public final class MainActivity extends Activity {
                 int count;
                 while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
                 session.fsync(output);
+                android.content.pm.PackageInfo archiveInfo = getPackageManager().getPackageArchiveInfo(
+                    apk.getAbsolutePath(), Build.VERSION.SDK_INT >= 28
+                        ? android.content.pm.PackageManager.GET_SIGNING_CERTIFICATES
+                        : android.content.pm.PackageManager.GET_SIGNATURES);
+                if (archiveInfo == null) throw new SecurityException("Bundled APK metadata could not be read.");
+                long archiveVersion = Build.VERSION.SDK_INT >= 28
+                    ? archiveInfo.getLongVersionCode() : archiveInfo.versionCode;
                 Intent callback = new Intent(this, InstallStatusReceiver.class);
                 callback.setAction(getPackageName() + ".WORLD_LAB_INSTALL_STATUS");
+                callback.putExtra("worldlab.expected.package", gamePackage);
+                callback.putExtra("worldlab.expected.versionCode", archiveVersion);
+                callback.putExtra("worldlab.expected.versionName", archiveInfo.versionName);
+                callback.putExtra("worldlab.expected.signer",
+                    WorldLabUpdateInstaller.normalizeFingerprint(getString(R.string.world_lab_apk_signer_sha256)));
                 int flags = PendingIntent.FLAG_UPDATE_CURRENT;
                 if (Build.VERSION.SDK_INT >= 31) flags |= PendingIntent.FLAG_MUTABLE;
                 PendingIntent pending = PendingIntent.getBroadcast(this, sessionId, callback, flags);
