@@ -88,18 +88,31 @@ jobs:
           mkdir -p builds "$RUNNER_TEMP/worldlab-baseline"
           /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path "$RUNNER_TEMP/worldlab-baseline-source" --export-debug "Android" "$RUNNER_TEMP/worldlab-baseline/world-lab-generation-two-v0.2.0-unsigned.apk"
           test -s "$RUNNER_TEMP/worldlab-baseline/world-lab-generation-two-v0.2.0-unsigned.apk"
-          printf '%s' "$WORLDLAB_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
+          # Validate secret transport without printing secret contents.
+          printf '%s' "$WORLDLAB_KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
           chmod 600 "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
-          KEYSTORE_HEADER="$(od -An -tx1 -N8 "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME" | tr -d ' \\n')"
-          echo "Existing World Lab keystore file header (hex only): $KEYSTORE_HEADER"
+          KEYSTORE_FILE="$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
+          KEYSTORE_HEADER="$(od -An -tx1 -N8 "$KEYSTORE_FILE" | tr -d ' \\n')"
+          KEYSTORE_BYTES="$(wc -c < "$KEYSTORE_FILE" | tr -d '[:space:]')"
+          KEYSTORE_SHA256="$(sha256sum "$KEYSTORE_FILE" | awk '{print $1}')"
+          B64_LENGTH="${#WORLDLAB_KEYSTORE_B64}"
+          PASSWORD_LENGTH="${#WORLDLAB_KEYSTORE_PASSWORD}"
+          echo "World Lab keystore transport diagnostics: base64_chars=$B64_LENGTH decoded_bytes=$KEYSTORE_BYTES sha256=$KEYSTORE_SHA256 header=$KEYSTORE_HEADER store_password_chars=$PASSWORD_LENGTH"
+          test "$KEYSTORE_HEADER" = "feedfeed00000002"
+          test "$KEYSTORE_BYTES" -gt 32
           echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
           "$ANDROID_HOME/build-tools/35.0.0/zipalign" -f 4 "$RUNNER_TEMP/worldlab-baseline/world-lab-generation-two-v0.2.0-unsigned.apk" "$RUNNER_TEMP/worldlab-baseline/world-lab-generation-two-v0.2.0-aligned.apk"
           echo "Loading existing World Lab JKS keystore (no private material printed)"
           KEYSTORE_TYPE="JKS"
           echo "Validating World Lab keystore container and password (no secret values printed)"
-          if ! keytool -list -keystore "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME" -storetype "$KEYSTORE_TYPE" -storepass "$WORLDLAB_KEYSTORE_PASSWORD" > "$RUNNER_TEMP/worldlab-keystore-list.txt" 2> "$RUNNER_TEMP/worldlab-keystore-error.txt"; then
-            echo "World Lab keystore could not be opened with the configured JKS type and saved store password."
-            sed -E 's/(password|passphrase)[^:]*:.*/\\1: [redacted]/I' "$RUNNER_TEMP/worldlab-keystore-error.txt"
+          if ! keytool -J-Duser.language=en -list -keystore "$KEYSTORE_FILE" -storetype "$KEYSTORE_TYPE" -storepass "$WORLDLAB_KEYSTORE_PASSWORD" > "$RUNNER_TEMP/worldlab-keystore-list.txt" 2> "$RUNNER_TEMP/worldlab-keystore-error.txt"; then
+            echo "World Lab JKS load failed. Safe keytool diagnostic follows:"
+            if test -s "$RUNNER_TEMP/worldlab-keystore-error.txt"; then
+              sed -E 's/([Pp]assword|[Pp]assphrase)([^:]*:).*/\\1\\2 [redacted]/' "$RUNNER_TEMP/worldlab-keystore-error.txt"
+            else
+              echo "keytool produced no stderr; exit status was non-zero."
+            fi
+            echo "Decoded file SHA-256 and byte count above identify the runner-side keystore without exposing its contents."
             exit 1
           fi
           echo "Keystore opened. Available alias names:"
