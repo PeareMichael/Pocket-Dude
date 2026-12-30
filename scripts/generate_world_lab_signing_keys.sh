@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# TEST-ONLY utility: creates disposable keys for isolated CI validation.
+# These generated identities are NOT the approved World Lab release identities.
+# Production signing must use the existing owner-approved Syntax signing keys.
+# Never upload or use this script's generated secrets for a production release.
 set -euo pipefail
 umask 077
 
@@ -48,7 +52,7 @@ APK_SIGNER_SHA256=$APK_PIN
 EOF
 chmod 644 "$OUT/public-config.txt"
 
-echo "World Lab signing identities generated."
+echo "TEST-ONLY disposable World Lab keys generated for validation; NOT approved for production signing."
 echo "Private files are in: $OUT (do not commit or share them)."
 echo "Public configuration:"
 cat "$OUT/public-config.txt"
