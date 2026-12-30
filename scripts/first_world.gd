@@ -1,13 +1,15 @@
 extends Node3D
 
 const PlayerController = preload("res://scripts/player_controller.gd")
-const ChairInteractable = preload("res://scripts/chair_interactable.gd")
+const GrabbableObject = preload("res://scripts/grabbable_object.gd")
+const TableSurface = preload("res://scripts/table_surface.gd")
 
 func _ready() -> void:
 	add_to_group("world_lab_world")
 	_build_environment()
 	_build_ground()
-	_build_chair()
+	_build_table()
+	_build_can()
 	_build_player()
 	_build_hint()
 	_build_settings_menu()
@@ -57,28 +59,22 @@ func _build_ground() -> void:
 	floor_mesh.material_override = floor_material
 	add_child(floor_mesh)
 
-func _build_chair() -> void:
-	var chair := StaticBody3D.new()
-	chair.name = "Chair"
-	chair.set_script(ChairInteractable)
-	chair.position = Vector3(0.0, 0.0, -2.2)
-	add_child(chair)
+func _build_table() -> void:
+	var table := StaticBody3D.new()
+	table.name = "Table"
+	table.set_script(TableSurface)
+	table.position = Vector3(0.0, 0.0, -2.2)
+	add_child(table)
 
 	var wood := StandardMaterial3D.new()
-	wood.albedo_color = Color(0.34, 0.19, 0.10)
-	wood.roughness = 0.72
-	var cushion := StandardMaterial3D.new()
-	cushion.albedo_color = Color(0.18, 0.23, 0.25)
-	cushion.roughness = 0.92
+	wood.albedo_color = Color(0.38, 0.24, 0.14)
+	wood.roughness = 0.78
+	_add_table_part(table, Vector3(0.0, 0.82, 0.0), Vector3(1.55, 0.12, 1.05), wood)
+	for x in [-0.66, 0.66]:
+		for z in [-0.42, 0.42]:
+			_add_table_part(table, Vector3(x, 0.40, z), Vector3(0.12, 0.80, 0.12), wood)
 
-	_add_chair_part(chair, Vector3(0.0, 0.82, 0.0), Vector3(1.05, 0.16, 1.0), cushion)
-	_add_chair_part(chair, Vector3(-0.43, 0.41, -0.40), Vector3(0.12, 0.82, 0.12), wood)
-	_add_chair_part(chair, Vector3(0.43, 0.41, -0.40), Vector3(0.12, 0.82, 0.12), wood)
-	_add_chair_part(chair, Vector3(-0.43, 0.41, 0.40), Vector3(0.12, 0.82, 0.12), wood)
-	_add_chair_part(chair, Vector3(0.43, 0.41, 0.40), Vector3(0.12, 0.82, 0.12), wood)
-	_add_chair_part(chair, Vector3(0.0, 1.42, -0.43), Vector3(1.05, 1.12, 0.14), wood)
-
-func _add_chair_part(parent: StaticBody3D, at: Vector3, dimensions: Vector3, material: StandardMaterial3D) -> void:
+func _add_table_part(parent: StaticBody3D, at: Vector3, dimensions: Vector3, material: StandardMaterial3D) -> void:
 	var mesh_instance := MeshInstance3D.new()
 	var mesh := BoxMesh.new()
 	mesh.size = dimensions
@@ -93,6 +89,37 @@ func _add_chair_part(parent: StaticBody3D, at: Vector3, dimensions: Vector3, mat
 	collision.shape = shape
 	collision.position = at
 	parent.add_child(collision)
+
+func _build_can() -> void:
+	var can := RigidBody3D.new()
+	can.name = "Can"
+	can.set_script(GrabbableObject)
+	can.position = Vector3(0.0, 0.32, 0.0)
+	can.mass = 0.35
+	can.linear_damp = 0.35
+	can.angular_damp = 0.55
+	add_child(can)
+
+	var mesh_instance := MeshInstance3D.new()
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 0.105
+	mesh.bottom_radius = 0.105
+	mesh.height = 0.24
+	mesh.radial_segments = 24
+	mesh_instance.mesh = mesh
+	var metal := StandardMaterial3D.new()
+	metal.albedo_color = Color(0.72, 0.76, 0.78)
+	metal.metallic = 0.72
+	metal.roughness = 0.28
+	mesh_instance.material_override = metal
+	can.add_child(mesh_instance)
+
+	var collision := CollisionShape3D.new()
+	var shape := CylinderShape3D.new()
+	shape.radius = 0.105
+	shape.height = 0.24
+	collision.shape = shape
+	can.add_child(collision)
 
 func _build_player() -> void:
 	var player := CharacterBody3D.new()
