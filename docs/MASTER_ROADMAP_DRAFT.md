@@ -1,9 +1,9 @@
 # World Lab: AI Sim — Master Roadmap, Milestones and Delivery Timeline
 
 **Repository:** `World Lab: AI Sim` (repository slug temporarily `Pocket-Dude`)  
-**Branch:** `main`  
+**Branch:** `prereq/worldlab-installer-update-foundation` (isolated working branch)  
 **Document status:** Planning baseline recorded; implementation has not started or been verified by this document.  
-**Product direction:** Genuine top-down 3D simulation from the beginning.  
+**Product direction:** Generation One is a genuine first-person 3D house-and-garden experience. Godot 4.8 is the approved initial production engine.  
 **Timeline basis:** Dependency-ordered delivery sequence. Calendar dates and duration estimates remain provisional until Stage 0 evaluates the engine, target devices, team capacity and technical risks.
 
 ## 1. Purpose and guiding principle
@@ -19,26 +19,20 @@ Build a capable interactive simulator through small, complete, usable increments
 - **Incremental Usable Deliverables:** deliver working, testable outcomes at meaningful checkpoints throughout development. Do not make the user wait for an entire stage when a smaller coherent result can be built, verified and demonstrated safely.
 - **Minimum complete, not minimum quality:** each increment must be coherent, usable for its stated purpose, maintainable, tested and honest about limitations.
 - **Design for extension, not premature implementation:** define stable interfaces and migration paths where justified, but do not build unused frameworks, integrations or advanced automation in advance.
-- **Preserve end-state integrity:** early deliverables must be genuine compatible parts of the intended top-down 3D simulator, not disposable mock-ups or 2D substitutes.
+- **Preserve end-state integrity:** early deliverables must be genuine compatible parts of the intended World Lab simulator, not disposable mock-ups or 2D substitutes.
 - **Continuous evidence:** every increment has acceptance checks, test results, known limitations and a recorded next step.
 
 This is not a commitment to implement every advanced scientific capability in the first release.
 
 ## 2. Accepted product and architecture decisions
 
-### 2.1 Initial visual direction — top-down 3D
+### 2.1 Initial visual direction — first-person 3D
 
-**Accepted direction:** Build a genuine 3D simulation viewed initially through a top-down camera. Do not build the simulation as a 2D world with 3D-looking artwork, and do not plan a later 2D-to-3D conversion.
+**Accepted current direction:** Build a genuine 3D property experience viewed in first person for Generation One. The first generation contains one basic house, a bed and sofa inside, and one basic garden outside. Do not show a player body, avatar or hands. No AI people or agents appear in Generation One.
 
-The initial 3D experience is expected to include:
-- 3D terrain and environment geometry.
-- 3D buildings, objects and world elements.
-- Spatial positions, movement, collision/interaction rules and agent perception appropriate to the chosen simulation model.
-- A mobile-friendly top-down camera, with practical zoom and rotation controls.
-- A user-controlled presence/avatar if confirmed by the interaction design.
-- Autonomous agents that act within the same authoritative simulation world.
+Godot 4.8 is approved as the initial production engine. Preserve reusable simulation/domain rules, world data, save schemas and migrations, AI logic, asset sources and delivery/update contracts independently of the engine wherever practical. Put Godot-specific rendering, physics, scenes, input and plugins behind practical boundaries where justified. A future engine change may still require adapting or rebuilding engine-specific components.
 
-The specific engine, renderer, physics approach and device-performance strategy are **Stage 0 decisions**, not assumed here.
+Future viewpoints, autonomous agents and broader environments remain possible later capabilities; they are not Generation One requirements.
 
 ### 2.2 Separation of simulation and presentation
 
@@ -66,10 +60,10 @@ The project retains ten dependency-oriented product stages, but delivery inside 
 
 | Stage | Workstream | Main delivery outcome |
 |---|---|---|
-| 0 | Specification, architecture and baseline | Agreed scope, 3D technical direction, architecture, test strategy and repository baseline |
+| 0 | Specification, architecture and baseline | Agreed scope, approved Godot 4.8 production-engine direction, architecture, test strategy and repository baseline |
 | 1 | Core simulation foundation | A real 3D-capable world state that advances, saves, loads and can be tested without the renderer |
 | 2 | Living world and autonomous agents | Multiple agents perceive, decide and act in the world |
-| 3 | Interactive simulator experience | **First enterable, navigable and testable top-down 3D simulation world** |
+| 3 | Interactive simulator experience | **First-person house-and-garden property, enterable and testable on Android** |
 | 4 | World creation and customisation | Users create, edit, configure, save and import/export worlds |
 | 5 | Advanced artificial life and intelligence | Pluggable and comparable agent approaches; expanded behaviours and populations |
 | 6 | Experimentation laboratory | Defined, repeatable and inspectable experiment runs |
@@ -85,11 +79,11 @@ A generation is a real playable build, not a mock-up, isolated demo or a promise
 
 **The first ten generations**
 
-- **First Steps — the earliest playable 3D world.** Launch on a target Android device; enter and navigate a genuine top-down 3D environment; see real terrain and a small set of objects; inspect basic world information; perform a simple meaningful interaction; pause/resume and control simulation speed; save and reopen a simple world. Keep the world deliberately small. Autonomous agents, world-building tools and complex ecosystems are deliberately excluded from this first target.
-- **Living World — the first autonomous life.** Preserve First Steps and add a small population of autonomous agents in the same authoritative world. Agents move, perceive nearby surroundings, make basic decisions and act. Users can inspect agents and observe behaviour. Include simple agent/environment interactions and dependable persistence.
-- **World Builder — shape the world.** Add practical tools to place, move, edit and remove supported terrain features, objects and simple structures, then save and reopen customised worlds.
-- **Richer Environment — make worlds varied.** Add useful terrain types, environmental conditions, resources and object behaviours with visible simulation effects.
-- **Smarter Agents — deepen individual intelligence.** Improve perception, memory, goals, decision-making and adaptive behaviour; make internal state and behaviour inspectable.
+- **Generation One — first-person house and garden.** Launch on Android and explore one basic house containing a bed and sofa, with one basic garden outside, using first-person walking and looking. No visible body/avatar/hands and no AI people/agents. Keep exact layout and any additional interactions out of scope unless separately approved.
+- **Generation Two — owner-led debugging and improvements.** Preserve Generation One and use the owner's actual testing feedback to fix defects, improve usability and strengthen reliability. Do not add unrelated features.
+- **Generation Three — continued stabilisation.** Continue the user-test → findings → prioritised fixes/improvements → regression-test cycle. Decide any additions from observed needs.
+- **Generation Four — foundation consolidation.** Continue the same evidence-led improvement cycle, preserving working features and compatible data. Expand only when the existing foundation is dependable and testing shows a clear need.
+- **Later generations — progressive capability expansion.** Introduce autonomous agents, world creation, richer environments and advanced simulation only after the first four-generation foundation cycle and according to the later roadmap.
 - **Social Living World — introduce relationships and groups.** Add agent communication, social relationships, cooperation, competition and group behaviour where supported by clear simulation rules.
 - **Dynamic Ecosystem — connect life and environment.** Add interacting needs, resources, lifecycle and population dynamics, and emergent environmental effects.
 - **Experiment World — make behaviour testable.** Add configurable scenarios, repeatable runs, saved settings, event histories and comparable measurements.
@@ -100,14 +94,14 @@ These are capability descriptions, not fixed calendar releases. The product rema
 
 **Acceleration rule for the first two generations**
 
-The immediate goal is to get First Steps installed and working on a physical Android device as soon as practically possible, then follow with Living World without rebuilding the foundations. Prioritise a thin vertical slice:
+The immediate goal is to get Generation One installed and working on a physical Android device as soon as practically possible. Prioritise a thin vertical slice:
 - Prove the selected engine can export, install and run a representative 3D scene on the target device.
 - Implement the smallest authoritative world state and simulation step needed by the playable slice.
-- Add top-down camera navigation and touch controls.
-- Add a small real terrain area and a few inspectable objects.
-- Add one meaningful interaction, essential simulation controls, save/reopen and clear failure feedback.
+- Add first-person walking and looking through the approved house and garden.
+- Include only the house, bed, sofa and basic garden required by the approved scope.
+- Implement only the minimum reliable application state, persistence and failure feedback needed for a complete usable property.
 - Test on the physical device early; fix issues that block reliable use before expanding scope.
-- Once First Steps is stable, add a minimal autonomous-agent loop, visible inspection and simple environment interaction to deliver Living World.
+- Use owner testing of Generation One to define Generation Two fixes and improvements. Do not assume autonomous agents belong in Generation Two.
 
 Do not delay the first playable build for advanced AI, world editing, large populations, extensive content, research tools, sophisticated physics or the complete long-term automation vision. Do not compromise genuine 3D simulation, authoritative state, data integrity or essential quality checks. Any shortcut must be explicit, reversible where possible and tested.
 
@@ -119,11 +113,11 @@ Build and verify only the minimum core needed for reliable project execution bef
 
 **How technical stages support playable delivery**
 
-The existing technical stages remain capability workstreams, but they must be sequenced around the earliest playable outcomes rather than treated as large blocks that all need to finish first:
+The technical stages remain capability workstreams, but the playable generations take precedence for sequencing. Do not let future agent or research capability stages delay the approved first property.
 - Complete minimum WL-0 readiness, including the minimum development-system core, technical decisions, build/test path and required safety/evidence controls.
 - Start normal production implementation only after the existing WL-0 readiness gate is passed.
-- Build a thin vertical slice joining world state, simulation stepping, 3D presentation, touch navigation, basic interaction and persistence. Deliver First Steps as soon as its acceptance checks pass.
-- Develop the autonomous-agent foundation as a parallel workstream only where stable interfaces permit; integrate it after First Steps to deliver Living World.
+- Build a thin vertical slice joining the minimum property/world data, Godot 4.8 presentation, first-person walking/look, Android application flow and necessary persistence. Deliver Generation One as soon as its acceptance checks pass.
+- Defer autonomous-agent implementation until a later generation; it is not a parallel prerequisite for Generation One.
 - Continue world creation, intelligence, ecosystems, experiments, research, scaling and extensibility as upgrades to the same playable simulator.
 - Parallelise only work with stable interfaces and verified dependencies.
 
@@ -131,21 +125,20 @@ Stages describe engineering capability. Playable generations describe what the u
 
 ### First playable world target
 
-**First Steps** is the earliest playable generation. It is delivered through the minimum compatible Stage 1 and Stage 3 increments as soon as the WL-0 readiness gate and required technical dependencies permit. It does not depend on Stage 2 autonomous-agent completion. **Living World** follows immediately, integrating the Stage 2 agent foundation into the already playable world.
+**Generation One** is the earliest playable generation. It is delivered through the minimum compatible world/property, presentation, input, persistence and Android-delivery increments as soon as the WL-0 readiness gate and required technical dependencies permit. It does not depend on autonomous-agent completion. Generations Two to Four are owner-test-and-improve cycles before broader capability expansion.
 
-The minimum First Steps experience is:
-- Launch the Android application and enter a functioning, genuine top-down 3D simulation world.
-- Navigate the world using mobile-friendly touch controls.
-- View and inspect real terrain and a small set of world entities.
-- Perform at least one meaningful interaction that changes authoritative simulation state.
-- Pause, resume, step and adjust simulation speed.
-- Save and reload the supported world state without loss.
+The minimum Generation One experience is:
+- Launch the Android application and enter one genuine 3D house-and-garden property.
+- Explore using simple first-person walking and looking.
+- See the bed and sofa inside the house and the basic garden outside.
+- No visible body, avatar or hands; no AI people or agents.
+- Save and reopen the supported property state.
 - See clear loading, status and error feedback.
-- Pass the agreed physical-device installation, usability, stability and performance checks for the target device.
+- Pass physical-device installation, usability, stability and performance checks based on evidence.
 
 Autonomous agents are not a prerequisite for First Steps. They are the defining new capability of Living World, the second generation. First Steps must nevertheless use the same extensible simulation architecture that Living World will extend; do not create a disposable renderer-only prototype.
 
-The earlier rough 10–14 week suggestion was made against the previous 2D assumption. **It is not a committed estimate for the 3D direction.** Stage 0 must produce a realistic estimate after engine/device feasibility checks and a vertical-slice plan. No calendar delivery date is approved yet.
+The earlier rough 10–14 week suggestion was made against a previous product direction. **It is not a committed estimate for the 3D direction.** Stage 0 must produce a realistic estimate after engine/device feasibility checks and a vertical-slice plan. No calendar delivery date is approved yet.
 
 ## 4. Milestone and work-phase breakdown
 
@@ -158,7 +151,7 @@ Each milestone is a deliverable checkpoint, not simply a time period. Split larg
 **Work phases and milestones**
 - **S0.1 — Repository and decision recovery:** inspect the repository, identify existing files and branches, recover project decisions, identify gaps and contradictions.
 - **S0.2 — Product scope and first-world definition:** document initial user journey, mobile-first constraints, initial release scope, non-goals and the Stage 3 enterable-world acceptance target.
-- **S0.3 — 3D feasibility and technology evaluation:** compare suitable 3D engine/rendering options against mobile support, performance, licensing, export/build workflow, development environment and long-term portability. The [Stage 0 Engine and Android Feasibility Review](STAGE_0_ENGINE_AND_ANDROID_FEASIBILITY.md) records the initial Godot/Unity/Unreal comparison and bounded prototype plan. No engine is selected; final selection requires prototype/device evidence and owner approval where material.
+- **S0.3 — 3D feasibility and technology evaluation:** compare suitable 3D engine/rendering options against mobile support, performance, licensing, export/build workflow, development environment and long-term portability. The [Stage 0 Engine and Android Feasibility Review](STAGE_0_ENGINE_AND_ANDROID_FEASIBILITY.md) records the initial Godot/Unity/Unreal comparison and bounded prototype plan. Godot 4.8 is approved as the initial production engine; feasibility CI evidence exists, while physical-device compatibility still requires testing.
 - **S0.4 — Architecture baseline:** document simulation core, spatial/world model, agent runtime, persistence, rendering, camera, input, UI and diagnostics boundaries and interfaces.
 - **S0.5 — Data and future-proofing baseline:** define versioned world/entity/agent formats, migrations, save/load, portability and extension boundaries.
 - **S0.6 — Test and delivery strategy:** define component, integration, acceptance, regression, performance, compatibility, security and manual device test methods.
@@ -268,7 +261,7 @@ Each checkpoint has its own acceptance evidence. If an essential capability is u
 **Work phases and milestones**
 - **S3.1 — Mobile application shell:** launch flow, world loading, basic navigation and error/status surfaces.
 - **S3.2 — Top-down 3D presentation:** render the authoritative world through the selected 3D engine; display terrain, objects and simple structures. Agent presentation is added for Living World.
-- **S3.3 — Camera and navigation:** implement top-down camera, zoom, rotation and touch-friendly movement/navigation.
+- **S3.3 — Camera and navigation:** implement first-person camera, zoom, rotation and touch-friendly movement/navigation.
 - **S3.4 — User presence and selection:** implement a controllable avatar or other user presence if confirmed by the Stage 0 interaction design; select and inspect entities.
 - **S3.5 — Basic interaction:** interact with agreed world objects through validated simulation actions. Agent interaction is added for Living World.
 - **S3.6 — Simulation controls:** pause, resume, single-step and speed controls with clear status.
@@ -482,7 +475,7 @@ Status vocabulary: Proposed, Planned, In progress, Blocked, Implemented, Tested,
 
 ## 9. Initial project guardrails
 
-- The first product experience is an interactive top-down **3D** simulator, not a conventional game or full research suite.
+- The first product experience is an interactive first-person **3D** simulator, not a conventional game or full research suite.
 - Build a small but real simulation core before adding broad complexity.
 - Do not require cloud services for basic local simulation.
 - Do not tie simulation correctness to rendering frame rate.
@@ -515,21 +508,21 @@ Additional specialist standards (data/experiment, agent/AI, scientific evolution
 **Recorded in this roadmap:**
 - Project identity: World Lab: AI Sim.
 - Repository slug is temporary and will be renamed; it is not a product identity.
-- Accepted direction: genuine top-down 3D from the beginning.
+- Accepted direction: genuine first-person 3D from the beginning.
 - First enterable-world target: Stage 3, after the Stage 0–2 foundations.
 - Continuous component, integration, acceptance, regression and device testing throughout delivery.
 - Full ten-stage work-phase and milestone sequence.
 
 **Not claimed by this roadmap:**
 - No software implementation or playable world is claimed.
-- No milestone or stage is claimed implemented, tested, verified or accepted.
-- No engine has yet been selected by this document.
+- No milestone or stage is claimed implemented, tested, verified or accepted. The approved engine decision and planning updates do not certify a playable build or physical-device compatibility.
+- Godot 4.8 is approved as the initial production engine; production device validation remains outstanding.
 - No calendar delivery date is committed.
 - No 10–14 week estimate is carried forward as a 3D commitment.
 
 **Next actions:**
-1. Complete WL-0 preparation and record evidence against all fifteen work packages, with WL-0.15 treated as a P0 prerequisite before the final readiness review.
-2. Complete physical-device feasibility and present the production engine decision for owner approval.
+1. Complete the remaining WL-0 work packages, including WL-0.15 as a P0 prerequisite, and record evidence for each; then pass the WL-0.14 final readiness review.
+2. Complete physical-device feasibility and retain the approved Godot 4.8 engine decision and complete physical-device validation.
 3. Finalise architecture, system interfaces, data formats, test plan, risks and realistic estimates.
 4. Pass the WL-0 readiness gate before normal simulation implementation.
 5. Deliver First Steps as the earliest playable build, then Living World with autonomous agents, and continue improving the same simulator through the remaining named generations.
@@ -577,9 +570,9 @@ Where feasible, provide scalable quality and workload controls, including lower 
 The architectural requirement is to scale rendering fidelity and simulation workload independently where technically appropriate. Lowering graphics settings must not fundamentally change the intelligence or correctness of the simulation; reducing agent counts may reduce the scale of the experiment, and must be made visible to the user.
 
 
-## Owner-approved Generation One scope and first-four-generation foundation cycle — 2026-12-29
+## Owner-approved Generation One scope and first-four-generation foundation cycle — updated 2026-12-30
 
-This section is the current, more specific owner-approved scope for the playable generations. Where earlier descriptions of First Steps, a small world, terrain/entity catalogues, or a broad enterable environment imply more than the scope below, this section takes precedence for Generation One. Preserve the existing technical stage and WL-0 identifiers and gates; this is a product-scope refinement, not a claim that implementation has begun.
+This section records the latest owner-approved scope for the playable generations. It supersedes older top-down, visible-avatar, broad-world and first-generation agent descriptions elsewhere in this historical roadmap. Preserve the existing technical stage and WL-0 identifiers and gates; this is a product-scope refinement, not a claim that implementation has begun.
 
 ### Generation One — one basic house and garden
 
@@ -588,7 +581,7 @@ Generation One is deliberately tiny and must be a complete, genuinely usable fir
 - A simple interior containing a bed and a sofa.
 - A basic garden outside the house.
 
-The garden is the only outside environment in this generation. Do not expand it into a neighbourhood, wider world, ecosystem or large environment. Do not add autonomous agents, complex behaviours, world-building tools, extensive furniture/content, advanced simulation systems or decorative scope merely to make the first build look larger. Include only the minimum controls, interaction, persistence, diagnostics and technical foundations required to make this small property work reliably and to test it. Keep the genuine top-down 3D direction and the separation between simulation state and presentation.
+The garden is the only outside environment in this generation. Do not expand it into a neighbourhood, wider world, ecosystem or large environment. Do not add autonomous agents, complex behaviours, world-building tools, extensive furniture/content, advanced simulation systems or decorative scope merely to make the first build look larger. Include only the minimum controls, interaction, persistence, diagnostics and technical foundations required to make this small property work reliably and to test it. Use the approved first-person 3D direction and keep portable world/domain state separate from presentation.
 
 ### Generation Two — debug and improve the first property
 
