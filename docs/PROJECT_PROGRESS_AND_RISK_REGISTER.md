@@ -533,3 +533,12 @@ This entry supersedes earlier status statements where they conflict with the lat
 - A bounded failure-injection test corrupts an isolated temporary copy, confirms rejection, restores a known-good snapshot and confirms recovery; repository source remains unchanged.
 - CI run [#52755588576](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52755588576) completed successfully; both tests passed.
 - **Not demonstrated:** live UI callback routing, automatic restoration of actual task state, background automation or autonomous approval enforcement. WLDS-G1 remains in progress pending broader operational proof and acceptance.
+
+
+## WLDS-G1 structured execution state — 2026-12-30
+
+- Implemented shared JSON state `worldlab/execution_state.json` and dependency-free state engine `worldlab/wlds_execution_state.py`.
+- Green, Amber and Red WLCC controls all reference the same state source and module.
+- Added tests for allowed lifecycle transitions, blocked recovery, rejected transitions, evidence and approval guards, and known-good snapshot recovery.
+- Combined CI suite passed on both push run [#52756046208](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756046208) and PR run [#52756053209](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756053209).
+- Task `WLDS-OPS-STATE-001`: Tested; not Accepted. Remaining limitations include no concurrent multi-writer service, autonomous scheduler or live UI callback integration.
