@@ -100,3 +100,12 @@ Treat world packages, assets, scripts, generated configurations and extensions a
 ## 9. Architecture decision status
 
 This is a logical baseline, not a detailed component design or engine-specific implementation plan. Exact APIs, libraries, threading model, physics, renderer and data encoding remain open until Stage 0 evidence supports them.
+
+
+## 2026-12-30 implementation-direction amendment
+
+**Initial engine:** Godot 4.8 is accepted by the project owner as the initial engine direction. This replaces older statements that engine selection remained entirely open. The decision does not prove a renderer or device configuration is compatible; measure the actual Android target and record limitations.
+
+**Engine boundary:** Godot scene nodes, rendering, camera, UI and input remain adapters. Authoritative world/simulation state, persistence contracts and future AI/domain logic must not depend on Godot-specific presentation objects. Preserve the option to replace the engine without rewriting core simulation logic.
+
+**Generation One presentation contract:** one chair only; first-person viewpoint; no visible player body; Android touch movement; sitting interaction. Older top-down and house/garden diagrams or descriptions are historical context, not the current Generation One interface contract.
