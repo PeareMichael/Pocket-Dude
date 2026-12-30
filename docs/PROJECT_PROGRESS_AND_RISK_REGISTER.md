@@ -2,21 +2,21 @@
 
 **Project identity:** World Lab: AI Sim.  
 **Repository:** `PeareMichael/Pocket-Dude` (temporary repository slug; rename planned).  
-**Branch:** `main`.  
+**Active work branch:** `prereq/worldlab-installer-update-foundation` (isolated from `main`).  
 **Current main head before this documentation update:** `e452c1a7fce0a9fe819bb9f7d6ba567efd37a865`.  
 **Active preparation milestone:** WL-0 — Project Foundation & Development Readiness.  
 **Status:** In progress; documentation/framework work underway. No WL-0 acceptance claimed.
 
 ## 1. Verified current position
 
-- Product direction: genuine top-down 3D from project inception; simulation logic independent of rendering.
-- Delivery roadmap: ten stages; first enterable, navigable and testable world remains Stage 3 after Stages 0–2.
+- Product direction: Generation One is first-person only, with one basic house, bed, sofa and basic garden; no visible body/avatar/hands or AI people/agents. Godot 4.8 is approved as the initial production engine.
+- Delivery roadmap: ten technical stages remain as workstreams, but Generation One is the earliest playable generation after WL-0 readiness and does not wait for autonomous-agent completion. Generations Two to Four are user-test-and-improve cycles.
 - Main branch contains World Lab planning and governance documents; it does not contain the full app implementation.
-- A separate `stage0/godot-feasibility-prototype` branch exists and is a World Lab feasibility prototype, not a production engine selection.
+- The separate `stage0/godot-feasibility-prototype` branch supplied bounded Godot feasibility evidence; Godot 4.8 has since been explicitly approved as the initial production engine. Physical-device compatibility remains unverified.
 - The stale `v0.3.0-rapid-build` branch head has been force-reset to the World Lab `main` commit `a41543c539eeb8e0f641a58554f894be8ab10c40`; its obsolete Kotlin/Android companion-app files are no longer present at that branch head. Historical commits remain in Git history. The branch name itself is stale and should be removed/renamed when branch-administration access is available.
 - Godot 4.8 feasibility CI evidence includes headless project import, fixed-step simulation test, 3D main-scene smoke test, Android Compatibility and Mobile debug APK export, signing and APK verification (CI run [#52623813618](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52623813618); tested commit `9833e1d4f353b7f11e2f4042066dd822dce681c2`; artifact `world-lab-stage0-android-apks`, ID `18187649351`). These are CI results only.
 - Physical Android installation, visual inspection, touch/camera validation, graphics-driver compatibility and device performance remain unverified. The exact Xperia L3 runtime graphics API/driver remains unverified.
-- Godot is a leading prototype candidate, not an accepted production engine. Final selection remains an owner decision after evidence review.
+- Godot 4.8 is the owner-approved initial production engine. This does not prove physical-device runtime compatibility or release readiness.
 - No Stage 1–9 acceptance is claimed. No first enterable world is claimed.
 
 ## 2. WL-0 work package tracker
@@ -29,21 +29,21 @@ Statuses distinguish planned documentation from operational evidence.
 | WL-0.2 | Specify/establish WLCC | In progress — core architecture specified; conversational validation passed | Record and review any further validation evidence; persistent in-app implementation remains separate |
 | WL-0.3 | Establish WLEAS | In progress | Assurance procedure and initial risk register documented; complete owner/workstream assignment and review cadence evidence |
 | WL-0.4 | Establish WLDM | In progress | Management procedure documented; populate full canonical task inventory and dependency links |
-| WL-0.5 | Complete Master Specs and roadmap | In progress | Integrate accepted WL-0, four-system framework, 3D end-state and all approved decisions; read-back review |
+| WL-0.5 | Complete Master Specs and roadmap | In progress | Master Product Specification, technical architecture, Generation One slice/acceptance and roadmap reconciliation updated on the isolated branch; finish cross-document review, WL-0 integration and read-back evidence |
 | WL-0.6 | Define simulation systems/modules | In progress | Initial catalogue documented; confirm interfaces, ownership and test boundaries |
 | WL-0.7 | Map architecture/dependencies/interfaces | In progress | Initial dependency map documented; complete interface register and validate graph |
 | WL-0.8 | Define end-state feature requirements | In progress | Initial feature catalogue and staged traceability documented; reconcile all roadmap features and open product questions |
-| WL-0.9 | Evaluate/select technology | In progress | Physical-device evidence, comparative prototype evidence and explicit owner engine decision |
+| WL-0.9 | Evaluate/select technology | In progress — engine decision approved | Godot 4.8 approved and recorded; complete remaining physical-device compatibility evidence and renderer/device validation |
 | WL-0.10 | Mobile feasibility/performance | In progress | Real-device install, render/input tests, performance/thermal/battery measurements and device matrix |
 | WL-0.11 | Build/test/data infrastructure | In progress | Reproducible documented setup; local build/test/export; versioned save schema and migration/recovery tests |
 | WL-0.12 | Security/quality/continuity/governance | In progress | Complete threat/content validation, licensing/supply-chain, backup/recovery and continuity procedures |
-| WL-0.13 | First playable implementation milestone | Planned | Vertical-slice definition, dependencies, acceptance criteria and test/evidence plan |
+| WL-0.13 | First playable implementation milestone | Planned — scope prepared | Generation One scope and acceptance criteria updated; implementation begins only after WL-0 readiness passes; installer is developed alongside the app |
 | WL-0.14 | Final readiness review | Not started | All WL-0 exit evidence reviewed; critical blockers resolved/dispositioned; explicit readiness decision |
 | WL-0.15 | Minimum Complete End-to-End Development System | In progress — P0 priority; minimum core defined in revised roadmap | Shared task/dependency/approval/evidence state; three WLCC workflows; safe pause/resume and recovery; one bounded verified development loop. Advanced integrations, broad lifecycle automation and optimisation are progressive enhancements, not WL-0 blockers unless a concrete dependency proves otherwise |
 
 WL-0 work may proceed in parallel where dependencies allow. The tracker must be updated from verified evidence, not optimistic assumptions.
 
-**Current P0 priority — WL-0.15:** Establish and validate the minimum complete development-system core before normal simulation implementation. The required WL-0 scope is the shared operating foundation, three WLCC workflows, protected approvals, recovery, evidence and one bounded end-to-end workflow. Advanced capabilities are added progressively when later stages need them. WL-0.14 remains the final review and cannot pass until this core and all other required packages have evidence.
+**Current P0 priority — WL-0.15:** Establish and validate the minimum complete development-system core before normal simulation implementation. The approved Godot 4.8 decision and roadmap documentation updates do not bypass this gate. The required WL-0 scope is the shared operating foundation, three WLCC workflows, protected approvals, recovery, evidence and one bounded end-to-end workflow. Advanced capabilities are added progressively when later stages need them. WL-0.14 remains the final review and cannot pass until this core and all other required packages have evidence.
 
 ## 3. Stage 0 legacy task mapping
 
