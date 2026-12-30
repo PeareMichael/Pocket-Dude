@@ -108,7 +108,7 @@ public final class WorldLabUpdateService {
         int index = prefs.getInt(INDEX_KEY, 0);
         if (index >= queue.length()) {
             clearQueue(context, queue);
-            prefs.edit().putString("status", "WLS and WLI updates are both installed and their versions have been verified.").apply();
+            prefs.edit().putString("status", "All required WLU-001 components are installed and their versions have been verified.").apply();
             return;
         }
         JSONObject item = queue.getJSONObject(index);
