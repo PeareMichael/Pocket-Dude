@@ -1,19 +1,12 @@
 name: Publish signed World Lab combined update
 
 on:
-  # Deliberately manual: CI builds never publish a release.
-  workflow_dispatch:
-    inputs:
-      source_run_id:
-        description: Exact successful unsigned pebble and throw candidate run ID
-        required: true
-        default: "52846718284"
-        type: string
-      release_tag:
-        description: New release tag
-        required: true
-        default: v0.2.5
-        type: string
+  # Standard update pipeline: once the exact unsigned candidate passes CI,
+  # automatically sign, verify, package and publish the combined update.
+  workflow_run:
+    workflows: ["World Lab pebble and throw aiming update unsigned candidate"]
+    types: [completed]
+    branches: [feature/worldlab-pebble-throw-aiming-update]
 
 permissions:
   actions: read
@@ -21,10 +14,11 @@ permissions:
 
 jobs:
   sign-and-publish:
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'feature/worldlab-pebble-throw-aiming-update' && github.event.workflow_run.head_sha == 'fa97f13962693819dbc19083bcc6eb68edf2ca82' }}
     runs-on: ubuntu-latest
     env:
-      SOURCE_RUN_ID: ${{ inputs.source_run_id }}
-      RELEASE_TAG: ${{ inputs.release_tag }}
+      SOURCE_RUN_ID: ${{ github.event.workflow_run.id }}
+      RELEASE_TAG: v0.2.5
       KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
       KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
       KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
