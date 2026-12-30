@@ -50,8 +50,8 @@ public final class WorldLabUpdateService {
         boolean newer = false;
         for (WorldLabUpdateManifest.Artifact artifact : manifest.artifacts) {
             long installed = getInstalledVersionCode(context, artifact.packageName);
-            if (artifact.versionCode < installed)
-                throw new SecurityException("Release manifest would downgrade " + artifact.packageName + "; update was stopped.");
+            WorldLabArtifactVerifier.verifyVersionProgression(installed,
+                    getInstalledVersionName(context, artifact.packageName), artifact);
             if (artifact.versionCode > installed) newer = true;
         }
         return newer ? manifest : null;
@@ -75,8 +75,8 @@ public final class WorldLabUpdateService {
             WorldLabArtifactVerifier.verifyChecksum(sha256(apk), artifact);
             verifyPackageAndSigner(context, apk, artifact);
             long installed = getInstalledVersionCode(context, packageName);
-            if (artifact.versionCode < installed)
-                throw new SecurityException("Candidate would downgrade " + packageName + ".");
+            WorldLabArtifactVerifier.verifyVersionProgression(installed,
+                    getInstalledVersionName(context, packageName), artifact);
             if (artifact.versionCode > installed) {
                 JSONObject entry = new JSONObject();
                 entry.put("packageName", packageName);
@@ -213,6 +213,14 @@ public final class WorldLabUpdateService {
             PackageInfo info = context.getPackageManager().getPackageInfo(packageName, 0);
             return Build.VERSION.SDK_INT >= 28 ? info.getLongVersionCode() : info.versionCode;
         } catch (PackageManager.NameNotFoundException notInstalled) { return 0L; }
+    }
+
+    private static String getInstalledVersionName(Context context, String packageName) throws Exception {
+        try {
+            return context.getPackageManager().getPackageInfo(packageName, 0).versionName;
+        } catch (PackageManager.NameNotFoundException notInstalled) {
+            return null;
+        }
     }
 
     private static void verifyPackageAndSigner(Context context, File apk, WorldLabUpdateManifest.Artifact artifact)
