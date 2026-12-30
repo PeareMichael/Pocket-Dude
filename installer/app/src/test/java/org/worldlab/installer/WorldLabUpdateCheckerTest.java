@@ -49,6 +49,12 @@ public final class WorldLabUpdateCheckerTest {
             () -> WorldLabUpdateChecker.validateConfig(insecure));
         assertThrows(java.security.GeneralSecurityException.class,
             () -> WorldLabUpdateChecker.validateConfig(null));
+        WorldLabUpdateChecker.Config mismatchedRepository = new WorldLabUpdateChecker.Config(
+            "https://api.github.com/repos/another-owner/another-repo/releases/latest",
+            "world-lab-update.json", "cHVibGljLWtleS1wbGFjZWhvbGRlcg==",
+            "worldlab-key-1", "stable", "org.worldlab.aisim", PREFIX);
+        assertThrows(java.security.GeneralSecurityException.class,
+            () -> WorldLabUpdateChecker.validateConfig(mismatchedRepository));
     }
 
     @Test public void normalizesOnlyAValidSha256SignerFingerprint() {
