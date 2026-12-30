@@ -5,7 +5,7 @@ import java.security.cert.Certificate;
 import java.security.cert.X509Certificate;
 import java.util.Base64;
 import java.util.Locale;
-import java.security.KeyStore;
+import java.security.KeyStore;\nimport org.bouncycastle.jce.provider.BouncyCastleProvider;
 
 /** Signs a World Lab update payload with the existing Android release keystore. */
 public final class WorldLabManifestSigner {
@@ -15,7 +15,7 @@ public final class WorldLabManifestSigner {
     char[] storePass = requiredEnv("KEYSTORE_PASSWORD").toCharArray();
     char[] keyPass = requiredEnv("KEY_PASSWORD").toCharArray();
     String alias = requiredEnv("KEY_ALIAS");
-    KeyStore store = KeyStore.getInstance(requiredEnv("KEYSTORE_TYPE"));
+    Security.addProvider(new BouncyCastleProvider());\n    KeyStore store = KeyStore.getInstance(requiredEnv("KEYSTORE_TYPE"), "BC");
     try (InputStream in = new FileInputStream(args[0])) { store.load(in, storePass); }
     Key key = store.getKey(alias, keyPass);
     Certificate certificate = store.getCertificate(alias);
