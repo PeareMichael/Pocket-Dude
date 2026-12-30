@@ -119,14 +119,7 @@ public final class WorldLabUpdateService {
             throw new SecurityException("Downloaded APK version does not match the signed manifest.");
         }
         byte[][] candidateSigners = signerBytes(candidate);
-        String expectedSigner = WorldLabUpdateConfig.APK_SIGNER_SHA256.trim().toLowerCase(Locale.US);
-        if (!expectedSigner.matches("[0-9a-f]{64}")) {
-            throw new SecurityException("World Lab APK signing-certificate fingerprint has not been configured.");
-        }
-        String actualSigner = hex(MessageDigest.getInstance("SHA-256").digest(candidateSigners[0]));
-        if (!expectedSigner.equals(actualSigner)) {
-            throw new SecurityException("Downloaded APK signing certificate does not match the pinned World Lab signer.");
-        }
+        WorldLabSignerVerifier.verify(candidateSigners, WorldLabUpdateConfig.APK_SIGNER_SHA256);
         try {
             PackageInfo installed = manager.getPackageInfo(WorldLabUpdateConfig.GAME_PACKAGE, flags);
             long installedVersion = Build.VERSION.SDK_INT >= 28
