@@ -19,10 +19,6 @@ on:
         description: Optional version name (defaults to APK metadata)
         required: false
         type: string
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/publish-worldlab-signed-update.yml
   workflow_run:
     workflows: ["Generation Two interaction checks and bundled Android installer"]
     types: [completed]
@@ -37,7 +33,7 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     env:
-      SOURCE_RUN_ID: ${{ github.event.workflow_run.id || inputs.source_run_id || '52687781973' }}
+      SOURCE_RUN_ID: ${{ github.event.workflow_run.id || inputs.source_run_id }}
       RELEASE_TAG_INPUT: ${{ inputs.release_tag }}
       VERSION_CODE_INPUT: ${{ inputs.version_code }}
       VERSION_NAME_INPUT: ${{ inputs.version_name }}
@@ -110,7 +106,27 @@ jobs:
           echo "VERSION_CODE=$VERSION_CODE" >> "$GITHUB_ENV"
           echo "VERSION_NAME=$VERSION_NAME" >> "$GITHUB_ENV"
           echo "RELEASE_TAG=$RELEASE_TAG" >> "$GITHUB_ENV"
-          printf '%s' "$KEYSTORE_B64" | base64 -d > release/worldlab-release.keystore
+          # Accept standard or URL-safe Base64 and harmless copied whitespace.
+          # Strict decoding prevents silently signing with truncated/corrupt key material.
+          KEYSTORE_B64="$KEYSTORE_B64" python3 - <<'PY'
+          import base64, os, re, sys
+          value = re.sub(r"\s+", "", os.environ["KEYSTORE_B64"])
+          if len(value) >= 2 and value[0] == value[-1] and value[0] in (chr(34), chr(39)):
+              value = value[1:-1]
+          if value.startswith("data:") and "," in value:
+              value = value.split(",", 1)[1]
+          value += "=" * ((-len(value)) % 4)
+          try:
+              decoded = base64.b64decode(value, altchars=b"-_", validate=True)
+          except Exception:
+              print("World Lab keystore secret is not valid Base64. Re-encode the existing keystore as one Base64 value; do not generate or replace the keystore.")
+              sys.exit(1)
+          if not decoded:
+              print("World Lab keystore secret decoded to an empty file.")
+              sys.exit(1)
+          with open("release/worldlab-release.keystore", "wb") as output:
+              output.write(decoded)
+          PY
           chmod 600 release/worldlab-release.keystore
           KEYSTORE_INFO="$(keytool -list -keystore release/worldlab-release.keystore -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" 2>&1)" || { echo "Existing World Lab keystore could not be opened; refusing to replace it."; printf '%s\\n' "$KEYSTORE_INFO"; exit 1; }
           KEYSTORE_TYPE="$(sed -n 's/^Keystore type: //p' <<<"$KEYSTORE_INFO" | head -n 1)"
