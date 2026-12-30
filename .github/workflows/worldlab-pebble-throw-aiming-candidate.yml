@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - feature/worldlab-pebble-throw-aiming-update
+  # Manual reruns remain available to maintainers; signed publication is
+  # automatically chained from a successful candidate completion.
+  workflow_dispatch:
 
 permissions:
   contents: read
