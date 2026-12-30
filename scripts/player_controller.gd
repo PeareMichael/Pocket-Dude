@@ -38,6 +38,17 @@ func _ready() -> void:
 	add_child(interaction)
 	interaction.configure(self, camera)
 
+	if OS.has_feature("mobile"):
+		var joystick_layer := CanvasLayer.new()
+		joystick_layer.name = "MobileMovementControls"
+		joystick_layer.layer = 5
+		var joystick := Control.new()
+		joystick.name = "MovementJoystick"
+		joystick.set_script(preload("res://scripts/mobile_movement_joystick.gd"))
+		joystick.player = self
+		joystick_layer.add_child(joystick)
+		add_child(joystick_layer)
+
 	_add_key_action("move_forward", KEY_W)
 	_add_key_action("move_back", KEY_S)
 	_add_key_action("move_left", KEY_A)
