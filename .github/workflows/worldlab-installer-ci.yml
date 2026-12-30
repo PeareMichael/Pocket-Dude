@@ -36,6 +36,7 @@ jobs:
           gradle-version: 8.9
       - name: Verify signed update manifest generator
         run: |
+          set -euo pipefail
           temp_dir="$(mktemp -d)"
           trap 'rm -rf "$temp_dir"' EXIT
           printf 'test apk bytes' > "$temp_dir/world-lab.apk"
@@ -58,15 +59,7 @@ jobs:
           test -s "$temp_dir/keys/worldlab-update-public.pem"
           test -s "$temp_dir/keys/github-secrets.env"
           grep -q '^PUBLISHER_PUBLIC_KEY_BASE64=' "$temp_dir/keys/public-config.txt"
-          grep -q '^APK_SIGNER_SHA256=[0-9a-f]\{64\}        run: gradle -p installer testDebugUnitTest assembleDebug
-      - name: Upload native installer APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: world-lab-installer-debug-apk
-          path: installer/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 7
- "$temp_dir/keys/public-config.txt"
+          grep -Eq '^APK_SIGNER_SHA256=[0-9a-f]{64}$' "$temp_dir/keys/public-config.txt"
       - name: Run update security tests and build installer APK
         run: gradle -p installer testDebugUnitTest assembleDebug
       - name: Upload native installer APK
