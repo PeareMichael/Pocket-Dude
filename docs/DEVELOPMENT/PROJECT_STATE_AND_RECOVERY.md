@@ -137,3 +137,16 @@ This checkpoint records audit findings and next actions, not WL-0.15 completion 
 - **Next action:** run the risk-review workflow against the active menu branch, then execute and record one bounded task-state transition with exact evidence. Re-read the latest branch head and this record before further work.
 
 This entry supersedes older branch/current-status descriptions above where they conflict with the dated continuation evidence; historical checkpoints remain intact.
+
+
+## 14. WLDS-G1 automated menu contract proof — 2026-12-30
+
+- **Working branch:** `wlds-g1-minimal-operational-menu`.
+- **Implementation:** `tests/test_wlds_g1_menu_contract.py`; workflow `.github/workflows/wlds-g1-menu-contract.yml`.
+- **Verified:** exactly three documented menu controls; shared canonical checkpoint/project-state preflight in each control; one shared state section with required fields; explicit protected-action and no-implicit-approval rules.
+- **Failure/recovery:** isolated test copy intentionally corrupted; contract validator rejected it; saved known-good bytes restored; validator passed again; canonical repository source remained unchanged.
+- **CI evidence:** run [#52755588576](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52755588576), job `menu-contract`, success; 2 tests passed on commit `7e5ae622deac46e0fefbc8a9c3ba0982d12751ba`.
+- **Limitations:** static document contract and isolated file-snapshot recovery only; not live session-state recovery, UI event testing, persistent automation or autonomous approval enforcement.
+- **Next action:** verify the final checkpoint and recovery record read-back, then confirm the latest branch-triggered workflow is green. Keep PR #4 open and do not merge or publish.
+
+This is a bounded verification result, not full WLDS-G1 acceptance.
