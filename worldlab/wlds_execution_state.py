@@ -108,41 +108,85 @@ def transition(
 
 
 
+def validate_dependency_graph(state: dict[str, Any]) -> dict[str, list[str]]:
+    """Validate the complete dependency graph and return task -> predecessor IDs.
+
+    Edges are stored on the dependent task as its `dependencies` list.
+    Reject malformed, duplicate, self, unknown and cyclic references before
+    any readiness decision is made.
+    """
+    validate_state(state)
+    by_id = {task["task_id"]: task for task in state["tasks"]}
+    graph: dict[str, list[str]] = {}
+    for task in state["tasks"]:
+        task_id = task["task_id"]
+        dependencies = task.get("dependencies", [])
+        if not isinstance(dependencies, list) or any(
+            not isinstance(dep, str) or not dep.strip() for dep in dependencies
+        ):
+            raise StateError(f"dependencies must be non-empty task ID strings for {task_id}")
+        if len(dependencies) != len(set(dependencies)):
+            raise StateError(f"duplicate dependency for {task_id}")
+        if task_id in dependencies:
+            raise StateError(f"task cannot depend on itself: {task_id}")
+        unknown = [dep for dep in dependencies if dep not in by_id]
+        if unknown:
+            raise StateError(
+                f"unknown dependencies for {task_id}: {', '.join(unknown)}"
+            )
+        graph[task_id] = dependencies
+
+    # Three-colour DFS detects cycles across the whole graph, including cycles
+    # in tasks that are not currently Planned/Ready.
+    visiting: set[str] = set()
+    visited: set[str] = set()
+    stack: list[str] = []
+
+    def visit(task_id: str) -> None:
+        if task_id in visited:
+            return
+        if task_id in visiting:
+            cycle_start = stack.index(task_id)
+            cycle = stack[cycle_start:] + [task_id]
+            raise StateError(f"dependency cycle detected: {' -> '.join(cycle)}")
+        visiting.add(task_id)
+        stack.append(task_id)
+        for predecessor in graph[task_id]:
+            visit(predecessor)
+        stack.pop()
+        visiting.remove(task_id)
+        visited.add(task_id)
+
+    for task_id in graph:
+        visit(task_id)
+    return graph
+
+
 def dependency_readiness(state: dict[str, Any]) -> list[dict[str, Any]]:
-    """Return readiness for every task without mutating canonical state.
+    """Return readiness for every task after validating the entire dependency graph.
 
     A blocking dependency is satisfied only when its task is Implemented,
     Tested, Verified or Accepted. Approval-gated tasks require approval_id.
     """
-    validate_state(state)
+    graph = validate_dependency_graph(state)
     by_id = {task["task_id"]: task for task in state["tasks"]}
     results = []
     for task in state["tasks"]:
-        dependencies = task.get("dependencies", [])
-        if not isinstance(dependencies, list) or any(not isinstance(dep, str) for dep in dependencies):
-            raise StateError(f"dependencies must be a list of task IDs for {task['task_id']}")
-        if len(dependencies) != len(set(dependencies)):
-            raise StateError(f"duplicate dependency for {task['task_id']}")
-        if task["task_id"] in dependencies:
-            raise StateError(f"task cannot depend on itself: {task['task_id']}")
-        unknown = [dep for dep in dependencies if dep not in by_id]
-        if unknown:
-            raise StateError(f"unknown dependencies for {task['task_id']}: {', '.join(unknown)}")
+        task_id = task["task_id"]
         blockers = [
-            dep for dep in dependencies
+            dep for dep in graph[task_id]
             if by_id[dep]["status"] not in {"Implemented", "Tested", "Verified", "Accepted"}
         ]
         if task.get("approval_required", False) and not task.get("approval_id"):
             blockers.append("approval")
         status_ready = task["status"] in {"Planned", "Ready"}
         results.append({
-            "task_id": task["task_id"],
+            "task_id": task_id,
             "ready": status_ready and not blockers,
             "blockers": blockers,
             "status": task["status"],
         })
     return results
-
 
 def select_next_task(state: dict[str, Any]) -> dict[str, Any] | None:
     """Select the first insertion-ordered task that is planned/ready and unblocked."""
