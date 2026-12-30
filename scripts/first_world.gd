@@ -1,0 +1,111 @@
+extends Node3D
+
+const PlayerController = preload("res://scripts/player_controller.gd")
+
+func _ready() -> void:
+	add_to_group("world_lab_world")
+	_build_environment()
+	_build_ground()
+	_build_chair()
+	_build_player()
+	_build_hint()
+
+func _build_environment() -> void:
+	var environment := Environment.new()
+	environment.background_mode = Environment.BG_SKY
+	var sky := Sky.new()
+	var sky_material := ProceduralSkyMaterial.new()
+	sky_material.sky_top_color = Color(0.20, 0.34, 0.48)
+	sky_material.sky_horizon_color = Color(0.72, 0.78, 0.82)
+	sky_material.ground_bottom_color = Color(0.12, 0.14, 0.15)
+	sky_material.ground_horizon_color = Color(0.42, 0.45, 0.43)
+	sky.sky_material = sky_material
+	environment.sky = sky
+	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	environment.ambient_light_color = Color(0.72, 0.77, 0.82)
+	environment.ambient_light_energy = 0.55
+	var world_environment := WorldEnvironment.new()
+	world_environment.environment = environment
+	add_child(world_environment)
+
+	var sunlight := DirectionalLight3D.new()
+	sunlight.rotation_degrees = Vector3(-48.0, -28.0, 0.0)
+	sunlight.light_energy = 1.15
+	sunlight.shadow_enabled = true
+	add_child(sunlight)
+
+func _build_ground() -> void:
+	var floor_body := StaticBody3D.new()
+	floor_body.name = "Ground"
+	floor_body.position.y = -0.12
+	var floor_shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(24.0, 0.24, 24.0)
+	floor_shape.shape = box
+	floor_body.add_child(floor_shape)
+	add_child(floor_body)
+
+	var floor_mesh := MeshInstance3D.new()
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(24.0, 24.0)
+	floor_mesh.mesh = plane
+	var floor_material := StandardMaterial3D.new()
+	floor_material.albedo_color = Color(0.31, 0.35, 0.32)
+	floor_material.roughness = 1.0
+	floor_mesh.material_override = floor_material
+	add_child(floor_mesh)
+
+func _build_chair() -> void:
+	var chair := StaticBody3D.new()
+	chair.name = "Chair"
+	chair.position = Vector3(0.0, 0.0, -2.2)
+	chair.add_to_group("world_lab_chair")
+	add_child(chair)
+
+	var wood := StandardMaterial3D.new()
+	wood.albedo_color = Color(0.34, 0.19, 0.10)
+	wood.roughness = 0.72
+	var cushion := StandardMaterial3D.new()
+	cushion.albedo_color = Color(0.18, 0.23, 0.25)
+	cushion.roughness = 0.92
+
+	_add_chair_part(chair, Vector3(0.0, 0.82, 0.0), Vector3(1.05, 0.16, 1.0), cushion)
+	_add_chair_part(chair, Vector3(-0.43, 0.41, -0.40), Vector3(0.12, 0.82, 0.12), wood)
+	_add_chair_part(chair, Vector3(0.43, 0.41, -0.40), Vector3(0.12, 0.82, 0.12), wood)
+	_add_chair_part(chair, Vector3(-0.43, 0.41, 0.40), Vector3(0.12, 0.82, 0.12), wood)
+	_add_chair_part(chair, Vector3(0.43, 0.41, 0.40), Vector3(0.12, 0.82, 0.12), wood)
+	_add_chair_part(chair, Vector3(0.0, 1.42, -0.43), Vector3(1.05, 1.12, 0.14), wood)
+
+func _add_chair_part(parent: StaticBody3D, at: Vector3, dimensions: Vector3, material: StandardMaterial3D) -> void:
+	var mesh_instance := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = dimensions
+	mesh_instance.mesh = mesh
+	mesh_instance.position = at
+	mesh_instance.material_override = material
+	parent.add_child(mesh_instance)
+
+	var collision := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = dimensions
+	collision.shape = shape
+	collision.position = at
+	parent.add_child(collision)
+
+func _build_player() -> void:
+	var player := CharacterBody3D.new()
+	player.name = "Player"
+	player.position = Vector3(0.0, 0.05, 3.8)
+	player.set_script(PlayerController)
+	add_child(player)
+
+func _build_hint() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "Instructions"
+	var label := Label.new()
+	label.text = "WORLD LAB  •  FIRST STEPS\nMove: WASD / left side of screen    Look: mouse / right side of screen"
+	label.position = Vector2(18.0, 18.0)
+	label.add_theme_font_size_override("font_size", 16)
+	label.add_theme_color_override("font_color", Color(0.94, 0.96, 0.93))
+	layer.add_child(label)
+	add_child(layer)
