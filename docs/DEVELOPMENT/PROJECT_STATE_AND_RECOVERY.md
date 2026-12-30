@@ -161,3 +161,15 @@ This is a bounded verification result, not full WLDS-G1 acceptance.
 - Current task `WLDS-OPS-STATE-001` is recorded as Tested, not Accepted. See checkpoint `WLDS_G1_OPERATIONAL_CHECKPOINT.md`.
 - Limits: checked-in JSON/Git history only; no concurrent multi-writer coordination, remote state service, autonomous scheduler or direct UI callback integration.
 - Next action: add a small read-only state summary to the WLCC workflow preflight and prove malformed/missing state blocks all three controls consistently. Do not merge PRs or publish.
+
+
+## 16. Dependency-aware WLDS task readiness — 2026-12-30
+
+- Shared source remains `worldlab/execution_state.json`; functions `dependency_readiness()` and `select_next_task()` in `worldlab/wlds_execution_state.py` derive eligibility and blockers from that record.
+- Ready selection requires task status Planned/Ready, all predecessors at Implemented/Tested/Verified/Accepted, and any required approval ID.
+- Unmet predecessor IDs and missing approval are exposed as blockers. Unknown, duplicate and self-dependencies are rejected.
+- Green, Amber and Red all consume the same readiness result from the canonical source.
+- CI push run [#52756516731](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756516731) passed 11 tests (9 execution-state, 2 menu-contract) on the code commit. Latest documentation/checkpoint commits are subject to their own CI confirmation.
+- Test fixture correction removes dependence on the seed task's latest status and event history.
+- Limitations: deterministic insertion-order selection only; no priority optimisation, critical-path or parallel scheduler, graph-wide cycle detection, concurrency lock or remote state service.
+- Next: confirm CI on the final checkpointed head and read back the state, menu, tests and checkpoint. Do not merge or publish.
