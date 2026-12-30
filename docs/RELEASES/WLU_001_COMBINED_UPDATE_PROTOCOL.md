@@ -57,3 +57,34 @@ Physical-device acceptance must verify:
 5. WLS simulation data and WLI preferences/status survive their in-place updates.
 
 Do not claim device acceptance until those checks are observed on the owner's device.
+
+## Signing identity gate — 2026-12-30
+
+The WLU-001 branch currently pins APK signer SHA-256
+`fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad`.
+A separate repository signing-setup record on
+`worldlab/release-signing-setup` documents the dedicated World Lab JKS
+certificate as
+`6365439970415AC4E704D0EF133B8A0451115DC8318FF0C0F2C595C3E18F54B5`.
+These values must not be treated as interchangeable. The correct identity
+must be reconciled against the already-created owner keystore and any
+previously installed World Lab APKs before changing the WLU-001 trust pin.
+
+The current GitHub Actions keystore secret was decoded during CI to a 3,842-byte
+binary whose header was `bb7fbb4000000080`, not the JKS magic
+`feedfeed`. The signing workflow therefore stopped before signing. This is
+not evidence that the existing keystore is corrupt; it means the current
+secret payload cannot yet be validated as the documented JKS. No key was
+generated, replaced, or modified.
+
+**Release blocker:** do not sign, publish, or install WLU-001 until the
+existing World Lab keystore secret can be restored and its certificate
+fingerprint reconciled with the installed package identity and manifest pin.
+Do not work around this by generating a new key or changing the pin to make
+CI pass.
+
+The installer security/unit-test workflow passed on commit
+`910a72b050640507efb777b1291b9bd0029048b7` (run `52769407219`).
+The Generation Two Android export/signing workflow failed at the keystore
+restore gate (run `52769407275`); its Godot project export completed, but
+signed APK production was not validated.
