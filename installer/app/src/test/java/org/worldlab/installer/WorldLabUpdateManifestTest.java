@@ -12,14 +12,13 @@ import org.junit.Test;
 
 public final class WorldLabUpdateManifestTest {
     private static final String APK_URL =
-            "https://github.com/PeareMichael/Pocket-Dude/releases/download/v0.2.1/world-lab.apk";
+            "https://github.com/PeareMichael/Pocket-Dude/releases/download/v0.2.1/world-lab-generation-two.apk";
     private static final String DIGEST = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
 
-    @Test public void acceptsValidSignedWorldLabManifest() throws Exception {
+    @Test public void acceptsValidRsaSignedWorldLabManifest() throws Exception {
         KeyPair pair = keyPair();
         String json = signedManifest(pair, APK_URL, DIGEST);
-        WorldLabUpdateManifest manifest = WorldLabUpdateManifest.parseAndVerify(
-                json, Base64.getEncoder().encodeToString(pair.getPublic().getEncoded()));
+        WorldLabUpdateManifest manifest = WorldLabUpdateManifest.parseAndVerify(json, pair.getPublic());
         assertEquals(WorldLabUpdateConfig.GAME_PACKAGE, manifest.packageName);
         assertEquals(2L, manifest.versionCode);
         assertEquals("0.2.1", manifest.versionName);
@@ -29,9 +28,19 @@ public final class WorldLabUpdateManifestTest {
         KeyPair pair = keyPair();
         String json = signedManifest(pair, APK_URL, DIGEST).replace("0.2.1", "0.2.2");
         try {
-            WorldLabUpdateManifest.parseAndVerify(json,
-                    Base64.getEncoder().encodeToString(pair.getPublic().getEncoded()));
+            WorldLabUpdateManifest.parseAndVerify(json, pair.getPublic());
             fail("Tampered manifest must be rejected");
+        } catch (java.security.GeneralSecurityException expected) {
+            assertTrue(expected.getMessage().contains("signature"));
+        }
+    }
+
+    @Test public void rejectsManifestSignedByDifferentCertificateKey() throws Exception {
+        KeyPair signer = keyPair();
+        KeyPair trusted = keyPair();
+        try {
+            WorldLabUpdateManifest.parseAndVerify(signedManifest(signer, APK_URL, DIGEST), trusted.getPublic());
+            fail("Manifest signed by an untrusted key must be rejected");
         } catch (java.security.GeneralSecurityException expected) {
             assertTrue(expected.getMessage().contains("signature"));
         }
@@ -76,7 +85,8 @@ public final class WorldLabUpdateManifestTest {
     }
 
     private static KeyPair keyPair() throws Exception {
-        KeyPairGenerator generator = KeyPairGenerator.getInstance("Ed25519");
+        KeyPairGenerator generator = KeyPairGenerator.getInstance("RSA");
+        generator.initialize(2048);
         return generator.generateKeyPair();
     }
 
@@ -84,7 +94,7 @@ public final class WorldLabUpdateManifestTest {
         String payload = WorldLabUpdateManifest.canonicalPayload(1,
                 WorldLabUpdateConfig.KEY_ID, WorldLabUpdateConfig.CHANNEL,
                 WorldLabUpdateConfig.GAME_PACKAGE, 2L, "0.2.1", apkUrl, digest);
-        Signature signer = Signature.getInstance("Ed25519");
+        Signature signer = Signature.getInstance("SHA256withRSA");
         signer.initSign(pair.getPrivate());
         signer.update(payload.getBytes(java.nio.charset.StandardCharsets.UTF_8));
         JSONObject object = new JSONObject();
