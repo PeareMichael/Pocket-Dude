@@ -141,11 +141,16 @@ jobs:
           zip -q -d release/wls-unsigned.apk 'META-INF/*.RSA' 'META-INF/*.DSA' 'META-INF/*.EC' 'META-INF/*.SF' 'META-INF/MANIFEST.MF' || true
           "$BT/zipalign" -f 4 release/wls-unsigned.apk release/world-lab-generation-two-aligned.apk
           umask 077
-          PASSWORD_FILE="$RUNNER_TEMP/worldlab-keystore-password"
-          printf '%s\n' "$KEYSTORE_PASSWORD" > "$PASSWORD_FILE"
-          trap 'rm -f "$PASSWORD_FILE"' EXIT
-          "$BT/apksigner" sign --ks "$RUNNER_TEMP/$KEYSTORE_FILENAME" --ks-type JKS \
-            --ks-pass "file:$PASSWORD_FILE" --ks-key-alias "$KEY_ALIAS" --key-pass "file:$PASSWORD_FILE" \
+          STORE_PASSWORD_FILE="$RUNNER_TEMP/worldlab-keystore-store-password"
+          KEY_PASSWORD_FILE="$RUNNER_TEMP/worldlab-keystore-key-password"
+          # apksigner reads the store and private-key password sources separately.
+          # Keep separate files even when this JKS uses the same password for both.
+          printf '%s\n' "$KEYSTORE_PASSWORD" > "$STORE_PASSWORD_FILE"
+          printf '%s\n' "$KEYSTORE_PASSWORD" > "$KEY_PASSWORD_FILE"
+          chmod 600 "$STORE_PASSWORD_FILE" "$KEY_PASSWORD_FILE"
+          trap 'rm -f "$STORE_PASSWORD_FILE" "$KEY_PASSWORD_FILE"' EXIT
+          ""$BT/apksigner"" sign --ks "$RUNNER_TEMP/$KEYSTORE_FILENAME" --ks-type JKS \
+            --ks-pass "file:$STORE_PASSWORD_FILE" --ks-key-alias "$KEY_ALIAS" --key-pass "file:$KEY_PASSWORD_FILE" \
             --out release/world-lab-generation-two.apk release/world-lab-generation-two-aligned.apk
           "$BT/apksigner" verify --verbose --print-certs release/world-lab-generation-two.apk > release/wls-signature.txt
           ACTUAL_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' release/wls-signature.txt | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
@@ -180,11 +185,16 @@ jobs:
           zip -q -d release/wli-unsigned.apk 'META-INF/*.RSA' 'META-INF/*.DSA' 'META-INF/*.EC' 'META-INF/*.SF' 'META-INF/MANIFEST.MF' || true
           "$ANDROID_HOME/build-tools/35.0.0/zipalign" -f 4 release/wli-unsigned.apk release/world-lab-generation-two-installer-aligned.apk
           umask 077
-          PASSWORD_FILE="$RUNNER_TEMP/worldlab-keystore-password"
-          printf '%s\n' "$KEYSTORE_PASSWORD" > "$PASSWORD_FILE"
-          trap 'rm -f "$PASSWORD_FILE"' EXIT
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$RUNNER_TEMP/$KEYSTORE_FILENAME" --ks-type JKS \
-            --ks-pass "file:$PASSWORD_FILE" --ks-key-alias "$KEY_ALIAS" --key-pass "file:$PASSWORD_FILE" \
+          STORE_PASSWORD_FILE="$RUNNER_TEMP/worldlab-keystore-store-password"
+          KEY_PASSWORD_FILE="$RUNNER_TEMP/worldlab-keystore-key-password"
+          # apksigner reads the store and private-key password sources separately.
+          # Keep separate files even when this JKS uses the same password for both.
+          printf '%s\n' "$KEYSTORE_PASSWORD" > "$STORE_PASSWORD_FILE"
+          printf '%s\n' "$KEYSTORE_PASSWORD" > "$KEY_PASSWORD_FILE"
+          chmod 600 "$STORE_PASSWORD_FILE" "$KEY_PASSWORD_FILE"
+          trap 'rm -f "$STORE_PASSWORD_FILE" "$KEY_PASSWORD_FILE"' EXIT
+          ""$ANDROID_HOME/build-tools/35.0.0/apksigner"" sign --ks "$RUNNER_TEMP/$KEYSTORE_FILENAME" --ks-type JKS \
+            --ks-pass "file:$STORE_PASSWORD_FILE" --ks-key-alias "$KEY_ALIAS" --key-pass "file:$KEY_PASSWORD_FILE" \
             --out release/world-lab-generation-two-installer.apk release/world-lab-generation-two-installer-aligned.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs release/world-lab-generation-two-installer.apk > release/wli-signature.txt
           WLI_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' release/wli-signature.txt | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
