@@ -149,6 +149,7 @@ jobs:
         env:
           KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
+          KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
           KEYSTORE_TYPE: JKS
           KEY_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
         run: |
