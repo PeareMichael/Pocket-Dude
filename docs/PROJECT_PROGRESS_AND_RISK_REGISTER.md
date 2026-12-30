@@ -439,10 +439,10 @@ The committed proof validator, its 12-test suite and sample fixture were fetched
 - Tests: `27bc6e9d372b020661f4327761620e19bb381747`.
 - Fixture: `eba84f21c4efac85c77aab77036a11f6ab257365`.
 
-Python 3.13.5 execution in an isolated temporary workspace returned **12 passed, 0 failed**. The sample CLI returned **PASS**. This is exact committed-blob execution, not a fresh Git checkout or repository-native CI run. The evidence record was updated separately on the proof branch and must be read back before this progress note is considered fully persisted.
+Python 3.13.5 execution in an isolated temporary workspace returned **12 passed, 0 failed**. The sample CLI returned **PASS**. This is exact committed-blob execution, not a fresh Git checkout or repository-native CI run. The evidence record was updated on the proof branch as commit `7f58bb2b2b8bbaf037613fe9fcbaf3dadb6c2cf0`, blob SHA `4cfc67ea50e67ea5391b9f5f6558a85d3e710dec`, and independently fetched back.
 
 **ADE-G02:** Design remains established; this validates only a subset of the handoff schema, not all 13 lifecycle handoffs operationally.
-**ADE-G03:** Connected GitHub repository read/write/read-back is verified; project-specific fresh checkout/runner and CI execution remain unestablished.
+**ADE-G03:** Connected GitHub repository read/write/read-back and session-scoped isolated Python execution are verified. Fresh project checkout/runner and repository-native CI execution remain unestablished.
 **ADE-G04:** Canonical execution-state model remains designed; no live canonical task/dependency state engine or automatic synchronisation is implemented.
 **ADE-G06:** Proof remains partial. Exact committed validator execution and schema/graph checks are now evidenced; real dependency-state transitions, failed-check orchestration, checkpoint restore and live protected-action pause remain outstanding.
 **WL-0.15:** In progress — not ready. No WL-0 readiness or production implementation gate is passed.
