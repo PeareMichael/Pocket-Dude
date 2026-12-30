@@ -90,6 +90,8 @@ jobs:
           test -s "$RUNNER_TEMP/worldlab-baseline/world-lab-generation-two-v0.2.0-unsigned.apk"
           printf '%s' "$WORLDLAB_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
           chmod 600 "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
+          KEYSTORE_HEADER="$(od -An -tx1 -N8 "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME" | tr -d ' \\n')"
+          echo "Existing World Lab keystore file header (hex only): $KEYSTORE_HEADER"
           echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
           "$ANDROID_HOME/build-tools/35.0.0/zipalign" -f 4 "$RUNNER_TEMP/worldlab-baseline/world-lab-generation-two-v0.2.0-unsigned.apk" "$RUNNER_TEMP/worldlab-baseline/world-lab-generation-two-v0.2.0-aligned.apk"
           echo "Checking existing World Lab keystore and detecting its native format (no private material printed)"
