@@ -467,3 +467,33 @@ Python 3.13.5 execution in an isolated temporary workspace returned **12 passed,
 **Updated assessment:** ADE-G03 is partially evidenced with session Python execution added to the tool register. ADE-G06 has stronger partial proof, but remains incomplete. ADE-G02 and ADE-G04 remain designed/partially exercised; full lifecycle handoffs and canonical live state transitions are not proven. WL-0.15 remains In progress — not ready.
 
 **Next action:** secure a repeatable fresh-checkout runner path, then prove repository-backed task-state transitions and checkpoint recovery. Keep all production/release boundaries unchanged.
+
+
+## WL-0.15 progress checkpoint — 2026-12-30
+
+**Latest verified documentation alignment on this branch:**
+- WL-0.15 now appears in the formal WL-0 work-package table before WL-0.14; the prerequisite order is explicit.
+- The progress tracker orders WL-0.15 before the final readiness review and reflects the current Godot 4.8 approval and device-validation boundary.
+- The Technical Decision Log marks the old top-down Generation One direction and old unselected-engine status as superseded/historical, while preserving the decision history.
+- The README links the WL-ADE specification, capability audit, lifecycle handoffs, tool register, canonical execution-state model and bounded proof run.
+- The bounded proof run and validator evidence are linked and read-back verified.
+
+**Current work package position:**
+- WL-0.15 — In progress, P0, not ready.
+- ADE-G02 — handoff contract designed; bounded validator coverage exists; complete lifecycle operational validation remains open.
+- ADE-G03 — GitHub read/write/read-back and session Python exact-blob execution evidenced; fresh checkout and repository-native CI remain open.
+- ADE-G04 — canonical model designed; live canonical task/dependency engine and automatic synchronisation not implemented.
+- ADE-G06 — partial proof: exact-blob 12-test suite, CLI PASS, invalid dependency detection and temporary fixture recovery. Repository checkpoint restore and live approval enforcement remain unproven.
+- ADE-G01 — README discoverability links added and read-back verified.
+- ADE-G05, ADE-G07 and ADE-G08 remain progressive P1 gaps; confirm their disposition against the minimum WL-0 scope before final readiness review.
+
+**Verified recent commits on this branch:**
+- Bounded proof record: `d784b2798eaf252c59f076cef213a93cf640abd9`.
+- WL-0 framework ordering/table: `0d2f3d36e9a3882dee4e38a54957f3ab55e4a6f4`.
+- Progress tracker ordering and stale readiness corrections: `837f8eb7ff861850d7542c9e5ffed3e6650bf4c8`.
+- Technical Decision Log historical/current status correction: `2a4099d8e81a5c0dbb85e8885f47cf5d87ee2e8b`.
+- Validator test evidence extension on isolated proof branch: `86cabba9030826f4c12b43c2431905a60f4d7d8f`.
+
+**Gate:** WL-0.14 has not started and must not pass until all required WL-0 work packages, including the minimum WL-0.15 operational core, have sufficient evidence. Normal Generation One implementation remains gated. No build, APK installation, physical-device validation, installer implementation, release or deployment is claimed.
+
+**Next action:** establish a safe fresh-checkout/repository-native execution path for the proof validator, then implement and verify the smallest canonical task/dependency state transition and repository-backed checkpoint-recovery increment. Keep approval enforcement explicit and do not imply automation where it remains manual.
