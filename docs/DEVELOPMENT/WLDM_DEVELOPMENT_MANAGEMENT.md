@@ -86,6 +86,10 @@ Routine reversible in-scope work should proceed autonomously where tools and per
 
 WL-0.15 is P0 and must produce lifecycle coverage, a real capability/tool gap inventory, a dependency-ordered implementation plan, clear autonomy/approval/security/recovery controls and an evidence-backed bounded end-to-end workflow. A specification alone is not operational proof. The WL-0.14 final readiness review cannot pass until this package and all other required WL-0 evidence are complete.
 
+## 14. Paired update protocol as a development-system capability
+
+WLDM must treat the paired WLS/WLI update protocol as a permanent product and delivery-system dependency. Every simulation or installer change must flow through one paired update candidate, with the unchanged side represented as a verified same-version no-op companion. The work record must identify which side changed, which side is no-op, both package/version identities, compatibility and signer/checksum verification, automated regression evidence, recovery behavior and owner-device acceptance state. A candidate is not an installable update until it has passed the established signing and package-validation gates; signing, publication, deployment and installation remain owner-controlled actions.
+
 ## 10. WL-0.4 exit evidence
 
 WL-0.4 requires a canonical WL-0 task inventory, dependency links, status lifecycle, traceability, prioritisation, owner-approval flags and a usable recovery checkpoint. The project progress/risk register is the current status ledger; this file defines its coordination rules.
