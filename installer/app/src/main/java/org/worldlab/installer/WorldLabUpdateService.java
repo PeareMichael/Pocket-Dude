@@ -109,10 +109,36 @@ public final class WorldLabUpdateService {
         PackageManager manager = context.getPackageManager();
         int flags = Build.VERSION.SDK_INT >= 28
                 ? PackageManager.GET_SIGNING_CERTIFICATES : PackageManager.GET_SIGNATURES;
-        PackageInfo installed = manager.getPackageInfo(WorldLabUpdateConfig.GAME_PACKAGE, flags);
-        byte[][] signers = signerBytes(installed);
+        PackageInfo worldLab;
+        try {
+            // Prefer the installed app's certificate so update verification is tied to the
+            // currently installed World Lab identity.
+            worldLab = manager.getPackageInfo(WorldLabUpdateConfig.GAME_PACKAGE, flags);
+        } catch (PackageManager.NameNotFoundException notInstalled) {
+            // First-install path: the installer already bundles the official game APK.
+            // Extract its certificate instead of asking PackageManager for a package that
+            // does not exist yet.
+            File bundledApk = new File(context.getCacheDir(), "world-lab-generation-two.apk");
+            try (InputStream input = context.getAssets().open("world-lab-generation-two.apk");
+                 FileOutputStream output = new FileOutputStream(bundledApk)) {
+                byte[] buffer = new byte[64 * 1024];
+                int count;
+                while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
+                output.getFD().sync();
+            }
+            try {
+                worldLab = manager.getPackageArchiveInfo(bundledApk.getAbsolutePath(), flags);
+            } finally {
+                //noinspection ResultOfMethodCallIgnored
+                bundledApk.delete();
+            }
+            if (worldLab == null || !WorldLabUpdateConfig.GAME_PACKAGE.equals(worldLab.packageName)) {
+                throw new SecurityException("Bundled World Lab APK package identity is invalid.");
+            }
+        }
+        byte[][] signers = signerBytes(worldLab);
         WorldLabSignerVerifier.verify(signers, WorldLabUpdateConfig.APK_SIGNER_SHA256);
-        if (signers.length != 1) throw new SecurityException("World Lab must have exactly one installed signing certificate.");
+        if (signers.length != 1) throw new SecurityException("World Lab must have exactly one signing certificate.");
         java.security.cert.Certificate certificate = java.security.cert.CertificateFactory
                 .getInstance("X.509")
                 .generateCertificate(new java.io.ByteArrayInputStream(signers[0]));
