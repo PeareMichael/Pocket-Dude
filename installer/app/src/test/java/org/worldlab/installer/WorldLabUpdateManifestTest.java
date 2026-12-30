@@ -5,82 +5,94 @@ import static org.junit.Assert.*;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
 import java.security.Signature;
+import java.util.ArrayList;
 import java.util.Base64;
+import java.util.List;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.Test;
 
 public final class WorldLabUpdateManifestTest {
-    private static final String APK_URL =
+    private static final String WLS_URL =
             "https://github.com/PeareMichael/Pocket-Dude/releases/download/v0.2.1/world-lab-generation-two.apk";
-    private static final String DIGEST = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+    private static final String WLI_URL =
+            "https://github.com/PeareMichael/Pocket-Dude/releases/download/v0.2.1/world-lab-generation-two-installer.apk";
+    private static final String DIGEST = "a".repeat(64);
+    private static final String PIN = WorldLabUpdateConfig.APK_SIGNER_SHA256;
 
-    @Test public void acceptsValidRsaSignedWorldLabManifest() throws Exception {
+    @Test public void acceptsSignedManifestContainingExactlyWlsAndWli() throws Exception {
         KeyPair pair = keyPair();
-        String json = signedManifest(pair, APK_URL, DIGEST);
-        WorldLabUpdateManifest manifest = WorldLabUpdateManifest.parseAndVerify(json, pair.getPublic());
-        assertEquals(WorldLabUpdateConfig.GAME_PACKAGE, manifest.packageName);
-        assertEquals(2L, manifest.versionCode);
-        assertEquals("0.2.1", manifest.versionName);
+        WorldLabUpdateManifest manifest = WorldLabUpdateManifest.parseAndVerify(signedManifest(pair), pair.getPublic());
+        assertEquals(2, manifest.artifacts.size());
+        assertEquals(3L, manifest.find(WorldLabUpdateConfig.GAME_PACKAGE).versionCode);
+        assertEquals("0.2.1", manifest.find(WorldLabUpdateConfig.GAME_PACKAGE).versionName);
+        assertEquals(3L, manifest.find(WorldLabUpdateConfig.INSTALLER_PACKAGE).versionCode);
+        assertEquals(WLI_URL, manifest.find(WorldLabUpdateConfig.INSTALLER_PACKAGE).apkUrl);
     }
 
-    @Test public void rejectsTamperedManifestSignature() throws Exception {
+    @Test public void rejectsTamperedArtifactVersion() throws Exception {
         KeyPair pair = keyPair();
-        String json = signedManifest(pair, APK_URL, DIGEST).replace("0.2.1", "0.2.2");
-        try {
-            WorldLabUpdateManifest.parseAndVerify(json, pair.getPublic());
-            fail("Tampered manifest must be rejected");
-        } catch (java.security.GeneralSecurityException expected) {
-            assertTrue(expected.getMessage().contains("signature"));
-        }
+        String json = signedManifest(pair).replace("\"versionName\":\"0.2.1\"", "\"versionName\":\"0.2.2\"");
+        assertRejected(json, pair.getPublic(), "signature");
     }
 
-    @Test public void rejectsManifestSignedByDifferentCertificateKey() throws Exception {
+    @Test public void rejectsManifestSignedByDifferentKey() throws Exception {
         KeyPair signer = keyPair();
-        KeyPair trusted = keyPair();
-        try {
-            WorldLabUpdateManifest.parseAndVerify(signedManifest(signer, APK_URL, DIGEST), trusted.getPublic());
-            fail("Manifest signed by an untrusted key must be rejected");
-        } catch (java.security.GeneralSecurityException expected) {
-            assertTrue(expected.getMessage().contains("signature"));
-        }
+        assertRejected(signedManifest(signer), keyPair().getPublic(), "signature");
     }
 
-    @Test public void rejectsUntrustedReleaseHost() throws Exception {
-        try {
-            WorldLabUpdateManifest.validateReleaseAssetUrl(
-                    "https://example.com/PeareMichael/Pocket-Dude/releases/download/v0.2.1/world-lab.apk");
-            fail("Untrusted release host must be rejected");
-        } catch (java.security.GeneralSecurityException expected) {
-            assertTrue(expected.getMessage().contains("official World Lab"));
-        }
+    @Test public void rejectsMissingWliArtifact() throws Exception {
+        KeyPair pair = keyPair();
+        JSONObject root = new JSONObject(signedManifest(pair));
+        root.put("artifacts", new JSONArray().put(root.getJSONArray("artifacts").getJSONObject(0)));
+        assertRejected(root.toString(), pair.getPublic(), "exactly WLS and WLI");
     }
 
-    @Test public void acceptsPinnedSingleApkSigner() throws Exception {
-        byte[] certificate = "world-lab-test-certificate".getBytes(java.nio.charset.StandardCharsets.UTF_8);
-        java.security.MessageDigest digest = java.security.MessageDigest.getInstance("SHA-256");
-        StringBuilder fingerprint = new StringBuilder(64);
-        for (byte value : digest.digest(certificate)) {
-            fingerprint.append(String.format(java.util.Locale.US, "%02x", value & 0xff));
-        }
-        WorldLabSignerVerifier.verify(new byte[][] {certificate}, fingerprint.toString());
+    @Test public void rejectsDuplicatePackageAndUnknownPackage() throws Exception {
+        KeyPair pair = keyPair();
+        JSONObject duplicate = new JSONObject(signedManifest(pair));
+        JSONObject first = duplicate.getJSONArray("artifacts").getJSONObject(0);
+        JSONObject second = duplicate.getJSONArray("artifacts").getJSONObject(1);
+        second.put("packageName", first.getString("packageName"));
+        assertRejected(duplicate.toString(), pair.getPublic(), "duplicate package");
+
+        JSONObject unknown = new JSONObject(signedManifest(pair));
+        unknown.getJSONArray("artifacts").getJSONObject(0).put("packageName", "com.example.other");
+        assertRejected(unknown.toString(), pair.getPublic(), "unknown package");
     }
 
-    @Test public void rejectsMissingOrMismatchedApkSignerPin() throws Exception {
-        byte[][] certificate = new byte[][] {
-                "test".getBytes(java.nio.charset.StandardCharsets.UTF_8)
-        };
+    @Test public void rejectsSignerFingerprintThatIsNotPinned() throws Exception {
+        KeyPair pair = keyPair();
+        JSONObject root = new JSONObject(signedManifest(pair));
+        root.getJSONArray("artifacts").getJSONObject(1).put("signerSha256", "0".repeat(64));
+        assertRejected(root.toString(), pair.getPublic(), "pinned World Lab identity");
+    }
+
+    @Test public void rejectsUntrustedReleaseAssetUrl() throws Exception {
+        KeyPair pair = keyPair();
+        JSONObject root = new JSONObject(signedManifest(pair));
+        root.getJSONArray("artifacts").getJSONObject(0).put("apkUrl", "https://example.com/world-lab.apk");
+        assertRejected(root.toString(), pair.getPublic(), "official World Lab");
+    }
+
+    @Test public void rejectsUnsupportedSchemaAndExtraFields() throws Exception {
+        KeyPair pair = keyPair();
+        JSONObject wrongSchema = new JSONObject(signedManifest(pair));
+        wrongSchema.put("schemaVersion", 1);
+        assertRejected(wrongSchema.toString(), pair.getPublic(), "schema");
+        JSONObject extra = new JSONObject(signedManifest(pair));
+        extra.put("unexpected", true);
+        assertRejected(extra.toString(), pair.getPublic(), "unsupported field");
+    }
+
+    private static void assertRejected(String json, java.security.PublicKey key, String message) throws Exception {
         try {
-            WorldLabSignerVerifier.verify(certificate, "");
-            fail("Missing signer pin must fail closed");
+            WorldLabUpdateManifest.parseAndVerify(json, key);
+            fail("Invalid combined manifest must be rejected.");
         } catch (java.security.GeneralSecurityException expected) {
-            assertTrue(expected.getMessage().contains("not been configured"));
-        }
-        try {
-            WorldLabSignerVerifier.verify(certificate, "0".repeat(64));
-            fail("Mismatched signer pin must be rejected");
-        } catch (java.security.GeneralSecurityException expected) {
-            assertTrue(expected.getMessage().contains("does not match"));
+            assertTrue("Expected diagnostic containing " + message + " but got: " + expected.getMessage(),
+                    expected.getMessage().toLowerCase(java.util.Locale.US).contains(message.toLowerCase(java.util.Locale.US)));
         }
     }
 
@@ -90,23 +102,34 @@ public final class WorldLabUpdateManifestTest {
         return generator.generateKeyPair();
     }
 
-    private static String signedManifest(KeyPair pair, String apkUrl, String digest) throws Exception {
-        String payload = WorldLabUpdateManifest.canonicalPayload(1,
-                WorldLabUpdateConfig.KEY_ID, WorldLabUpdateConfig.CHANNEL,
-                WorldLabUpdateConfig.GAME_PACKAGE, 2L, "0.2.1", apkUrl, digest);
+    private static String signedManifest(KeyPair pair) throws Exception {
+        List<WorldLabUpdateManifest.Artifact> artifacts = new ArrayList<>();
+        artifacts.add(new WorldLabUpdateManifest.Artifact(WorldLabUpdateConfig.GAME_PACKAGE,
+                3L, "0.2.1", WLS_URL, DIGEST, PIN));
+        artifacts.add(new WorldLabUpdateManifest.Artifact(WorldLabUpdateConfig.INSTALLER_PACKAGE,
+                3L, "0.2.1", WLI_URL, DIGEST, PIN));
+        String payload = WorldLabUpdateManifest.canonicalPayload(2,
+                WorldLabUpdateConfig.KEY_ID, WorldLabUpdateConfig.CHANNEL, artifacts);
         Signature signer = Signature.getInstance("SHA256withRSA");
         signer.initSign(pair.getPrivate());
         signer.update(payload.getBytes(java.nio.charset.StandardCharsets.UTF_8));
-        JSONObject object = new JSONObject();
-        object.put("schemaVersion", 1);
-        object.put("keyId", WorldLabUpdateConfig.KEY_ID);
-        object.put("channel", WorldLabUpdateConfig.CHANNEL);
-        object.put("packageName", WorldLabUpdateConfig.GAME_PACKAGE);
-        object.put("versionCode", 2);
-        object.put("versionName", "0.2.1");
-        object.put("apkUrl", apkUrl);
-        object.put("sha256", digest);
-        object.put("signature", Base64.getEncoder().encodeToString(signer.sign()));
-        return object.toString();
+        JSONArray array = new JSONArray();
+        for (WorldLabUpdateManifest.Artifact artifact : artifacts) {
+            JSONObject item = new JSONObject();
+            item.put("packageName", artifact.packageName);
+            item.put("versionCode", artifact.versionCode);
+            item.put("versionName", artifact.versionName);
+            item.put("apkUrl", artifact.apkUrl);
+            item.put("sha256", artifact.sha256);
+            item.put("signerSha256", artifact.signerSha256);
+            array.put(item);
+        }
+        JSONObject root = new JSONObject();
+        root.put("schemaVersion", 2);
+        root.put("keyId", WorldLabUpdateConfig.KEY_ID);
+        root.put("channel", WorldLabUpdateConfig.CHANNEL);
+        root.put("artifacts", array);
+        root.put("signature", Base64.getEncoder().encodeToString(signer.sign()));
+        return root.toString();
     }
 }
