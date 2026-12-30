@@ -3,7 +3,10 @@ package org.worldlab.installer;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageInstaller;
+import android.content.pm.PackageManager;
+import android.os.Build;
 
 public final class InstallStatusReceiver extends BroadcastReceiver {
     @Override public void onReceive(Context context, Intent intent) {
@@ -23,6 +26,18 @@ public final class InstallStatusReceiver extends BroadcastReceiver {
             String expectedName = intent.getStringExtra("expected_version_name");
             int expectedIndex = intent.getIntExtra("queue_index", -1);
             try {
+                // Initial bundled WLS installation has no combined-update queue metadata.
+                // Verify its installed package/version instead of treating it as a failed update.
+                if (packageName == null && expectedVersion > 0L && expectedName != null) {
+                    PackageInfo installed = context.getPackageManager().getPackageInfo(
+                            WorldLabUpdateConfig.GAME_PACKAGE, 0);
+                    long actual = Build.VERSION.SDK_INT >= 28
+                            ? installed.getLongVersionCode() : installed.versionCode;
+                    if (actual != expectedVersion || !expectedName.equals(installed.versionName))
+                        throw new SecurityException("Android reported success, but the installed WLS version did not match the bundled APK.");
+                    save(context, "World Lab " + expectedName + " installed and version verified.");
+                    return;
+                }
                 if (packageName == null || expectedVersion <= 0L || expectedName == null || expectedIndex < 0)
                     throw new SecurityException("Install result is missing its expected package/version/queue position.");
                 WorldLabUpdateService.onArtifactInstalled(context, packageName, expectedVersion, expectedName, expectedIndex);
@@ -39,7 +54,7 @@ public final class InstallStatusReceiver extends BroadcastReceiver {
         String detail = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
         WorldLabUpdateService.failQueue(context, "Android could not install the next World Lab component ("
                 + status + "): " + (detail == null ? "No additional details." : detail)
-                + " The other installed component was left in place.");
+                + " The installed component was left in place. Check for updates to retry any component that remains behind.");
     }
 
     private static void save(Context context, String value) {
