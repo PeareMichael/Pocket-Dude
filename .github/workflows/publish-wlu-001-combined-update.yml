@@ -83,7 +83,7 @@ jobs:
           KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
         run: |
           set -euo pipefail
-          test "${#KEYSTORE_PASSWORD}" -eq 32
+          test "${#KEYSTORE_PASSWORD}" -eq 64
           test "$KEY_ALIAS" = "worldlabrelease"
           test "$KEYSTORE_FILENAME" = "worldlab-release.keystore"
           # Accept standard or URL-safe base64, wrapped lines, and any valid padding form.
