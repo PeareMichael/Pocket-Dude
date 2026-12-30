@@ -44,3 +44,14 @@ The Generation One Android debug APK and CI are verified. The previous World Lab
 
 ## Next action
 Implement the reusable interaction target/prompt layer and chair sit/stand behaviour without changing the existing movement tuning.
+
+
+## Latest checkpoint evidence — 2026-12-30
+- Interaction/sit-stand/prompt automation passed in CI runs before Android build steps: runs #52659969110 and #52660214635 both completed Godot import, scope/interaction test and scene smoke test before their installer/build attempts or later cancellation.
+- First native installer compile attempt failed in run #52659969110 because a signer-comparison block contained literal escaped newline characters. Corrected in commit `4c5d2ab76e7b0f58f1c93b3c41a9ad477ec91318`.
+- Post-install result reporting now checks the installed World Lab package/version and restores the status after Activity recreation.
+- The update service now allows the query-bearing HTTPS redirects used by GitHub release asset hosts while retaining host allow-list checks.
+- The dedicated publisher public key and APK signing-certificate SHA-256 pin are both deliberately blank. Update/install checks therefore fail closed until the owner-approved World Lab signing identities are configured.
+- Latest recorded code head before this checkpoint update: `3076f8522225c21ecf23275f2abe4b894b321497`.
+- Current CI revalidation: run #52660314391 in progress; run #52660363665 pending for the latest trust-pin implementation.
+- **Progress remains 60/100** because the native installer has not yet passed a complete build/test run and no signed release/device update has been verified.
