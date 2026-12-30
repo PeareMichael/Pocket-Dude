@@ -94,3 +94,17 @@ Run a focused menu workflow consistency check: verify the three displayed contro
 - **State record:** `worldlab/execution_state.json` now records task `WLDS-OPS-STATE-001` as Tested with both CI run references and two transition events.
 - **Earlier red run:** push run [#52756021727](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756021727) failed because the static menu test still expected the old preflight wording after the menu was upgraded to reference the JSON source. The test was corrected; the subsequent PR run #52756036942 passed, and latest push/PR runs #18/#19 both passed. No application/runtime defect was identified by that earlier failure.
 - **Limitations:** no concurrency control across independent writers, remote database/service, autonomous scheduling or direct ChatGPT callback execution is claimed. The checked-in JSON plus Git history is the minimal shared state implementation. Task remains Tested, not Accepted.
+
+
+## Dependency-aware task readiness and selection — 2026-12-30
+
+- **Implementation:** `dependency_readiness(state)` and `select_next_task(state)` in `worldlab/wlds_execution_state.py`.
+- **Single source:** both functions read the existing `worldlab/execution_state.json`; no second queue or state store was introduced.
+- **Readiness rules:** only Planned/Ready tasks are selectable; all listed predecessor tasks must be Implemented, Tested, Verified or Accepted; approval-gated tasks require an explicit approval ID. Unmet predecessor IDs and missing approval are returned as blockers. Unknown, duplicate and self-dependencies are rejected.
+- **Selection:** deterministic first eligible task in canonical JSON order. This is deliberately minimal, not a priority optimiser or critical-path scheduler.
+- **WLCC:** Green uses readiness and selection before choosing work; Amber uses the same blocker report to order approval decisions; Red uses it to expose dependency risks.
+- **Automated evidence:** GitHub Actions push run [#52756516731](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756516731), run #34, completed its validation step with **11 tests passed** (9 execution-state tests and 2 menu-contract tests). Coverage includes ready selection, exact unmet dependency reporting, dependency resolution unlocking a successor, and missing approval / unknown dependency rejection.
+- **Prior failure correction:** the starting CI runs #52756187460 and #52756196308 were failing because lifecycle tests used the seed's already-Tested state as though it were In Progress, and one expected an empty event log. Test fixtures now create deterministic isolated state.
+- **Current task:** `WLDS-OPS-DEPENDENCY-001` is recorded in the shared state as Planned and depends on `WLDS-OPS-STATE-001`; its readiness is derived, not manually duplicated.
+- **Limitations:** selection is insertion-ordered; no priority scoring, cycle graph traversal, critical-path computation, parallel scheduler or cross-process lock is claimed. The state module is still a repository-backed local Python/JSON capability.
+- **Protected actions:** no merge, release, publication or deployment performed.
