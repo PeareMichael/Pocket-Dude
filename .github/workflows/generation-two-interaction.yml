@@ -145,16 +145,14 @@ jobs:
           path: builds/world-lab-generation-two-baseline.apk
           if-no-files-found: error
           retention-days: 7
-      - name: Export Android debug APK
-        env:
-          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ runner.temp }}/worldlab-debug.keystore
-          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
-          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+      - name: Export unsigned Android WLS APK
         run: |
+          set -euo pipefail
           mkdir -p builds
-          keytool -genkeypair -v -keystore "$RUNNER_TEMP/worldlab-debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-          /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --export-debug "Android" builds/world-lab-generation-two-debug.apk
-          test -s builds/world-lab-generation-two-debug.apk
+          # The release workflow applies the existing World Lab identity exactly once.
+          sed -i 's/package\/signed=true/package\/signed=false/' export_presets.cfg
+          /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --export-debug "Android" builds/world-lab-generation-two-unsigned.apk
+          test -s builds/world-lab-generation-two-unsigned.apk
       - name: Sign WLS with the existing World Lab release identity before bundling
         env:
           WORLDLAB_KEYSTORE_B64: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_BASE64 }}
@@ -196,12 +194,12 @@ jobs:
           test "$KEYSTORE_TYPE" = "JKS" || test "$KEYSTORE_TYPE" = "PKCS12"
           AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
           APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
-          "$AAPT" dump badging builds/world-lab-generation-two-debug.apk > "$RUNNER_TEMP/wls-badging.txt"
+          "$AAPT" dump badging builds/world-lab-generation-two-unsigned.apk > "$RUNNER_TEMP/wls-badging.txt"
           grep -F "name='org.worldlab.aisim'" "$RUNNER_TEMP/wls-badging.txt"
           grep -F "versionCode='3' versionName='0.2.1'" "$RUNNER_TEMP/wls-badging.txt"
           "$APKSIGNER" sign --ks "$KEYSTORE" --ks-type "$KEYSTORE_TYPE" --ks-pass env:WORLDLAB_KEYSTORE_PASSWORD \
             --ks-key-alias "$WORLDLAB_KEY_ALIAS" --key-pass env:WORLDLAB_KEYSTORE_PASSWORD \
-            --out builds/world-lab-generation-two.apk builds/world-lab-generation-two-debug.apk
+            --out builds/world-lab-generation-two.apk builds/world-lab-generation-two-unsigned.apk
           "$APKSIGNER" verify --verbose --print-certs builds/world-lab-generation-two.apk > "$RUNNER_TEMP/wls-signature.txt"
           ACTUAL_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/wls-signature.txt" | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
           test "$ACTUAL_CERT" = "fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
