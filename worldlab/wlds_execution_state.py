@@ -83,6 +83,21 @@ def transition(
     if new_status not in TRANSITIONS.get(old_status, set()):
         raise StateError(f"transition not allowed: {old_status} -> {new_status}")
 
+    # Enforce the same dependency and approval rules used by WLCC readiness.
+    if new_status in {"In Progress", "Implemented", "Tested", "Verified", "Accepted"}:
+        graph = validate_dependency_graph(updated)
+        by_id = {item["task_id"]: item for item in updated["tasks"]}
+        blockers = [
+            predecessor for predecessor in graph[task_id]
+            if by_id[predecessor]["status"] not in {"Implemented", "Tested", "Verified", "Accepted"}
+        ]
+        if task.get("approval_required", False) and not (approval_id or task.get("approval_id")):
+            blockers.append("approval")
+        if blockers:
+            raise StateError(
+                f"task {task_id} is blocked by unmet dependencies/approval: {', '.join(blockers)}"
+            )
+
     if new_status in {"Tested", "Verified"} and not (evidence and evidence.strip()):
         raise StateError(f"{new_status} requires evidence")
     if new_status == "Accepted" and not (approval_id and approval_id.strip()):
