@@ -10,8 +10,9 @@
 - Change/release name: First World Lab update-system patch — mobile movement input fix.
 - Exact base commit: `a7f932b32f45705aad76917a4cccd04827ff1a8c` (PackageInstaller stream-close fix; prior baseline).
 - Candidate source commit: `b9584d5eb6b7bab0a84a41307ed31a577153e397`.
-- Current project metadata read-back: Android package `org.worldlab.aisim`; version name `0.2.0-generation-two`; version code `2`.
-- Proposed next patch version: `0.2.1`, version code `3` (not yet applied or approved as the final release identity; must be reconciled with the actual installed baseline before producing an update).
+- Previous project metadata: Android package `org.worldlab.aisim`; version name `0.2.0-generation-two`; version code `2`.
+- Candidate project metadata: Android package `org.worldlab.aisim`; version name `0.2.1`; version code `3`.
+- Patch candidate version configured in source: `0.2.1`, version code `3` (commit `6ab83ef19f3bed457292bbd284fb524442553bd5`). The installed device baseline still needs verification before an update is attempted.
 - Release channel: internal test only.
 - Status: source implemented; CI tested; Android device update not tested.
 
@@ -98,7 +99,7 @@ Fix mobile touch movement being intercepted by the full-screen settings overlay,
 
 - Installer hand-off: Android system PackageInstaller; user confirmation required.
 - Installed prior version and signer: not yet read from device.
-- Candidate APK version/signer: CI export metadata is version `0.2.0-generation-two`, code `2`; temporary debug signer.
+- Candidate APK version/signer: source is now configured for version `0.2.1`, code `3`; rebuilt artifact is pending CI. The previous successful artifact remains version `0.2.0-generation-two`, code `2`, and temporary debug-signed.
 - First install result: not tested in this record.
 - In-place update result: not tested.
 - Save/world/settings preservation: not tested.
@@ -128,6 +129,6 @@ Fix mobile touch movement being intercepted by the full-screen settings overlay,
 - Verified outcome: the movement-input fix is committed and both CI workflows pass.
 - Exact source branch/commit: `generation-two/interaction-installer-sprint` / `b9584d5eb6b7bab0a84a41307ed31a577153e397`.
 - Exact artifact: bundled installer artifact ID `18212870467`; contains a debug-signed game APK.
-- Known limitations: version has not yet been incremented for a patch; installed baseline is not verified; production signer compatibility is not verified; no physical-device test has been performed.
+- Known limitations: the `0.2.1` version bump is committed but its rebuilt APK is pending CI; installed baseline is not verified; production signer compatibility is not verified; no physical-device test has been performed.
 - Next actions: verify installed baseline/package/signing certificate; configure the approved release-signing path without exposing secrets; increment the game patch version and version code from the verified baseline; rebuild; verify the embedded APK's package/version/certificate/hash; then perform owner-confirmed in-place update and data-preservation tests.
 - Final state: **implemented and CI-tested; not signed for production, not published, not installed as an update, and not accepted on device.**
