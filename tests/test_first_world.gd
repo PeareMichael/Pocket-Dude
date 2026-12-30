@@ -27,6 +27,9 @@ func _run() -> void:
 	await physics_frame
 	controller._physics_process(0.0)
 	var prompt = controller.get("prompt_button")
+	var overlay_root = prompt.get_parent()
+	assert(overlay_root.mouse_filter == Control.MOUSE_FILTER_IGNORE, "Full-screen interaction overlay must pass movement/look touch input through")
+	assert(prompt.mouse_filter == Control.MOUSE_FILTER_STOP, "SIT/STAND button must remain touch-interactive")
 	assert(prompt.visible, "Interaction icon should appear when the chair is targeted")
 	assert(prompt.text == "◉  SIT", "Chair prompt should offer sitting")
 
@@ -38,5 +41,5 @@ func _run() -> void:
 	prompt.emit_signal("pressed")
 	assert(player.get("seated_chair") == null, "Second on-screen interaction should stand the player up")
 
-	print("PASS: one-chair scope, visible interaction icon, sit/stand and unchanged movement speed")
+	print("PASS: one-chair scope, touch pass-through, interactive sit/stand and unchanged movement speed")
 	quit()
