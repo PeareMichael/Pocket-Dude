@@ -524,3 +524,12 @@ This entry supersedes earlier status statements where they conflict with the lat
 - **Operational maturity:** this menu is a minimal operator workflow, not completion of WL-0.15 or WLDS-G1 full acceptance. Canonical state persistence, automated dependency scheduling, live approval enforcement and automated checkpoint restoration remain unproven. The three workflows are being exercised incrementally against repository-backed records.
 - **Installer security:** World Lab must use only its existing World Lab signing identity and secrets. Syntax signing material must never be used or modified.
 - **Next action:** continue the bounded WLDS operational proof, including risk review and checkpoint recovery. Keep physical-device validation, protected approvals and release boundaries explicit.
+
+
+## WLDS-G1 automated menu validation — 2026-12-30
+
+- Added `tests/test_wlds_g1_menu_contract.py` and `.github/workflows/wlds-g1-menu-contract.yml` on `wlds-g1-minimal-operational-menu`.
+- Automated checks validate exactly three menu sections, common canonical state preflight, required shared-state fields, and approval/protected-action boundaries.
+- A bounded failure-injection test corrupts an isolated temporary copy, confirms rejection, restores a known-good snapshot and confirms recovery; repository source remains unchanged.
+- CI run [#52755588576](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52755588576) completed successfully; both tests passed.
+- **Not demonstrated:** live UI callback routing, automatic restoration of actual task state, background automation or autonomous approval enforcement. WLDS-G1 remains in progress pending broader operational proof and acceptance.
