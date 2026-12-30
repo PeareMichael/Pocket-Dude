@@ -25,6 +25,21 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Preflight World Lab APK signing secret binding
+        env:
+          WORLDLAB_KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
+          WORLDLAB_KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
+          WORLDLAB_KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
+        run: |
+          set -euo pipefail
+          PASSWORD_LENGTH="${#WORLDLAB_KEYSTORE_PASSWORD}"
+          if [ "$PASSWORD_LENGTH" -ne 64 ]; then
+            echo "World Lab APK signing secret binding is invalid: expected the saved 64-character password, received $PASSWORD_LENGTH characters."
+            echo "Restore the existing WORLDLAB_ANDROID_KEYSTORE_PASSWORD Actions secret from the original owner-held credential record; do not substitute another key or generate a replacement."
+            exit 1
+          fi
+          test "$WORLDLAB_KEY_ALIAS" = "worldlabrelease"
+          test "$WORLDLAB_KEYSTORE_FILENAME" = "worldlab-release.keystore"
       - name: Download Godot 4.8
         run: |
           curl --fail --location --retry 3 https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip --output /tmp/godot.zip
