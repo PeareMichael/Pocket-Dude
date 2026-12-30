@@ -123,3 +123,64 @@ This checkpoint records audit findings and next actions, not WL-0.15 completion 
 - **Result:** bounded GitHub repository write/read-back operation passed. Proof branch remains unmerged.
 - **Limitations:** no code execution, CI workflow dispatch, tests/builds, failure injection, checkpoint recovery, protected-action pause, device validation, persistent background agent, release or deployment was exercised.
 - **Next action:** continue building the controlled end-to-end proof around the verified operations; first establish a supported CI execution path or an owner-operated manual test path and define the failure/recovery/approval tests. Do not claim ADE-G06 complete.
+
+
+## 13. WLDS-G1 minimal operational menu continuation — 2026-12-30
+
+- **Repository:** `PeareMichael/Pocket-Dude` (temporary slug).
+- **Working branch:** `wlds-g1-minimal-operational-menu`.
+- **Menu PR:** #4, open and unmerged. Current head at the start of this continuation: `dc72f01fbac7690e4e9af9b79230e4f4227e2565`.
+- **Objective:** establish and exercise the minimal session-driven WLDS-G1 / WLCC three-control menu. See `WLDS_G1_MINIMAL_OPERATIONAL_MENU.md` and `WLDS_G1_OPERATIONAL_CHECKPOINT.md` in this directory.
+- **Verified during continuation:** canonical recovery record located and read back; progress-register historical installer status reconciled with native installer CI run `52752952214` and bundled Generation Two installer CI run `52752952300`; checkpoint resumption by repository read-back exercised.
+- **Known limits:** the menu is session-driven, not a persistent Android UI or unattended agent. No automated canonical state engine, dependency scheduler, live approval enforcement or automatic runtime restoration is claimed. CI installer artifacts do not establish physical-device installation, in-place update, retained app data/settings or production publication.
+- **Protected boundaries:** no PR merge, release, publication, deployment, credential change, Syntax signing-key use, destructive operation or product-scope change is authorised by this checkpoint.
+- **Next action:** run the risk-review workflow against the active menu branch, then execute and record one bounded task-state transition with exact evidence. Re-read the latest branch head and this record before further work.
+
+This entry supersedes older branch/current-status descriptions above where they conflict with the dated continuation evidence; historical checkpoints remain intact.
+
+
+## 14. WLDS-G1 automated menu contract proof — 2026-12-30
+
+- **Working branch:** `wlds-g1-minimal-operational-menu`.
+- **Implementation:** `tests/test_wlds_g1_menu_contract.py`; workflow `.github/workflows/wlds-g1-menu-contract.yml`.
+- **Verified:** exactly three documented menu controls; shared canonical checkpoint/project-state preflight in each control; one shared state section with required fields; explicit protected-action and no-implicit-approval rules.
+- **Failure/recovery:** isolated test copy intentionally corrupted; contract validator rejected it; saved known-good bytes restored; validator passed again; canonical repository source remained unchanged.
+- **CI evidence:** run [#52755588576](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52755588576), job `menu-contract`, success; 2 tests passed on commit `7e5ae622deac46e0fefbc8a9c3ba0982d12751ba`.
+- **Limitations:** static document contract and isolated file-snapshot recovery only; not live session-state recovery, UI event testing, persistent automation or autonomous approval enforcement.
+- **Next action:** verify the final checkpoint and recovery record read-back, then confirm the latest branch-triggered workflow is green. Keep PR #4 open and do not merge or publish.
+
+This is a bounded verification result, not full WLDS-G1 acceptance.
+
+
+## 15. WLDS-G1 structured shared execution state — 2026-12-30
+
+- Canonical state: `worldlab/execution_state.json`; shared state engine: `worldlab/wlds_execution_state.py`.
+- All three WLCC workflows preflight this same state source. No separate task queues are created.
+- Automated coverage: valid lifecycle progression; blocked/resume; blocked or invalid transition rejection; mandatory evidence for Tested/Verified; explicit approval ID for Accepted; corrupted-state detection and known-good snapshot recovery; existing three-control/shared-state menu contract.
+- CI: push run [#52756046208](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756046208) and PR run [#52756053209](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756053209) both succeeded on `95a2286bf6ea37c1371d6d26769b07486fbd29e4`.
+- Current task `WLDS-OPS-STATE-001` is recorded as Tested, not Accepted. See checkpoint `WLDS_G1_OPERATIONAL_CHECKPOINT.md`.
+- Limits: checked-in JSON/Git history only; no concurrent multi-writer coordination, remote state service, autonomous scheduler or direct UI callback integration.
+- Next action: add a small read-only state summary to the WLCC workflow preflight and prove malformed/missing state blocks all three controls consistently. Do not merge PRs or publish.
+
+
+## 16. Dependency-aware WLDS task readiness — 2026-12-30
+
+- Shared source remains `worldlab/execution_state.json`; functions `dependency_readiness()` and `select_next_task()` in `worldlab/wlds_execution_state.py` derive eligibility and blockers from that record.
+- Ready selection requires task status Planned/Ready, all predecessors at Implemented/Tested/Verified/Accepted, and any required approval ID.
+- Unmet predecessor IDs and missing approval are exposed as blockers. Unknown, duplicate and self-dependencies are rejected.
+- Green, Amber and Red all consume the same readiness result from the canonical source.
+- CI push run [#52756516731](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756516731) passed 11 tests (9 execution-state, 2 menu-contract) on the code commit. Latest documentation/checkpoint commits are subject to their own CI confirmation.
+- Test fixture correction removes dependence on the seed task's latest status and event history.
+- Limitations: deterministic insertion-order selection only; no priority optimisation, critical-path or parallel scheduler, graph-wide cycle detection, concurrency lock or remote state service.
+- Next: confirm CI on the final checkpointed head and read back the state, menu, tests and checkpoint. Do not merge or publish.
+
+
+## 17. Dependency graph integrity — 2026-12-30
+
+- Added `validate_dependency_graph(state)` to the existing shared execution-state engine.
+- Validates all task dependency references before any readiness or selection result is returned.
+- Rejects malformed, blank, non-string, unknown, duplicate and self-references, plus graph cycles.
+- Uses depth-first traversal to detect cycles throughout the graph, including currently non-selectable tasks.
+- `dependency_readiness()` now calls graph validation; `select_next_task()` inherits it. Green, Amber and Red continue to use the same canonical `worldlab/execution_state.json`.
+- CI push run [#52756951180](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756951180) and PR run [#52756962646](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756962646) both passed on implementation commit `22f6a3a4cd3465b96a3f1c7960f350bcce5dc66b`; 15 tests passed in each run.
+- No merge, release, publication or deployment was performed.

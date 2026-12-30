@@ -513,3 +513,51 @@ The tests cover valid/invalid transitions, blocked-task resumption, exact action
 **Boundary:** the helper is a pure validator only. It does not persist canonical state, authenticate an approver, check approval expiry or branch/version limits, or execute actions. This is not live approval enforcement or an operational task engine.
 
 **Updated ADE-G06 assessment:** proof now includes a bounded status-transition and approval-binding validation helper with eight passing tests. Canonical task state, persisted event history, actual dependency-driven transitions, automatic checkpoint restore and live approval integration remain outstanding. WL-0.15 remains In progress — not ready.
+
+
+## WLDS-G1 / installer evidence reconciliation — 2026-12-30
+
+This entry supersedes earlier status statements where they conflict with the later evidence below; historical entries are retained for traceability.
+
+- **Shared installer:** the earlier statement that no installer implementation exists is historical and no longer describes the current branch state. The native installer validation workflow run [#52752952214](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52752952214) completed successfully and uploaded `world-lab-installer-debug-apk` (artifact ID `18242426291`). The Generation Two interaction/installer workflow run [#52752952300](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52752952300) completed successfully and uploaded `world-lab-generation-two-installer-apk` (artifact ID `18242576054`) and `world-lab-generation-two-debug-apk` (artifact ID `18241802086`). These are CI build/test artifacts, not a production release or proof of physical-device installation/update/data retention.
+- **Shared development menu:** WLDS-G1 now has a committed, session-driven three-control WLCC menu on branch `wlds-g1-minimal-operational-menu`; see `docs/DEVELOPMENT/WLDS_G1_MINIMAL_OPERATIONAL_MENU.md` and `docs/DEVELOPMENT/WLDS_G1_OPERATIONAL_CHECKPOINT.md`. It is not a persistent in-app UI or unattended agent. The menu PR remains open and unmerged.
+- **Operational maturity:** this menu is a minimal operator workflow, not completion of WL-0.15 or WLDS-G1 full acceptance. Canonical state persistence, automated dependency scheduling, live approval enforcement and automated checkpoint restoration remain unproven. The three workflows are being exercised incrementally against repository-backed records.
+- **Installer security:** World Lab must use only its existing World Lab signing identity and secrets. Syntax signing material must never be used or modified.
+- **Next action:** continue the bounded WLDS operational proof, including risk review and checkpoint recovery. Keep physical-device validation, protected approvals and release boundaries explicit.
+
+
+## WLDS-G1 automated menu validation — 2026-12-30
+
+- Added `tests/test_wlds_g1_menu_contract.py` and `.github/workflows/wlds-g1-menu-contract.yml` on `wlds-g1-minimal-operational-menu`.
+- Automated checks validate exactly three menu sections, common canonical state preflight, required shared-state fields, and approval/protected-action boundaries.
+- A bounded failure-injection test corrupts an isolated temporary copy, confirms rejection, restores a known-good snapshot and confirms recovery; repository source remains unchanged.
+- CI run [#52755588576](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52755588576) completed successfully; both tests passed.
+- **Not demonstrated:** live UI callback routing, automatic restoration of actual task state, background automation or autonomous approval enforcement. WLDS-G1 remains in progress pending broader operational proof and acceptance.
+
+
+## WLDS-G1 structured execution state — 2026-12-30
+
+- Implemented shared JSON state `worldlab/execution_state.json` and dependency-free state engine `worldlab/wlds_execution_state.py`.
+- Green, Amber and Red WLCC controls all reference the same state source and module.
+- Added tests for allowed lifecycle transitions, blocked recovery, rejected transitions, evidence and approval guards, and known-good snapshot recovery.
+- Combined CI suite passed on both push run [#52756046208](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756046208) and PR run [#52756053209](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756053209).
+- Task `WLDS-OPS-STATE-001`: Tested; not Accepted. Remaining limitations include no concurrent multi-writer service, autonomous scheduler or live UI callback integration.
+
+
+## WLDS-G1 dependency-aware readiness — 2026-12-30
+
+- Added dependency validation, readiness reporting and deterministic next-task selection to the existing state engine.
+- All three WLCC workflows consume the same canonical JSON state and shared readiness functions.
+- Automated coverage: ready task selection, blocked successor with exact predecessor ID, dependency-resolved successor unlock, unknown dependency rejection and missing-approval blocking.
+- Push CI run [#52756516731](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756516731) passed all 11 tests on the implementation commit.
+- Remaining limitations are explicit: no priority/critical-path scheduler, parallel execution, graph-wide cycle detection or multi-writer coordination.
+
+
+## WLDS-G1 dependency graph integrity — 2026-12-30
+
+- Added complete dependency graph validation to the shared state engine.
+- Valid dependency chains are accepted; circular dependencies and malformed/unknown/duplicate/self references are rejected before task readiness or selection.
+- Cycle detection covers all tasks, not just tasks currently eligible for selection.
+- All three WLCC controls continue to use the same canonical JSON state and state engine.
+- Automated CI: push run [#52756951180](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756951180) and PR run [#52756962646](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756962646), both successful with 15 tests each.
+- Remaining constraints: recursive DFS; no priority scheduler, parallel task runner, cache or multi-writer lock.

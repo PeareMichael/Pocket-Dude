@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "project_id": "WORLD-LAB-AI-SIM",
+  "repository": "PeareMichael/Pocket-Dude",
+  "active_branch": "wlds-g1-minimal-operational-menu",
+  "baseline_commit": "ec8eb29e4df486b1a33c71cdc29d41220532aee4",
+  "tasks": [
+    {
+      "task_id": "WLDS-OPS-STATE-001",
+      "title": "Establish canonical structured WLDS execution state",
+      "status": "Tested",
+      "last_reason": "Structured state implementation and lifecycle/recovery tests passed in GitHub Actions",
+      "blocking_dependencies": [],
+      "approval_required": false,
+      "last_evidence": "Push run 52756046208 and pull request run 52756053209; both successful on 95a2286bf6ea37c1371d6d26769b07486fbd29e4"
+    },
+    {
+      "task_id": "WLDS-OPS-DEPENDENCY-001",
+      "title": "Add dependency-aware readiness and next-task selection",
+      "status": "Tested",
+      "dependencies": [
+        "WLDS-OPS-STATE-001"
+      ],
+      "blocking_dependencies": [
+        "WLDS-OPS-STATE-001"
+      ],
+      "approval_required": false,
+      "last_reason": "Dependency readiness, blocker reporting and successor unlock tests passed in CI",
+      "last_evidence": "Push CI run 52756516731: 11 tests passed, including dependency-ready, blocked and dependency-resolved cases"
+    },
+    {
+      "task_id": "WLDS-OPS-GRAPH-001",
+      "title": "Add dependency graph integrity and cycle detection",
+      "status": "Tested",
+      "dependencies": [
+        "WLDS-OPS-DEPENDENCY-001"
+      ],
+      "blocking_dependencies": [
+        "WLDS-OPS-DEPENDENCY-001"
+      ],
+      "approval_required": false,
+      "last_reason": "Graph integrity, valid-chain, cycle and invalid-reference tests passed in push and PR CI",
+      "last_evidence": "Push run 52756951180 and PR run 52756962646: 15 tests passed in each"
+    },
+    {
+      "task_id": "WLDS-OPS-PERSIST-GRAPH-001",
+      "title": "Enforce dependency graph integrity at state persistence boundaries",
+      "status": "Tested",
+      "dependencies": [
+        "WLDS-OPS-GRAPH-001"
+      ],
+      "blocking_dependencies": [
+        "WLDS-OPS-GRAPH-001"
+      ],
+      "approval_required": false,
+      "last_reason": "Load and save now reject invalid dependency graphs; CI passed both persistence-boundary regression tests.",
+      "last_evidence": "PR workflow run 52757749511 succeeded on commit 4c704137cbf83b4a2fb8c2a22e8ad6fabe847c06."
+    }
+  ],
+  "events": [
+    {
+      "event_id": "EV-0001",
+      "task_id": "WLDS-OPS-STATE-001",
+      "from": "In Progress",
+      "to": "Implemented",
+      "reason": "Added structured state module, canonical JSON record and transition tests",
+      "evidence": "Commits 40509959ae65581e4f666ff6d9bc4231891fa238 through 95a2286bf6ea37c1371d6d26769b07486fbd29e4",
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0002",
+      "task_id": "WLDS-OPS-STATE-001",
+      "from": "Implemented",
+      "to": "Tested",
+      "reason": "Automated lifecycle, blocked transition, approval guard, evidence guard and recovery tests passed",
+      "evidence": "https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756046208; https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756053209",
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0003",
+      "task_id": "WLDS-OPS-DEPENDENCY-001",
+      "from": "Planned",
+      "to": "Ready",
+      "reason": "Predecessor WLDS-OPS-STATE-001 was already Tested",
+      "evidence": "Canonical state record",
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0004",
+      "task_id": "WLDS-OPS-DEPENDENCY-001",
+      "from": "Ready",
+      "to": "In Progress",
+      "reason": "Dependency-aware readiness implementation started",
+      "evidence": null,
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0005",
+      "task_id": "WLDS-OPS-DEPENDENCY-001",
+      "from": "In Progress",
+      "to": "Implemented",
+      "reason": "Added dependency_readiness and select_next_task; wired all WLCC controls to shared result",
+      "evidence": "Commit acc8dca3f3f51da97fa3cf9b05453895122a2c82",
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0006",
+      "task_id": "WLDS-OPS-DEPENDENCY-001",
+      "from": "Implemented",
+      "to": "Tested",
+      "reason": "Dependency and menu contract tests passed",
+      "evidence": "https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756516731",
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0007",
+      "task_id": "WLDS-OPS-GRAPH-001",
+      "from": "Planned",
+      "to": "Ready",
+      "reason": "Dependency-aware readiness predecessor was Tested",
+      "evidence": "Canonical execution state",
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0008",
+      "task_id": "WLDS-OPS-GRAPH-001",
+      "from": "Ready",
+      "to": "In Progress",
+      "reason": "Dependency graph integrity implementation started",
+      "evidence": null,
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0009",
+      "task_id": "WLDS-OPS-GRAPH-001",
+      "from": "In Progress",
+      "to": "Implemented",
+      "reason": "Added full graph validation and cycle detection to shared state engine",
+      "evidence": "Commit 22f6a3a4cd3465b96a3f1c7960f350bcce5dc66b",
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0010",
+      "task_id": "WLDS-OPS-GRAPH-001",
+      "from": "Implemented",
+      "to": "Tested",
+      "reason": "Valid chain, circular dependency, invalid reference and complete WLDS suite passed",
+      "evidence": "https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756951180; https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756962646",
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0011",
+      "task_id": "WLDS-OPS-PERSIST-GRAPH-001",
+      "from": "Planned",
+      "to": "Ready",
+      "reason": "Graph-integrity predecessor was already Tested.",
+      "evidence": null,
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0012",
+      "task_id": "WLDS-OPS-PERSIST-GRAPH-001",
+      "from": "Ready",
+      "to": "In Progress",
+      "reason": "Persistence-boundary hardening started.",
+      "evidence": null,
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0013",
+      "task_id": "WLDS-OPS-PERSIST-GRAPH-001",
+      "from": "In Progress",
+      "to": "Implemented",
+      "reason": "load_state and save_state now validate the complete dependency graph.",
+      "evidence": null,
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0014",
+      "task_id": "WLDS-OPS-PERSIST-GRAPH-001",
+      "from": "Implemented",
+      "to": "Tested",
+      "reason": "Two new persistence-boundary tests and the full WLDS suite passed in CI.",
+      "evidence": "https://github.com/PeareMichael/Pocket-Dude/actions/runs/52757749511",
+      "approval_id": null
+    }
+  ],
+  "notes": "Single shared state source for all three WLCC workflows. Repository file is authoritative; no database or background worker is implied."
+}

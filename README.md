@@ -27,6 +27,13 @@ A mobile-first 3D world simulation project, developed through small, complete, u
 - [Approved Production Engine and Portability Decision](docs/DELIVERY/PRODUCTION_ENGINE_AND_ENGINE_PORTABILITY_DECISION.md)
 - [Installer and Update Foundation](docs/DELIVERY/WORLD_LAB_INSTALLER_UPDATE_FOUNDATION.md)
 
+## WLDS-G1 minimal operational menu
+
+- [Minimal operational WLCC command menu](docs/DEVELOPMENT/WLDS_G1_MINIMAL_OPERATIONAL_MENU.md)
+- [WLDS-G1 operational checkpoint](docs/DEVELOPMENT/WLDS_G1_OPERATIONAL_CHECKPOINT.md)
+
+The three session-driven controls are Auto Continue, Approval Sequence, and Possible Future Problems & Fixes. This is the initial operational menu, not a persistent in-app screen or unattended agent.
+
 ## End-to-end development operation
 
 - [Full End-to-End Autonomous Development System (WL-ADE)](docs/DEVELOPMENT/FULL_END_TO_END_AUTONOMOUS_DEVELOPMENT_SYSTEM.md)
@@ -46,6 +53,6 @@ A mobile-first 3D world simulation project, developed through small, complete, u
 
 ## Verified status boundary
 
-Godot 4.8 is approved, but approval is not proof of physical-device compatibility or release readiness. The installer/update protocol, release blueprint, validation matrix and recovery design are documented; the actual World Lab installer is not yet implemented or verified. The Master Roadmap still requires full cross-document reconciliation and the applicable WL-0 readiness gate remains separate. No Generation One production build, physical-device installation or accepted playable generation is claimed by this README.
+Godot 4.8 is approved, but approval is not proof of physical-device compatibility or release readiness. The shared World Lab installer has passed native installer validation and a bundled Generation Two installer CI build (see runs [#52752952214](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52752952214) and [#52752952300](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52752952300)). These are CI artifacts, not a production release or proof of physical-device installation, in-place update, retained app data/settings or recovery. The Master Roadmap still requires full cross-document reconciliation and the applicable WL-0 readiness gate remains separate. No Generation One production build, physical-device installation or accepted playable generation is claimed by this README.
 
 See the [Master Roadmap Reconciliation Review](docs/DELIVERY/MASTER_ROADMAP_RECONCILIATION_REVIEW.md) and [Project Progress and Risk Register](docs/PROJECT_PROGRESS_AND_RISK_REGISTER.md) for current gaps, evidence and next actions.
