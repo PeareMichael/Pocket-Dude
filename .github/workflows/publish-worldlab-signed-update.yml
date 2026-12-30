@@ -36,12 +36,12 @@ jobs:
           SOURCE_SHA="$(jq -r .head_sha <<<"$RUN_JSON")"
           COUNT="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name == "world-lab-pebble-throw-aiming-unsigned-pre-signing-candidate" and .expired == false)] | length')"
           test "$COUNT" -eq 1
-          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+          if gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" >/dev/null 2>&1; then
             echo "Release/tag $RELEASE_TAG already exists; refusing to overwrite it."
             exit 1
           fi
           # Compare with the previous published signed manifest, not a guessed installed baseline.
-          PREVIOUS_TAG="$(gh release view --json tagName --jq .tagName)"
+          PREVIOUS_TAG="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)"
           test "$PREVIOUS_TAG" = "v0.2.5"
           PREVIOUS_DIR="$RUNNER_TEMP/worldlab-previous-release"
           mkdir -p "$PREVIOUS_DIR"
