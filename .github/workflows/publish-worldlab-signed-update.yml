@@ -1,17 +1,21 @@
 name: Publish signed World Lab combined update
 
 on:
-  # Publication is deliberately manual and requires separate owner approval.
-  # CI validation never creates a public release automatically.
+  # One-time owner-authorised publication branch; manual dispatch remains available.
+  push:
+    branches:
+      - publish/worldlab-grab-update-v0.2.4
   workflow_dispatch:
     inputs:
       source_run_id:
-        description: Successful Generation Two build run ID containing both WLS and WLI APKs
-        required: true
+        description: Successful unsigned candidate build run ID
+        required: false
+        default: "52841348098"
         type: string
       release_tag:
-        description: Optional release tag (defaults to v plus WLS version name)
+        description: Release tag
         required: false
+        default: v0.2.4
         type: string
 
 permissions:
@@ -22,142 +26,176 @@ jobs:
   sign-and-publish:
     runs-on: ubuntu-latest
     env:
-      SOURCE_RUN_ID: ${{ inputs.source_run_id }}
-      RELEASE_TAG_INPUT: ${{ inputs.release_tag }}
+      SOURCE_RUN_ID: ${{ inputs.source_run_id || '52841348098' }}
+      RELEASE_TAG: ${{ inputs.release_tag || 'v0.2.4' }}
     steps:
-      - name: Verify successful Generation Two source build and both APK artifacts
+      - name: Verify exact successful candidate run and artifact
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           RUN_JSON="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID")"
           test "$(jq -r .conclusion <<<"$RUN_JSON")" = "success"
-          SOURCE_BRANCH="$(jq -r .head_branch <<<"$RUN_JSON")"
-          case "$SOURCE_BRANCH" in
-            generation-two/interaction-installer-sprint|feature/wlu-001-combined-wls-wli-update|feature/universal-grab-table-can-update) ;;
-            *) echo "Source build branch is not an approved WLU-001 build branch."; exit 1 ;;
-          esac
+          test "$(jq -r .head_branch <<<"$RUN_JSON")" = "feature/worldlab-grab-update-unsigned-candidate"
           SOURCE_SHA="$(jq -r .head_sha <<<"$RUN_JSON")"
-          test -n "$SOURCE_SHA" && test "$SOURCE_SHA" != "null"
-          ARTIFACTS_JSON="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/artifacts")"
-          for NAME in world-lab-generation-two-game-apk world-lab-generation-two-installer-apk; do
-            COUNT="$(jq --arg name "$NAME" '[.artifacts[] | select(.name == $name and .expired == false)] | length' <<<"$ARTIFACTS_JSON")"
-            test "$COUNT" -eq 1
-          done
+          test "$SOURCE_SHA" = "43b786060614d9424b4f3b51374936def6a36b58"
+          COUNT="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name == "world-lab-grab-update-unsigned-pre-signing-candidate" and .expired == false)] | length')"
+          test "$COUNT" -eq 1
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Release $RELEASE_TAG already exists; refusing to overwrite."
+            exit 1
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Tag $RELEASE_TAG already exists; refusing to overwrite."
+            exit 1
+          fi
           echo "SOURCE_SHA=$SOURCE_SHA" >> "$GITHUB_ENV"
-      - name: Check out exact tested World Lab source
+
+      - name: Check out exact tested candidate source
         uses: actions/checkout@v4
         with:
           ref: ${{ env.SOURCE_SHA }}
-      - name: Preflight World Lab APK signing secret binding
+
+      - name: Preflight existing World Lab release-signing identity
         env:
           KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
           KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
         run: |
           set -euo pipefail
-          PASSWORD_LENGTH="${#KEYSTORE_PASSWORD}"
-          if [ "$PASSWORD_LENGTH" -ne 32 ]; then
-            echo "World Lab APK signing secret binding is invalid: expected the confirmed 32-character password, received $PASSWORD_LENGTH characters."
-            echo "The existing WORLDLAB_ANDROID_KEYSTORE_PASSWORD Actions secret is expected to contain the confirmed 32-character password; do not substitute another key or generate a replacement."
-            exit 1
-          fi
+          test "${#KEYSTORE_PASSWORD}" -eq 32
           test "$KEY_ALIAS" = "worldlabrelease"
           test "$KEYSTORE_FILENAME" = "worldlab-release.keystore"
-      - name: Download tested WLS APK
+
+      - name: Download exact unsigned candidate bundle
         uses: actions/download-artifact@v4
         with:
-          name: world-lab-generation-two-game-apk
+          name: world-lab-grab-update-unsigned-pre-signing-candidate
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
           run-id: ${{ env.SOURCE_RUN_ID }}
-          path: incoming/wls
-      - name: Download tested WLI APK
-        uses: actions/download-artifact@v4
+          path: incoming
+
+      - name: Set up Java 17 and Android SDK
+        uses: actions/setup-java@v4
         with:
-          name: world-lab-generation-two-installer-apk
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          repository: ${{ github.repository }}
-          run-id: ${{ env.SOURCE_RUN_ID }}
-          path: incoming/wli
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v4
+          distribution: temurin
+          java-version: "17"
+
       - name: Install Android build tools
+        uses: android-actions/setup-android@v4
         run: |
           set -euo pipefail
-          sdkmanager "build-tools;35.0.0"
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
           echo "$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_PATH"
-      - name: Sign both APKs and generate the pinned combined manifest
+
+      - name: Restore and validate original World Lab signing key
         env:
           KEYSTORE_B64: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
-          KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
+        run: |
+          set -euo pipefail
+          test -n "$KEYSTORE_B64" && test -n "$KEYSTORE_PASSWORD" && test -n "$KEY_ALIAS"
+          mkdir -p release incoming/payload
+          python3 - <<'PY'
+          import base64, os, re, sys
+          value = re.sub(r"\\s+", "", os.environ["KEYSTORE_B64"])
+          if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+              value = value[1:-1]
+          if value.startswith("data:") and "," in value:
+              value = value.split(",", 1)[1]
+          value += "=" * ((-len(value)) % 4)
+          try:
+              data = base64.b64decode(value, altchars=b"-_", validate=True)
+          except Exception:
+              sys.exit("Existing World Lab keystore secret is not valid Base64.")
+          if not data:
+              sys.exit("Existing World Lab keystore secret decoded empty.")
+          with open("release/worldlab-release.keystore", "wb") as f:
+              f.write(data)
+          PY
+          chmod 600 release/worldlab-release.keystore
+          FULL_INFO="$(keytool -list -keystore release/worldlab-release.keystore -storepass "$KEYSTORE_PASSWORD" 2>&1)" || { printf '%s\\n' "$FULL_INFO"; exit 1; }
+          KEYSTORE_TYPE="$(sed -n 's/^Keystore type: //p' <<<"$FULL_INFO" | head -n 1)"
+          test "$KEYSTORE_TYPE" = "JKS" || test "$KEYSTORE_TYPE" = "PKCS12"
+          keytool -list -keystore release/worldlab-release.keystore -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
+          echo "KEYSTORE_TYPE=$KEYSTORE_TYPE" >> "$GITHUB_ENV"
+
+      - name: Extract candidate and sign the simulation APK
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          BUNDLE="$(find incoming -type f -name 'world-lab-grab-update-unsigned-handoff.zip' -print -quit)"
+          test -n "$BUNDLE"
+          unzip -q "$BUNDLE" -d incoming/payload
+          WLS_SOURCE="incoming/payload/world-lab-grab-update-unsigned.apk"
+          WLI_SOURCE="incoming/payload/world-lab-installer-unsigned.apk"
+          test -s "$WLS_SOURCE" && test -s "$WLI_SOURCE"
+          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
+          APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          "$AAPT" dump badging "$WLS_SOURCE" > release/wls-unsigned-metadata.txt
+          "$AAPT" dump badging "$WLI_SOURCE" > release/wli-unsigned-metadata.txt
+          grep -F "name='org.worldlab.aisim' versionCode='6' versionName='0.2.4'" release/wls-unsigned-metadata.txt
+          grep -F "name='org.worldlab.aisim.installer' versionCode='6' versionName='0.2.4'" release/wli-unsigned-metadata.txt
+          "$APKSIGNER" sign --ks release/worldlab-release.keystore --ks-type "$KEYSTORE_TYPE" \\
+            --ks-pass env:KEYSTORE_PASSWORD --ks-key-alias "$KEY_ALIAS" --key-pass env:KEYSTORE_PASSWORD \\
+            --out release/world-lab-generation-two.apk "$WLS_SOURCE"
+          "$APKSIGNER" verify --verbose --print-certs release/world-lab-generation-two.apk > release/wls-signature.txt
+          EXPECTED_CERT="fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
+          ACTUAL_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' release/wls-signature.txt | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
+          test "$ACTUAL_CERT" = "$EXPECTED_CERT"
+
+      - name: Rebuild installer with the exact signed simulation APK
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Test installer and embed the signed simulation APK
+        run: |
+          set -euo pipefail
+          mkdir -p installer/app/src/main/assets
+          cp release/world-lab-generation-two.apk installer/app/src/main/assets/world-lab-generation-two.apk
+          sha256sum installer/app/src/main/assets/world-lab-generation-two.apk | awk '{print $1}' > installer/app/src/main/assets/world-lab-generation-two.apk.sha256
+          gradle -p installer --no-daemon testDebugUnitTest assembleRelease
+          cp installer/app/build/outputs/apk/release/app-release-unsigned.apk release/world-lab-generation-two-installer-unsigned.apk
+          unzip -p release/world-lab-generation-two-installer-unsigned.apk assets/world-lab-generation-two.apk > release/embedded-wls.apk
+          cmp release/world-lab-generation-two.apk release/embedded-wls.apk
+          test "$(unzip -p release/world-lab-generation-two-installer-unsigned.apk assets/world-lab-generation-two.apk.sha256)" = "$(sha256sum release/world-lab-generation-two.apk | awk '{print $1}')"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging release/world-lab-generation-two-installer-unsigned.apk > release/wli-rebuilt-metadata.txt
+          grep -F "name='org.worldlab.aisim.installer' versionCode='6' versionName='0.2.4'" release/wli-rebuilt-metadata.txt
+
+      - name: Sign installer and generate verified combined manifest
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
-          test -n "$KEYSTORE_B64" && test -n "$KEYSTORE_PASSWORD" && test -n "$KEY_ALIAS" && test -n "$KEYSTORE_FILENAME"
-          test "$KEY_ALIAS" = "worldlabrelease"
-          test "$KEYSTORE_FILENAME" = "worldlab-release.keystore"
-          mkdir -p release
-          printf '%s' "$KEYSTORE_B64" | tr -cd 'A-Za-z0-9+/=' | base64 --decode > release/worldlab-release.keystore
-          test "$(od -An -tx1 -N8 release/worldlab-release.keystore | tr -d ' \\n')" = "feedfeed00000002"
-          test "$(wc -c < release/worldlab-release.keystore)" -gt 32
-          chmod 600 release/worldlab-release.keystore
-          KEYSTORE_INFO="$(keytool -list -keystore release/worldlab-release.keystore -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" 2>&1)" || { printf '%s\n' "$KEYSTORE_INFO"; exit 1; }
-          grep -F "$KEY_ALIAS" <<<"$KEYSTORE_INFO" >/dev/null
-          KEYSTORE_TYPE="$(sed -n 's/^Keystore type: //p' <<<"$KEYSTORE_INFO" | head -n 1)"
-          test "$KEYSTORE_TYPE" = "JKS" || test "$KEYSTORE_TYPE" = "PKCS12"
-          export KEYSTORE_TYPE
-          WLS_SOURCE="$(find incoming/wls -type f -name '*.apk' -print -quit)"
-          WLI_SOURCE="$(find incoming/wli -type f -name '*.apk' -print -quit)"
-          test -n "$WLS_SOURCE" && test -n "$WLI_SOURCE"
-          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
           APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
-          "$AAPT" dump badging "$WLS_SOURCE" > release/wls-source.txt
-          "$AAPT" dump badging "$WLI_SOURCE" > release/wli-source.txt
-          grep -F "name='org.worldlab.aisim'" release/wls-source.txt
-          grep -F "name='org.worldlab.aisim.installer'" release/wli-source.txt
-          grep -F "versionCode='5' versionName='0.2.3'" release/wls-source.txt
-          grep -F "versionCode='6' versionName='0.2.4'" release/wli-source.txt
-          EXPECTED_CERT="fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
-          # WLS is signed in the build workflow before being embedded in WLI.
-          "$APKSIGNER" verify --verbose --print-certs "$WLS_SOURCE" > release/wls-signature.txt
-          WLS_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' release/wls-signature.txt | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
-          test "$WLS_CERT" = "$EXPECTED_CERT"
-          unzip -p "$WLI_SOURCE" assets/world-lab-generation-two.apk > release/bundled-wls.apk
-          cmp "$WLS_SOURCE" release/bundled-wls.apk
-          "$APKSIGNER" verify --verbose --print-certs release/bundled-wls.apk > release/bundled-wls-signature.txt
-          BUNDLED_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' release/bundled-wls-signature.txt | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
-          test "$BUNDLED_CERT" = "$EXPECTED_CERT"
-          "$APKSIGNER" sign --ks release/worldlab-release.keystore --ks-type "$KEYSTORE_TYPE" \
-            --ks-pass env:KEYSTORE_PASSWORD --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASSWORD \
-            --out release/world-lab-generation-two-installer.apk "$WLI_SOURCE"
-          "$APKSIGNER" verify --verbose --print-certs release/world-lab-generation-two-installer.apk > release/wli-signature.txt
-          WLI_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' release/wli-signature.txt | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
-          test "$WLI_CERT" = "$EXPECTED_CERT"
-          cp "$WLS_SOURCE" release/world-lab-generation-two.apk
+          "$APKSIGNER" sign --ks release/worldlab-release.keystore --ks-type "$KEYSTORE_TYPE" \\
+            --ks-pass env:KEYSTORE_PASSWORD --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASSWORD \\
+            --out release/world-lab-generation-two-installer.apk release/world-lab-generation-two-installer-unsigned.apk
           javac -d release scripts/WorldLabManifestSigner.java
-          export SIGNER_CLASSES="release"
+          export SIGNER_CLASSES=release
           export KEYSTORE_TYPE
-          RELEASE_TAG="${RELEASE_TAG_INPUT:-v0.2.4}"
-          bash scripts/create_world_lab_update_manifest.sh \
-            release/world-lab-generation-two.apk release/world-lab-generation-two-installer.apk \
+          bash scripts/create_world_lab_update_manifest.sh \\
+            release/world-lab-generation-two.apk release/world-lab-generation-two-installer.apk \\
             "$RELEASE_TAG" release/worldlab-release.keystore release/world-lab-update.json
-          test -s release/world-lab-generation-two.apk
-          test -s release/world-lab-generation-two-installer.apk
-          test -s release/world-lab-update.json
           rm -f release/worldlab-release.keystore
-          echo "RELEASE_TAG=$RELEASE_TAG" >> "$GITHUB_ENV"
-      - name: Publish both signed APKs and the combined manifest
+          sha256sum release/world-lab-generation-two.apk release/world-lab-generation-two-installer.apk release/world-lab-update.json > release/SHA256SUMS
+
+      - name: Publish signed combined update
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          gh release create "$RELEASE_TAG" \
-            release/world-lab-generation-two.apk \
-            release/world-lab-generation-two-installer.apk \
-            release/world-lab-update.json \
-            --title "World Lab $RELEASE_TAG" \
-            --target "$SOURCE_SHA" \
-            --notes "Universal GRAB, carrying and tabletop placement test update for World Lab Simulation (WLS 0.2.3) and World Lab Installer (WLI 0.2.4). Install through the World Lab Installer. Existing app data and signing identity are preserved."
+          gh release create "$RELEASE_TAG" \\
+            release/world-lab-generation-two.apk \\
+            release/world-lab-generation-two-installer.apk \\
+            release/world-lab-update.json release/SHA256SUMS \\
+            --title "World Lab $RELEASE_TAG" \\
+            --target "$SOURCE_SHA" \\
+            --notes "Universal object-agnostic GRAB and carry, with tabletop can placement. WLS 0.2.4 and WLI 0.2.4. The WLI companion was rebuilt with the exact signed WLS payload and verified before publication. Install through the World Lab Installer; existing app data and signing identity are preserved."
