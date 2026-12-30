@@ -94,8 +94,25 @@ jobs:
           /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path "$RUNNER_TEMP/worldlab-baseline-source" --export-debug "Android" "$RUNNER_TEMP/worldlab-baseline/world-lab-generation-two-v0.2.0-unsigned.apk"
           test -s "$RUNNER_TEMP/worldlab-baseline/world-lab-generation-two-v0.2.0-unsigned.apk"
           # Validate secret transport without printing secret contents.
-          printf '%s' "$WORLDLAB_KEYSTORE_B64" | tr -cd 'A-Za-z0-9+/=' | base64 --decode > "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
-          chmod 600 "$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
+          WORLDLAB_KEYSTORE_B64="$WORLDLAB_KEYSTORE_B64" python3 - <<'PY'
+          import base64, os, re, sys
+          value = re.sub(r"\\s+", "", os.environ["WORLDLAB_KEYSTORE_B64"])
+          if len(value) >= 2 and value[0] == value[-1] and value[0] in ('"', "'"):
+              value = value[1:-1]
+          if value.startswith("data:") and "," in value:
+              value = value.split(",", 1)[1]
+          value += "=" * ((-len(value)) % 4)
+          try:
+              decoded = base64.b64decode(value, altchars=b"-_", validate=True)
+          except Exception:
+              print("Existing World Lab keystore secret is invalid Base64; refusing to replace it.")
+              sys.exit(1)
+          if not decoded:
+              sys.exit("Existing World Lab keystore decoded to an empty file.")
+          with open(os.environ["KEYSTORE_PATH"], "wb") as output:
+              output.write(decoded)
+          PY
+          chmod 600 "$KEYSTORE_PATH"
           KEYSTORE_FILE="$RUNNER_TEMP/$WORLDLAB_KEYSTORE_FILENAME"
           KEYSTORE_HEADER="$(od -An -tx1 -N8 "$KEYSTORE_FILE" | tr -d ' \\n')"
           KEYSTORE_BYTES="$(wc -c < "$KEYSTORE_FILE" | tr -d '[:space:]')"
