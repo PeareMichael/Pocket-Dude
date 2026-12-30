@@ -86,6 +86,14 @@ jobs:
           test "${#KEYSTORE_PASSWORD}" -eq 64
           test "$KEY_ALIAS" = "worldlabrelease"
           test "$KEYSTORE_FILENAME" = "worldlab-release.keystore"
+          # Verify the certificate bound to this exact alias before any APK signing.
+          KEYTOOL_REPORT="$(keytool -list -v -keystore "$RUNNER_TEMP/$KEYSTORE_FILENAME" -storetype JKS -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" 2>/dev/null || true)"
+          if [ -z "$KEYTOOL_REPORT" ]; then
+            echo "World Lab keystore/password/alias preflight failed; no secret values were printed."
+            exit 1
+          fi
+          STORE_CERT="$(sed -n 's/^[[:space:]]*SHA256: //p' <<<"$KEYTOOL_REPORT" | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
+          test "$STORE_CERT" = "fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
           # Accept standard or URL-safe base64, wrapped lines, and any valid padding form.
           # Strip existing padding, then recalculate canonical padding from payload length.
           NORMALIZED_B64="$(printf '%s' "$KEYSTORE_B64" | tr -d '[:space:]' | tr '_-' '/+')"
@@ -182,8 +190,9 @@ jobs:
           javac -d release scripts/WorldLabManifestSigner.java
           export SIGNER_CLASSES=release
           bash scripts/create_world_lab_update_manifest.sh \\
-            release/world-lab-generation-two.apk "$RELEASE_TAG" 3 0.2.1 \\
-            "$RUNNER_TEMP/$KEYSTORE_FILENAME" release/world-lab-update.json
+            release/world-lab-generation-two.apk \\
+            release/world-lab-generation-two-installer.apk \\
+            "$RELEASE_TAG" "$RUNNER_TEMP/$KEYSTORE_FILENAME" release/world-lab-update.json
           test -s release/world-lab-update.json
       - name: Publish WLS, WLI and the signed update manifest as one release
         env:
