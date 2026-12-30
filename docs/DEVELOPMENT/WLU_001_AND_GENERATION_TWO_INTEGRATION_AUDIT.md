@@ -36,7 +36,7 @@ WLI is installed first, followed by WLS. This updates the installer before the s
 
 Generation Two automated checks exercise the first-person camera/controller, touch movement/look, the single-chair world scope, interaction prompt and sit/stand behavior. The project uses Godot 4.8 and the Android GL Compatibility renderer.
 
-The current Generation Two scope is still a small playable starter world, not a full simulation platform. This audit has not found evidence of implemented persistent simulation saves, agent population/AI, long-duration thermal/performance validation or physical-device acceptance. Those are not prerequisites for WLU-001's two-package update protocol unless required by the specific update acceptance criteria.
+The Generation Two source branch descends from the recorded movement-fix patch commit `b9584d5eb6b7bab0a84a41307ed31a577153e397`; GitHub's commit comparison confirms that patch is an ancestor of the current Generation Two branch. The current Generation Two scope is still a small playable starter world, not a full simulation platform. This audit has not found evidence of implemented persistent simulation saves, agent population/AI, long-duration thermal/performance validation or physical-device acceptance. Those are not prerequisites for WLU-001's two-package update protocol unless required by the specific update acceptance criteria.
 
 ## WLDS separation and status
 
