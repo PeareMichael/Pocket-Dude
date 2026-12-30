@@ -42,7 +42,7 @@ sha256
 
 Each line contains the corresponding validated value in the order shown. The digest is lowercase hexadecimal. The signature algorithm is `SHA256withRSA`; require an RSA public key of at least 2048 bits. The publisher public key is pinned in the installed client or a separately authenticated trust store. A public key delivered only by the same unsigned manifest is not trusted.
 
-The Android APK signing certificate is a separate trust role. It must never be substituted for the manifest publisher key. Both must be checked independently.
+The Android APK signing certificate is a separate trust role. It must never be substituted for the manifest publisher key. The owner has explicitly authorised reusing the corresponding existing Syntax keys for World Lab; reuse each key only in its matching role, and check both independently. No private key, password or secret value may be copied into source, chat, logs or artifacts.
 
 ## Client validation sequence
 
@@ -67,10 +67,10 @@ Any validation failure must fail closed, retain the current installed applicatio
 
 - Build from an exact recorded source commit and approved release workflow.
 - Run unit tests and package/build verification before signing.
-- Use the dedicated World Lab Android signing identity; verify the resulting certificate fingerprint.
+- Use the existing Syntax Android APK signing identity under the owner's explicit World Lab reuse authorisation; verify the resulting certificate fingerprint. Keep this APK-signing key in the APK-signing role only.
 - Compute the APK SHA-256 from the final signed APK bytes.
 - Generate the manifest only after the APK is final.
-- Sign the canonical payload with the dedicated World Lab manifest publisher key.
+- Sign the canonical payload with the existing Syntax manifest-publisher key under the owner's explicit World Lab reuse authorisation. Keep this RSA publisher key separate from the Android APK-signing key.
 - Verify the generated signature against the public key pinned by the client.
 - Verify the manifest fields, APK package/version/signer and digest as one release acceptance job.
 - Upload APK and manifest as a matched pair. A manifest must never point to an asset that is absent or mutable.
