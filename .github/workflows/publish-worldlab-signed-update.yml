@@ -43,7 +43,7 @@ jobs:
           SOURCE_SHA="$(jq -r .head_sha <<<"$RUN_JSON")"
           test -n "$SOURCE_SHA" && test "$SOURCE_SHA" != "null"
           ARTIFACTS_JSON="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/artifacts")"
-          for NAME in world-lab-generation-two-debug-apk world-lab-generation-two-installer-apk; do
+          for NAME in world-lab-generation-two-game-apk world-lab-generation-two-installer-apk; do
             COUNT="$(jq --arg name "$NAME" '[.artifacts[] | select(.name == $name and .expired == false)] | length' <<<"$ARTIFACTS_JSON")"
             test "$COUNT" -eq 1
           done
@@ -55,7 +55,7 @@ jobs:
       - name: Download tested WLS APK
         uses: actions/download-artifact@v4
         with:
-          name: world-lab-generation-two-debug-apk
+          name: world-lab-generation-two-game-apk
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
           run-id: ${{ env.SOURCE_RUN_ID }}
@@ -122,19 +122,23 @@ jobs:
           grep -F "name='org.worldlab.aisim.installer'" release/wli-source.txt
           grep -F "versionCode='3' versionName='0.2.1'" release/wls-source.txt
           grep -F "versionCode='3' versionName='0.2.1'" release/wli-source.txt
-          "$APKSIGNER" sign --ks release/worldlab-release.keystore --ks-type "$KEYSTORE_TYPE" \
-            --ks-pass env:KEYSTORE_PASSWORD --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASSWORD \
-            --out release/world-lab-generation-two.apk "$WLS_SOURCE"
+          EXPECTED_CERT="fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
+          # WLS is signed in the build workflow before being embedded in WLI.
+          "$APKSIGNER" verify --verbose --print-certs "$WLS_SOURCE" > release/wls-signature.txt
+          WLS_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' release/wls-signature.txt | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
+          test "$WLS_CERT" = "$EXPECTED_CERT"
+          unzip -p "$WLI_SOURCE" assets/world-lab-generation-two.apk > release/bundled-wls.apk
+          cmp "$WLS_SOURCE" release/bundled-wls.apk
+          "$APKSIGNER" verify --verbose --print-certs release/bundled-wls.apk > release/bundled-wls-signature.txt
+          BUNDLED_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' release/bundled-wls-signature.txt | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
+          test "$BUNDLED_CERT" = "$EXPECTED_CERT"
           "$APKSIGNER" sign --ks release/worldlab-release.keystore --ks-type "$KEYSTORE_TYPE" \
             --ks-pass env:KEYSTORE_PASSWORD --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASSWORD \
             --out release/world-lab-generation-two-installer.apk "$WLI_SOURCE"
-          "$APKSIGNER" verify --verbose --print-certs release/world-lab-generation-two.apk > release/wls-signature.txt
           "$APKSIGNER" verify --verbose --print-certs release/world-lab-generation-two-installer.apk > release/wli-signature.txt
-          EXPECTED_CERT="fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
-          for REPORT in release/wls-signature.txt release/wli-signature.txt; do
-            ACTUAL_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' "$REPORT" | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
-            test "$ACTUAL_CERT" = "$EXPECTED_CERT"
-          done
+          WLI_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' release/wli-signature.txt | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
+          test "$WLI_CERT" = "$EXPECTED_CERT"
+          cp "$WLS_SOURCE" release/world-lab-generation-two.apk
           javac -d release scripts/WorldLabManifestSigner.java
           export SIGNER_CLASSES="release"
           export KEYSTORE_TYPE
