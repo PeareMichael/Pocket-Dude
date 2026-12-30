@@ -43,7 +43,7 @@ Statuses distinguish planned documentation from operational evidence.
 
 WL-0 work may proceed in parallel where dependencies allow. The tracker must be updated from verified evidence, not optimistic assumptions.
 
-**Current P0 priority — WL-0.15:** Establish and validate the minimum complete development-system core before normal simulation implementation. The required WL-0 scope is the shared operating foundation, three WLCC workflows, protected approvals, recovery, evidence and one bounded end-to-end workflow. Advanced capabilities are added progressively when later stages need them. WL-0.14 remains the final review and cannot pass until this core and all other required packages have evidence.
+**Historical priority note — WL-0.15:** WL-0.15 remains an important enabling workstream covering shared state, WLCC workflows, protected approvals, recovery and evidence. The former requirement to complete it and all other WL-0 packages before any normal simulation implementation is superseded by the 2026-12-30 owner decision. Complete essential capabilities as needed for each Generation One increment; do not treat the full WL-0.15 or WL-0.14 review as a blanket gate.
 
 ## 3. Stage 0 legacy task mapping
 
@@ -149,9 +149,9 @@ The procedure requires a baseline, full prerequisite/inherited-decision inventor
 
 **Priority decision update — 2026-12-29**
 
-The project owner has directed that a complete, highly autonomous and efficient end-to-end development system be established as a prerequisite to normal simulation implementation. WL-0.15 has therefore been added as a **P0 critical-path work package**. Its authoritative specification is [Full End-to-End Autonomous Development System](DEVELOPMENT/FULL_END_TO_END_AUTONOMOUS_DEVELOPMENT_SYSTEM.md). It covers discovery through retirement, a unified plan/execute/verify/recover loop, autonomy and protected approvals, engineering/tool integration, efficiency measures, continuity and an evidence-backed end-to-end proof. Existing WL-0.13 and WL-0.14 identifiers are preserved; WL-0.15 must be completed before WL-0.14 final review can pass.
+Historical decision note: WL-0.15 was added as a P0 enabling work package for the end-to-end development system. Its design remains useful and its identifiers are preserved. The 2026-12-30 owner decision supersedes the former blanket prerequisite relationship: WL-0.15 is not required in full before Generation One implementation. Its essential capabilities are adopted incrementally where needed; advanced capabilities progress alongside the playable generations.
 
-This update establishes the priority and specification only. The system is not yet implemented or operationally validated; WL-0 remains In progress and normal simulation implementation remains gated.
+This historical update established the priority and specification only. The system was not then implemented or operationally validated. WL-0 remains tracked as In progress; its former global implementation gate has since been narrowed by the owner.
 
 **No tests, builds, physical-device checks, production implementation or WL-0 acceptance are claimed by this documentation checkpoint.**
 
@@ -327,7 +327,7 @@ The proof branch remains unmerged. Protected actions remain unauthorised.
 - Stage 2 now has incremental checkpoints for a first autonomous agent, observable behaviour, a small living population and integrated living-world foundation.
 - Stage 3 now has incremental checkpoints for a visible 3D preview, navigable world, interactive living world, enterable-world candidate and fully accepted first enterable-world release checkpoint.
 - Stages 4–9 now also have explicit incremental checkpoints covering world editing/portability, pluggable intelligence, experiment runs, validated research outputs, measured scalability improvements and a governed extension ecosystem.
-- Existing ten stage identities, WL-0.13/WL-0.14 identifiers, genuine top-down 3D direction and Stage 3 first-enterable-world acceptance boundary are preserved.
+- Existing ten stage identities and WL-0.13/WL-0.14 identifiers are preserved. The earlier top-down Generation One presentation is superseded by the one-chair first-person scope.
 
 **Important distinction:** Intermediate deliverables can be implemented, tested, verified and demonstrated independently. They do not automatically mean the parent milestone or stage is accepted. Stage gates, security/quality checks, owner approvals and evidence requirements remain in force.
 
@@ -375,7 +375,7 @@ Stages 4–9 are progressive upgrades after the first playable generation, not p
 
 **Development-system alignment:** The minimum complete WL Dev/WLCC/WLDM/WLEAS operating core remains included as an enabling workstream. It must provide safe task/dependency/approval state, recovery, evidence and a bounded verified workflow. Advanced automation is progressive and must not delay First Steps or Living World.
 
-**Dependency order:** WL-0 readiness and its minimum operational development-system core remain prerequisites for normal production implementation. After WL-0 passes, First Steps uses the minimum compatible Stage 1 and Stage 3 increments and does not wait for Stage 2 agent completion. Stage 2 agent work may proceed in parallel only where stable interfaces and dependencies permit; integrate it after First Steps to deliver Living World. Stages 4–9 remain progressive upgrades, not prerequisites for the first two generations.
+**Historical dependency statement — superseded 2026-12-30:** The former blanket WL-0 readiness gate is no longer a prerequisite to all Generation One work. The current rule is to complete essential foundations per increment. Generation One is the one-chair first-person experience; Generation Two is owner-feedback-led debugging and general improvements. Later stages remain progressive upgrades.
 
 **Status:** This is a planning and acceptance-scope update only. It does not claim any new implementation, build, installation, test, physical-device evidence or milestone acceptance. Existing WL-0, engine-selection, physical-device, development-system proof and validator evidence statuses remain unchanged. The proof-validator fresh-checkout/reproducibility gap remains open.
 
@@ -406,7 +406,7 @@ The purpose is to establish a solid, dependable base in the first four generatio
 
 **Repository records updated:** `docs/MASTER_ROADMAP_DRAFT.md` and `docs/FIRST_PLAYABLE_VERTICAL_SLICE.md`.
 
-**Status:** planning/scope change only. No new implementation, build, installation, physical-device test, or acceptance evidence is claimed. WL-0 readiness and all existing production implementation gates remain unchanged.
+**Historical status note — superseded 2026-12-30:** At that checkpoint no new implementation/device evidence was claimed. Subsequent WLU-001 release and owner-device functional evidence is recorded in the later checkpoint below. The former blanket WL-0 gate has also been narrowed.
 
 
 ---
