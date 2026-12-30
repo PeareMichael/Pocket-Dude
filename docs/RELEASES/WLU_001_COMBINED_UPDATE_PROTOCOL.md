@@ -70,12 +70,23 @@ These values must not be treated as interchangeable. The correct identity
 must be reconciled against the already-created owner keystore and any
 previously installed World Lab APKs before changing the WLU-001 trust pin.
 
-The current GitHub Actions keystore secret was decoded during CI to a 3,842-byte
-binary whose header was `bb7fbb4000000080`, not the JKS magic
-`feedfeed`. The signing workflow therefore stopped before signing. This is
-not evidence that the existing keystore is corrupt; it means the current
-secret payload cannot yet be validated as the documented JKS. No key was
-generated, replaced, or modified.
+The original owner-held `WORLDLAB-GITHUB-SECRETS.txt` file was safely
+validated locally without exposing its secret values: its Base64 keystore
+restores a 3,843-byte JKS, alias `worldlabrelease`, a valid `PrivateKeyEntry`,
+and the WLU-001 pinned certificate fingerprint
+`fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad`.
+This confirms the original saved keystore is valid and matches the current
+WLU-001 pin.
+
+The GitHub Actions secret currently configured under
+`WORLDLAB_ANDROID_KEYSTORE_BASE64` decodes in CI to a different 3,842-byte
+binary with header `bb7fbb4000000080`, not the JKS magic `feedfeed`.
+Therefore the CI credential-binding problem is specifically a mismatch
+between the GitHub secret and the original saved keystore, not a failure of
+the original keystore. The workflow stopped before signing. No key was
+generated, replaced, or modified. The GitHub connector available to this
+session cannot update Actions secrets, so the secret must be restored from
+the original owner-held file before signed CI can pass.
 
 **Release blocker:** do not sign, publish, or install WLU-001 until the
 existing World Lab keystore secret can be restored and its certificate
