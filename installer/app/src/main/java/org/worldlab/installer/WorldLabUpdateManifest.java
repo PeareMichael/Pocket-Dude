@@ -36,7 +36,11 @@ public final class WorldLabUpdateManifest {
     }
 
     public static WorldLabUpdateManifest parseAndVerify(String json) throws Exception {
-        String publicKeyText = WorldLabUpdateConfig.PUBLISHER_PUBLIC_KEY_BASE64.trim();
+        return parseAndVerify(json, WorldLabUpdateConfig.PUBLISHER_PUBLIC_KEY_BASE64);
+    }
+
+    public static WorldLabUpdateManifest parseAndVerify(String json, String configuredPublicKey) throws Exception {
+        String publicKeyText = configuredPublicKey == null ? "" : configuredPublicKey.trim();
         if (publicKeyText.isEmpty()) {
             throw new GeneralSecurityException("World Lab update publisher key has not been configured.");
         }
