@@ -52,13 +52,13 @@ This log records material technical and architectural decisions. Keep entries co
 - **Preliminary recommendation:** Use Godot 4.8 as the first bounded prototype candidate, test Compatibility renderer on the Android 8.1 Xperia L3, and test Mobile renderer on Android 9+ hardware. Compare Unity 6 URP if feasible. Keep Unreal as a lower-priority alternative unless measured requirements justify its heavier toolchain.
 - **Rationale:** Godot's MIT license reduces licensing lock-in; its documented Android export and separate Vulkan Mobile/OpenGL Compatibility renderers fit the initial feasibility questions. Unity remains a strong Android alternative. Unreal's documented recommended editor hardware is comparatively demanding for this mobile-first project.
 - **Evidence / limitations:** The isolated Godot 4.8 prototype on branch `stage0/godot-feasibility-prototype` passed headless project import, a fixed-step simulation test and a 3D main-scene smoke test in GitHub Actions (run [#52622917699](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52622917699), tested commit `252af62293bf53e9dfa878a3aff6aaa7f242b38b`). This is CI-only evidence; the Compatibility and Mobile debug APKs have now both exported, signed and passed APK verification in CI run [#52623813618](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52623813618), with artifact `world-lab-stage0-android-apks` (ID `18187649351`). Physical-device installation, visual inspection and performance measurements remain outstanding. The Xperia L3's exact runtime graphics API/driver remains unverified. This was a research-based shortlist at the time. The later decision record `docs/DELIVERY/PRODUCTION_ENGINE_AND_ENGINE_PORTABILITY_DECISION.md` records owner approval of Godot 4.8 as the initial production engine.
-- **Owner approval:** Not requested yet; required before final production engine selection under the Decision and Approval Policy.
+- **Owner approval:** Superseded by explicit owner approval of Godot 4.8 as the initial production engine, recorded in `docs/DELIVERY/PRODUCTION_ENGINE_AND_ENGINE_PORTABILITY_DECISION.md`.
 - **Related milestone / files:** Stage 0 S0.3; `docs/STAGE_0_ENGINE_AND_ANDROID_FEASIBILITY.md`; `docs/MASTER_TECHNICAL_ARCHITECTURE.md`.
 
 
 ### TDR-005 — World Lab development operating framework
 
-- **Status:** Accepted by project owner in conversation; repository documentation update in progress.
+- **Status:** Accepted by project owner; governing framework and WL-0 prerequisite recorded in repository.
 - **Date:** 2026-12-29
 - **Context:** Establish a consistent and durable development approach before implementation.
 - **Decision:** Adopt the four coordinated systems: WL Dev (World Lab Development Standard), WLCC (World Lab Command Centre), WLEAS (World Lab Engineering Assurance System) and WLDM (World Lab Development Management). Establish WL-0 — Project Foundation & Development Readiness — as the formal readiness milestone before normal simulation implementation.
