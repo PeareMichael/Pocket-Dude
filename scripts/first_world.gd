@@ -130,8 +130,8 @@ func _build_player() -> void:
 
 func _movement_instructions(is_mobile: bool) -> String:
 	if is_mobile:
-		return "Move: drag on the left side of the screen    Look: drag on the right side"
-	return "Move: WASD    Look: mouse"
+		return "Move: drag left    Look: drag right    GRAB: on-screen button"
+	return "Move: WASD    Look: mouse    GRAB: G"
 
 func _build_hint() -> void:
 	var layer := CanvasLayer.new()
