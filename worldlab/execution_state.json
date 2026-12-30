@@ -17,7 +17,7 @@
     {
       "task_id": "WLDS-OPS-DEPENDENCY-001",
       "title": "Add dependency-aware readiness and next-task selection",
-      "status": "Planned",
+      "status": "Tested",
       "dependencies": [
         "WLDS-OPS-STATE-001"
       ],
@@ -25,7 +25,8 @@
         "WLDS-OPS-STATE-001"
       ],
       "approval_required": false,
-      "last_reason": "Queued behind the tested canonical execution-state capability"
+      "last_reason": "Dependency readiness, blocker reporting and successor unlock tests passed in CI",
+      "last_evidence": "Push CI run 52756516731: 11 tests passed, including dependency-ready, blocked and dependency-resolved cases"
     }
   ],
   "events": [
@@ -45,6 +46,42 @@
       "to": "Tested",
       "reason": "Automated lifecycle, blocked transition, approval guard, evidence guard and recovery tests passed",
       "evidence": "https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756046208; https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756053209",
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0003",
+      "task_id": "WLDS-OPS-DEPENDENCY-001",
+      "from": "Planned",
+      "to": "Ready",
+      "reason": "Predecessor WLDS-OPS-STATE-001 was already Tested",
+      "evidence": "Canonical state record",
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0004",
+      "task_id": "WLDS-OPS-DEPENDENCY-001",
+      "from": "Ready",
+      "to": "In Progress",
+      "reason": "Dependency-aware readiness implementation started",
+      "evidence": null,
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0005",
+      "task_id": "WLDS-OPS-DEPENDENCY-001",
+      "from": "In Progress",
+      "to": "Implemented",
+      "reason": "Added dependency_readiness and select_next_task; wired all WLCC controls to shared result",
+      "evidence": "Commit acc8dca3f3f51da97fa3cf9b05453895122a2c82",
+      "approval_id": null
+    },
+    {
+      "event_id": "EV-0006",
+      "task_id": "WLDS-OPS-DEPENDENCY-001",
+      "from": "Implemented",
+      "to": "Tested",
+      "reason": "Dependency and menu contract tests passed",
+      "evidence": "https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756516731",
       "approval_id": null
     }
   ],
