@@ -181,7 +181,7 @@ jobs:
           APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
           "$AAPT" dump badging builds/world-lab-generation-two-unsigned.apk > "$RUNNER_TEMP/wls-badging.txt"
           grep -F "name='org.worldlab.aisim'" "$RUNNER_TEMP/wls-badging.txt"
-          grep -F "versionCode='3' versionName='0.2.1'" "$RUNNER_TEMP/wls-badging.txt"
+          grep -F "versionCode='4' versionName='0.2.2'" "$RUNNER_TEMP/wls-badging.txt"
           "$APKSIGNER" sign --ks "$KEYSTORE" --ks-type "$KEYSTORE_TYPE" --ks-pass env:WORLDLAB_KEYSTORE_PASSWORD \
             --ks-key-alias "$WORLDLAB_KEY_ALIAS" --key-pass env:WORLDLAB_KEYSTORE_PASSWORD \
             --out builds/world-lab-generation-two.apk builds/world-lab-generation-two-unsigned.apk
