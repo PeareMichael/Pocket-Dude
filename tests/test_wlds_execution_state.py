@@ -6,7 +6,7 @@ import unittest
 
 from worldlab.wlds_execution_state import (
     StateError, dependency_readiness, load_state, save_state,
-    select_next_task, transition,
+    select_next_task, transition, validate_dependency_graph,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -112,6 +112,55 @@ class ExecutionStateTests(unittest.TestCase):
         self.state["tasks"][0]["dependencies"] = ["MISSING"]
         with self.assertRaises(StateError):
             dependency_readiness(self.state)
+
+    def test_valid_dependency_chain_passes_graph_integrity(self):
+        self.state["tasks"] = [
+            {"task_id": "A", "title": "Foundation", "status": "Implemented"},
+            {"task_id": "B", "title": "Middle", "status": "Ready",
+             "dependencies": ["A"]},
+            {"task_id": "C", "title": "Top", "status": "Ready",
+             "dependencies": ["B"]},
+        ]
+        graph = validate_dependency_graph(self.state)
+        self.assertEqual(graph, {"A": [], "B": ["A"], "C": ["B"]})
+        readiness = dependency_readiness(self.state)
+        self.assertTrue(readiness[1]["ready"])
+        self.assertFalse(readiness[2]["ready"])
+        self.assertEqual(select_next_task(self.state)["task_id"], "B")
+
+    def test_circular_dependency_is_rejected_with_cycle_path(self):
+        self.state["tasks"] = [
+            {"task_id": "A", "title": "Task A", "status": "Ready",
+             "dependencies": ["C"]},
+            {"task_id": "B", "title": "Task B", "status": "Ready",
+             "dependencies": ["A"]},
+            {"task_id": "C", "title": "Task C", "status": "Ready",
+             "dependencies": ["B"]},
+        ]
+        with self.assertRaisesRegex(StateError, "dependency cycle detected"):
+            dependency_readiness(self.state)
+
+    def test_invalid_dependency_references_are_rejected(self):
+        base = [
+            {"task_id": "A", "title": "Task A", "status": "Ready"},
+            {"task_id": "B", "title": "Task B", "status": "Ready"},
+        ]
+        for invalid in (["MISSING"], ["A", "A"], ["B"], [""], [None], "A"):
+            with self.subTest(invalid=invalid):
+                self.state["tasks"] = deepcopy(base)
+                self.state["tasks"][1]["dependencies"] = invalid
+                with self.assertRaises(StateError):
+                    validate_dependency_graph(self.state)
+
+    def test_cycle_is_rejected_even_when_tasks_are_not_selectable(self):
+        self.state["tasks"] = [
+            {"task_id": "A", "title": "Task A", "status": "Accepted",
+             "dependencies": ["B"]},
+            {"task_id": "B", "title": "Task B", "status": "Deferred",
+             "dependencies": ["A"]},
+        ]
+        with self.assertRaisesRegex(StateError, "dependency cycle detected"):
+            select_next_task(self.state)
 
     def test_atomic_save_load_recovery_preserves_known_good_state(self):
         with tempfile.TemporaryDirectory() as directory:
