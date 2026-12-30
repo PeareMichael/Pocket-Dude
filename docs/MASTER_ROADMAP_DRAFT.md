@@ -84,7 +84,7 @@ A generation is a real playable build, not a mock-up, isolated demo or a promise
 - **Generation Three — continued stabilisation.** Continue the user-test → findings → prioritised fixes/improvements → regression-test cycle. Decide any additions from observed needs.
 - **Generation Four — foundation consolidation.** Continue the same evidence-led improvement cycle, preserving working features and compatible data. Expand only when the existing foundation is dependable and testing shows a clear need.
 - **Later generations — progressive capability expansion.** Introduce autonomous agents, world creation, richer environments and advanced simulation only after the first four-generation foundation cycle and according to the later roadmap.
-- **Social Living World — introduce relationships and groups.** Add agent communication, social relationships, cooperation, competition and group behaviour where supported by clear simulation rules.
+- **Social Later agent-enabled generation — introduce relationships and groups.** Add agent communication, social relationships, cooperation, competition and group behaviour where supported by clear simulation rules.
 - **Dynamic Ecosystem — connect life and environment.** Add interacting needs, resources, lifecycle and population dynamics, and emergent environmental effects.
 - **Experiment World — make behaviour testable.** Add configurable scenarios, repeatable runs, saved settings, event histories and comparable measurements.
 - **Expanded World — improve scale and capability.** Increase world/population capacity and performance against measured bottlenecks; improve compatibility, stability, recovery and data migration.
@@ -109,7 +109,7 @@ Do not delay the first playable build for advanced AI, world editing, large popu
 
 The World Lab development system is included in this roadmap and is developed alongside the simulator foundations. Its minimum complete operational core is required to plan and execute work safely, preserve state, manage dependencies and approvals, run bounded tests, record evidence and recover from interruption. It comprises WL Dev, WLCC, WLDM, WLEAS and the minimum integrated development workflow.
 
-Build and verify only the minimum core needed for reliable project execution before expanding automation. Continue improving the development system alongside playable generations. Advanced integrations, broad parallel execution, predictive planning and analytics are added when actual project needs justify them. The development system must not become an excuse to postpone First Steps or Living World.
+Build and verify only the minimum core needed for reliable project execution before expanding automation. Continue improving the development system alongside playable generations. Advanced integrations, broad parallel execution, predictive planning and analytics are added when actual project needs justify them. The development system must not become an excuse to postpone Generation One or Later agent-enabled generation.
 
 **How technical stages support playable delivery**
 
@@ -125,7 +125,7 @@ Stages describe engineering capability. Playable generations describe what the u
 
 ### First playable world target
 
-**Generation One** is the earliest playable generation. It is delivered through the minimum compatible world/property, presentation, input, persistence and Android-delivery increments as soon as the WL-0 readiness gate and required technical dependencies permit. It does not depend on autonomous-agent completion. Generations Two to Four are owner-test-and-improve cycles before broader capability expansion.
+**Generation One** is the earliest playable generation. It is delivered through the minimum compatible world/property, presentation, input, persistence and Android-delivery increments as soon as the WL-0 readiness gate and required technical dependencies permit. It does not depend on autonomous-agent completion. Generations Two to Four are owner-test-and-improve cycles before broader capability expansion. Installer implementation proceeds alongside the app, not as a separate pre-development gate.
 
 The minimum Generation One experience is:
 - Launch the Android application and enter one genuine 3D house-and-garden property.
@@ -136,7 +136,7 @@ The minimum Generation One experience is:
 - See clear loading, status and error feedback.
 - Pass physical-device installation, usability, stability and performance checks based on evidence.
 
-Autonomous agents are not a prerequisite for First Steps. They are the defining new capability of Living World, the second generation. First Steps must nevertheless use the same extensible simulation architecture that Living World will extend; do not create a disposable renderer-only prototype.
+Autonomous agents are not a prerequisite for Generation One and are not automatically assigned to Generation Two. Generation One must nevertheless use portable foundations that can support later agent capabilities; do not create a disposable renderer-only prototype.
 
 The earlier rough 10–14 week suggestion was made against a previous product direction. **It is not a committed estimate for the 3D direction.** Stage 0 must produce a realistic estimate after engine/device feasibility checks and a vertical-slice plan. No calendar delivery date is approved yet.
 
@@ -228,7 +228,7 @@ Each checkpoint has its own acceptance evidence. If an essential capability is u
 
 ### Stage 2 — Living world and autonomous agents (Second-generation capability foundation)
 
-**Purpose:** Build the autonomous-agent capability for the Living World, the second playable generation. This stage is not a prerequisite for First Steps. After Stage 1 world-state interfaces are stable, agent foundations may be developed alongside the First Steps presentation work where dependencies permit; integrate them into the accepted playable baseline afterwards.
+**Purpose:** Build the autonomous-agent capability for the Later agent-enabled generation, the second playable generation. This stage is not a prerequisite for Generation One. After Stage 1 world-state interfaces are stable, agent foundations may be developed alongside the Generation One presentation work where dependencies permit; integrate them into the accepted playable baseline afterwards.
 
 **Incremental usable deliverables**
 - **D2-A — First autonomous agent:** one agent has identity, lifecycle, perception and a validated action loop in the real simulation.
@@ -245,9 +245,9 @@ Each checkpoint has its own acceptance evidence. If an essential capability is u
 - **S2.6 — Multi-agent and resource interactions:** support multiple agents, basic resources and agent-to-agent/world interactions.
 - **S2.7 — Event records and configuration:** make actions/outcomes inspectable and expose basic agent parameters.
 
-**Testing and gate:** test agent lifecycle and each perception/action interface independently; use controlled scenarios to test decision rules; test multiple agents, boundaries, invalid actions and population updates; verify event records against actual state changes; test that agent behaviour does not depend on rendering; measure agent CPU/memory costs. Stage 2 acceptance requires multiple agents to coexist, perceive relevant state, act within permitted rules and produce inspectable outcomes. This acceptance establishes the agent capability for Living World; it does not delay or gate First Steps.
+**Testing and gate:** test agent lifecycle and each perception/action interface independently; use controlled scenarios to test decision rules; test multiple agents, boundaries, invalid actions and population updates; verify event records against actual state changes; test that agent behaviour does not depend on rendering; measure agent CPU/memory costs. Stage 2 acceptance requires multiple agents to coexist, perceive relevant state, act within permitted rules and produce inspectable outcomes. This acceptance establishes the agent capability for Later agent-enabled generation; it does not delay or gate Generation One.
 
-### Stage 3 — Interactive simulator experience: first enterable world
+### Stage 3 — Interactive first-person property experience: first enterable world
 
 **Purpose:** Make the real simulation understandable and engaging for people to enter and explore.
 
@@ -255,20 +255,20 @@ Each checkpoint has its own acceptance evidence. If an essential capability is u
 - **D3-A — Visible 3D world preview:** render the actual Stage 1 world state; this is a visual preview, not yet the first playable world.
 - **D3-B — Navigable world:** mobile-friendly camera and touch navigation, with entity inspection.
 - **D3-C — Interactive world:** connect basic user interactions and simulation controls to the real Stage 1 world; autonomous agents are not required for this checkpoint.
-- **D3-D — First Steps candidate:** save/load, pause/resume/step/speed and clear status/error feedback work together in the small playable world.
-- **D3-E — First Steps release checkpoint:** stabilised, regression-tested build meeting the First Steps acceptance criteria, including physical-device validation. Only D3-E satisfies the earliest playable-generation target. Living World follows by integrating the Stage 2 agent capability.
+- **D3-D — Generation One candidate:** save/load, pause/resume/step/speed and clear status/error feedback work together in the small playable world.
+- **D3-E — Generation One release checkpoint:** stabilised, regression-tested build meeting the Generation One acceptance criteria, including physical-device validation. Only D3-E satisfies the earliest playable-generation target. Later agent-enabled generation follows by integrating the Stage 2 agent capability.
 
 **Work phases and milestones**
 - **S3.1 — Mobile application shell:** launch flow, world loading, basic navigation and error/status surfaces.
-- **S3.2 — Top-down 3D presentation:** render the authoritative world through the selected 3D engine; display terrain, objects and simple structures. Agent presentation is added for Living World.
+- **S3.2 — First-person 3D presentation:** render the authoritative world through the selected 3D engine; display terrain, objects and simple structures. Agent presentation is added for Later agent-enabled generation.
 - **S3.3 — Camera and navigation:** implement first-person camera, zoom, rotation and touch-friendly movement/navigation.
 - **S3.4 — User presence and selection:** implement a controllable avatar or other user presence if confirmed by the Stage 0 interaction design; select and inspect entities.
-- **S3.5 — Basic interaction:** interact with agreed world objects through validated simulation actions. Agent interaction is added for Living World.
+- **S3.5 — Basic interaction:** interact with agreed world objects through validated simulation actions. Agent interaction is added for Later agent-enabled generation.
 - **S3.6 — Simulation controls:** pause, resume, single-step and speed controls with clear status.
-- **S3.7 — First Steps candidate:** combine the 3D presentation, Stage 1 simulation core, navigation, object interaction, persistence and simulation controls into a playable test build.
-- **S3.8 — Stabilisation and acceptance:** fix defects, retest and record the First Steps evidence pack.
+- **S3.7 — Generation One candidate:** combine the 3D presentation, Stage 1 simulation core, navigation, object interaction, persistence and simulation controls into a playable test build.
+- **S3.8 — Stabilisation and acceptance:** fix defects, retest and record the Generation One evidence pack.
 
-**Testing and gate:** test renderer-to-simulation state consistency; camera controls, touch input and selection; inspect world-entity information; agent inspection is added for Living World; test interactions and simulation controls; verify the world remains correct at different rendering frame rates; test save/reload; conduct manual usability and performance checks on target devices; run full regression after fixes. **Stage 3 acceptance is the first point at which the user can enter and explore the 3D simulation world.** A prototype that merely renders a scene without the real simulation and authoritative world state does not satisfy this milestone. Autonomous-agent systems are required for Living World, not First Steps.
+**Testing and gate:** test renderer-to-simulation state consistency; camera controls, touch input and selection; inspect world-entity information; agent inspection is added for Later agent-enabled generation; test interactions and simulation controls; verify the world remains correct at different rendering frame rates; test save/reload; conduct manual usability and performance checks on target devices; run full regression after fixes. **Stage 3 acceptance is the first point at which the user can enter and explore the 3D simulation world.** A prototype that merely renders a scene without the real simulation and authoritative world state does not satisfy this milestone. Autonomous-agent systems are required for Later agent-enabled generation, not Generation One.
 
 ### Stage 4 — World creation and customisation
 
@@ -525,7 +525,7 @@ Additional specialist standards (data/experiment, agent/AI, scientific evolution
 2. Complete physical-device feasibility and retain the approved Godot 4.8 engine decision and complete physical-device validation.
 3. Finalise architecture, system interfaces, data formats, test plan, risks and realistic estimates.
 4. Pass the WL-0 readiness gate before normal simulation implementation.
-5. Deliver First Steps as the earliest playable build, then Living World with autonomous agents, and continue improving the same simulator through the remaining named generations.
+5. Deliver Generation One as the earliest playable build, then Later agent-enabled generation with autonomous agents, and continue improving the same simulator through the remaining named generations.
 
 ---
 *This roadmap is a planning baseline. Repository commit/read-back verification establishes that this version is saved; it does not establish implementation progress or stage acceptance.*
@@ -572,7 +572,7 @@ The architectural requirement is to scale rendering fidelity and simulation work
 
 ## Owner-approved Generation One scope and first-four-generation foundation cycle — updated 2026-12-30
 
-This section records the latest owner-approved scope for the playable generations. It supersedes older top-down, visible-avatar, broad-world and first-generation agent descriptions elsewhere in this historical roadmap. Preserve the existing technical stage and WL-0 identifiers and gates; this is a product-scope refinement, not a claim that implementation has begun.
+This section records the latest owner-approved scope for the playable generations. It supersedes older first-person, visible-avatar, broad-world and first-generation agent descriptions elsewhere in this historical roadmap. Preserve the existing technical stage and WL-0 identifiers and gates; this is a product-scope refinement, not a claim that implementation has begun.
 
 ### Generation One — one basic house and garden
 
