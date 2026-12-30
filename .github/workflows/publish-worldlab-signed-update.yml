@@ -50,19 +50,19 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEY_PASSWORD }}
-          UPDATE_PRIVATE_KEY: ${{ secrets.WORLDLAB_UPDATE_PRIVATE_KEY_PEM }}
+          UPDATE_PRIVATE_KEY_B64: ${{ secrets.WORLDLAB_UPDATE_PRIVATE_KEY_B64 }}
           RELEASE_TAG: ${{ inputs.release_tag }}
           VERSION_CODE: ${{ inputs.version_code }}
           VERSION_NAME: ${{ inputs.version_name }}
         run: |
           set -euo pipefail
           test -n "$KEYSTORE_B64" && test -n "$KEYSTORE_PASSWORD" && test -n "$KEY_ALIAS"
-          test -n "$KEY_PASSWORD" && test -n "$UPDATE_PRIVATE_KEY"
+          test -n "$KEY_PASSWORD" && test -n "$UPDATE_PRIVATE_KEY_B64"
           mkdir -p release
           APK="$(find incoming -type f -name '*.apk' -print -quit)"
           test -n "$APK"
           printf '%s' "$KEYSTORE_B64" | base64 -d > release/worldlab-release.p12
-          printf '%s' "$UPDATE_PRIVATE_KEY" > release/update-private.pem
+          printf '%s' "$UPDATE_PRIVATE_KEY_B64" | base64 -d > release/update-private.pem
           chmod 600 release/worldlab-release.p12 release/update-private.pem
           cp "$APK" release/unsigned.apk
           apksigner sign --ks release/worldlab-release.p12 --ks-type PKCS12 \
