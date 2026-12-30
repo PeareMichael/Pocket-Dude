@@ -35,6 +35,11 @@ jobs:
           test "$(jq -r .conclusion <<<"$RUN_JSON")" = "success"
           SOURCE_BRANCH="$(jq -r .head_branch <<<"$RUN_JSON")"
           test "$SOURCE_BRANCH" = "generation-two/interaction-installer-sprint"
+          [[ "$RELEASE_TAG" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Release $RELEASE_TAG already exists; refusing to overwrite or publish ambiguously."
+            exit 1
+          fi
           SOURCE_SHA="$(jq -r .head_sha <<<"$RUN_JSON")"
           test -n "$SOURCE_SHA" && test "$SOURCE_SHA" != "null"
           ARTIFACTS_JSON="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/artifacts")"
@@ -206,3 +211,16 @@ jobs:
             --title "World Lab $RELEASE_TAG" \\
             --target "$SOURCE_SHA" \\
             --notes "WLU-001 combined update. WLS and WLI are both signed with the original World Lab release identity. The signed manifest targets WLS; WLI includes the exact same signed WLS APK and checksum. WLDS is separate and unchanged."
+
+      - name: Verify the published release contains all three non-empty WLU-001 assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          RELEASE_JSON="$(gh release view "$RELEASE_TAG" --json tagName,assets)"
+          test "$(jq -r .tagName <<<"$RELEASE_JSON")" = "$RELEASE_TAG"
+          for NAME in world-lab-generation-two.apk world-lab-generation-two-installer.apk world-lab-update.json; do
+            COUNT="$(jq --arg name "$NAME" '[.assets[] | select(.name == $name and .size > 0)] | length' <<<"$RELEASE_JSON")"
+            test "$COUNT" -eq 1
+          done
+          echo "Release assets verified: WLS APK, WLI APK and signed update manifest."
