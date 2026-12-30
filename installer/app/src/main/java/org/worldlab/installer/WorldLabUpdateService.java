@@ -43,8 +43,9 @@ public final class WorldLabUpdateService {
         }
         if (manifestUrl == null) throw new java.io.IOException("Latest World Lab release has no signed update manifest.");
         validateManifestUrl(manifestUrl);
+        java.security.PublicKey installedSigner = getInstalledWorldLabPublicKey(context);
         WorldLabUpdateManifest manifest = WorldLabUpdateManifest.parseAndVerify(
-                readUrl(manifestUrl, MAX_MANIFEST_BYTES, false));
+                readUrl(manifestUrl, MAX_MANIFEST_BYTES, false), installedSigner);
         long installedVersion = getInstalledVersionCode(context);
         if (manifest.versionCode <= installedVersion) return null;
         return manifest;
@@ -93,6 +94,20 @@ public final class WorldLabUpdateService {
             //noinspection ResultOfMethodCallIgnored
             apk.delete();
         }
+    }
+
+    private static java.security.PublicKey getInstalledWorldLabPublicKey(Context context) throws Exception {
+        PackageManager manager = context.getPackageManager();
+        int flags = Build.VERSION.SDK_INT >= 28
+                ? PackageManager.GET_SIGNING_CERTIFICATES : PackageManager.GET_SIGNATURES;
+        PackageInfo installed = manager.getPackageInfo(WorldLabUpdateConfig.GAME_PACKAGE, flags);
+        byte[][] signers = signerBytes(installed);
+        WorldLabSignerVerifier.verify(signers, WorldLabUpdateConfig.APK_SIGNER_SHA256);
+        if (signers.length != 1) throw new SecurityException("World Lab must have exactly one installed signing certificate.");
+        java.security.cert.Certificate certificate = java.security.cert.CertificateFactory
+                .getInstance("X.509")
+                .generateCertificate(new java.io.ByteArrayInputStream(signers[0]));
+        return certificate.getPublicKey();
     }
 
     private static long getInstalledVersionCode(Context context) {
