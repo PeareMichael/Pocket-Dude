@@ -38,11 +38,7 @@ jobs:
         run: |
           set -euo pipefail
           bash -n scripts/create_world_lab_update_manifest.sh
-          BC_VERSION="1.80"
-          BC_JAR="$RUNNER_TEMP/bcprov-jdk18on-$BC_VERSION.jar"
-          curl --fail --location --retry 3 "https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/$BC_VERSION/bcprov-jdk18on-$BC_VERSION.jar" --output "$BC_JAR"
-          test -s "$BC_JAR"
-          javac -cp "$BC_JAR" -d "$RUNNER_TEMP/worldlab-signer" scripts/WorldLabManifestSigner.java
+          javac -d "$RUNNER_TEMP/worldlab-signer" scripts/WorldLabManifestSigner.java
       - name: Run update security tests and build installer APK
         run: gradle -p installer testDebugUnitTest assembleDebug
       - name: Upload native installer APK
