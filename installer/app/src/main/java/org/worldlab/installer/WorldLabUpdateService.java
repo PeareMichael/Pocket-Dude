@@ -247,9 +247,9 @@ public final class WorldLabUpdateService {
         String host = uri.getHost();
         int port = uri.getPort();
         if (!"https".equalsIgnoreCase(scheme) || host == null || uri.getUserInfo() != null
-                || (port != -1 && port != 443) || uri.getQuery() != null || uri.getFragment() != null) return false;
-        return "github.com".equalsIgnoreCase(host)
-                || "release-assets.githubusercontent.com".equalsIgnoreCase(host)
+                || (port != -1 && port != 443) || uri.getFragment() != null) return false;
+        if ("github.com".equalsIgnoreCase(host)) return uri.getQuery() == null;
+        return "release-assets.githubusercontent.com".equalsIgnoreCase(host)
                 || "objects.githubusercontent.com".equalsIgnoreCase(host);
     }
 
