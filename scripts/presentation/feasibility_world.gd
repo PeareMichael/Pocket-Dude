@@ -9,11 +9,16 @@ var camera: Camera3D
 var pitch := 0.0
 var touch_look_active := false
 var touch_last := Vector2.ZERO
+var chair_area: Area3D
+var interaction_button: Button
+var seated := false
+var standing_position := Vector3.ZERO
 
 func _ready() -> void:
 	_build_world()
 	_build_player()
 	_build_mobile_controls()
+	_build_chair_interaction()
 	if not OS.has_feature("android"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -25,6 +30,9 @@ func _physics_process(_delta: float) -> void:
 	if input_vector.length() > 1.0:
 		input_vector = input_vector.normalized()
 	var direction := (player.transform.basis * Vector3(input_vector.x, 0.0, input_vector.y)).normalized()
+	if seated:
+		player.velocity = Vector3.ZERO
+		return
 	player.velocity.x = direction.x * WALK_SPEED
 	player.velocity.z = direction.z * WALK_SPEED
 	player.velocity.y -= 18.0 * get_physics_process_delta_time()
@@ -170,3 +178,62 @@ func _add_direction_button(label: String, at: Vector2, action: String) -> void:
 	button.button_down.connect(func(): Input.action_press(action))
 	button.button_up.connect(func(): Input.action_release(action))
 	layer.add_child(button)
+
+
+func _build_chair_interaction() -> void:
+	chair_area = Area3D.new()
+	chair_area.name = "ChairInteractionArea"
+	chair_area.position = Vector3(0.0, 0.8, -2.0)
+	var shape := CollisionShape3D.new()
+	var sphere := SphereShape3D.new()
+	sphere.radius = 1.8
+	shape.shape = sphere
+	chair_area.add_child(shape)
+	add_child(chair_area)
+	chair_area.body_entered.connect(_on_chair_body_entered)
+	chair_area.body_exited.connect(_on_chair_body_exited)
+
+	var layer := get_node_or_null("MobileControls") as CanvasLayer
+	if layer == null:
+		layer = CanvasLayer.new()
+		layer.name = "MobileControls"
+		add_child(layer)
+	interaction_button = Button.new()
+	interaction_button.text = "Sit"
+	interaction_button.custom_minimum_size = Vector2(112.0, 58.0)
+	interaction_button.anchor_left = 1.0
+	interaction_button.anchor_right = 1.0
+	interaction_button.anchor_top = 1.0
+	interaction_button.anchor_bottom = 1.0
+	interaction_button.position = Vector2(-132.0, -100.0)
+	interaction_button.visible = false
+	interaction_button.pressed.connect(_toggle_sit)
+	layer.add_child(interaction_button)
+
+func _on_chair_body_entered(body: Node3D) -> void:
+	if body == player and not seated:
+		interaction_button.visible = true
+		interaction_button.text = "Sit"
+
+func _on_chair_body_exited(body: Node3D) -> void:
+	if body == player and not seated:
+		interaction_button.visible = false
+
+func _toggle_sit() -> void:
+	if seated:
+		seated = false
+		player.position = standing_position
+		player.rotation = Vector3.ZERO
+		player.visible = true
+		interaction_button.text = "Sit"
+		interaction_button.visible = chair_area.overlaps_body(player)
+		return
+	if not chair_area.overlaps_body(player):
+		return
+	standing_position = player.position
+	seated = true
+	player.velocity = Vector3.ZERO
+	player.position = Vector3(0.0, 0.0, -2.0)
+	player.rotation.y = PI
+	interaction_button.text = "Stand"
+	interaction_button.visible = true
