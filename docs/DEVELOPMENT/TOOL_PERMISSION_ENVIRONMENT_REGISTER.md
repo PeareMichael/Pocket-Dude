@@ -108,3 +108,12 @@ This register records current observed capabilities only. It does not grant perm
 **Fallback handling:** unavailable CI dispatch and local project execution remain explicitly recorded with owner-operated/manual alternatives. Those alternatives were not executed in this session; therefore the CI/manual-path acceptance item is still outstanding.
 
 **ADE-G03 assessment:** Partially evidenced, not Operationally Verified. The connected GitHub read/write/read-back path is demonstrated, but the full acceptance criteria—including CI observation or execution of the documented owner-operated fallback—are not met. This record is session-specific and must be refreshed when the environment changes.
+
+
+## Session-specific Python execution evidence — 2026-12-30
+
+A session-scoped Python 3.13.5 execution environment was available and used to execute the isolated WL-ADE proof validator, tests and sample fixture after reconstructing their exact GitHub committed contents. Before execution, local Git blob SHA-1 values matched the exact committed blob SHAs for the validator, test file and fixture. The run returned 12 tests passed and the sample CLI returned PASS.
+
+**Capability classification:** isolated Python code execution and temporary workspace file creation are available within the active assistant session. This is not a fresh Git checkout, not a persistent project workspace, not proof of access to the user's local machine, and not a configured Godot/Android build environment. It does not establish a repeatable repository-native runner or CI dispatch. Session files are not a durable project source of truth.
+
+**Fallback update:** for dependency-free proof code, exact committed files can be reconstructed and executed in the temporary Python workspace with blob-hash verification. Record this as exact-blob isolated execution only. Continue to prefer a fresh repository checkout or repository-native runner for reproducibility. Keep Godot/Android build and device capabilities marked Not established until directly tested.
