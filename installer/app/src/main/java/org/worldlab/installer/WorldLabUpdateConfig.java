@@ -6,7 +6,7 @@ public final class WorldLabUpdateConfig {
 
     public static final String GAME_PACKAGE = "org.worldlab.aisim";
     public static final String RELEASE_API =
-        "https://api.github.com/repos/PeareMichael/Pocket-Dude/releases/latest";
+        "https://api.github.com/repos/PeareMichael/Pocket-Dude/releases?per_page=20";
     public static final String MANIFEST_ASSET = "world-lab-update.json";
     public static final String KEY_ID = "worldlab-android-keystore-v1";
     public static final String CHANNEL = "stable";
