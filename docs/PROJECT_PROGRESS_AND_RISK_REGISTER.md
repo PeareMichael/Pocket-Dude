@@ -407,3 +407,22 @@ The purpose is to establish a solid, dependable base in the first four generatio
 **Repository records updated:** `docs/MASTER_ROADMAP_DRAFT.md` and `docs/FIRST_PLAYABLE_VERTICAL_SLICE.md`.
 
 **Status:** planning/scope change only. No new implementation, build, installation, physical-device test, or acceptance evidence is claimed. WL-0 readiness and all existing production implementation gates remain unchanged.
+
+
+---
+
+## 10. WLU-001 combined release and owner-device checkpoint — 2026-12-30
+
+This later checkpoint supersedes any earlier statement in this register that the WLS/WLI update was still awaiting owner-device validation. It does **not** mark WL-0 or Generation One complete.
+
+- **Release:** `v0.2.3` — [published release](https://github.com/PeareMichael/Pocket-Dude/releases/tag/v0.2.3).
+- **Combined source commit:** `23fcf5a432f24afc1f3f213fdc206b7862e98532`.
+- **Publication workflow run:** [`52827991833`](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52827991833), completed successfully on main commit `9a48899c7e5b411849c5c6c9a0b03a693da46520`.
+- **WLS:** `org.worldlab.aisim`, version `0.2.2`, versionCode `4`.
+- **WLI:** `org.worldlab.aisim.installer`, version `0.2.3`, versionCode `5`.
+- **WLDS:** remains separate and is not included in WLU-001.
+- The successful publisher verified both APK package/version identities, the embedded WLS APK, the original pinned signer certificate, and the schema-v2 signed combined manifest. All publication job steps passed.
+- Owner-confirmed physical-device outcome: installer found the combined update; installation completed; WLI reported all required WLU-001 components and versions verified; the owner then confirmed movement and sitting work perfectly.
+- This is successful WLU-001 installation and functional verification. It is not Generation One acceptance, WL-0 completion, a multi-device compatibility claim, a performance benchmark, or proof of app-data preservation under every update/recovery scenario.
+
+The consolidated authority and evidence ledger are in [Project Master Record](PROJECT_MASTER_RECORD.md). Older readiness, engine-selection and first-playable-scope statements in this register and related documents require reconciliation with the later owner decisions recorded there, including the one-chair Generation One scope and accepted Godot 4.8 initial engine direction.
