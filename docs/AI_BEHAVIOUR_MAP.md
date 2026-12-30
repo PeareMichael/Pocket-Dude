@@ -59,7 +59,7 @@ The mobile control is labelled **GRAB**, not INTERACT. GRAB must be reusable acr
 
 **Purpose:** map basic physical object manipulation using the human subject.
 
-**Scene:** replace the chair with one table; place one can on the floor. Keep the environment otherwise minimal to isolate the mechanics.
+**Scene:** keep the existing functional chair and add one table and one can to the same world. The chair remains available for INTERACT (sit/stand); the table/can exercise universal GRAB and placement.
 
 **Expected sequence (requirements, not claimed results):**
 1. Locate and approach the can.
@@ -122,6 +122,6 @@ Update this map whenever a new human or AI behaviour is tested. Keep owner-confi
 
 ## 2026-12-30 — universal grab test update
 
-The next controlled build replaces the one-chair test scene with one table and one can on the floor. The chair's functional INTERACT behaviour remains a distinct category; this update tests universal GRAB, carrying and placement on a support surface. GRAB is object-generic and is not hard-coded to the can.
+The controlled build retains the existing chair and adds one table and one can on the floor in the same scene. Chair INTERACT (sit/stand) and universal GRAB remain distinct capabilities. The new table/can test must not remove or regress chair use.
 
 The implementation is being prepared on `feature/universal-grab-table-can-update`. The can/table sequence remains **planned, not owner-tested** until the owner installs and exercises the update on the phone. No AI manipulation capability is claimed.
