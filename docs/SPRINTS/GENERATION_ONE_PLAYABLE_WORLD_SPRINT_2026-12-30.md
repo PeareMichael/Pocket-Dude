@@ -12,32 +12,31 @@ Deliver the smallest playable Generation One world: a first-person 3D space cont
 | Work package | Weight | Status | Evidence |
 |---|---:|---|---|
 | Inspect and reuse the existing Godot 4.8 feasibility foundation; create an isolated Generation One branch | 10 | Complete | Feasibility project and Android CI/export setup inspected; branch created from the prior verified World Lab preparation head |
-| Implement the first-person world scene, environment, walkable ground and exactly one chair with collision | 25 | Implemented; runtime validation pending | `scenes/first_world.tscn`, `scripts/first_world.gd` |
-| Implement first-person movement and look controls for keyboard/mouse and Android touch | 25 | Implemented; runtime validation pending | `scripts/player_controller.gd` |
+| Implement the first-person world scene, environment, walkable ground and exactly one chair with collision | 25 | Implemented; CI validation passed | `scenes/first_world.tscn`, `scripts/first_world.gd` |
+| Implement first-person movement and look controls for keyboard/mouse and Android touch | 25 | Implemented; project import and scene validation passed | `scripts/player_controller.gd` |
 | Add Android debug export preset with stable package identity | 10 | Implemented; export validation pending | `export_presets.cfg` |
-| Add scope/scene validation test and GitHub Actions Godot/Android build workflow | 10 | Implemented; run pending | `tests/test_first_world.gd`, `.github/workflows/generation-one-playable.yml` |
-| Execute Godot import, scene test, smoke test and Android APK export; fix any failures | 15 | In progress — CI queued | GitHub Actions run [#52657717023](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52657717023) |
+| Add scope/scene validation test and GitHub Actions Godot/Android build workflow | 10 | Implemented; CI test passed | `tests/test_first_world.gd`, `.github/workflows/generation-one-playable.yml` |
+| Execute Godot import, scene test, smoke test and Android APK export; fix any failures | 15 | 10/15 complete; Android export pending | GitHub Actions run [#52657717023](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52657717023): project import, first-world/single-chair test and main-scene smoke test all passed; Android SDK setup is still running |
 | Read back committed files and record exact evidence | 5 | Complete | All seven implementation/configuration files fetched from the sprint branch and their blob SHAs matched the committed objects |
 
 ## Current progress
-**85/100 points (85%).**
+**95/100 points (95%).**
 
-The 85 points cover branch/setup, implementation and configuration work committed and read back. The remaining 15 points require the CI run to complete successfully and any discovered defects to be fixed. A queued run is not a pass.
+The project imports successfully in Godot 4.8 CI, the automated test confirms a first-person camera, ground and exactly one chair, and the main scene smoke test passes. The remaining 5 points require successful Android debug APK export and artifact verification. The workflow is still running; no APK export pass is claimed yet.
 
 ## Repository state
 - Repository: `PeareMichael/Pocket-Dude`
 - Branch: `generation-one/playable-chair-world`
 - Implementation commit: `948f0ed22c146a80020cab1dd3f48db8412fa180`
+- Sprint progress record commit: `d80e808e5215e9e475add3cc97fa8212427e5b07`
 - Previous preparation work was inherited but not counted as sprint progress.
 - Syntax repository remains untouched.
 - No merge to main, public release, production signing, credential access or deployment was performed.
 
 ## Acceptance still outstanding
-- Godot project import and GDScript validation pass.
-- Automated test confirms first-person camera, ground and exactly one chair.
-- Main-scene headless smoke test passes.
 - Android debug APK export succeeds and artifact is verified.
 - Physical Android installation and interactive visual/device testing remain separate and are not claimed by CI.
+- The actual World Lab installer is still a Generation One delivery requirement and is not part of this playable-world sprint's current implementation increment.
 
 ## Next action
-Read the GitHub Actions result, inspect job logs, fix any failures on this branch, rerun the checks and update the point total only from completed evidence.
+Monitor the Android export workflow, inspect any failure logs, fix failures on this branch, and verify the APK artifact before marking the sprint complete.
