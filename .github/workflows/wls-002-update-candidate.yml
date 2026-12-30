@@ -135,9 +135,10 @@ jobs:
               output.write(decoded)
           PY
           chmod 600 "$RUNNER_TEMP/worldlab-release.keystore"
-          KEYSTORE_INFO="$(keytool -list -keystore "$RUNNER_TEMP/worldlab-release.keystore" -storepass "$WORLDLAB_KEYSTORE_PASSWORD" -alias "$WORLDLAB_KEY_ALIAS" 2>&1)" || { echo "::error::Existing World Lab keystore could not be opened with the configured credentials."; printf '%s\n' "$KEYSTORE_INFO"; exit 1; }
+          KEYSTORE_INFO="$(keytool -list -keystore "$RUNNER_TEMP/worldlab-release.keystore" -storepass "$WORLDLAB_KEYSTORE_PASSWORD" 2>&1)" || { echo "::error::Existing World Lab keystore could not be opened with the configured credentials."; printf '%s\\n' "$KEYSTORE_INFO"; exit 1; }
           KEYSTORE_TYPE="$(sed -n 's/^Keystore type: //p' <<<"$KEYSTORE_INFO" | head -n 1)"
           test "$KEYSTORE_TYPE" = "JKS" || test "$KEYSTORE_TYPE" = "PKCS12"
+          grep -F "$WORLDLAB_KEY_ALIAS" <<<"$KEYSTORE_INFO" >/dev/null
           echo "WORLDLAB_KEYSTORE_TYPE=$KEYSTORE_TYPE" >> "$GITHUB_ENV"
 
       - name: Align, sign and verify WLS package, version and existing certificate
