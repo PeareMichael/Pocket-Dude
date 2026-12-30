@@ -21,10 +21,11 @@ public final class InstallStatusReceiver extends BroadcastReceiver {
             String packageName = intent.getStringExtra("package_name");
             long expectedVersion = intent.getLongExtra("expected_version_code", 0L);
             String expectedName = intent.getStringExtra("expected_version_name");
+            int expectedIndex = intent.getIntExtra("queue_index", -1);
             try {
-                if (packageName == null || expectedVersion <= 0L || expectedName == null)
-                    throw new SecurityException("Install result is missing its expected package/version.");
-                WorldLabUpdateService.onArtifactInstalled(context, packageName, expectedVersion, expectedName);
+                if (packageName == null || expectedVersion <= 0L || expectedName == null || expectedIndex < 0)
+                    throw new SecurityException("Install result is missing its expected package/version/queue position.");
+                WorldLabUpdateService.onArtifactInstalled(context, packageName, expectedVersion, expectedName, expectedIndex);
                 String next = context.getSharedPreferences(WorldLabUpdateService.PREFS, Context.MODE_PRIVATE)
                         .getString("status", null);
                 if (next == null || next.isEmpty()) next = packageName + " update installed and version verified.";
