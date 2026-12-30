@@ -133,6 +133,10 @@ public final class WorldLabUpdateInstaller {
 
             Intent callback = new Intent(context, InstallStatusReceiver.class);
             callback.setAction(context.getPackageName() + ".WORLD_LAB_INSTALL_STATUS");
+            callback.putExtra("worldlab.expected.package", manifest.packageName);
+            callback.putExtra("worldlab.expected.versionCode", manifest.versionCode);
+            callback.putExtra("worldlab.expected.versionName", manifest.versionName);
+            callback.putExtra("worldlab.expected.signer", expectedSigner);
             int pendingFlags = PendingIntent.FLAG_UPDATE_CURRENT;
             if (Build.VERSION.SDK_INT >= 31) pendingFlags |= PendingIntent.FLAG_MUTABLE;
             PendingIntent pending = PendingIntent.getBroadcast(context, sessionId, callback, pendingFlags);
@@ -287,7 +291,7 @@ public final class WorldLabUpdateInstaller {
             ? PackageManager.GET_SIGNING_CERTIFICATES : PackageManager.GET_SIGNATURES;
     }
 
-    private static String singleSignerFingerprint(PackageInfo info) throws Exception {
+    static String singleSignerFingerprint(PackageInfo info) throws Exception {
         Signature[] signatures;
         if (Build.VERSION.SDK_INT >= 28) {
             if (info.signingInfo == null) throw new SecurityException("APK signing information is unavailable.");
