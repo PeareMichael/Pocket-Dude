@@ -13,6 +13,19 @@
       "blocking_dependencies": [],
       "approval_required": false,
       "last_evidence": "Push run 52756046208 and pull request run 52756053209; both successful on 95a2286bf6ea37c1371d6d26769b07486fbd29e4"
+    },
+    {
+      "task_id": "WLDS-OPS-DEPENDENCY-001",
+      "title": "Add dependency-aware readiness and next-task selection",
+      "status": "Planned",
+      "dependencies": [
+        "WLDS-OPS-STATE-001"
+      ],
+      "blocking_dependencies": [
+        "WLDS-OPS-STATE-001"
+      ],
+      "approval_required": false,
+      "last_reason": "Queued behind the tested canonical execution-state capability"
     }
   ],
   "events": [
