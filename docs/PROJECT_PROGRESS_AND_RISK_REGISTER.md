@@ -551,3 +551,13 @@ This entry supersedes earlier status statements where they conflict with the lat
 - Automated coverage: ready task selection, blocked successor with exact predecessor ID, dependency-resolved successor unlock, unknown dependency rejection and missing-approval blocking.
 - Push CI run [#52756516731](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756516731) passed all 11 tests on the implementation commit.
 - Remaining limitations are explicit: no priority/critical-path scheduler, parallel execution, graph-wide cycle detection or multi-writer coordination.
+
+
+## WLDS-G1 dependency graph integrity — 2026-12-30
+
+- Added complete dependency graph validation to the shared state engine.
+- Valid dependency chains are accepted; circular dependencies and malformed/unknown/duplicate/self references are rejected before task readiness or selection.
+- Cycle detection covers all tasks, not just tasks currently eligible for selection.
+- All three WLCC controls continue to use the same canonical JSON state and state engine.
+- Automated CI: push run [#52756951180](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756951180) and PR run [#52756962646](https://github.com/PeareMichael/Pocket-Dude/actions/runs/52756962646), both successful with 15 tests each.
+- Remaining constraints: recursive DFS; no priority scheduler, parallel task runner, cache or multi-writer lock.
