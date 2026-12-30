@@ -40,7 +40,7 @@ The parser rejects unknown or duplicate packages, missing WLS/WLI entries, untru
 
 The installer authenticates the manifest using the installed pinned World Lab certificate. It downloads both APKs before starting installation and verifies each APK's package ID, version, SHA-256 digest, pinned signer and (when already installed) signer continuity.
 
-Installation uses Android PackageInstaller sessions with explicit user confirmation. To support the project's API 26 minimum, packages are installed sequentially rather than requiring API 29 multi-package sessions. WLS is installed first; WLI is installed second. The install receiver persists the queue in WLI app-private storage and continues after each Android confirmation. A failure stops the sequence safely; the other installed package is not silently removed or downgraded. A subsequent check can retry the remaining newer component.
+Installation uses Android PackageInstaller sessions with explicit user confirmation. To support the project's API 26 minimum, packages are installed sequentially rather than requiring API 29 multi-package sessions. WLI is installed first; WLS is installed second. This replaces the updater before the simulation payload, so the new installer can retry WLS if the second stage fails. If WLI installation fails, WLS has not yet been changed. The install receiver persists the queue in WLI app-private storage and continues after each Android confirmation. A failure stops the sequence safely; the other installed package is not silently removed or downgraded. A subsequent check can retry the remaining newer component.
 
 Normal in-place Android package updates preserve that package's app data. This is a platform behavior and is not a substitute for physical-device verification.
 
