@@ -13,7 +13,7 @@ The repository remains the source of truth. Before work, check the current repos
 
 ## GREEN — AUTO CONTINUE
 
-**Shared-state preflight:** Read the same canonical checkpoint and project-state records described under “One shared operating state” before selecting work.
+**Shared-state preflight:** Read and validate `worldlab/execution_state.json` using `worldlab/wlds_execution_state.py`, then read the same canonical checkpoint and project-state records described under “One shared operating state” before selecting work.
 
 **Command:** Continue the highest-priority safe, authorised, dependency-ready work toward the current approved goal.
 
@@ -30,7 +30,7 @@ Never merge, publish, release, deploy, spend money, alter credentials, perform d
 
 ## AMBER — APPROVAL SEQUENCE
 
-**Shared-state preflight:** Read the same canonical checkpoint and project-state records described under “One shared operating state” before inspecting approvals.
+**Shared-state preflight:** Read and validate `worldlab/execution_state.json` using `worldlab/wlds_execution_state.py`, then read the same canonical checkpoint and project-state records described under “One shared operating state” before inspecting approvals.
 
 **Command:** Prepare and present the next required owner decision in dependency order.
 
@@ -46,7 +46,7 @@ Never execute the protected action before explicit approval.
 
 ## RED — POSSIBLE FUTURE PROBLEMS & FIXES
 
-**Shared-state preflight:** Read the same canonical checkpoint and project-state records described under “One shared operating state” before inspecting risks.
+**Shared-state preflight:** Read and validate `worldlab/execution_state.json` using `worldlab/wlds_execution_state.py`, then read the same canonical checkpoint and project-state records described under “One shared operating state” before inspecting risks.
 
 **Command:** Inspect active scope for emerging risks, likely failures and preventive fixes.
 
@@ -61,7 +61,7 @@ Never execute the protected action before explicit approval.
 
 ## One shared operating state
 
-All three controls use the same project state and evidence. Do not create independent queues or competing progress trackers.
+All three controls use the same machine-readable project state at `worldlab/execution_state.json`, validated and transitioned through `worldlab/wlds_execution_state.py`, plus the same linked evidence/checkpoint records. Do not create independent queues or competing progress trackers. This checked-in JSON record is the canonical minimal state source; no database or background worker is implied.
 
 Minimum state:
 - Current goal and active scope.
