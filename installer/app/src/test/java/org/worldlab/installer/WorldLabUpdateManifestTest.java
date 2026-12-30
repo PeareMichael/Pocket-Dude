@@ -110,6 +110,18 @@ public final class WorldLabUpdateManifestTest {
         }
     }
 
+    @Test public void verifiesSha256ForEachSignedApk() throws Exception {
+        WorldLabUpdateManifest.Artifact expected = new WorldLabUpdateManifest.Artifact(
+                WorldLabUpdateConfig.GAME_PACKAGE, 3L, "0.2.1", WLS_URL, DIGEST, PIN);
+        WorldLabArtifactVerifier.verifyChecksum(DIGEST, expected);
+        try {
+            WorldLabArtifactVerifier.verifyChecksum("b".repeat(64), expected);
+            fail("Checksum mismatch must be rejected.");
+        } catch (java.security.GeneralSecurityException expectedFailure) {
+            assertTrue(expectedFailure.getMessage().contains("checksum"));
+        }
+    }
+
     @Test public void verifiesSignerCertificateAgainstEachArtifactPin() throws Exception {
         byte[] certificate = "world-lab-certificate-fixture".getBytes(java.nio.charset.StandardCharsets.UTF_8);
         String fingerprint = fingerprint(certificate);
