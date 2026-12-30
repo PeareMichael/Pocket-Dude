@@ -9,7 +9,7 @@ WorldLab uses its own permanent identities. No SYNTAX private key, keystore, pas
 - Android APK identity: a dedicated JKS keystore with alias `worldlabrelease`.
 - Update metadata identity: a separate Ed25519 private key stored only as a GitHub Actions secret.
 - Public update-verification key: `signing/worldlab-update-public-key.base64`, safe to keep in source control.
-- The workflow checks that the restored Android keystore has a private-key entry, validates the alias/password, and checks that the Ed25519 private key matches the pinned public key.
+- The workflow checks that the restored Android keystore has a private-key entry, validates the alias/password, and compares its SHA-256 certificate fingerprint with the pinned WorldLab identity (`6365439970415AC4E704D0EF133B8A0451115DC8318FF0C0F2C595C3E18F54B5`). It also checks that the Ed25519 private key matches the pinned public key.
 - Each APK is verified with Android `apksigner`; each update manifest is signed and then independently verified with the Ed25519 keypair.
 - APKs, signed manifests, public key and evidence are uploaded as a seven-day review artifact only.
 
