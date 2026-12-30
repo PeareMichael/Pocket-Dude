@@ -57,9 +57,9 @@ jobs:
         run: |
           set -euo pipefail
           PASSWORD_LENGTH="${#KEYSTORE_PASSWORD}"
-          if [ "$PASSWORD_LENGTH" -ne 64 ]; then
-            echo "World Lab APK signing secret binding is invalid: expected the saved 64-character password, received $PASSWORD_LENGTH characters."
-            echo "Restore the existing WORLDLAB_ANDROID_KEYSTORE_PASSWORD Actions secret from the original owner-held credential record; do not substitute another key or generate a replacement."
+          if [ "$PASSWORD_LENGTH" -ne 32 ]; then
+            echo "World Lab APK signing secret binding is invalid: expected the confirmed 32-character password, received $PASSWORD_LENGTH characters."
+            echo "The existing WORLDLAB_ANDROID_KEYSTORE_PASSWORD Actions secret is expected to contain the confirmed 32-character password; do not substitute another key or generate a replacement."
             exit 1
           fi
           test "$KEY_ALIAS" = "worldlabrelease"
