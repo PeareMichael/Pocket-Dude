@@ -1,6 +1,6 @@
 # WLDS-G1 — Minimal Operational Checkpoint
 
-**Status:** Three-control menu exercised; installer/progress evidence reconciled; checkpoint and canonical recovery record located and read back; end-to-end acceptance remains in progress.  
+**Status:** Owner-confirmed working baseline WLDS-G1 at `ec8eb29e4df486b1a33c71cdc29d41220532aee4`; shared-state and menu contract tests green; formal tag/merge intentionally absent; unattended and concurrent multi-writer execution remain outside this baseline.  
 **Repository:** `PeareMichael/Pocket-Dude`  
 **Branch:** `wlds-g1-minimal-operational-menu`  
 **Starting source commit:** `ef2f6913ae0cd7a254fbbc3aebe586b908c24ebf`
