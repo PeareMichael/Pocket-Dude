@@ -102,3 +102,26 @@ The owner authorises bypassing or deferring readiness gates, process requirement
 **Protected actions remain gated:** no exposure or unsafe handling of signing secrets/credentials, no spending or paid commitments, no irreversible external actions, and no public release/deployment without the required explicit approval. Syntax remains unchanged; work remains isolated from main.
 
 This is a bounded sprint exemption, not a general waiver of project governance or a claim that any readiness gate, build, test, installer or device acceptance has passed.
+
+
+## Generation One sprint implementation checkpoint — 2026-12-30
+
+**Sprint branch:** `generation-one/installer-playable-sprint`.
+
+**Implemented in repository (source present; not yet runtime-verified):**
+- Existing Godot 4.8 scene and GDScript build a bounded tiny outdoor world with a single chair, first-person camera/player, keyboard movement/look, and basic touch movement/look controls.
+- Android export presets now use the World Lab application identity `org.worldlab.aisim` and display name `World Lab: AI Sim`; version label is `0.1.0-generation1`.
+- Godot project application name updated to `World Lab: AI Sim`.
+- The existing Godot validation/export workflow now includes this sprint branch in its push trigger.
+
+**Verification status:**
+- Repository source read-back completed after edits.
+- No Actions workflow run is currently visible for this sprint branch; Godot import, headless scene smoke test and APK export remain **Not Run / Not Verified**.
+- No APK artifact, Android installation or device test is claimed.
+
+**Critical remaining work:**
+- Implement the actual World Lab Android installer application/flow. The existing Syntax Activity and installer services have been inspected, but they are not copied into World Lab and Syntax remains unchanged.
+- Connect a native installer dashboard/PackageInstaller handoff to a World Lab game APK, preserving Android's explicit user-confirmation step.
+- Produce and inspect both installer and game APKs; run automated checks; verify first installation on Android.
+
+**Current sprint status:** chair-world implementation draft present; app identity configured; automated build trigger prepared; installer not implemented; no successful build or install evidence. Do not mark Generation One complete.
