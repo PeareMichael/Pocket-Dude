@@ -107,6 +107,53 @@ def transition(
     return updated
 
 
+
+def dependency_readiness(state: dict[str, Any]) -> list[dict[str, Any]]:
+    """Return readiness for every task without mutating canonical state.
+
+    A blocking dependency is satisfied only when its task is Implemented,
+    Tested, Verified or Accepted. Approval-gated tasks require approval_id.
+    """
+    validate_state(state)
+    by_id = {task["task_id"]: task for task in state["tasks"]}
+    results = []
+    for task in state["tasks"]:
+        dependencies = task.get("dependencies", [])
+        if not isinstance(dependencies, list) or any(not isinstance(dep, str) for dep in dependencies):
+            raise StateError(f"dependencies must be a list of task IDs for {task['task_id']}")
+        if len(dependencies) != len(set(dependencies)):
+            raise StateError(f"duplicate dependency for {task['task_id']}")
+        if task["task_id"] in dependencies:
+            raise StateError(f"task cannot depend on itself: {task['task_id']}")
+        unknown = [dep for dep in dependencies if dep not in by_id]
+        if unknown:
+            raise StateError(f"unknown dependencies for {task['task_id']}: {', '.join(unknown)}")
+        blockers = [
+            dep for dep in dependencies
+            if by_id[dep]["status"] not in {"Implemented", "Tested", "Verified", "Accepted"}
+        ]
+        if task.get("approval_required", False) and not task.get("approval_id"):
+            blockers.append("approval")
+        status_ready = task["status"] in {"Planned", "Ready"}
+        results.append({
+            "task_id": task["task_id"],
+            "ready": status_ready and not blockers,
+            "blockers": blockers,
+            "status": task["status"],
+        })
+    return results
+
+
+def select_next_task(state: dict[str, Any]) -> dict[str, Any] | None:
+    """Select the first insertion-ordered task that is planned/ready and unblocked."""
+    readiness = {item["task_id"]: item for item in dependency_readiness(state)}
+    for task in state["tasks"]:
+        result = readiness[task["task_id"]]
+        if result["ready"]:
+            return {"task_id": task["task_id"], "title": task["title"]}
+    return None
+
+
 def load_state(path: str | Path) -> dict[str, Any]:
     with Path(path).open(encoding="utf-8") as stream:
         state = json.load(stream)
