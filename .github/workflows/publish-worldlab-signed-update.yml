@@ -111,7 +111,7 @@ jobs:
           KEYSTORE_B64="$KEYSTORE_B64" python3 - <<'PY'
           import base64, os, re, sys
           value = re.sub(r"\s+", "", os.environ["KEYSTORE_B64"])
-          if len(value) >= 2 and value[0] == value[-1] and value[0] in ("\\'", '"\'):
+          if len(value) >= 2 and value[0] == value[-1] and value[0] in (chr(34), chr(39)):
               value = value[1:-1]
           if value.startswith("data:") and "," in value:
               value = value.split(",", 1)[1]
