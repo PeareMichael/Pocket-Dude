@@ -44,8 +44,8 @@ class ExecutionStateTests(unittest.TestCase):
             transition(self.state, "WLDS-OPS-STATE-001", "Verified",
                        reason="Skip implementation")
         with self.assertRaises(StateError):
-            transition(self.state, "WLDS-OPS-STATE-001", "In Progress",
-                       reason="Unknown task", task_id="MISSING")
+            transition(self.state, "MISSING", "In Progress",
+                       reason="Unknown task")
 
     def test_accepted_requires_explicit_approval(self):
         verified = deepcopy(self.state)
