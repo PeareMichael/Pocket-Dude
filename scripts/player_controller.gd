@@ -33,6 +33,7 @@ func _ready() -> void:
 	add_child(camera)
 
 	var interaction = Node.new()
+	interaction.name = "InteractionController"
 	interaction.set_script(InteractionController)
 	add_child(interaction)
 	interaction.configure(self, camera)
