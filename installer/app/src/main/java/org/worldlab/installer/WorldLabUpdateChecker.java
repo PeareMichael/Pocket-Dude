@@ -66,7 +66,7 @@ public final class WorldLabUpdateChecker {
         if (manifestUrl == null) {
             throw new IOException("The latest World Lab release has no signed update manifest.");
         }
-        validateManifestAssetUrl(manifestUrl, config.allowedReleasePathPrefix);
+        validateManifestAssetUrl(manifestUrl, config.allowedReleasePathPrefix, config.manifestAssetName);
         String json = readUrl(manifestUrl, MAX_MANIFEST_BYTES, false);
         WorldLabUpdateManifest manifest = WorldLabUpdateManifest.parseAndVerify(json,
             config.pinnedPublicKeyBase64, config.expectedKeyId, config.expectedChannel,
@@ -122,7 +122,7 @@ public final class WorldLabUpdateChecker {
         }
     }
 
-    private static void validateManifestAssetUrl(String input, String allowedPathPrefix)
+    private static void validateManifestAssetUrl(String input, String allowedPathPrefix, String expectedAssetName)
             throws GeneralSecurityException {
         try {
             URI uri = new URI(input);
@@ -133,7 +133,7 @@ public final class WorldLabUpdateChecker {
                     || uri.getUserInfo() != null || (uri.getPort() != -1 && uri.getPort() != 443)
                     || uri.getQuery() != null || uri.getFragment() != null
                     || path == null || !path.startsWith(prefix)
-                    || !path.endsWith("/" + "world-lab-update.json")) {
+                    || !path.endsWith("/" + expectedAssetName)) {
                 throw new GeneralSecurityException("Manifest URL is outside the configured World Lab release path.");
             }
         } catch (java.net.URISyntaxException error) {
