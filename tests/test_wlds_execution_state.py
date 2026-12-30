@@ -64,6 +64,31 @@ class ExecutionStateTests(unittest.TestCase):
                               approval_id="OWNER-APPROVAL-001")
         self.assertEqual(accepted["tasks"][0]["approval_id"], "OWNER-APPROVAL-001")
 
+    def test_dependency_transition_is_blocked_until_predecessor_completes(self):
+        self.state["tasks"] = [
+            {"task_id": "A", "title": "Predecessor", "status": "Ready",
+             "dependencies": [], "approval_required": False},
+            {"task_id": "B", "title": "Successor", "status": "Ready",
+             "dependencies": ["A"], "approval_required": False},
+        ]
+        with self.assertRaisesRegex(StateError, "A"):
+            transition(self.state, "B", "In Progress", reason="Start successor")
+        completed = transition(self.state, "A", "In Progress", reason="Start predecessor")
+        completed = transition(completed, "A", "Implemented", reason="Complete predecessor")
+        started = transition(completed, "B", "In Progress", reason="Dependency satisfied")
+        self.assertEqual(started["tasks"][1]["status"], "In Progress")
+
+    def test_approval_gated_task_cannot_start_without_approval(self):
+        self.state["tasks"] = [
+            {"task_id": "A", "title": "Approval-gated task", "status": "Ready",
+             "dependencies": [], "approval_required": True},
+        ]
+        with self.assertRaisesRegex(StateError, "approval"):
+            transition(self.state, "A", "In Progress", reason="Start without approval")
+        approved = transition(self.state, "A", "In Progress", reason="Start with approval",
+                              approval_id="OWNER-APPROVAL-002")
+        self.assertEqual(approved["tasks"][0]["status"], "In Progress")
+
     def test_dependency_ready_task_is_selected(self):
         self.state["tasks"] = [
             {"task_id": "A", "title": "Independent task", "status": "Ready",
