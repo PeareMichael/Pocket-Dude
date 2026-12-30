@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - fix/standalone-installer-wlu001-compatibility
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -62,24 +64,24 @@ jobs:
           keytool -list -keystore "release/$KEYSTORE_FILENAME" -storetype JKS \
             -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
 
-          zipalign -f 4 installer/app/build/outputs/apk/debug/app-debug.apk release/installer-aligned.apk
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -f 4 installer/app/build/outputs/apk/debug/app-debug.apk release/installer-aligned.apk
 
           # Separate protected files prevent apksigner's first password read consuming the second.
           printf '%s' "$KEYSTORE_PASSWORD" > release/store-pass.txt
           printf '%s' "$KEYSTORE_PASSWORD" > release/key-pass.txt
           chmod 600 release/store-pass.txt release/key-pass.txt
 
-          apksigner sign --ks "release/$KEYSTORE_FILENAME" --ks-type JKS \
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "release/$KEYSTORE_FILENAME" --ks-type JKS \
             --ks-pass file:release/store-pass.txt --ks-key-alias "$KEY_ALIAS" \
             --key-pass file:release/key-pass.txt --out release/world-lab-installer-v0.2.2.apk \
             release/installer-aligned.apk
 
-          apksigner verify --verbose --print-certs release/world-lab-installer-v0.2.2.apk > release/signature.txt
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs release/world-lab-installer-v0.2.2.apk > release/signature.txt
           EXPECTED_CERT="fffd658983c2149b881b69cd065324ef263664794d33c356ab1f56536876dfad"
           ACTUAL_CERT="$(sed -n 's/^[[:space:]]*Signer #1 certificate SHA-256 digest: //p' release/signature.txt | head -n 1 | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
           test "$ACTUAL_CERT" = "$EXPECTED_CERT"
 
-          aapt dump badging release/world-lab-installer-v0.2.2.apk > release/badging.txt
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging release/world-lab-installer-v0.2.2.apk > release/badging.txt
           grep -F "name='org.worldlab.aisim.installer' versionCode='4' versionName='0.2.2'" release/badging.txt
 
           rm -f "release/$KEYSTORE_FILENAME" release/store-pass.txt release/key-pass.txt release/installer-aligned.apk
@@ -93,6 +95,7 @@ jobs:
           retention-days: 30
 
       - name: Publish installer release
+        if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
