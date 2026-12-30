@@ -43,7 +43,7 @@ The isolated branch now contains a native installer dashboard, GitHub latest-rel
 The Generation One Android debug APK and CI are verified. The previous World Lab installer branch contains an early standalone installer prototype that bundles a fixed APK and checksum; this does not establish genuine update discovery, signed-manifest validation, update download, signer continuity or save-preserving in-place update acceptance. Those gaps must be closed before claiming a working update installer.
 
 ## Progress
-**60/100 points (60%).** The isolated branch/baseline verification (5), installer-source audit (10), reusable interaction controller/prompt implementation (20), chair sit/stand implementation (15), and automated interaction/scope regression checks (10) are complete. GitHub Actions run #52659568556 passed Godot import, interaction/sit-stand/scope tests and main-scene smoke test. Android APK export is still in progress. Installer/update implementation remains outstanding.
+**60/100 points (60%).** The isolated branch/baseline verification (5), installer-source audit (10), reusable interaction controller/prompt implementation (20), chair sit/stand implementation (15), and automated interaction/scope regression checks (10) are complete. GitHub Actions run #52659568556 passed Godot import, interaction/sit-stand/scope tests and main-scene smoke test. Generation Two Android APK export has not yet completed; native installer compilation is being revalidated. Installer/update implementation remains outstanding.
 
 ## Next action
 Complete the native installer compile and security tests, then resolve the World Lab signing-key and release configuration blockers.
