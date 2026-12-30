@@ -216,13 +216,13 @@ def select_next_task(state: dict[str, Any]) -> dict[str, Any] | None:
 def load_state(path: str | Path) -> dict[str, Any]:
     with Path(path).open(encoding="utf-8") as stream:
         state = json.load(stream)
-    validate_state(state)
+    validate_dependency_graph(state)
     return state
 
 
 def save_state(path: str | Path, state: dict[str, Any]) -> None:
-    """Atomically replace one JSON state file after validating it."""
-    validate_state(state)
+    """Atomically replace one JSON state file after validating its full graph."""
+    validate_dependency_graph(state)
     destination = Path(path)
     destination.parent.mkdir(parents=True, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix=f".{destination.name}.", dir=destination.parent)
