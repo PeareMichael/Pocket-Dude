@@ -74,10 +74,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p builds
-          # WLS advances beyond the last published 0.2.4/code 6 to 0.2.5/code 7.
+          # WLS advances beyond the last published 0.2.5/code 7 to 0.2.6/code 8.
           # WLI remains the installed 0.2.4/code 6 no-op companion.
-          sed -i 's/version\/code=5/version\/code=7/' export_presets.cfg
-          sed -i 's/version\/name="0.2.3"/version\/name="0.2.5"/' export_presets.cfg
+          sed -i 's/version\/code=5/version\/code=8/' export_presets.cfg
+          sed -i 's/version\/name="0.2.3"/version\/name="0.2.6"/' export_presets.cfg
           sed -i 's/package\/signed=true/package\/signed=false/' export_presets.cfg
           /tmp/godot/Godot_v4.8-stable_linux.x86_64 --headless --path . --export-release "Android" builds/world-lab-pebble-throw-aiming-unsigned.apk
           test -s builds/world-lab-pebble-throw-aiming-unsigned.apk
@@ -89,7 +89,7 @@ jobs:
           AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
           test -x "$AAPT"
           "$AAPT" dump badging builds/world-lab-pebble-throw-aiming-unsigned.apk > builds/wls-metadata.txt
-          grep -F "name='org.worldlab.aisim' versionCode='7' versionName='0.2.5'" builds/wls-metadata.txt
+          grep -F "name='org.worldlab.aisim' versionCode='8' versionName='0.2.6'" builds/wls-metadata.txt
 
       - name: Set up Gradle and build the unchanged WLI companion
         uses: gradle/actions/setup-gradle@v4
@@ -123,7 +123,7 @@ jobs:
           UNSIGNED PRE-SIGNING CANDIDATE ONLY.
           Not installable as an update over the existing signed World Lab applications.
           No release signing, publication, merge, deployment or device installation was performed.
-          WLS target: org.worldlab.aisim, version 0.2.5, versionCode 7 (pebble, universal held-object throw and aiming UI).
+          WLS target: org.worldlab.aisim, version 0.2.6, versionCode 8 (pebble, universal held-object throw and aiming UI).
           WLI companion: org.worldlab.aisim.installer, version 0.2.4, versionCode 6 (unchanged companion; verify and skip reinstall when already current).
           Before any device update, the APKs must be signed with the existing pinned World Lab release identity, the combined schema-v2 manifest must be generated and verified, and the final bundle must pass update/install safety checks.
           EOF
