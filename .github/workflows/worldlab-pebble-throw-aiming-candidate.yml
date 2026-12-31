@@ -137,3 +137,5 @@ jobs:
 # Re-run candidate after the merged release-progression gate was corrected on main.
 
 # Retrigger after correcting API-based previous-release lookup in the signer workflow.
+
+# Retrigger after ensuring the signing workflow has repository context for release downloads.
