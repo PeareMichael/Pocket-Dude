@@ -5,6 +5,7 @@ on:
     branches:
       - generation-two/interaction-installer-sprint
       - feature/wlu-001-combined-wls-wli-update
+      - fix/worldlab-pending-android-confirmation-recovery
   pull_request:
     branches:
       - main

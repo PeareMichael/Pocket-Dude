@@ -64,12 +64,14 @@ public final class WorldLabUpdateService {
         android.content.SharedPreferences existing = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         String pendingQueue = existing.getString(QUEUE_KEY, null);
         if (pendingQueue != null) {
-            if (!existing.getBoolean(FAILED_KEY, false))
-                throw new java.io.IOException("A combined update is already awaiting Android installation confirmation.");
             JSONArray recovery = new JSONArray(pendingQueue);
             int recoveryIndex = existing.getInt(INDEX_KEY, 0);
             if (recoveryIndex < 0 || recoveryIndex > recovery.length())
                 throw new SecurityException("Saved WLU-001 recovery position is invalid.");
+
+            // Reconcile the durable queue against PackageManager before retrying. This
+            // covers process death after Android installed an APK but before our receiver
+            // advanced the queue.
             if (recoveryIndex < recovery.length()) {
                 JSONObject current = recovery.getJSONObject(recoveryIndex);
                 String packageName = current.getString("packageName");
@@ -82,10 +84,31 @@ public final class WorldLabUpdateService {
                         throw new java.io.IOException("Could not save the recovered WLU-001 install position.");
                 }
             }
-            if (!existing.edit().remove(FAILED_KEY).commit())
+
+            if (recoveryIndex >= recovery.length()) {
+                clearQueue(context, recovery);
+                String complete = "All required WLU-001 components are installed and their versions have been verified.";
+                existing.edit().putString("status", complete).commit();
+                return complete;
+            }
+
+            // A prior commit can leave a persisted queue even when Android never showed
+            // its confirmation UI. This action is reached only after the user explicitly
+            // taps Install in the installer. Abandon any orphaned session owned by this
+            // installer for the current package, then submit the same already-verified
+            // staged APK in a fresh PackageInstaller session so Android issues a new prompt.
+            JSONObject current = recovery.getJSONObject(recoveryIndex);
+            String packageName = current.getString("packageName");
+            PackageInstaller installer = context.getPackageManager().getPackageInstaller();
+            for (PackageInstaller.SessionInfo session : installer.getMySessions()) {
+                if (packageName.equals(session.getAppPackageName())) {
+                    installer.abandonSession(session.getSessionId());
+                }
+            }
+            if (!existing.edit().putInt(INDEX_KEY, recoveryIndex).remove(FAILED_KEY).commit())
                 throw new java.io.IOException("Could not save WLU-001 recovery state.");
             commitNextStaged(context);
-            return "Resuming the previously verified combined update from its saved installation position.";
+            return "Recovered the verified combined update. Android has been asked to show a fresh installation confirmation.";
         }
         File staging = new File(context.getFilesDir(), "wlu001-staging");
         // No durable queue exists at this point, so leftovers can only be incomplete
