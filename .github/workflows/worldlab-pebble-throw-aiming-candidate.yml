@@ -4,8 +4,9 @@ on:
   push:
     branches:
       - feature/worldlab-pebble-throw-aiming-update
-  # Manual reruns remain available to maintainers; signed publication is
-  # automatically chained from a successful candidate completion.
+      - feature/worldlab-pebble-throw-recovery-combined-candidate
+  # Candidate validation is unsigned. Signing and publication remain a
+  # separate manual workflow requiring explicit owner approval.
   workflow_dispatch:
 
 permissions:
