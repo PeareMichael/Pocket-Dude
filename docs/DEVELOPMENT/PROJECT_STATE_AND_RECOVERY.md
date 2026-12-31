@@ -145,3 +145,21 @@ This section supersedes conflicting earlier product-scope, engine-selection and 
 4. Continue the next essential Generation One acceptance/fix task; do not revive house/garden/top-down scope.
 5. Keep independent WL-0/WL-0.15 improvements moving in parallel where useful.
 6. Do not perform protected release, publication, signing, deployment, destructive or credential actions without explicit owner approval.
+
+
+---
+
+## Controlling owner-approved continuation rule — 2026-12-30
+
+**Continue from the current working World Lab version until Generation Three. Do not restart, reset, replace, downgrade or fork a new application baseline.** The existing one-chair world, movement and sitting remain the foundation. V0.0.1 means a review/reconciliation checkpoint only; it is not an application version or replacement baseline. Confirm the exact current source/build identifiers during that checkpoint.
+
+After review/reconciliation, deliver three separate, small compatible updates on top of the latest accepted working version:
+1. **Universal GRAB and carry only:** reusable/object-agnostic pickup and carry of the can. No throwing or hitting in this increment.
+2. **Pick up and throw:** extend the accepted GRAB/carry capability to throw the can.
+3. **Hit the can off the table:** extend the interaction so the user can pick up, throw and hit/knock the can off the table.
+
+The table and can are additions to the existing one-chair world, not a replacement. Preserve first-person presentation, no visible player body, movement, sitting, Android touch usability and every previously accepted interaction. Do not combine the increments or begin Generation Three until all three are implemented, tested and reviewed.
+
+**Mandatory update reliability rule through Generation Three:** every update must be built from the latest accepted baseline, remain narrowly scoped, pass build/package/version metadata checks, pass installer/update detection and installation checks (including safe file/stream closure and replacement), pass targeted and inherited-feature regression tests, and be physically verified on the owner's device when required. A failed check blocks promotion: retain the last known-good version, repair the failure, rebuild and retest. Only evidence-backed, verified updates become the next accepted baseline. Do not claim installation, publication or acceptance without evidence.
+
+Apply **Small → Complete → Improve → Expand**. Keep signing identity and existing compatible data; preserve approval boundaries for merge, signing, release/publication, deployment and installation.
