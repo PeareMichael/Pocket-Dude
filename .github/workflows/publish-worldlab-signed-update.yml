@@ -6,7 +6,7 @@ on:
   workflow_run:
     workflows: ["World Lab pebble and throw aiming update unsigned candidate"]
     types: [completed]
-    branches: [feature/worldlab-pebble-throw-aiming-update]
+    branches: [fix/worldlab-pending-android-confirmation-recovery]
 
 permissions:
   actions: read
@@ -14,11 +14,11 @@ permissions:
 
 jobs:
   sign-and-publish:
-    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'feature/worldlab-pebble-throw-aiming-update' }}
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'fix/worldlab-pending-android-confirmation-recovery' }}
     runs-on: ubuntu-latest
     env:
       SOURCE_RUN_ID: ${{ github.event.workflow_run.id }}
-      RELEASE_TAG: v0.2.6
+      RELEASE_TAG: v0.2.7
       KEYSTORE_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
       KEY_ALIAS: ${{ secrets.WORLDLAB_ANDROID_KEY_ALIAS }}
       KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
@@ -37,7 +37,7 @@ jobs:
           [[ "$RELEASE_TAG" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]
           RUN_JSON="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID")"
           test "$(jq -r .conclusion <<<"$RUN_JSON")" = "success"
-          test "$(jq -r .head_branch <<<"$RUN_JSON")" = "feature/worldlab-pebble-throw-aiming-update"
+          test "$(jq -r .head_branch <<<"$RUN_JSON")" = "fix/worldlab-pending-android-confirmation-recovery"
           SOURCE_SHA="$(jq -r .head_sha <<<"$RUN_JSON")"
           COUNT="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name == "world-lab-pebble-throw-aiming-unsigned-pre-signing-candidate" and .expired == false)] | length')"
           test "$COUNT" -eq 1
@@ -47,7 +47,7 @@ jobs:
           fi
           # Compare with the previous published signed manifest, not a guessed installed baseline.
           PREVIOUS_TAG="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)"
-          test "$PREVIOUS_TAG" = "v0.2.5"
+          test "$PREVIOUS_TAG" = "v0.2.6"
           PREVIOUS_DIR="$RUNNER_TEMP/worldlab-previous-release"
           mkdir -p "$PREVIOUS_DIR"
           gh release download "$PREVIOUS_TAG" --pattern world-lab-update.json --dir "$PREVIOUS_DIR"
@@ -91,7 +91,7 @@ jobs:
           export PATH="$ANDROID_HOME/build-tools/35.0.0:$PATH"
           aapt dump badging "$WLS" > /tmp/wls-unsigned.txt
           aapt dump badging "$WLI" > /tmp/wli-unsigned.txt
-          grep -F "name='org.worldlab.aisim' versionCode='7' versionName='0.2.5'" /tmp/wls-unsigned.txt
+          grep -F "name='org.worldlab.aisim' versionCode='8' versionName='0.2.6'" /tmp/wls-unsigned.txt
           grep -F "name='org.worldlab.aisim.installer' versionCode='6' versionName='0.2.4'" /tmp/wli-unsigned.txt
           OLD_WLS_CODE="$(jq -er '.artifacts[] | select(.packageName == "org.worldlab.aisim") | .versionCode' "$PREVIOUS_MANIFEST")"
           OLD_WLI_CODE="$(jq -er '.artifacts[] | select(.packageName == "org.worldlab.aisim.installer") | .versionCode' "$PREVIOUS_MANIFEST")"
@@ -202,4 +202,4 @@ jobs:
             release/SHA256SUMS \
             --title "World Lab $RELEASE_TAG" \
             --target "$SOURCE_SHA" \
-            --notes "Signed combined World Lab update: WLS 0.2.5 (versionCode 7) and WLI 0.2.4 (unchanged companion). Includes pebble, universal GRAB/carry, held-object THROW and centre aiming dot. Version progression is gated against the previous signed manifest; app data and signing identity are preserved."
+            --notes "Signed combined World Lab update: WLS 0.2.6 (versionCode 8) and WLI 0.2.4 (unchanged companion). Includes pebble, universal GRAB/carry, held-object THROW and centre aiming dot. Version progression is gated against the previous signed manifest; app data and signing identity are preserved."
