@@ -24,6 +24,11 @@ jobs:
       KEYSTORE_FILENAME: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_FILENAME }}
       KEY_PASSWORD: ${{ secrets.WORLDLAB_ANDROID_KEYSTORE_PASSWORD }}
     steps:
+      - name: Check out workflow repository for GitHub CLI release operations
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
       - name: Validate exact successful candidate run and artifact
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
